@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ChevronRight, ArrowRight,
   BookOpen, GraduationCap, Wrench, Layers, Building2, Briefcase,
-  Zap, Brain, Map, Compass, Newspaper, Clock,
+  Zap, Brain, Map, Compass, Newspaper, Clock, CheckCircle2,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { loadContent, type ContentData } from '../lib/contentService';
@@ -16,7 +16,7 @@ import CompletionScreen from '../components/CompletionScreen';
 import NavBar from '../components/NavBar';
 import { CONCEPTS, EDGES, CLUSTER_META, type ClusterType } from '../data/concepts';
 import { PLAIN_ENGLISH } from '../data/plainEnglish';
-import { startLessonUrl } from '../lib/lessonNav';
+import { startLessonUrl, isPathComplete, nextPathAfter } from '../lib/lessonNav';
 import { ROADMAPS, type ProgressStatus, type NextStep } from '../data/roadmaps';
 import { LEARNING_PATH_DEFS } from '../data/learningPaths';
 import { getAllArticleMetas, type ArticleMeta } from '../lib/articles';
@@ -373,6 +373,12 @@ export default function HomePage() {
     }
   };
 
+  // Hero state for the beginner path: not started, in progress, or finished.
+  const beginnerIds = content.learningPathDefs.find((p) => p.id === 'beginner')?.conceptIds ?? [];
+  const beginnerStarted = beginnerIds.some((id) => progress[id] && progress[id] !== 'not-started');
+  const beginnerComplete = isPathComplete('beginner', progress);
+  const pathAfterBeginner = beginnerComplete ? nextPathAfter('beginner', progress) : null;
+
   const showRoadmapPanel = mode === 'roadmap' && selectedRoadmap !== null && selectedId === null;
   const roadmapConceptIds = activePathDef
     ? activePathDef.conceptIds
@@ -397,13 +403,23 @@ export default function HomePage() {
           <p className="max-w-2xl mx-auto text-base sm:text-lg text-white/60 leading-relaxed mb-7">
             Short lessons on the {CONCEPTS.length} ideas behind tools like ChatGPT and Claude, in plain English. No background needed.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
+          {beginnerComplete && (
+            <p className="inline-flex items-center gap-1.5 mb-4 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-sm text-emerald-300">
+              <CheckCircle2 className="w-4 h-4" />
+              You've finished the basics: all {beginnerIds.length} lessons done.
+            </p>
+          )}
+          <div className={`flex flex-col sm:flex-row items-center justify-center gap-3 ${beginnerComplete ? 'mb-4' : 'mb-10'}`}>
             <button
-              onClick={() => handleStartPath('beginner')}
+              onClick={() => handleStartPath(pathAfterBeginner ? pathAfterBeginner.id : 'beginner')}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-sm font-semibold hover:from-blue-400 hover:to-cyan-400 transition-all shadow-lg shadow-blue-500/25"
             >
-              <GraduationCap className="w-4 h-4" />
-              {progress['llms'] ? 'Continue the basics' : 'Start with the basics'}
+              {pathAfterBeginner ? <ArrowRight className="w-4 h-4" /> : <GraduationCap className="w-4 h-4" />}
+              {pathAfterBeginner
+                ? `Next path: ${pathAfterBeginner.label}`
+                : beginnerComplete
+                  ? 'Review the basics'
+                  : beginnerStarted ? 'Continue the basics' : 'Start with the basics'}
             </button>
             <a
               href="#learning-paths"
@@ -413,6 +429,14 @@ export default function HomePage() {
               Choose a learning path <ChevronRight className="w-4 h-4" />
             </a>
           </div>
+          {pathAfterBeginner && (
+            <p className="mb-10 text-sm text-white/50">
+              Want a refresher?{' '}
+              <button onClick={() => handleStartPath('beginner')} className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 transition-colors">
+                Review the basics
+              </button>
+            </p>
+          )}
           <p className="text-sm text-white/50 mb-3">Or start from what you want to build:</p>
 
           {/* Mode Toggle */}
@@ -565,7 +589,7 @@ export default function HomePage() {
                         <div className="flex items-center justify-between mb-1.5">
                           <span className="flex items-center gap-1 text-xs text-white/45"><Clock className="w-3 h-3" />{pathDef.conceptIds.length} lessons · about {Math.max(1, Math.round(totalMinutes / 5) * 5)} min</span>
                           <span className={`text-xs font-medium ${accent}`}>
-                            {pct === 100 ? 'Review →' : pct > 0 ? `${pct}% done · Continue →` : 'Start →'}
+                            {pct === 100 ? '✓ Completed · Review →' : pct > 0 ? `${pct}% done · Continue →` : 'Start →'}
                           </span>
                         </div>
                         {pct > 0 && (

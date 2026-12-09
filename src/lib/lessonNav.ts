@@ -37,3 +37,17 @@ export function startLessonUrl(pathId: string, progress: Record<string, Progress
   const next = path.conceptIds.find((id) => progress[id] !== 'completed') ?? path.conceptIds[0];
   return lessonUrl(next, pathId);
 }
+
+/** True when every lesson in the path is marked done. */
+export function isPathComplete(pathId: string, progress: Record<string, ProgressStatus>): boolean {
+  const path = LEARNING_PATH_DEFS.find((p) => p.id === pathId);
+  return !!path && path.conceptIds.every((id) => progress[id] === 'completed');
+}
+
+/** The next path to suggest after finishing one: the first later path that isn't finished yet. */
+export function nextPathAfter(pathId: string, progress: Record<string, ProgressStatus>): LearningPathDef | null {
+  const index = LEARNING_PATH_DEFS.findIndex((p) => p.id === pathId);
+  if (index === -1) return null;
+  const later = [...LEARNING_PATH_DEFS.slice(index + 1), ...LEARNING_PATH_DEFS.slice(0, index)];
+  return later.find((p) => !isPathComplete(p.id, progress)) ?? null;
+}

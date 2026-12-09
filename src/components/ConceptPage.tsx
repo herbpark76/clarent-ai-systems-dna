@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { useParams, Link, useSearchParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, Clock, AlertTriangle, ArrowRight, ArrowUpRight, BookOpen, Newspaper,
-  Lightbulb, MessageSquareText, CheckCircle2, GraduationCap,
+  Lightbulb, MessageSquareText, CheckCircle2, GraduationCap, PartyPopper,
 } from 'lucide-react';
 import { PLAIN_ENGLISH } from '../data/plainEnglish';
-import { getLessonPosition, lessonUrl } from '../lib/lessonNav';
+import { getLessonPosition, lessonUrl, startLessonUrl, nextPathAfter } from '../lib/lessonNav';
 import { loadContent, type ContentData } from '../lib/contentService';
 import { CONCEPTS, EDGES, CLUSTER_META } from '../data/concepts';
 import { LEARNING_PATH_DEFS } from '../data/learningPaths';
@@ -61,6 +61,8 @@ export default function ConceptPage() {
   const [articleMetas, setArticleMetas] = useState<ArticleMeta[]>([]);
   const [quizSlugs, setQuizSlugs] = useState<Set<string>>(new Set());
   const [signalEntries, setSignalEntries] = useState<SignalEntry[]>([]);
+  // Set when the learner marks the last lesson of a path done.
+  const [pathFinished, setPathFinished] = useState(false);
 
   useEffect(() => {
     loadContent().then(setContent);
@@ -73,6 +75,8 @@ export default function ConceptPage() {
   const concept = slug ? (content.conceptsMap[slug] ?? null) : null;
   const lesson = concept ? getLessonPosition(pathParam, concept.id) : null;
   const plain = concept ? PLAIN_ENGLISH[concept.id] : undefined;
+
+  useEffect(() => { setPathFinished(false); }, [slug, pathParam]);
 
   // Load Signal Desk entries for this concept
   useEffect(() => {
@@ -102,7 +106,7 @@ export default function ConceptPage() {
     if (!concept || !lesson) return;
     handleSetProgress(concept.id, 'completed');
     if (lesson.nextId) navigate(lessonUrl(lesson.nextId, lesson.path.id));
-    else navigate('/#learning-paths');
+    else setPathFinished(true);
   };
 
   if (!concept) {
@@ -458,6 +462,50 @@ export default function ConceptPage() {
           {/* Lesson navigation */}
           {lesson && (
             <div className="mt-10 pt-8 border-t border-white/[0.08]">
+              {pathFinished ? (() => {
+                const remaining = lesson.path.conceptIds.filter((id) => progress[id] !== 'completed');
+                const nextPath = nextPathAfter(lesson.path.id, progress);
+                return (
+                  <div className="p-5 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.08]" role="status">
+                    {remaining.length === 0 ? (
+                      <>
+                        <div className="flex items-center gap-2 mb-1.5">
+                          <PartyPopper className="w-4 h-4 text-emerald-300" />
+                          <span className="text-base font-semibold text-white">Path complete: {lesson.path.label}</span>
+                        </div>
+                        <p className="text-sm text-white/65 leading-relaxed mb-4">
+                          You've finished all {lesson.total} lessons. Nice work.
+                          {nextPath ? ` A good next step is the ${nextPath.level} path, "${nextPath.label}".` : ' You have now finished every learning path.'}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex items-center gap-2 mb-1.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+                          <span className="text-base font-semibold text-white">Lesson done</span>
+                        </div>
+                        <p className="text-sm text-white/65 leading-relaxed mb-4">
+                          That was the last lesson, but {remaining.length} earlier {remaining.length === 1 ? 'lesson is' : 'lessons are'} still open in this path.
+                        </p>
+                      </>
+                    )}
+                    <div className="flex flex-wrap gap-2">
+                      {remaining.length > 0 ? (
+                        <Link to={lessonUrl(remaining[0], lesson.path.id)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 text-sm font-semibold text-white hover:from-blue-400 hover:to-cyan-400 transition-colors">
+                          Go to {getLabel(remaining[0])} <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      ) : nextPath && (
+                        <Link to={startLessonUrl(nextPath.id, progress)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 text-sm font-semibold text-white hover:from-blue-400 hover:to-cyan-400 transition-colors">
+                          Start "{nextPath.label}" <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      )}
+                      <Link to="/#learning-paths" className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/15 bg-white/[0.05] text-sm text-white/80 hover:bg-white/[0.1] transition-colors">
+                        All learning paths
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })() : (
               <button
                 onClick={handleCompleteAndContinue}
                 className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-sm font-semibold hover:from-blue-400 hover:to-cyan-400 transition-all shadow-lg shadow-blue-500/20"
@@ -465,6 +513,7 @@ export default function ConceptPage() {
                 <CheckCircle2 className="w-4 h-4" />
                 {lesson.nextId ? `Mark done and go to lesson ${lesson.index + 2}: ${getLabel(lesson.nextId)}` : 'Mark done and finish the path'}
               </button>
+              )}
               <div className="flex items-center justify-between mt-4 text-sm">
                 {lesson.prevId ? (
                   <Link to={lessonUrl(lesson.prevId, lesson.path.id)} className="inline-flex items-center gap-1.5 text-white/50 hover:text-white transition-colors">
