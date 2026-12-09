@@ -10,6 +10,7 @@ import {
 import { CONCEPTS } from '../data/concepts';
 import { supabase } from '../lib/supabase';
 import { setPageMeta } from '../lib/seo';
+import { parsePerMillionPrice, formatPerMillionPrice, getPricingNotes } from '../lib/modelPricing';
 
 const CONCEPT_LABELS: Record<string, string> = Object.fromEntries(
   CONCEPTS.map((c) => [c.id, c.label])
@@ -286,7 +287,7 @@ function EntryDetailInner() {
         )}
 
         {/* Model details */}
-        {(entry.model_name || entry.vendor || entry.benchmark_score != null || entry.price_input || entry.price_output) && (
+        {(entry.model_name || entry.vendor || entry.benchmark_score != null || entry.price_input || entry.price_output || entry.price_notes) && (
           <div className="mb-5 p-4 rounded-xl border border-white/[0.06] bg-white/[0.02]">
             <h2 className="text-xs font-bold text-white/40 uppercase tracking-wide mb-3">Model details</h2>
             <div className="grid grid-cols-2 gap-3">
@@ -308,16 +309,22 @@ function EntryDetailInner() {
                   <p className="text-sm text-white/70">{entry.benchmark_score}{entry.benchmark_name ? ` on ${entry.benchmark_name}` : ''}</p>
                 </div>
               )}
-              {entry.price_input && (
+              {parsePerMillionPrice(entry.price_input) != null && (
                 <div>
-                  <span className="text-[10px] text-white/30">Input $/M</span>
-                  <p className="text-sm text-white/70">{entry.price_input}</p>
+                  <span className="text-[10px] text-white/30">Input $ / 1M tokens</span>
+                  <p className="text-sm text-white/70">{formatPerMillionPrice(parsePerMillionPrice(entry.price_input)!)}</p>
                 </div>
               )}
-              {entry.price_output && (
+              {parsePerMillionPrice(entry.price_output) != null && (
                 <div>
-                  <span className="text-[10px] text-white/30">Output $/M</span>
-                  <p className="text-sm text-white/70">{entry.price_output}</p>
+                  <span className="text-[10px] text-white/30">Output $ / 1M tokens</span>
+                  <p className="text-sm text-white/70">{formatPerMillionPrice(parsePerMillionPrice(entry.price_output)!)}</p>
+                </div>
+              )}
+              {getPricingNotes(entry).length > 0 && (
+                <div className="col-span-2">
+                  <span className="text-[10px] text-white/30">Pricing notes</span>
+                  {getPricingNotes(entry).map((n) => <p key={n} className="text-sm text-white/70">{n}</p>)}
                 </div>
               )}
             </div>

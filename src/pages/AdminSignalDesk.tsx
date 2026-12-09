@@ -438,8 +438,8 @@ function EntryCard({
                 <input value={draft.vendor || ''} onChange={(e) => setDraft({ ...draft, vendor: e.target.value })} placeholder="Vendor" className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs" />
                 <input type="number" step="any" value={draft.benchmark_score ?? ''} onChange={(e) => setDraft({ ...draft, benchmark_score: e.target.value === '' ? null : parseFloat(e.target.value) })} placeholder="Score (number)" className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs" />
                 <input value={draft.benchmark_name || ''} onChange={(e) => setDraft({ ...draft, benchmark_name: e.target.value || null })} placeholder="Benchmark name" className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs" />
-                <input value={draft.price_input || ''} onChange={(e) => setDraft({ ...draft, price_input: e.target.value })} placeholder="Price (input)" className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs" />
-                <input value={draft.price_output || ''} onChange={(e) => setDraft({ ...draft, price_output: e.target.value })} placeholder="Price (output)" className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs" />
+                <input value={draft.price_input || ''} onChange={(e) => setDraft({ ...draft, price_input: e.target.value })} placeholder="Input $ per 1M tokens, e.g. $3.00" className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs" />
+                <input value={draft.price_output || ''} onChange={(e) => setDraft({ ...draft, price_output: e.target.value })} placeholder="Output $ per 1M tokens, e.g. $15.00" className="px-3 py-2 rounded-lg bg-white/[0.05] border border-white/10 text-white text-xs" />
               </div>
             )}
             <div className="grid grid-cols-2 gap-2">

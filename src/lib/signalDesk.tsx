@@ -36,6 +36,8 @@ export interface SignalEntry {
   benchmark_name: string | null;
   price_input: string | null;
   price_output: string | null;
+  /** Free-text pricing remarks. Optional: older rows keep such text in the price fields. */
+  price_notes?: string | null;
   source_name: string | null;
   source_date: string | null;
   source_url: string | null;
