@@ -1,0 +1,49 @@
+{
+  "slug": "what-is-prompt-engineering",
+  "questions": [
+    {
+      "question": "Why does a short, vague prompt usually get a generic answer?",
+      "options": [
+        "The model is saving its best answers for paying customers",
+        "The model only knows what is in the prompt, so it fills the gaps with the most average response",
+        "Short prompts are processed by a weaker model",
+        "The model needs at least 100 words before it starts working"
+      ],
+      "answer": 1,
+      "explanation": "The model can't see your situation. It works only from the text you give it, and when details are missing it guesses with something generic."
+    },
+    {
+      "question": "Which set lists the four parts of a good prompt described in this lesson?",
+      "options": [
+        "The greeting, the question, the thank-you and the sign-off",
+        "The model name, the token count, the temperature and the cost",
+        "The job, the background, the material and the format",
+        "The keywords, the hashtags, the links and the images"
+      ],
+      "answer": 2,
+      "explanation": "Say what you want done, give the background a newcomer would need, paste in the material to work from, and describe what the answer should look like."
+    },
+    {
+      "question": "You want replies written in your team's usual style. What is the most reliable way to get that?",
+      "options": [
+        "Tell the model to \"write well\"",
+        "Ask the same question several times and pick the best",
+        "Type the request in capital letters",
+        "Paste in an example of the style and ask the model to match it"
+      ],
+      "answer": 3,
+      "explanation": "One good example often does more than a long description. The model can copy a pattern it can see."
+    },
+    {
+      "question": "What can a well-written prompt NOT do?",
+      "options": [
+        "Give the model facts it doesn't have, such as your company's private documents",
+        "Change the tone of the answer",
+        "Control the length of the answer",
+        "Make the answer easier to check"
+      ],
+      "answer": 0,
+      "explanation": "Prompting gets more out of what the model knows. It can't add missing facts. For those, you have to supply the source material, and you should still check anything that matters."
+    }
+  ]
+}

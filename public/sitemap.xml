@@ -2,252 +2,262 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://aisystems.clarenttech.com/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/signal-desk</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/labs</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/use-cases</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/models</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/risk</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/contact</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/privacy</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/building-a-domain-intelligence-platform</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/chunking-strategies-for-rag</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/guardrails-keeping-ai-systems-safe-and-on-task</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/how-ai-agents-remember-memory-patterns</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/how-to-evaluate-ai-systems</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/how-tool-calling-works</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/mcp-for-domain-tools</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/modeling-a-domain-knowledge-graph</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/prompt-engineering-that-holds-up-in-production</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/rag-for-vertical-data</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/vector-dbs-vs-knowledge-graphs</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/what-are-ai-agents</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/what-are-embeddings</loc>
-    <lastmod>2026-11-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aisystems.clarenttech.com/articles/what-is-mcp</loc>
-    <lastmod>2026-11-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aisystems.clarenttech.com/articles/what-is-rag</loc>
-    <lastmod>2026-11-12</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://aisystems.clarenttech.com/articles/what-is-an-llm</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/what-are-tokens</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/articles/what-is-a-context-window</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aisystems.clarenttech.com/articles/what-is-an-llm</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aisystems.clarenttech.com/articles/what-is-chunking</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aisystems.clarenttech.com/articles/what-is-mcp</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aisystems.clarenttech.com/articles/what-is-prompt-engineering</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://aisystems.clarenttech.com/articles/what-is-rag</loc>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/llms</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/tokens</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/context-windows</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/embeddings</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/prompt-engineering</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/vector-databases</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/knowledge-graphs</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/rag</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/chunking</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/metadata</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/search</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/tool-calling</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/mcp</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/agents</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/multi-agent-systems</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/memory</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/planning</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/evaluation</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/guardrails</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/apis</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/orchestration</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/monitoring</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/security</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aisystems.clarenttech.com/concepts/deployment</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>

@@ -46,6 +46,8 @@ const DEEP_DIVE_ORDER = [
   'what-are-tokens',
   'what-is-a-context-window',
   'what-are-embeddings',
+  'what-is-prompt-engineering',
+  'what-is-chunking',
   'what-is-rag',
   'what-are-ai-agents',
 ];

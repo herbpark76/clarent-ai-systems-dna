@@ -4,7 +4,7 @@ import {
   ArrowLeft, Clock, AlertTriangle, ArrowRight, ArrowUpRight, BookOpen, Newspaper,
   Lightbulb, MessageSquareText, CheckCircle2, GraduationCap, PartyPopper,
 } from 'lucide-react';
-import { PLAIN_ENGLISH } from '../data/plainEnglish';
+import { PLAIN_ENGLISH, lessonSlugFor, usesPlainWording } from '../data/plainEnglish';
 import { getLessonPosition, lessonUrl, startLessonUrl, nextPathAfter } from '../lib/lessonNav';
 import { loadContent, type ContentData } from '../lib/contentService';
 import { CONCEPTS, EDGES, CLUSTER_META } from '../data/concepts';
@@ -75,6 +75,10 @@ export default function ConceptPage() {
   const concept = slug ? (content.conceptsMap[slug] ?? null) : null;
   const lesson = concept ? getLessonPosition(pathParam, concept.id) : null;
   const plain = concept ? PLAIN_ENGLISH[concept.id] : undefined;
+  // The Deep Dive used as the full lesson depends on the path (beginner vs. builder-level).
+  const lessonSlug = concept ? lessonSlugFor(concept.id, lesson?.path.id) : undefined;
+  // In the Beginner path, swap the jargon for plain-English wording where we have it.
+  const plainWording = usesPlainWording(lesson?.path.id) ? plain : undefined;
 
   useEffect(() => { setPathFinished(false); }, [slug, pathParam]);
 
@@ -194,7 +198,7 @@ export default function ConceptPage() {
             <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight mb-2">{concept.label}</h1>
             <div className="flex items-center gap-1">
               <Clock className="w-3.5 h-3.5 text-white/25" />
-              <span className="text-xs text-white/30">~{concept.estimatedMinutes} min {plain?.lesson ? 'lesson' : 'read'}</span>
+              <span className="text-xs text-white/30">~{concept.estimatedMinutes} min {lessonSlug ? 'lesson' : 'read'}</span>
             </div>
           </div>
 
@@ -262,13 +266,19 @@ export default function ConceptPage() {
             <div className="text-[10px] font-semibold uppercase tracking-widest mb-1.5" style={{ color: meta.stroke }}>
               Why It Matters
             </div>
-            <p className="text-sm text-white/60 leading-relaxed">{concept.whyItMatters}</p>
-            <p className="text-sm text-white/55 leading-relaxed mt-2">{concept.whyShouldICare}</p>
+            {plainWording?.whyPlain ? (
+              <p className="text-sm text-white/65 leading-relaxed">{plainWording.whyPlain}</p>
+            ) : (
+              <>
+                <p className="text-sm text-white/60 leading-relaxed">{concept.whyItMatters}</p>
+                <p className="text-sm text-white/55 leading-relaxed mt-2">{concept.whyShouldICare}</p>
+              </>
+            )}
           </div>
 
           {/* Full lesson */}
-          {plain?.lesson && (() => {
-            const lessonMeta = articleMetas.find((m) => m.slug === plain.lesson);
+          {lessonSlug && (() => {
+            const lessonMeta = articleMetas.find((m) => m.slug === lessonSlug);
             if (!lessonMeta) return null;
             const href = `/articles/${lessonMeta.slug}?from=${concept.id}${lesson ? `&path=${lesson.path.id}` : ''}`;
             return (
@@ -297,7 +307,7 @@ export default function ConceptPage() {
               </div>
             </div>
             <div className="space-y-2">
-              {concept.commonMistakes.map((mistake, i) => (
+              {(plainWording?.mistakesPlain ?? concept.commonMistakes).map((mistake, i) => (
                 <div key={i} className="flex items-start gap-2">
                   <div className="w-1 h-1 rounded-full bg-orange-400/50 mt-2 flex-shrink-0" />
                   <p className="text-sm text-white/50 leading-relaxed">{mistake}</p>
@@ -397,7 +407,7 @@ export default function ConceptPage() {
           {/* Go deeper: related articles */}
           {!lesson && (() => {
             const relatedArticles = articleMetas.filter((m) =>
-              m.concepts && m.concepts.includes(concept.id) && m.slug !== plain?.lesson
+              m.concepts && m.concepts.includes(concept.id) && m.slug !== lessonSlug
             );
             if (relatedArticles.length === 0) return null;
             return (

@@ -1,0 +1,49 @@
+{
+  "slug": "what-is-chunking",
+  "questions": [
+    {
+      "question": "What is chunking?",
+      "options": [
+        "Compressing a document so it takes less storage space",
+        "Splitting long documents into smaller passages so the right part can be found and used",
+        "Summarizing a document into a few bullet points",
+        "Translating a document into numbers"
+      ],
+      "answer": 1,
+      "explanation": "Chunking cuts documents into passages. When a question comes in, the system retrieves only the passages that match and hands those to the model."
+    },
+    {
+      "question": "Why not send the whole document library to the model for every question?",
+      "options": [
+        "Models are not allowed to read more than one page",
+        "It would make the answer too detailed",
+        "It may not fit, it costs more, and the relevant sentence is easier to miss in a pile of unrelated text",
+        "The model would memorize the documents permanently"
+      ],
+      "answer": 2,
+      "explanation": "The model's context window is limited, you pay for the text it reads, and answers get worse when the useful passage is buried."
+    },
+    {
+      "question": "A system retrieves the chunk \"The limit is $75 per day.\" and nothing else. What most likely went wrong?",
+      "options": [
+        "The chunks are too small, so the sentence lost the context that says what the limit applies to",
+        "The chunks are too big",
+        "The model is out of date",
+        "The question was too short"
+      ],
+      "answer": 0,
+      "explanation": "A single sentence often doesn't make sense alone. Good chunks keep related sentences and their heading together."
+    },
+    {
+      "question": "Which approach usually produces the most useful chunks?",
+      "options": [
+        "Cutting every 20 words exactly",
+        "Making each chunk as large as possible",
+        "Putting each sentence in its own chunk",
+        "Cutting at the document's own headings and sections, with a little overlap"
+      ],
+      "answer": 3,
+      "explanation": "Following the document's structure keeps complete ideas together, and a small overlap protects anything that falls on a boundary."
+    }
+  ]
+}
