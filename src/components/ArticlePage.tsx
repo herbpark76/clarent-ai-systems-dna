@@ -252,7 +252,7 @@ export default function ArticlePage() {
               className="inline-flex items-center gap-1.5 text-sm text-white/50 hover:text-white transition-colors group"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              Back to {backLabel}
+              {lessonConcept ? backLabel : `Back to ${backLabel}`}
             </Link>
           </div>
         </div>
