@@ -22,6 +22,7 @@ import { LEARNING_PATH_DEFS } from '../data/learningPaths';
 import { getAllArticleMetas, type ArticleMeta } from '../lib/articles';
 import { fetchLatestPublished, getSourceDate, TYPE_LABELS, TYPE_COLORS, FromTheFieldBadge, type SignalEntry as SignalEntryType } from '../lib/signalDesk';
 import { setPageMeta } from '../lib/seo';
+import { lessonsTotalMinutes, articleMinutesRange } from '../lib/readingTime';
 
 type AppMode = 'explore' | 'roadmap';
 
@@ -289,10 +290,8 @@ export default function HomePage() {
   const completionName = completionSource
     ? ('label' in completionSource ? completionSource.label : '')
     : '';
-  const completionTotalMinutes = completionConceptIds.reduce((sum, id) => {
-    const c = content.conceptsMap[id];
-    return sum + (c?.estimatedMinutes ?? 0);
-  }, 0);
+  const completionTotalMinutes = lessonsTotalMinutes(completionConceptIds, activePathDef?.id);
+  const deepDiveRange = articleMinutesRange(articleMetas.filter((m) => !m.track).map((m) => m.slug));
 
   useEffect(() => { saveProgress(progress); }, [progress]);
 
@@ -561,9 +560,8 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
             {LEARNING_PATHS.map(({ id, icon: Icon, level, label, color, border, accent, badge, topics, description }, idx) => {
               const pathDef = content.learningPathDefs.find((p) => p.id === id);
-              const totalMinutes = pathDef
-                ? pathDef.conceptIds.reduce((sum, cid) => sum + (content.conceptsMap[cid]?.estimatedMinutes ?? 0), 0)
-                : 0;
+              // Sum of the lesson times shown on each lesson page, so the numbers agree.
+              const totalMinutes = pathDef ? lessonsTotalMinutes(pathDef.conceptIds, id) : 0;
               return (
                 <button
                   key={id}
@@ -589,7 +587,7 @@ export default function HomePage() {
                     return (
                       <div className="mt-4 pt-3 border-t border-white/[0.07]">
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="flex items-center gap-1 text-xs text-white/45"><Clock className="w-3 h-3" />{pathDef.conceptIds.length} lessons · about {Math.max(1, Math.round(totalMinutes / 5) * 5)} min</span>
+                          <span className="flex items-center gap-1 text-xs text-white/45"><Clock className="w-3 h-3" />{pathDef.conceptIds.length} lessons · about {totalMinutes} min</span>
                           <span className={`text-xs font-medium ${accent}`}>
                             {pct === 100 ? '✓ Completed · Review →' : pct > 0 ? `${pct}% done · Continue →` : 'Start →'}
                           </span>
@@ -621,7 +619,7 @@ export default function HomePage() {
               Featured Deep Dives
             </div>
             <h2 className="text-3xl font-bold text-white mb-3">Go deeper on one topic</h2>
-            <p className="text-white/50 max-w-lg mx-auto text-sm">5–7 minute guides with a worked example and a short quiz at the end. New to AI? Start with the first three.</p>
+            <p className="text-white/50 max-w-lg mx-auto text-sm">{deepDiveRange ? `${deepDiveRange.min}–${deepDiveRange.max} minute guides` : 'Short guides'} with a worked example and a short quiz at the end. New to AI? Start with the first three.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {(() => {

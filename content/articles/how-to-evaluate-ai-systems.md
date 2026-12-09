@@ -2,7 +2,6 @@
 slug: how-to-evaluate-ai-systems
 title: How to Evaluate AI Systems
 category: Evaluation
-readTime: 6 min read
 description: Practical frameworks for measuring accuracy, relevance, faithfulness, and safety in production AI systems.
 concepts: [evaluation, monitoring, rag, agents, guardrails, prompt-engineering]
 updated: 2026-09-23

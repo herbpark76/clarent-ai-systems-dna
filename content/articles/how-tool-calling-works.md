@@ -2,7 +2,6 @@
 slug: how-tool-calling-works
 title: How Tool Calling Works
 category: Integration
-readTime: 5 min read
 description: A deep look at how LLMs invoke external functions — the mechanism behind every AI-powered integration.
 concepts: [tool-calling, llms, apis, mcp, agents, guardrails]
 updated: 2026-09-23

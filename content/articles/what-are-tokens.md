@@ -2,7 +2,6 @@
 slug: what-are-tokens
 title: What Are Tokens?
 category: Foundation
-readTime: 5 min read
 description: The small pieces of text AI models actually read and write, and why they decide what you pay, how much fits in a chat and some odd model mistakes.
 concepts: [tokens, llms, context-windows]
 updated: 2026-11-22

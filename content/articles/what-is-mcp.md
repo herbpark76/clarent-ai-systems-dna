@@ -2,7 +2,6 @@
 slug: what-is-mcp
 title: What is MCP?
 category: Protocols
-readTime: 4 min read
 description: Model Context Protocol explained — the emerging standard that lets AI agents connect to any tool or data source.
 concepts: [mcp, tool-calling, agents, apis, security]
 updated: 2026-09-23

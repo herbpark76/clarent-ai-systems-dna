@@ -2,7 +2,6 @@
 slug: what-is-an-llm
 title: What Is an LLM?
 category: Foundation
-readTime: 6 min read
 description: What large language models are, how they produce answers, and what they can and can't be trusted to do. No technical background needed.
 concepts: [llms, tokens, context-windows, prompt-engineering]
 updated: 2026-11-22

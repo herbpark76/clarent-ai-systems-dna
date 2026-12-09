@@ -2,7 +2,6 @@
 slug: vector-dbs-vs-knowledge-graphs
 title: Vector DBs vs Knowledge Graphs
 category: Data
-readTime: 5 min read
 description: Two powerful ways to organize knowledge for AI. Understand the tradeoffs and when each architecture wins.
 concepts: [vector-databases, knowledge-graphs, embeddings, rag, search, metadata]
 updated: 2026-09-23

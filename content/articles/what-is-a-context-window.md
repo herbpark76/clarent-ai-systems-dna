@@ -2,7 +2,6 @@
 slug: what-is-a-context-window
 title: What Is a Context Window?
 category: Foundation
-readTime: 5 min read
 description: Why AI models "forget" things mid-conversation, why long documents sometimes get half-read, and how to work within the limit.
 concepts: [context-windows, tokens, llms, memory, rag]
 updated: 2026-11-22

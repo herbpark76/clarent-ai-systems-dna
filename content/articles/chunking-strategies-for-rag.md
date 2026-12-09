@@ -2,7 +2,6 @@
 slug: chunking-strategies-for-rag
 title: Chunking Strategies for RAG
 category: Retrieval
-readTime: 6 min read
 description: How you split documents before embedding them determines whether your RAG system finds the right passage or the wrong one.
 concepts: [chunking, rag, embeddings, vector-databases, metadata]
 updated: 2026-11-06

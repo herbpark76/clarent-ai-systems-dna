@@ -2,7 +2,6 @@
 slug: what-are-embeddings
 title: What Are Embeddings?
 category: Data
-readTime: 6 min read
 description: How embeddings turn text into numbers that capture meaning — the foundation of semantic search, RAG, and AI memory.
 concepts: [embeddings, llms, vector-databases, rag, search]
 updated: 2026-11-06

@@ -3,7 +3,6 @@ slug: building-a-domain-intelligence-platform
 title: Building a Domain Intelligence Platform
 category: Domain
 track: domain-builder
-readTime: 5 min read
 description: How the pieces — knowledge, systems of record, agents, and evaluation — come together into an AI platform for one specialized field.
 concepts: [knowledge-graphs, rag, mcp, agents, evaluation, guardrails, orchestration]
 updated: 2026-09-23

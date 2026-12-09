@@ -3,7 +3,6 @@ slug: mcp-for-domain-tools
 title: MCP for Domain Tools
 category: Domain
 track: domain-builder
-readTime: 4 min read
 description: How to design MCP servers that give AI safe, useful access to the systems of record in a specialized field.
 concepts: [mcp, tool-calling, apis, security, guardrails, agents]
 updated: 2026-09-23

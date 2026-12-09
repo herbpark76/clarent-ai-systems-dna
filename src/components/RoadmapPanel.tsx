@@ -2,6 +2,7 @@ import { Clock, BarChart2, ChevronRight, RotateCcw, ArrowDown } from 'lucide-rea
 import type { Roadmap, ProgressStatus } from '../data/roadmaps';
 import type { Concept } from '../data/concepts';
 import { CLUSTER_META } from '../data/concepts';
+import { lessonTime } from '../lib/readingTime';
 
 interface Props {
   roadmap: Roadmap;
@@ -137,9 +138,7 @@ export default function RoadmapPanel({ roadmap, conceptsMap, progress, onSetProg
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 flex-shrink-0">
-                      {concept.estimatedMinutes && (
-                        <span className="text-[9px] text-white/20">{concept.estimatedMinutes}m</span>
-                      )}
+                      <span className="text-[9px] text-white/20">{lessonTime(concept.id).total}m</span>
                       <ChevronRight className="w-3 h-3 text-white/20 group-hover/btn:text-white/50 transition-colors" />
                     </div>
                   </button>

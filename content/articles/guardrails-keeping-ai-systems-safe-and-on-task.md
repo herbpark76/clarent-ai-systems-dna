@@ -2,7 +2,6 @@
 slug: guardrails-keeping-ai-systems-safe-and-on-task
 title: Guardrails: Keeping AI Systems Safe and On-Task
 category: Evaluation
-readTime: 7 min read
 description: How production AI systems add guardrails to prevent harmful outputs, keep responses on-topic, and catch problems before users see them.
 concepts: [guardrails, security, evaluation, llms, deployment]
 updated: 2026-11-06

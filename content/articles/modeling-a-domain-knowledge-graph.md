@@ -3,7 +3,6 @@ slug: modeling-a-domain-knowledge-graph
 title: Modeling a Domain Knowledge Graph
 category: Domain
 track: domain-builder
-readTime: 4 min read
 description: How to design the entities, relationships, and time rules that let AI reason precisely about a specialized field.
 concepts: [knowledge-graphs, rag, metadata, embeddings, evaluation]
 updated: 2026-09-23

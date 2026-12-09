@@ -13,6 +13,7 @@ import { ROADMAPS } from '../data/roadmaps';
 import type { ProgressStatus, NextStep } from '../data/roadmaps';
 import NavBar from './NavBar';
 import { setPageMeta } from '../lib/seo';
+import { lessonTime } from '../lib/readingTime';
 import { getAllArticleMetas, getQuizSlugs, type ArticleMeta } from '../lib/articles';
 import { fetchLatestByConcept, getSourceDate, TYPE_LABELS, type SignalEntry } from '../lib/signalDesk';
 
@@ -131,6 +132,7 @@ export default function ConceptPage() {
 
   const meta = CLUSTER_META[concept.cluster];
   const currentProgress = progress[concept.id] ?? 'not-started';
+  const time = lessonTime(concept.id, lesson?.path.id);
   const getLabel = (id: string) => content.conceptsMap[id]?.label ?? id;
 
   const nextStep: (NextStep & { label: string }) | null = (() => {
@@ -198,7 +200,10 @@ export default function ConceptPage() {
             <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight mb-2">{concept.label}</h1>
             <div className="flex items-center gap-1">
               <Clock className="w-3.5 h-3.5 text-white/25" />
-              <span className="text-xs text-white/30">~{concept.estimatedMinutes} min {lessonSlug ? 'lesson' : 'read'}</span>
+              <span className="text-xs text-white/30">
+                ~{time.total} min {lessonSlug ? 'lesson' : 'read'}
+                {time.article > 0 && ` (${time.overview} min here + ${time.article} min article${time.quiz > 0 ? ` + ${time.quiz} min quiz` : ''})`}
+              </span>
             </div>
           </div>
 
@@ -290,7 +295,7 @@ export default function ConceptPage() {
                   <div className="text-[10px] font-semibold uppercase tracking-widest text-cyan-300/80 mb-1">Read the full lesson</div>
                   <div className="text-sm font-semibold text-white">{lessonMeta.title}</div>
                   <div className="text-xs text-white/50 mt-0.5">
-                    {lessonMeta.readTime}{quizSlugs.has(lessonMeta.slug) ? ' · short quiz at the end' : ''}
+                    {lessonMeta.readTime}{quizSlugs.has(lessonMeta.slug) ? ` · ${time.quiz} min quiz at the end` : ''}
                   </div>
                 </div>
                 <ArrowRight className="w-4 h-4 text-cyan-300 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />

@@ -3,7 +3,6 @@ slug: rag-for-vertical-data
 title: RAG for Vertical Data
 category: Domain
 track: domain-builder
-readTime: 4 min read
 description: Why retrieval that works on general documents breaks in specialized domains — and the techniques that fix it.
 concepts: [rag, chunking, metadata, search, embeddings, evaluation]
 updated: 2026-09-23

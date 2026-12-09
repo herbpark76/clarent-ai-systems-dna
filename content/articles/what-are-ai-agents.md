@@ -2,7 +2,6 @@
 slug: what-are-ai-agents
 title: What are AI Agents?
 category: Agents
-readTime: 5 min read
 description: How agents plan, reason, and act — breaking down the loop from goal to tool call to response.
 concepts: [agents, tool-calling, planning, memory, multi-agent-systems, orchestration, guardrails, evaluation]
 updated: 2026-09-23

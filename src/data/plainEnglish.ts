@@ -20,22 +20,6 @@ export interface PlainEnglish {
   mistakesPlain?: string[];
 }
 
-/** Paths written for people building AI systems; these get the technical Deep Dive where one exists. */
-const TECHNICAL_PATH_IDS = new Set(['builder', 'architect', 'domain-builder']);
-
-/** The Deep Dive that serves as the full lesson for a concept, given the path it was opened from. */
-export function lessonSlugFor(conceptId: string, pathId?: string | null): string | undefined {
-  const entry = PLAIN_ENGLISH[conceptId];
-  if (!entry) return undefined;
-  if (pathId && TECHNICAL_PATH_IDS.has(pathId) && entry.advancedLesson) return entry.advancedLesson;
-  return entry.lesson;
-}
-
-/** Whether a path should show the jargon-free versions of "Why it matters" and "Common mistakes". */
-export function usesPlainWording(pathId?: string | null): boolean {
-  return pathId === 'beginner';
-}
-
 export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
   // ── FOUNDATION ──────────────────────────────────────────
   llms: {
@@ -231,3 +215,19 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     example: 'Releasing a new assistant to one team for two weeks before the whole company gets it.',
   },
 };
+
+/** Paths written for people building AI systems; these get the technical Deep Dive where one exists. */
+const TECHNICAL_PATH_IDS = new Set(['builder', 'architect', 'domain-builder']);
+
+/** The Deep Dive that serves as the full lesson for a concept, given the path it was opened from. */
+export function lessonSlugFor(conceptId: string, pathId?: string | null): string | undefined {
+  const entry = PLAIN_ENGLISH[conceptId];
+  if (!entry) return undefined;
+  if (pathId && TECHNICAL_PATH_IDS.has(pathId) && entry.advancedLesson) return entry.advancedLesson;
+  return entry.lesson;
+}
+
+/** Whether a path should show the jargon-free versions of "Why it matters" and "Common mistakes". */
+export function usesPlainWording(pathId?: string | null): boolean {
+  return pathId === 'beginner';
+}

@@ -1,4 +1,5 @@
 import { parseFrontmatter, type ArticleMeta } from './frontmatter';
+import { articleReadTimeLabel } from './readingTime';
 
 export type { ArticleMeta };
 
@@ -22,6 +23,8 @@ async function loadArticleBySlug(
     if (path.endsWith(`/${slug}.md`)) {
       const raw = await loader();
       const { meta, body } = parseFrontmatter(raw);
+      // Read time is computed from the article's word count, not typed by hand.
+      meta.readTime = articleReadTimeLabel(slug);
       articleCache[slug] = { meta, body };
       return articleCache[slug];
     }
@@ -71,6 +74,8 @@ export async function getAllArticleMetas(): Promise<ArticleMeta[]> {
       const match = path.match(/\/([^/]+)\.md$/);
       if (match) meta.slug = match[1];
     }
+    const fileSlug = path.match(/\/([^/]+)\.md$/)?.[1] ?? meta.slug;
+    meta.readTime = articleReadTimeLabel(fileSlug);
     metas.push(meta);
   }
   cachedMetas = metas;

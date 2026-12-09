@@ -7,6 +7,7 @@ import type { Concept } from '../data/concepts';
 import { CLUSTER_META } from '../data/concepts';
 import { getAllArticleMetas, type ArticleMeta } from '../lib/articles';
 import { loadReadArticles } from '../lib/progress';
+import { lessonTime, lessonsTotalMinutes } from '../lib/readingTime';
 
 interface Props {
   path: LearningPathDef;
@@ -60,10 +61,7 @@ export default function LearningPathSidebar({ path, conceptsMap, currentIndex, p
   const completedCount = path.conceptIds.filter((id) => progress[id] === 'completed').length;
   const inProgressCount = path.conceptIds.filter((id) => progress[id] === 'in-progress').length;
   const progressPct = Math.round((completedCount / total) * 100);
-  const totalMinutes = path.conceptIds.reduce((sum, id) => {
-    const c = conceptsMap[id];
-    return sum + (c?.estimatedMinutes ?? 0);
-  }, 0);
+  const totalMinutes = lessonsTotalMinutes(path.conceptIds, path.id);
 
   const canPrev = currentIndex > 0;
   const canNext = currentIndex < total - 1;
@@ -311,9 +309,7 @@ export default function LearningPathSidebar({ path, conceptsMap, currentIndex, p
                   </span>
 
                   {/* Time estimate */}
-                  {concept.estimatedMinutes && (
-                    <span className="flex-shrink-0 text-[9px] text-white/20">{concept.estimatedMinutes}m</span>
-                  )}
+                  <span className="flex-shrink-0 text-[9px] text-white/20">{lessonTime(concept.id, path.id).total}m</span>
 
                   {/* Current lesson indicator dot */}
                   {isCurrent && (

@@ -2,7 +2,6 @@
 slug: prompt-engineering-that-holds-up-in-production
 title: Prompt Engineering That Holds Up in Production
 category: Foundation
-readTime: 7 min read
 description: How to write prompts that work reliably across real inputs — not just the examples you tested once.
 concepts: [prompt-engineering, llms, tokens, evaluation, guardrails]
 updated: 2026-11-06
