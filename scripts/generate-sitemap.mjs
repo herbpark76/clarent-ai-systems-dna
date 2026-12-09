@@ -67,6 +67,21 @@ function getConceptIds() {
   return ids;
 }
 
+function getExistingSignalDeskUrls() {
+  const file = join(ROOT, 'public', 'sitemap.xml');
+  if (!existsSync(file)) return [];
+  const xml = readFileSync(file, 'utf-8');
+  const out = [];
+  const regex = /<url>\s*<loc>([^<]*\/signal-desk\/[^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<priority>([^<]+)<\/priority>\s*<\/url>/g;
+  let match;
+  while ((match = regex.exec(xml)) !== null) {
+    // loc is already XML-escaped in the file; undo that so it isn't escaped twice.
+    const loc = match[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+    out.push({ loc, lastmod: match[2], priority: match[3] });
+  }
+  return out;
+}
+
 async function getPublishedEntries(url, anonKey) {
   const supabase = createClient(url, anonKey);
   const allEntries = [];
@@ -133,12 +148,18 @@ async function main() {
     urls.push({ loc: `${SITE_ORIGIN}/concepts/${id}`, lastmod: today, priority: '0.7' });
   }
 
-  if (url && anonKey) {
-    const entries = await getPublishedEntries(url, anonKey);
+  const entries = url && anonKey ? await getPublishedEntries(url, anonKey) : [];
+  if (entries.length > 0) {
     for (const entry of entries) {
       const lastmod = toW3CDate(entry.source_date) || toW3CDate(entry.created_at) || today;
       urls.push({ loc: `${SITE_ORIGIN}/signal-desk/${entry.slug}`, lastmod, priority: '0.6' });
     }
+  } else {
+    // No database access (e.g. a local build without .env): keep the Signal Desk
+    // URLs already in the committed sitemap instead of dropping them.
+    const kept = getExistingSignalDeskUrls();
+    urls.push(...kept);
+    if (kept.length > 0) console.warn(`[sitemap] Kept ${kept.length} Signal Desk URLs from the existing sitemap.`);
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
