@@ -39,7 +39,6 @@ export default function ArticlePage() {
 
   useEffect(() => {
     if (!slug) return;
-    window.scrollTo(0, 0);
     setArticle(undefined);
     setQuiz(undefined);
     setRead(slug ? isArticleRead(slug) : false);

@@ -74,8 +74,6 @@ export default function ConceptPage() {
   const lesson = concept ? getLessonPosition(pathParam, concept.id) : null;
   const plain = concept ? PLAIN_ENGLISH[concept.id] : undefined;
 
-  useEffect(() => { window.scrollTo(0, 0); }, [slug]);
-
   // Load Signal Desk entries for this concept
   useEffect(() => {
     if (!slug) return;
