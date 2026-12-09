@@ -429,36 +429,6 @@ export default function ConceptPage() {
             );
           })()}
 
-          {/* Latest from Signal Desk */}
-          {signalEntries.length > 0 && (
-            <div className="mb-6">
-              <div className="flex items-center gap-1.5 mb-3">
-                <Newspaper className="w-3.5 h-3.5 text-cyan-400" />
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-white/40">
-                  Latest from Signal Desk
-                </div>
-              </div>
-              <div className="space-y-2">
-                {signalEntries.map((entry) => {
-                  const date = getSourceDate(entry);
-                  return (
-                    <Link
-                      key={entry.id}
-                      to={`/signal-desk/${entry.slug}`}
-                      className="block p-3 rounded-lg border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/[0.12] transition-all group"
-                    >
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-white/[0.06] text-white/50">{TYPE_LABELS[entry.type]}</span>
-                        {date && <span className="text-[10px] text-white/25">{date}</span>}
-                      </div>
-                      <span className="text-sm font-medium text-white/70 group-hover:text-white transition-colors leading-snug line-clamp-2">{entry.title}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
           {/* Lesson navigation */}
           {lesson && (
             <div className="mt-10 pt-8 border-t border-white/[0.08]">
@@ -525,6 +495,36 @@ export default function ConceptPage() {
                     Skip to {getLabel(lesson.nextId)} <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 )}
+              </div>
+            </div>
+          )}
+
+          {/* Latest from Signal Desk (in a lesson this sits below the "Mark done" button) */}
+          {signalEntries.length > 0 && (
+            <div className={lesson ? 'mt-10' : 'mb-6'}>
+              <div className="flex items-center gap-1.5 mb-3">
+                <Newspaper className="w-3.5 h-3.5 text-cyan-400" />
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-white/40">
+                  Latest from Signal Desk
+                </div>
+              </div>
+              <div className="space-y-2">
+                {signalEntries.map((entry) => {
+                  const date = getSourceDate(entry);
+                  return (
+                    <Link
+                      key={entry.id}
+                      to={`/signal-desk/${entry.slug}`}
+                      className="block p-3 rounded-lg border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/[0.12] transition-all group"
+                    >
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full bg-white/[0.06] text-white/50">{TYPE_LABELS[entry.type]}</span>
+                        {date && <span className="text-[10px] text-white/25">{date}</span>}
+                      </div>
+                      <span className="text-sm font-medium text-white/70 group-hover:text-white transition-colors leading-snug line-clamp-2">{entry.title}</span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           )}
