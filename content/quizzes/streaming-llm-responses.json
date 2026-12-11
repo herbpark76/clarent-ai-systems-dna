@@ -1,0 +1,60 @@
+{
+  "slug": "streaming-llm-responses",
+  "questions": [
+    {
+      "question": "In the Claude Messages API, which event carries the stop_reason for a streamed response?",
+      "options": [
+        "message_start",
+        "content_block_stop",
+        "message_delta",
+        "ping"
+      ],
+      "answer": 2,
+      "explanation": "stop_reason is null in message_start and arrives in the message_delta event."
+    },
+    {
+      "question": "How should you handle input_json_delta fragments for a tool call?",
+      "options": [
+        "Append the partial_json strings for that block and parse once content_block_stop arrives",
+        "Parse each fragment as soon as it arrives",
+        "Ignore them and wait for a separate tool_input event",
+        "Run the tool on the first fragment to save time"
+      ],
+      "answer": 0,
+      "explanation": "The fragments are partial JSON strings; the docs say to accumulate them and parse at content_block_stop, or let the SDK helpers do it."
+    },
+    {
+      "question": "An overloaded_error arrives after the stream has already started. What does the article say about it?",
+      "options": [
+        "It arrives as an HTTP 529 status code",
+        "The SDK retries the request automatically",
+        "It is sent as a ping event",
+        "It arrives as an error event, because the API has already returned HTTP 200"
+      ],
+      "answer": 3,
+      "explanation": "Mid-stream failures come as error events; the SDK ends the stream with an error and does not retry."
+    },
+    {
+      "question": "What do the usage counts in a message_delta event represent?",
+      "options": [
+        "Only the tokens in that single event",
+        "Cumulative totals, so you replace your running total with them",
+        "Input tokens only",
+        "An estimate that is corrected in message_start"
+      ],
+      "answer": 1,
+      "explanation": "The docs warn that token counts in message_delta usage are cumulative."
+    },
+    {
+      "question": "What trade-off comes with setting eager_input_streaming: true on a tool?",
+      "options": [
+        "The tool can no longer be called in streaming mode",
+        "Thinking blocks are disabled",
+        "Input arrives without server-side buffering or validation, so you may get partial or invalid JSON",
+        "The response switches to the Message Batches API"
+      ],
+      "answer": 2,
+      "explanation": "Fine-grained tool streaming skips buffering and validation, so you must guard the parse."
+    }
+  ]
+}
