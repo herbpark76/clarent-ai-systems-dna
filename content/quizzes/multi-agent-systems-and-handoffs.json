@@ -1,0 +1,60 @@
+{
+  "slug": "multi-agent-systems-and-handoffs",
+  "questions": [
+    {
+      "question": "In the OpenAI Agents SDK, what is the main difference between agents as tools and a handoff?",
+      "options": [
+        "Agents as tools run in parallel; handoffs always run one after another",
+        "With agents as tools a manager keeps control of the conversation; with a handoff the specialist becomes the active agent",
+        "Handoffs need a separate server; agents as tools run in the same process",
+        "There is no difference; they are two names for the same feature"
+      ],
+      "answer": 1,
+      "explanation": "A manager calls specialists through Agent.as_tool() and keeps the conversation. A handoff makes the specialist the active agent for the rest of the turn."
+    },
+    {
+      "question": "By default, what history does an agent receiving a handoff see in the OpenAI Agents SDK?",
+      "options": [
+        "Only the last user message",
+        "Only the payload set through input_type",
+        "Nothing until the user writes again",
+        "The entire previous conversation history, unless you set an input filter"
+      ],
+      "answer": 3,
+      "explanation": "The receiving agent sees the full previous history by default. An input filter lets you trim it, for example by removing tool calls."
+    },
+    {
+      "question": "Why is filtering or compacting handoff history not enough to protect sensitive data?",
+      "options": [
+        "Tool arguments and results can survive inside summaries or ordinary messages",
+        "Filters only run after the receiving agent has answered",
+        "Filters are disabled whenever tracing is on",
+        "The receiving agent can always request the unfiltered history"
+      ],
+      "answer": 0,
+      "explanation": "The docs say compaction is not redaction, so treat the receiving agent and its model provider as recipients of whatever history you forward."
+    },
+    {
+      "question": "In the A2A protocol, what is an Agent Card?",
+      "options": [
+        "A billing record for each task an agent completes",
+        "A trace span recording one model call",
+        "A JSON document describing an agent's identity, capabilities, skills, endpoint and authentication requirements",
+        "A list of the tools inside an agent, shared with every caller"
+      ],
+      "answer": 2,
+      "explanation": "An A2A server publishes an Agent Card, for example at /.well-known/agent-card.json, so clients can discover what it does and how to connect."
+    },
+    {
+      "question": "When does the article suggest one agent with more tools is the better design?",
+      "options": [
+        "Whenever a task needs more than three tools",
+        "Only when the agents come from different vendors",
+        "When each specialist needs data the others must not see",
+        "When one set of instructions covers the job and you can't yet measure whether a split helps"
+      ],
+      "answer": 3,
+      "explanation": "Split when prompts would conflict or a specialist needs separate tools or data. Otherwise one agent means fewer calls and one owner for every answer."
+    }
+  ]
+}
