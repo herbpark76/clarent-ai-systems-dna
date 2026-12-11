@@ -35,3 +35,10 @@ There are 20 articles. Concepts with no article of their own: `search`, `metadat
 3. Final pass by me for voice and accuracy, then lint and build, a branch, a PR, and an entry below.
 
 ## Log
+
+### 1. prompt-injection-explained: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/1 (open)
+- Sources: OWASP Top 10 for LLM Apps 2026 (LLM01/03/10; the project moved to GenAI-Security-Project/GenAI-LLM-Top10), MCP spec 2026-07-28 tools page and security best practices, Greshake et al. 2023 abstract.
+- Checker: 35 confirmed, 3 fixed, 0 cut. The fixes: tool annotations are a MUST in the spec; scopes advice is about OAuth scopes; credentials go "not with the model".
+- Final pass: re-checked the Rule of Two attribution, "no reliable prevention" and the 4 Aug 2026 release date against the live file.
+- Left out: incidents and attack-success percentages that OWASP takes from secondary reports.
+- Lint 97 (= baseline), build ok.
