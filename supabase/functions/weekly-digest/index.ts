@@ -7,7 +7,6 @@ const corsHeaders = {
 };
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-const ADMIN_EMAIL = "hpark76@gmail.com";
 const SITE_ORIGIN = Deno.env.get("SITE_URL") || "https://aisystems.clarenttech.com";
 const DEFAULT_FROM = "AI Systems DNA <notifications@clarenttechnologies.com>";
 const FROM_EMAIL = Deno.env.get("RESEND_FROM") || DEFAULT_FROM;
@@ -26,8 +25,8 @@ interface EntryRow {
   created_at: string;
 }
 
-function buildDigestHtml(entries: EntryRow[], recipients: WaitlistRow[]): string {
-  const entryHtml = entries.map((e, i) => `
+function buildDigestHtml(entries: EntryRow[]): string {
+  const entryHtml = entries.map((e) => `
     <tr>
       <td style="padding: 16px 0; border-bottom: 1px solid #e2e8f0;">
         <div style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">${e.type.replace(/_/g, " ")}</div>
@@ -135,7 +134,7 @@ Deno.serve(async (req: Request) => {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      const sampleHtml = buildDigestHtml(entryRows, recipients).replace("{{UNSUB_TOKEN}}", "PREVIEW_TOKEN");
+      const sampleHtml = buildDigestHtml(entryRows).replace("{{UNSUB_TOKEN}}", "PREVIEW_TOKEN");
       const sampleText = buildDigestText(entryRows);
       return new Response(JSON.stringify({ html: sampleHtml, text: sampleText, recipient_count: recipients.length, entry_count: entryRows.length }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -169,7 +168,7 @@ Deno.serve(async (req: Request) => {
       let failCount = 0;
 
       for (const sub of recipients) {
-        const html = buildDigestHtml(entryRows, recipients).replace("{{UNSUB_TOKEN}}", sub.unsubscribe_token);
+        const html = buildDigestHtml(entryRows).replace("{{UNSUB_TOKEN}}", sub.unsubscribe_token);
         try {
           const resp = await fetch("https://api.resend.com/emails", {
             method: "POST",
