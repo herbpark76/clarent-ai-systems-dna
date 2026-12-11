@@ -63,3 +63,10 @@ There are 20 articles. Concepts with no article of their own: `search`, `metadat
 - Flagged in the PR: the SQL wasn't executed because pgvector isn't available here.
 - Left out: the pgvector 1.0 default ordering mode, Qdrant's tenant-index parameter, and performance numbers.
 - Lint 97 (= baseline), build ok.
+
+### 5. workflows-vs-agents: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/5 (open)
+- Sources: Anthropic claude-cookbooks patterns/agents (README and notebooks), LangChain docs (workflows-agents, interrupts; LangGraph docs now live in langchain-ai/docs), OpenAI Agents SDK docs (multi_agent, running_agents, human_in_the_loop).
+- Checker: 29 confirmed, 3 fixed, 0 cut. The code sample is now labelled pseudocode, and the `max_turns` handler behaviour was corrected.
+- Final pass: softened an unsourced approval-fatigue claim.
+- Left out: the default `max_turns` value (not in the docs fetched) and direct claims from Anthropic's "Building effective agents" post (anthropic.com is unreachable).
+- Lint 97 (= baseline), build ok.
