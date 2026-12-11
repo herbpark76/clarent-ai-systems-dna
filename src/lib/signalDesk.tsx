@@ -54,17 +54,20 @@ export interface SignalEntry {
 
 export type SignalEntryDraft = Omit<SignalEntry, 'concepts'> & { concepts?: string[] | null };
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export const TYPE_LABELS: Record<EntryType, string> = {
   news: 'News', tutorial: 'Tutorial', use_case: 'Use Case',
   tool: 'Tool', model_release: 'Model Release', risk: 'Risk',
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export const LAYER_LABELS: Record<SystemLayer, string> = {
   model: 'Model', agent: 'Agent', tools_connectors: 'Tools & Connectors',
   data_context: 'Data & Context', evals: 'Evals',
   security_governance: 'Security & Governance', interface: 'Interface',
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export const TYPE_COLORS: Record<EntryType, string> = {
   news: 'border-blue-500/30 bg-blue-500/10 text-blue-300',
   tutorial: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
@@ -74,25 +77,29 @@ export const TYPE_COLORS: Record<EntryType, string> = {
   risk: 'border-red-500/30 bg-red-500/10 text-red-300',
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export const LAYER_COLORS: Record<SystemLayer, string> = {
   model: 'text-blue-400', agent: 'text-amber-400',
   tools_connectors: 'text-orange-400', data_context: 'text-emerald-400',
   evals: 'text-sky-400', security_governance: 'text-rose-400', interface: 'text-teal-400',
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export const LAYER_ICONS: Record<SystemLayer, string> = {
   model: '🧠', agent: '🤖', tools_connectors: '🔧',
   data_context: '📊', evals: '✅', security_governance: '🔒', interface: '🖥️',
 };
 
 // ── Normalizers (defend against stringified JSON) ──────
-export function normalizeSteps(raw: any): Array<{ text: string; prompt?: string }> {
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
+export function normalizeSteps(raw: unknown): Array<{ text: string; prompt?: string }> {
   if (!raw) return [];
   if (Array.isArray(raw)) {
-    return raw.map((s: any) => {
+    return raw.map((s: unknown) => {
       if (typeof s === 'string') return { text: s };
-      if (s && typeof s === 'object' && typeof s.text === 'string')
-        return { text: s.text, ...(s.prompt ? { prompt: String(s.prompt) } : {}) };
+      const o = s as { text?: unknown; prompt?: unknown } | null;
+      if (o && typeof o === 'object' && typeof o.text === 'string')
+        return { text: o.text, ...(o.prompt ? { prompt: String(o.prompt) } : {}) };
       return null;
     }).filter((s): s is { text: string; prompt?: string } => s !== null);
   }
@@ -107,7 +114,8 @@ export function normalizeSteps(raw: any): Array<{ text: string; prompt?: string 
   return [];
 }
 
-export function normalizeStringArray(raw: any): string[] {
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
+export function normalizeStringArray(raw: unknown): string[] {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw.filter((s): s is string => typeof s === 'string');
   if (typeof raw === 'string') {
@@ -120,7 +128,8 @@ export function normalizeStringArray(raw: any): string[] {
   return [];
 }
 
-export function normalizeSources(raw: any): SourceObj[] {
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
+export function normalizeSources(raw: unknown): SourceObj[] {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw.filter((s): s is SourceObj => s && typeof s === 'object');
   if (typeof raw === 'string') {
@@ -132,6 +141,7 @@ export function normalizeSources(raw: any): SourceObj[] {
   return [];
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export function getSources(entry: SignalEntry): SourceObj[] {
   const fromSources = normalizeSources(entry.sources);
   if (fromSources.length > 0) return fromSources;
@@ -141,6 +151,7 @@ export function getSources(entry: SignalEntry): SourceObj[] {
   return [];
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export function getSourceDate(entry: SignalEntry): string | null {
   const sources = getSources(entry);
   if (sources.length > 0 && sources[0].date) return sources[0].date;
@@ -150,6 +161,7 @@ export function getSourceDate(entry: SignalEntry): string | null {
 // ── Fetch helpers ──────────────────────────────────────
 const VISIBLE_STATUSES: DuplicateStatus[] = ['none', 'separate'];
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export async function fetchPublishedEntries(): Promise<SignalEntry[]> {
   const { data, error } = await supabase
     .from('signal_desk_entries')
@@ -161,6 +173,7 @@ export async function fetchPublishedEntries(): Promise<SignalEntry[]> {
   return (data || []) as SignalEntry[];
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export async function fetchPublishedByType(type: EntryType): Promise<SignalEntry[]> {
   const { data, error } = await supabase
     .from('signal_desk_entries')
@@ -173,6 +186,7 @@ export async function fetchPublishedByType(type: EntryType): Promise<SignalEntry
   return (data || []) as SignalEntry[];
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export async function fetchLatestPublished(limit: number = 6, aiOnly: boolean = false): Promise<SignalEntry[]> {
   let query = supabase
     .from('signal_desk_entries')
@@ -188,6 +202,7 @@ export async function fetchLatestPublished(limit: number = 6, aiOnly: boolean = 
   return (data || []) as SignalEntry[];
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export async function fetchLatestByConcept(conceptId: string, limit: number = 3): Promise<SignalEntry[]> {
   const { data, error } = await supabase
     .from('signal_desk_entries')
@@ -202,6 +217,7 @@ export async function fetchLatestByConcept(conceptId: string, limit: number = 3)
   return (data || []) as SignalEntry[];
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export async function fetchPublishedBySlug(slug: string): Promise<SignalEntry | null> {
   const { data, error } = await supabase
     .from('signal_desk_entries')
@@ -214,6 +230,7 @@ export async function fetchPublishedBySlug(slug: string): Promise<SignalEntry | 
   return data as SignalEntry | null;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export function dedupeByModelName(entries: SignalEntry[]): SignalEntry[] {
   const seen = new Set<string>();
   const deduped: SignalEntry[] = [];

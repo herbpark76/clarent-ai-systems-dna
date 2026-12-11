@@ -13,6 +13,7 @@ export interface WeekUnlockInfo {
   manualUnlock: boolean;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export function computeWeekUnlock(
   week: Week,
   weeks: Week[],
@@ -62,6 +63,7 @@ export function computeWeekUnlock(
 
 // ── Week Unlock Check (for overdue gating) ────────────
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export function isWeekUnlockedForLearner(
   week: Week,
   weeks: Week[],
@@ -75,6 +77,7 @@ export function isWeekUnlockedForLearner(
 
 // ── Streak Calculation ──────────────────────────────────
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export function computeStreak(
   weeks: Week[],
   tasks: Task[],
@@ -123,6 +126,7 @@ export interface Badge {
   color: string;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export function computeBadges(
   weeks: Week[],
   tasks: Task[],
@@ -138,12 +142,6 @@ export function computeBadges(
     const weekTasks = tasks.filter((t) => t.week_id === week.id);
     if (weekTasks.length === 0) return false;
     return weekTasks.every((t) => progress.get(t.id)?.status === 'approved');
-  };
-
-  const weekQuizPassed = (weekNum: number) => {
-    const week = sortedWeeks.find((w) => w.week_number === weekNum);
-    if (!week) return false;
-    return quizAttempts.some((a) => a.week_id === week.id && a.passed);
   };
 
   const totalTasks = tasks.length;
@@ -186,7 +184,6 @@ export function StreakBadgesSection({
   compact?: boolean;
 }) {
   const earnedBadges = badges.filter((b) => b.earned);
-  const lockedBadges = badges.filter((b) => !b.earned);
 
   return (
     <div className={`rounded-xl border border-white/[0.08] bg-white/[0.02] ${compact ? 'p-3' : 'p-5'} mb-6`}>
@@ -298,6 +295,7 @@ export function CelebrationOverlay({ weekNumber, onClose }: { weekNumber: number
 
 // ── Admin: Manual Week Unlock ───────────────────────────
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export async function fetchManualUnlocks(learnerId: string): Promise<Set<string>> {
   const { data, error } = await supabase
     .from('lp_week_unlocks')
@@ -307,6 +305,7 @@ export async function fetchManualUnlocks(learnerId: string): Promise<Set<string>
   return new Set(data.map((r: { week_id: string }) => r.week_id));
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared non-component export; see PR body
 export async function adminUnlockWeek(learnerId: string, weekId: string): Promise<void> {
   const { error } = await supabase
     .from('lp_week_unlocks')
@@ -378,22 +377,6 @@ export function SessionPrepModal({
       const submittedThisWeek = currentWeekTasks
         .filter((t) => progressMap.get(t.id)?.status === 'submitted')
         .map((t) => ({ title: t.title, note: progressMap.get(t.id)?.completion_note || '' }));
-
-      // Overdue across all weeks
-      const overdueTasks = tasks
-        .filter((t) => {
-          const p = progressMap.get(t.id);
-          const status = p?.status || 'not_started';
-          return status !== 'submitted' && status !== 'approved' && status !== 'in_progress';
-        })
-        .filter((t) => {
-          if (!startDate) return false;
-          const week = weeks.find((w) => w.id === t.week_id);
-          if (!week) return false;
-          // Simple overdue check: week end date < today
-          return false; // we'll use the overdue tasks from progress
-        })
-        .map((t) => ({ title: t.title, due_date: '' }));
 
       // Actually, compute overdue properly using the same logic as the rest of the app
       const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });

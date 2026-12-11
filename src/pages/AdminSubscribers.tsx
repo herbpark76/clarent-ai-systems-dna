@@ -64,12 +64,12 @@ export default function AdminSubscribers() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      const role = (data.session?.user?.app_metadata as any)?.role;
+      const role = (data.session?.user?.app_metadata as { role?: unknown } | undefined)?.role;
       setIsAdmin(role === 'admin');
       setAuthChecked(true);
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      const role = (session?.user?.app_metadata as any)?.role;
+      const role = (session?.user?.app_metadata as { role?: unknown } | undefined)?.role;
       setIsAdmin(role === 'admin');
       setAuthChecked(true);
     });
