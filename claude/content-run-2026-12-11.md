@@ -42,3 +42,10 @@ There are 20 articles. Concepts with no article of their own: `search`, `metadat
 - Final pass: re-checked the Rule of Two attribution, "no reliable prevention" and the 4 Aug 2026 release date against the live file.
 - Left out: incidents and attack-success percentages that OWASP takes from secondary reports.
 - Lint 97 (= baseline), build ok.
+
+### 2. observability-for-llm-apps: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/2 (open)
+- Sources: OTel GenAI semconv, now in its own repo `open-telemetry/semantic-conventions-genai` (all Development status); the OTel concepts pages and maturity levels.
+- Checker: 27 confirmed, 6 fixed, 0 cut. It removed `gen_ai.agent.name` from the inference-span example and changed "must offer opt-in" to "should".
+- Final pass: checked the 2000 cardinality default against the source.
+- Left out: finish-reason values for tool calls, the old `gen_ai.client.token.usage` metric name, and vendor tooling.
+- Lint 97 (= baseline), build ok.
