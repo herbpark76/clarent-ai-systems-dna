@@ -1,0 +1,60 @@
+{
+  "slug": "fine-tuning-vs-rag-vs-prompting",
+  "questions": [
+    {
+      "question": "Which approach changes the model's weights?",
+      "options": [
+        "Prompting",
+        "RAG",
+        "Fine-tuning",
+        "Adding few-shot examples"
+      ],
+      "answer": 2,
+      "explanation": "Prompting changes the instructions and RAG changes the knowledge supplied at query time. Only fine-tuning changes the weights."
+    },
+    {
+      "question": "Your answers depend on documents that change weekly, and users need to see where each answer came from. Which approach fits best?",
+      "options": [
+        "RAG",
+        "Full fine-tuning",
+        "LoRA fine-tuning",
+        "A longer system prompt with no retrieval"
+      ],
+      "answer": 0,
+      "explanation": "Retrieval suits private, changing knowledge and provenance. Updating an index is cheap, while fine-tuning would need a new training run for every change."
+    },
+    {
+      "question": "What does LoRA do, according to its paper's abstract?",
+      "options": [
+        "Retrains every parameter of the model on new data",
+        "Freezes the pre-trained weights and trains small rank decomposition matrices injected into each layer",
+        "Stores documents in a vector index the model searches at query time",
+        "Compresses the prompt so it fits in the context window"
+      ],
+      "answer": 1,
+      "explanation": "LoRA keeps the original weights frozen and trains small added rank decomposition matrices, greatly reducing the number of trainable parameters."
+    },
+    {
+      "question": "Why does the article recommend starting with prompting and an eval set?",
+      "options": [
+        "Because fine-tuning is never useful",
+        "Because RAG only works with fine-tuned models",
+        "Because evals are only needed after fine-tuning",
+        "Because without a test set you can't tell whether RAG or fine-tuning would improve anything"
+      ],
+      "answer": 3,
+      "explanation": "Success criteria and evals come first. They show which failures remain and which layer to work on next."
+    },
+    {
+      "question": "When is fine-tuning most worth testing?",
+      "options": [
+        "When the model lacks facts that change every week",
+        "When a narrow task still drifts from the required format or behaviour on your evals after careful prompting",
+        "When users need citations for every answer",
+        "Before you have written any prompt"
+      ],
+      "answer": 1,
+      "explanation": "Fine-tuning suits consistent behaviour on a narrow task. It is a poor way to add changing facts."
+    }
+  ]
+}
