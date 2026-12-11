@@ -19,11 +19,11 @@ export const STAY_SAFE: GuideTrack = {
       minutes: 8,
       youNeed: ['A few minutes with your family'],
       why:
-        `Scammers can copy a voice from a short clip posted online, then call a parent or grandparent sounding exactly like a loved one in trouble. The FTC's advice is simple: don't trust the voice. A family safe word and a habit of calling back stop most of these scams.`,
+        `Scammers can copy a voice from a short clip posted online, then call a parent or grandparent sounding exactly like a loved one in trouble. The FTC's advice is simple: don't trust the voice. A family safe word plus a habit of always calling back makes these scams much harder to pull off.`,
       steps: [
         { title: 'Pick a safe word, in person', body: `Something no one would guess and that isn't online: not a pet's name or street. Say it out loud once so everyone remembers it. Don't text or post it.` },
         { title: 'Agree on the rule', body: `Any call or message asking for money urgently, from anyone, needs the safe word, even if the voice sounds right.` },
-        { title: 'Hang up and call back', body: `Call the person on the number you already have for them, or another family member. Scammers can fake the caller ID.` },
+        { title: 'Always hang up and call back', body: `Call the person on the number you already have for them, or another family member. Do this even if the caller knows the safe word, since a word can leak. Scammers can also fake the caller ID.` },
         { title: 'Watch for the payment method', body: `Requests for gift cards, wire transfers, crypto or cash pickup are classic scam signs.` },
       ],
       prompts: [
@@ -49,9 +49,9 @@ export const STAY_SAFE: GuideTrack = {
       },
       checkWork: [
         `If anyone asks for money urgently, hang up and call back on a number you already know, even if the voice and caller ID look right.`,
-        `Real emergencies can wait the two minutes it takes to call back.`,
+        `If someone may be in immediate danger, call 911. For anything involving money, verify independently first, whatever the caller says about time pressure.`,
       ],
-      privacy: `Keep the safe word offline. Never type it into an AI chat, text or social media post.`,
+      privacy: `Keep the safe word offline. Never type it into an AI chat, text, email or social media post, and never into a website. This site will never ask for it.`,
       tryIt: `Choose a family safe word this week, in person or on a call, and agree on the call-back rule.`,
       sources: [
         { label: 'FTC: Family emergency scams', url: 'https://consumer.ftc.gov/scams/family-emergency-scams' },

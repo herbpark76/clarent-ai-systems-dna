@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+// Post-build: writes a static HTML file for every practical-guides route
+// (/guides, /guides/first-5-minutes, each track, each lesson) into dist/.
+//
+// Each file is dist/index.html with the right <title>, description, canonical,
+// Open Graph / Twitter tags and JSON-LD, plus a readable copy of the page text
+// inside #root. Search engines and link previews get real content without
+// running JavaScript; in a browser, React's createRoot replaces #root as usual.
+//
+// Vercel's {"handle":"filesystem"} step serves dist/guides/<path>/index.html
+// before the SPA fallback, so no routing changes are needed.
+
+import { build } from 'esbuild';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath, pathToFileURL } from 'url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(__dirname, '..');
+const DIST = join(ROOT, 'dist');
+const SITE_ORIGIN = 'https://aisystems.clarenttech.com';
+const SITE_NAME = 'AI Systems DNA';
+const OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
+// Minimal styles for the no-JavaScript copy (Tailwind's reset strips heading sizes and list markers).
+const PR_CSS = '.pr h1{font-size:1.9rem;line-height:1.2;font-weight:700;margin:.5rem 0 1rem;color:#fff}.pr h2{font-size:1.25rem;font-weight:700;margin:1.75rem 0 .5rem;color:#fff}.pr h3{font-weight:600;margin:1rem 0 .25rem;color:#fff}.pr ol{list-style:decimal;padding-left:1.4rem}.pr ul{list-style:disc;padding-left:1.4rem}.pr li{margin:.35rem 0}.pr p{margin:.6rem 0}.pr a{color:#67e8f9;text-decoration:underline}.pr strong{color:#fff}';
+const TOOL_LABELS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', iphone: 'iPhone', android: 'Android', gmail: 'Gmail', outlook: 'Outlook' };
+
+// Bundle the TypeScript guide data so plain Node can import it.
+async function loadGuideData() {
+  const outDir = join(ROOT, 'node_modules', '.cache', 'prerender-guides');
+  mkdirSync(outDir, { recursive: true });
+  const entry = join(outDir, 'entry.ts');
+  writeFileSync(
+    entry,
+    `export { GUIDE_TRACKS } from ${JSON.stringify(join(ROOT, 'src/data/guides/index.ts'))};\n`,
+  );
+  const outfile = join(outDir, 'guides.mjs');
+  await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile, logLevel: 'silent' });
+  const mod = await import(`${pathToFileURL(outfile).href}?t=${Date.now()}`);
+  rmSync(outDir, { recursive: true, force: true });
+  return mod;
+}
+
+const esc = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// JSON-LD inside <script>: stop "</script>" breaking out.
+const ldJson = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
+
+function setTag(html, pattern, replacement) {
+  if (!pattern.test(html)) throw new Error(`prerender-guides: index.html is missing ${pattern}`);
+  return html.replace(pattern, replacement);
+}
+
+function renderPage(template, { path, title, description, type = 'website', jsonLd, body }) {
+  const url = `${SITE_ORIGIN}${path}`;
+  let html = template;
+  html = setTag(html, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
+  html = setTag(html, /<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${esc(description)}" />`);
+  html = setTag(html, /<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}" />`);
+  html = setTag(html, /<meta property="og:type" content="[^"]*"\s*\/?>/, `<meta property="og:type" content="${type}" />`);
+  html = setTag(html, /<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${url}" />`);
+  html = setTag(html, /<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${esc(title)}" />`);
+  html = setTag(html, /<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${esc(description)}" />`);
+  html = html.replace(/<meta property="og:image:alt" content="[^"]*"\s*\/?>/, `<meta property="og:image:alt" content="${esc(title)}" />`);
+  html = html.replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${esc(title)}" />`);
+  html = setTag(html, /<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${esc(description)}" />`);
+  const ld = jsonLd.map((o) => `<script type="application/ld+json">${ldJson(o)}</script>`).join('\n    ');
+  html = setTag(html, /<\/head>/, `    ${ld}\n  </head>`);
+  html = setTag(
+    html,
+    /<div id="root"><\/div>/,
+    `<div id="root"><style>${PR_CSS}</style><div class="pr" style="background:#080c14;color:#d6dae1;min-height:100vh;font-family:system-ui,sans-serif;line-height:1.6"><div style="max-width:42rem;margin:0 auto;padding:4rem 1rem 6rem">${body}</div></div></div>`,
+  );
+  return html;
+}
+
+function writeRoute(path, html) {
+  const dir = join(DIST, ...path.split('/').filter(Boolean));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), html);
+}
+
+const breadcrumb = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE_ORIGIN}${path}` })),
+});
+
+const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+const link = (path, text) => `<a href="${path}">${esc(text)}</a>`;
+
+async function main() {
+  const template = readFileSync(join(DIST, 'index.html'), 'utf-8');
+  const { GUIDE_TRACKS } = await loadGuideData();
+  let count = 0;
+
+  // Hub
+  {
+    const title = 'Use AI in everyday life | AI Systems DNA';
+    const description = 'Short, practical lessons on using ChatGPT, Claude, Gemini and Copilot to organize your photos, email, documents and week, with worked examples and steps for your phone and apps.';
+    const body = [
+      `<h1>Practical AI for the stuff you deal with every day</h1>`,
+      `<p>${esc(description)}</p>`,
+      `<p>${link('/guides/first-5-minutes', 'New to AI? Your first 5 minutes with AI')}</p>`,
+      ...GUIDE_TRACKS.map((t) => `<h2>${link(`/guides/${t.slug}`, t.title)}</h2><p>${esc(t.description)}</p>${list(t.lessons.map((l) => `${link(`/guides/${t.slug}/${l.slug}`, l.title)} (${l.minutes} min): ${esc(l.win)}`))}`),
+    ].join('\n');
+    writeRoute('/guides', renderPage(template, {
+      path: '/guides', title, description,
+      jsonLd: [
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url: `${SITE_ORIGIN}/guides`, isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_ORIGIN } },
+        breadcrumb([['Home', '/'], ['Practical guides', '/guides']]),
+      ],
+      body,
+    }));
+    count++;
+  }
+
+  // First 5 minutes
+  {
+    const path = '/guides/first-5-minutes';
+    const title = 'Your first 5 minutes with AI | AI Systems DNA';
+    const description = 'Never really used ChatGPT, Claude, Gemini or Copilot? Pick one, ask it something useful, try a photo and your voice, in about five minutes. No sign-up here needed.';
+    const body = [
+      `<h1>Your first 5 minutes with AI</h1>`,
+      `<p>${esc(description)}</p>`,
+      `<ol><li>One rule before you start: don't share passwords, account numbers or anything private.</li><li>Pick an assistant: ChatGPT, Claude, Gemini or Copilot.</li><li>Open it on the web or in its official app.</li><li>Ask it something useful.</li><li>Show it a picture.</li><li>Talk to it out loud.</li></ol>`,
+      `<p>Next: ${link('/guides/organize-your-life/pick-your-assistant', 'Set up your assistant')}, ${link('/guides/organize-your-life/how-to-ask', 'How to ask')}, ${link('/guides/organize-your-life/what-not-to-share', 'What not to share')}.</p>`,
+    ].join('\n');
+    writeRoute(path, renderPage(template, {
+      path, title, description, type: 'article',
+      jsonLd: [
+        { '@context': 'https://schema.org', '@type': 'Article', headline: 'Your first 5 minutes with AI', description, url: `${SITE_ORIGIN}${path}`, image: OG_IMAGE, publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN }, inLanguage: 'en-US' },
+        breadcrumb([['Home', '/'], ['Practical guides', '/guides'], ['Your first 5 minutes with AI', path]]),
+      ],
+      body,
+    }));
+    count++;
+  }
+
+  for (const track of GUIDE_TRACKS) {
+    const tPath = `/guides/${track.slug}`;
+    {
+      const title = `${track.title} | AI Systems DNA`;
+      const body = [
+        `<p>${link('/guides', 'All practical guides')}</p>`,
+        `<h1>${esc(track.title)}</h1>`,
+        `<p>${esc(track.tagline)}</p>`,
+        `<p>${esc(track.description)}</p>`,
+        `<ol>${track.lessons.map((l) => `<li>${link(`${tPath}/${l.slug}`, l.title)} (${l.minutes} min): ${esc(l.win)}</li>`).join('')}</ol>`,
+      ].join('\n');
+      writeRoute(tPath, renderPage(template, {
+        path: tPath, title, description: track.description,
+        jsonLd: [
+          { '@context': 'https://schema.org', '@type': 'Course', name: track.title, description: track.description, url: `${SITE_ORIGIN}${tPath}`, provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN }, isAccessibleForFree: true, inLanguage: 'en-US' },
+          breadcrumb([['Home', '/'], ['Practical guides', '/guides'], [track.title, tPath]]),
+        ],
+        body,
+      }));
+      count++;
+    }
+
+    for (const lesson of track.lessons) {
+      const path = `${tPath}/${lesson.slug}`;
+      const title = `${lesson.title} | ${track.title} | AI Systems DNA`;
+      const parts = [
+        `<p>${link(tPath, track.title)}</p>`,
+        `<h1>${esc(lesson.title)}</h1>`,
+        `<p><strong>What you'll get:</strong> ${esc(lesson.win)} About ${lesson.minutes} minutes.</p>`,
+        `<p><strong>You need:</strong> ${esc([].concat(lesson.youNeed).join('; '))}</p>`,
+        `<p>${esc(lesson.why)}</p>`,
+      ];
+      if (lesson.steps?.length) {
+        parts.push(`<h2>${esc(lesson.stepsTitle ?? 'How to do it')}</h2>`, `<ol>${lesson.steps.map((s) => `<li><strong>${esc(s.title)}</strong> ${esc(s.body)}</li>`).join('')}</ol>`);
+      }
+      for (const section of lesson.toolSections ?? []) {
+        parts.push(`<h2>${esc(section.title)}</h2>`);
+        for (const [tool, steps] of Object.entries(section.steps)) {
+          parts.push(`<h3>${esc(TOOL_LABELS[tool] ?? tool)}</h3><ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`);
+        }
+      }
+      if (lesson.prompts?.length) {
+        parts.push(`<h2>Prompts to copy</h2>`, list(lesson.prompts.map((p) => `<strong>${esc(p.label)}:</strong> ${esc(p.text)}`)));
+      }
+      if (lesson.checkWork?.length) parts.push(`<h2>Check the answer</h2>`, list(lesson.checkWork.map(esc)));
+      parts.push(`<h2>Privacy</h2><p>${esc(lesson.privacy)}</p>`, `<h2>Try it</h2><p>${esc(lesson.tryIt)}</p>`);
+
+      writeRoute(path, renderPage(template, {
+        path, title, description: lesson.win, type: 'article',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org', '@type': 'Article', headline: lesson.title, description: lesson.win,
+            url: `${SITE_ORIGIN}${path}`, image: OG_IMAGE, timeRequired: `PT${lesson.minutes}M`, inLanguage: 'en-US',
+            isPartOf: { '@type': 'Course', name: track.title, url: `${SITE_ORIGIN}${tPath}` },
+            publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
+          },
+          breadcrumb([['Home', '/'], ['Practical guides', '/guides'], [track.title, tPath], [lesson.title, path]]),
+        ],
+        body: parts.join('\n'),
+      }));
+      count++;
+    }
+  }
+
+  console.log(`prerender-guides: wrote ${count} pages`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

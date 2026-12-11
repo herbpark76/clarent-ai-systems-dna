@@ -1,0 +1,81 @@
+# Practical guides: verification log
+
+What was checked, against what, and when. A lesson shows "Checked against the official help page on …" only for the tool sections listed as **verified** below; everything else shows "These steps haven't been re-checked against an official help page yet."
+
+Rules for keeping this honest:
+
+- Only add a date when the official page was actually opened and read that day.
+- "Verified" means the official page matches what the lesson says. "Partial" means the page supports part of it, or the feature varies by region, account, or rollout. "Unverified" means it hasn't been checked yet, or the page couldn't be read.
+- When a menu changes, fix the lesson, update the `checked` date in the guide data, and add a row here.
+
+## December 11, 2026 (Phase 1 audit)
+
+### Assistant settings and privacy (Organize your life, lessons 1 and 3)
+
+| Claim in lesson | Source | Status | Notes |
+|---|---|---|---|
+| ChatGPT: turn off training at Settings > Data Controls > "Improve the model for everyone" | https://help.openai.com/en/articles/7730893-data-controls-faq | Verified | |
+| ChatGPT temporary chats are kept up to 30 days and aren't used for training | https://help.openai.com/en/articles/8914046-temporary-chat-faq | Verified | |
+| ChatGPT custom instructions / memory steps (L1) | https://help.openai.com/en/articles/8096356 | **Unverified** | Page wouldn't load for the fetch tool. L1 ChatGPT is deliberately left without a checked date. |
+| Claude: Settings > Your Claude > Instructions (older layout: Account, "Instructions for Claude") | https://support.claude.com/en/articles/10185728 | Verified | Step wording kept general because the layout is changing. |
+| Claude training toggle is called "Help improve our AI models" | https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings | Verified | Lesson previously used an older name. Fixed. |
+| Claude incognito chats are kept 30 days by default and not used for training | https://support.claude.com/en/articles/12260368 | Verified | |
+| Gemini: Settings (Settings & help on phone) > Personal context > Add > Submit; not for under-18s; must be signed in | https://support.google.com/gemini/answer/16413516 | Verified | |
+| Gemini history/training setting names; chats kept about two months even with history off | https://support.google.com/gemini/answer/13278892 | Verified | **Changed:** the lesson said 72 hours. Google changed this in Nov 2026. Fixed. |
+| Copilot (new app): Settings > Personalization > Saved memories | https://support.microsoft.com/en-au/privacy/microsoft-copilot/activity-history | Verified | |
+| Copilot (new app) doesn't train on prompts, responses or files | https://support.microsoft.com/en-au/privacy/microsoft-copilot/activity-history | Verified | **Changed:** the lesson told people to switch off a training toggle that only the old app has. Rewritten. The old-app toggle is kept in "If you don't see this". |
+| Copilot privacy controls page | https://support.microsoft.com/privacy/microsoft-copilot/privacy-controls | Partial | Applies to the older Copilot app only. Linked as help for L1 with that caveat. |
+| "Temporary/incognito chat" is more private, not secret | The OpenAI, Claude and Gemini pages above | Verified | **Changed:** several lessons said temp chats "aren't saved". Every privacy note now uses one shared, accurate line. |
+
+### Email (Organize your life, lesson 4)
+
+| Claim | Source | Status | Notes |
+|---|---|---|---|
+| Outlook Copilot needs M365 Personal/Family (subscriber) or Copilot Pro; works with Outlook.com, Gmail, Yahoo, iCloud accounts in new Outlook; not classic Outlook for Windows | https://support.microsoft.com/en-us/outlook/sharing-copilot-in-outlook | Verified | **Changed:** the lesson implied Microsoft accounts only. |
+| Gmail "Help me write" and suggested replies: US only, 8 languages; summaries vary | https://support.google.com/mail/answer/16831098 | Partial | Steps match. Availability of summaries for personal accounts is inconsistent across Google pages, so the lesson says it may not appear. |
+
+### Phone storage, photos and scanning (Organize your life, lessons 5 and 7)
+
+| Claim | Source | Status | Notes |
+|---|---|---|---|
+| Google Photos "Free up space"; deleted items stay in trash 30 days | https://support.google.com/photos/answer/6128858, https://support.google.com/photos/answer/6128843 | Verified | 30 days, not 60 (fixed in an earlier round, re-confirmed). |
+| iPhone Duplicates album in Photos | https://support.apple.com/102260 | Partial | The album path is confirmed. The page doesn't describe the merge screen, so the lesson keeps that step general. |
+| iPhone: scan documents in Notes/Files | https://support.apple.com/108963 | Verified | Steps rewritten to match. |
+| Android/Google Drive scan | https://support.google.com/a/users/answer/9308884 | Verified | Steps rewritten to match. |
+| "Check the backup before you remove anything" | The Google Photos pages above | Verified | New step. Deleting from a device usually can't be undone once the trash empties. |
+
+### Stay safe
+
+| Claim | Source | Status | Notes |
+|---|---|---|---|
+| Family safe word makes voice-clone scams much harder (not "stops most") | https://consumer.ftc.gov/scams/family-emergency-scams, https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes | Verified | **Changed:** overclaim removed. Lessons now say to hang up and call back even if the caller knows the word, and to call 911 if someone may be in danger. |
+| iPhone call recording: iOS 18.1+, saved in Notes | https://support.apple.com/en-us/121583 | Partial | Version and save location confirmed. Button wording and regions aren't on the page. |
+| Google Phone app Scam Detection: More > Settings > Scam Detection, off by default | https://support.google.com/phoneapp/answer/15654065 | Verified | |
+| Reporting: FTC, IC3 | https://reportfraud.ftc.gov/, https://www.ic3.gov/ | Verified | |
+
+### Money, shopping, home, family, create
+
+| Claim | Source | Status | Notes |
+|---|---|---|---|
+| Find subscriptions on iPhone | https://support.apple.com/en-us/118428 | Verified | |
+| Find subscriptions on Google Play | https://support.google.com/googleplay/answer/7018481 | Verified | |
+| Google Lens for identifying things | https://support.google.com/websearch/answer/1325808 | Verified | |
+| Advertising rules (sponsored reviews) | https://www.ftc.gov/business-guidance/advertising-marketing | Verified | |
+| Age rules: ChatGPT 13+ (parental permission under 18) | https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages | Verified | |
+| Age rules: Copilot 13+ | https://support.microsoft.com/en-US/microsoft-copilot/microsoft-copilot-age-limits-and-parental-controls | Partial | The article covers the older app. |
+| Age rules: Claude 18+; Gemini 13+ (younger via Family Link) | Provider terms/help | Partial | Stated per provider policy. Not re-read today. |
+| Image tools: text in images varies by model; Claude doesn't make images | Provider help pages | Partial | Wording softened so it doesn't depend on one model version. |
+| Health lessons: 911 for sudden or severe symptoms, 988 for a mental health crisis | Standard US emergency numbers | Verified | New first step in "Prepare for appointments", plus escalation lines. |
+
+### Free plans (First 5 minutes page)
+
+| Claim | Status | Notes |
+|---|---|---|
+| All four assistants have a free plan with image upload (with daily limits) | Verified (Dec 11) | Limits vary and change, so the page gives no numbers. |
+| Voice: ChatGPT and Copilot apps; Claude voice in the phone app; Gemini Live in the phone app | Verified (Dec 11) | The page says voice is easiest in the phone app and offers a skip. |
+
+## Not yet checked (do next)
+
+- ChatGPT custom instructions/memory path (L1). The help page couldn't be read.
+- Every lesson outside Organize your life that names a specific menu path. These show the "not re-checked yet" line until someone checks them.
+- Older editorial sources (TechCrunch, Yahoo Tech, Google blog) are context only, not step sources. Swap them for official pages where possible.

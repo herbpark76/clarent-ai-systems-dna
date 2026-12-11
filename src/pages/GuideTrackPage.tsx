@@ -31,7 +31,7 @@ export default function GuideTrackPage() {
       <NavBar />
       <div className="relative pt-14">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
-          <Link to="/guides" className="inline-flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors mb-6 group">
+          <Link to="/guides" className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white/70 transition-colors mb-6 group">
             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
             All practical guides
           </Link>
@@ -39,7 +39,7 @@ export default function GuideTrackPage() {
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-2">{track.title}</h1>
           <p className="text-cyan-300/80 text-sm mb-4">{track.tagline}</p>
           <p className="text-white/60 leading-relaxed mb-4">{track.description}</p>
-          <div className="flex items-center gap-4 text-xs text-white/40 mb-6">
+          <div className="flex items-center gap-4 text-xs text-white/55 mb-6">
             <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {track.lessons.length} lessons, about {totalMinutes} min in all</span>
             {doneCount > 0 && <span className="text-emerald-300">{doneCount} of {track.lessons.length} done</span>}
           </div>
@@ -71,11 +71,11 @@ export default function GuideTrackPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline justify-between gap-3">
                         <h2 className="text-sm font-bold text-white group-hover:text-cyan-200 transition-colors">
-                          <span className="text-white/35 mr-1.5">{i + 1}.</span>{l.title}
+                          <span className="text-white/55 mr-1.5">{i + 1}.</span>{l.title}
                         </h2>
-                        <span className="text-[11px] text-white/35 flex-shrink-0">{l.minutes} min</span>
+                        <span className="text-[11px] text-white/55 flex-shrink-0">{l.minutes} min</span>
                       </div>
-                      <p className="text-xs text-white/50 mt-1 leading-relaxed">{l.win}</p>
+                      <p className="text-xs text-white/60 mt-1 leading-relaxed">{l.win}</p>
                     </div>
                   </Link>
                 </li>

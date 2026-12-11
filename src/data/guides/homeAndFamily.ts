@@ -109,12 +109,12 @@ export const HOME_AND_FAMILY: GuideTrack = {
       minutes: 12,
       youNeed: ['Your AI assistant', 'A homework problem'],
       why:
-        `Kids are already using AI. Used badly, it does the homework and nothing is learned. Used well, it's a patient tutor that explains things another way. This lesson is for parents. Check your assistant's age rules (most require users to be 13 or older, some 18), and your child's school rules on AI.`,
+        `Kids are already using AI. Used badly, it does the homework and nothing is learned. Used well, it's a patient tutor that explains things another way. This lesson is for parents. Age rules differ: ChatGPT is 13+, with a parent's permission under 18; Gemini is 13+ on a teen's own account, or younger only if a parent turns it on through Family Link; Microsoft Copilot is 13+; Claude is 18+ only. Don't create an account with a false age. For younger children, use AI together on your own account. Also check your child's school rules on AI.`,
       steps: [
         { title: 'Use a study mode', body: `ChatGPT has Study mode (the + menu, then Study and learn), Gemini has Guided Learning (under Tools in the message box), and Claude offers a learning mode. These guide with questions instead of giving the answer.` },
         { title: 'Or tell it to be a tutor', body: `Start with "Don't give me the answer. Ask me questions to help me figure it out." It works in any assistant.` },
         { title: 'Agree on family rules', body: `For example: AI can explain and quiz; it can't write anything you hand in; tell your teacher if you used it.` },
-        { title: 'Sit in at first', body: `For younger kids, use it together. You'll see how it explains and where it goes wrong.` },
+        { title: 'Sit in, or run it yourself', body: `For children under the assistant's minimum age, you operate the account and type, and they answer your questions. For teens with their own account, sit in at first. Either way, you'll see how it explains and where it goes wrong.` },
       ],
       prompts: [
         {
@@ -146,11 +146,12 @@ export const HOME_AND_FAMILY: GuideTrack = {
         `Check math and facts yourself, especially for younger kids who will trust whatever it says.`,
         `If it starts writing the assignment, stop and restate the tutor rule.`,
       ],
-      privacy: `Don't share your child's full name, school or photos. Check each assistant's age requirements, and use a parent's account and supervision for younger children.`,
-      tryIt: `Pick one homework problem and try the tutor prompt with your child, watching how it explains.`,
+      privacy: `Don't share your child's full name, school or photos. Follow each assistant's age rules rather than working around them.`,
       sources: [
-        { label: 'Wonder Tools: comparing study modes', url: 'https://wondertools.substack.com/p/turn-ai-into-your-personal-tutor' },
+        { label: 'OpenAI: Is ChatGPT safe for all ages?', url: 'https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages' },
+        { label: 'Microsoft: Copilot age limits and parental controls', url: 'https://support.microsoft.com/en-US/microsoft-copilot/microsoft-copilot-age-limits-and-parental-controls' },
       ],
+      tryIt: `Pick one homework problem and try the tutor prompt with your child, watching how it explains.`,
       goDeeper: { href: '/concepts/prompt-engineering', label: 'Why instructions change AI behavior: prompt engineering' },
     },
     {

@@ -66,11 +66,11 @@ export const CREATE: GuideTrack = {
       minutes: 10,
       youNeed: ['An AI assistant that makes images'],
       why:
-        `ChatGPT, Gemini and Copilot can all make images from a description in the chat. They're great for invitations, slide backgrounds and simple graphics. They're bad at small text, exact details and real people, and you should never use them to make images of real people without permission.`,
+        `ChatGPT, Gemini and Copilot can all make images from a description in the chat; Claude doesn't make images. They're good for invitations, slide backgrounds and simple graphics. How well they handle words in an image varies by tool and version: some get text right, others garble it. Exact details can drift too. Never use them to make images of real people without permission.`,
       steps: [
         { title: 'Describe it like a designer would', body: `Subject, style, colors, mood, layout and what it's for. "Square, for Instagram" or "wide, for a slide."` },
         { title: 'Change one thing at a time', body: `"Same image, but warmer colors" works better than starting over.` },
-        { title: 'Add text yourself', body: `AI images often garble words. Put text on afterward in a design or photo app.` },
+        { title: 'Check every word, or add text yourself', body: `If you ask for words in the image, check each letter. If they come out wrong, ask for the image without text and add it afterward in a design or photo app.` },
         { title: 'Zoom in before you use it', body: `Look for extra fingers, warped objects and nonsense text.` },
       ],
       prompts: [
@@ -90,7 +90,7 @@ export const CREATE: GuideTrack = {
           `[Image: a bright green cartoon dinosaur holding balloons in front of a yellow background. Across the top, the text reads "Maya is 8!!" with the second "a" in "Maya" oddly shaped, and one balloon string floats unattached.]`,
         verdict: 'fix',
         review: [
-          `Text is where image generators often fail: an extra "!" and a misshapen letter.`,
+          `Text is a common weak spot, though some tools now handle it well. Here: an extra "!" and a misshapen letter.`,
           `The floating balloon string is a typical small glitch. Zoom in on every image before you print it.`,
         ],
         followUp: {

@@ -1,0 +1,59 @@
+import { describe, it, expect } from 'vitest';
+import { GUIDE_TRACKS } from '../../data/guides';
+import { LESSON_TAGS, TASK_CARDS } from '../../data/guides/search';
+import { buildIndex, searchLessons, toKeys } from '../guideSearch';
+
+const index = buildIndex(GUIDE_TRACKS, LESSON_TAGS);
+const slugs = (q: string) => searchLessons(index, q).map((r) => `${r.track.slug}/${r.lesson.slug}`);
+
+describe('toKeys', () => {
+  it('maps synonyms to shared concepts and drops filler words', () => {
+    expect(toKeys('My pictures')).toEqual(['#photo']);
+    expect(toKeys('I need help with emails')).toEqual(['#email']);
+  });
+});
+
+describe('searchLessons', () => {
+  const cases: [string, string[]][] = [
+    ["my insurance company sent me a letter I don't understand", ['money-and-shopping/understand-financial-paperwork', 'organize-your-life/what-not-to-share']],
+    ['deal with my emails', ['organize-your-life/tame-your-inbox']],
+    ['prepare for a doctor visit', ['health-and-fitness/prepare-for-appointments']],
+    ['how can I save money', ['money-and-shopping/simple-budget']],
+    ['someone called pretending to be my grandson and asked for money', ['stay-safe/family-safe-word']],
+    ['is this text a scam', ['stay-safe/screen-calls-and-texts']],
+    ['my phone storage is full of pictures', ['organize-your-life/find-any-photo']],
+    ['my dishwasher is broken', ['home-and-family/fix-things-around-the-house']],
+    ['I want to learn Spanish', ['learn-anything/practice-a-language']],
+    ['help my kid with homework', ['home-and-family/homework-helper-rules']],
+    ['update my resume for a job', ['email-and-work/job-search']],
+    ['explain my blood test results', ['health-and-fitness/understand-medical-paperwork']],
+    ['compare two contractor quotes', ['organize-your-life/household-admin']],
+    ['I lost money to a scammer', ['stay-safe/if-you-get-scammed']],
+    ['where do I start with AI', ['organize-your-life/pick-your-assistant']],
+  ];
+  it.each(cases)('"%s" finds the right lesson near the top', (query, expected) => {
+    const top3 = slugs(query).slice(0, 3);
+    expect(expected.some((e) => top3.includes(e))).toBe(true);
+  });
+
+  it('returns nothing for gibberish or empty input', () => {
+    expect(slugs('xyzzy qwerty')).toEqual([]);
+    expect(slugs('')).toEqual([]);
+    expect(slugs('the and of')).toEqual([]);
+  });
+
+  it('is deterministic', () => {
+    const q = 'organize my week and my email';
+    expect(slugs(q)).toEqual(slugs(q));
+  });
+
+  it('every task card returns at least one result', () => {
+    for (const card of TASK_CARDS) expect(slugs(card.query).length).toBeGreaterThan(0);
+  });
+
+  it('every lesson has search tags and every tag key is a real lesson', () => {
+    const keys = new Set(GUIDE_TRACKS.flatMap((t) => t.lessons.map((l) => `${t.slug}/${l.slug}`)));
+    for (const k of keys) expect(LESSON_TAGS[k], k).toBeTruthy();
+    for (const k of Object.keys(LESSON_TAGS)) expect(keys.has(k), k).toBe(true);
+  });
+});

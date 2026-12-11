@@ -220,3 +220,13 @@
 .text-white\/20, .text-white\/25, .text-white\/30 { color: rgb(255 255 255 / 0.5); }
 .text-white\/35, .text-white\/40 { color: rgb(255 255 255 / 0.58); }
 .text-white\/45 { color: rgb(255 255 255 / 0.62); }
+
+/* Respect the system "reduce motion" setting site-wide. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

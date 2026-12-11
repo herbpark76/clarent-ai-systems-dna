@@ -1,0 +1,72 @@
+/**
+ * Search tags and task cards for the guides search on /guides.
+ *
+ * Tags are the words people actually use for a lesson's problem, beyond its
+ * title. Keep them plain and short. Keys are "<track>/<lesson>".
+ */
+export const LESSON_TAGS: Record<string, string> = {
+  'organize-your-life/pick-your-assistant': 'start beginner which ai to use chatgpt claude gemini copilot free plan set up account first time',
+  'organize-your-life/how-to-ask': 'how to ask prompt prompting better answers questions start beginner wording',
+  'organize-your-life/what-not-to-share': 'privacy safe share personal information insurance letter explain document temporary chat training settings',
+  'organize-your-life/tame-your-inbox': 'email inbox too many emails summarize reply unread overwhelmed gmail outlook filters',
+  'organize-your-life/find-any-photo': 'photos pictures find search organize phone storage full delete duplicates backup icloud google photos',
+  'organize-your-life/brain-dump-to-weekly-plan': 'plan week to-do list organize overwhelmed schedule calendar tasks priorities',
+  'organize-your-life/documents-in-order': 'documents paperwork receipts warranty scan file organize letter explain papers',
+  'organize-your-life/meeting-notes': 'meeting notes record call transcript summary action items doctor contractor',
+  'organize-your-life/household-admin': 'bills quotes compare contractor estimate household admin forms renewals explain bill',
+  'organize-your-life/daily-routine': 'routine habit daily prompts every day',
+  'email-and-work/write-clear-emails': 'write email reply draft tone work boss manager hard email',
+  'email-and-work/read-long-documents': 'long document report policy contract summarize read pdf work',
+  'email-and-work/spreadsheets-without-formulas': 'spreadsheet excel google sheets formula numbers columns',
+  'email-and-work/prepare-for-meetings': 'meeting agenda presentation prepare questions rehearse work',
+  'email-and-work/job-search': 'job resume cv interview cover letter career applying',
+  'money-and-shopping/simple-budget': 'budget save money spending expenses track bank statement',
+  'money-and-shopping/compare-products': 'buy compare products shopping purchase which one best price',
+  'money-and-shopping/find-subscriptions': 'subscriptions recurring charges cancel save money monthly',
+  'money-and-shopping/understand-financial-paperwork': 'insurance letter bank statement loan credit card fine print explain financial document tax form confusing',
+  'money-and-shopping/plan-a-savings-goal': 'save money savings goal trip emergency fund monthly',
+  'health-and-fitness/prepare-for-appointments': 'doctor visit appointment prepare questions symptoms',
+  'health-and-fitness/understand-medical-paperwork': 'lab results blood test medical report explain doctor letter medical bill',
+  'health-and-fitness/meal-planning': 'meal plan dinners food recipes allergy diet grocery',
+  'health-and-fitness/build-a-workout-habit': 'exercise workout fitness start running walking routine',
+  'health-and-fitness/track-and-spot-patterns': 'sleep mood symptoms log track patterns headaches energy',
+  'home-and-family/plan-a-trip': 'trip travel vacation itinerary packing family',
+  'home-and-family/cook-from-what-you-have': 'cook dinner recipe fridge leftovers ingredients scale recipe',
+  'home-and-family/homework-helper-rules': 'kids homework child tutor school learning',
+  'home-and-family/fix-things-around-the-house': 'fix broken repair appliance dishwasher washer leak error code house home',
+  'home-and-family/family-schedule': 'family schedule calendar school sports activities kids organize week',
+  'learn-anything/ai-as-a-tutor': 'learn study tutor understand topic quiz new subject',
+  'learn-anything/practice-a-language': 'learn language spanish french speak practice conversation',
+  'learn-anything/learning-plan': 'learn new skill plan guitar course hobby',
+  'learn-anything/hard-reading': 'read book article hard reading understand confusing',
+  'learn-anything/fact-check': 'fact check true false source verify misinformation rumor',
+  'create/improve-your-writing': 'write writing edit improve grammar voice newsletter',
+  'create/make-images': 'image picture make create invitation card graphic art',
+  'create/small-business-writing': 'small business listing product description etsy customers website side hustle',
+  'create/social-posts': 'social media posts instagram facebook page group ideas',
+  'create/use-ai-honestly': 'honest disclose copyright artist ethics fair',
+  'stay-safe/family-safe-word': 'scam call voice clone grandson family emergency money safe word grandparent',
+  'stay-safe/screen-calls-and-texts': 'scam call text spam unknown number block screen suspicious message',
+  'stay-safe/spot-phishing': 'phishing email scam fake email password link suspicious hacked',
+  'stay-safe/fake-images-and-video': 'fake image video deepfake news real or fake viral',
+  'stay-safe/if-you-get-scammed': 'scammed lost money fraud report gift cards what to do',
+};
+
+export interface TaskCard {
+  label: string;
+  /** The search this card runs. */
+  query: string;
+  icon: string;
+}
+
+/** "What would you like AI to help you with today?" starting points. */
+export const TASK_CARDS: TaskCard[] = [
+  { label: 'Deal with my emails', query: 'deal with my emails inbox', icon: 'Mail' },
+  { label: 'Understand a document', query: 'explain a confusing letter or document', icon: 'FileText' },
+  { label: 'Prepare for a doctor visit', query: 'prepare for a doctor visit', icon: 'Stethoscope' },
+  { label: 'Save money', query: 'save money budget', icon: 'Wallet' },
+  { label: 'Check for a scam', query: 'is this a scam', icon: 'ShieldCheck' },
+  { label: 'Organize my photos', query: 'organize my photos', icon: 'Image' },
+  { label: 'Fix something at home', query: 'fix something broken at home', icon: 'Wrench' },
+  { label: 'Learn something new', query: 'learn something new', icon: 'GraduationCap' },
+];

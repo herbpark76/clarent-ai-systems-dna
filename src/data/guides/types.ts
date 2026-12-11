@@ -27,6 +27,12 @@ export interface ToolSection {
   help?: Partial<Record<ToolId, HelpLink>>;
   /** "Don't see this option?" advice, per tool. */
   notFound?: Partial<Record<ToolId, string>>;
+  /**
+   * Date these steps were last checked against the tool's official help page.
+   * Only set it when the page was actually read and supports the steps; leave
+   * it out otherwise (the page then says the steps aren't re-checked yet).
+   */
+  checked?: Partial<Record<ToolId, string>>;
 }
 
 /** One realistic run of the lesson's task: what was typed, what came back, and how to check it. */

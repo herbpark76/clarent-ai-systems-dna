@@ -23,6 +23,7 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
       why:
         `Appointments are short, and it's easy to forget the question you most wanted to ask. AI is good at turning scattered notes into a clear one-page summary and a short list of questions. It shouldn't diagnose you, and you shouldn't ask it to.`,
       steps: [
+        { title: 'Don\'t wait for the appointment if it\'s urgent', body: `Sudden or severe symptoms, such as chest pain, trouble breathing, signs of a stroke, or a sudden severe headache, need emergency care: call 911. For a mental health crisis, call or text 988. Don't ask AI first.` },
         { title: 'Write down what you notice', body: `What, when it started, how often, what makes it better or worse, and what you've tried. Rough notes are fine.` },
         { title: 'Ask for a summary and questions, not a diagnosis', body: `Ask AI to organize your notes into a short summary your doctor can read in a minute, and to suggest questions.` },
         { title: 'Bring your medication list', body: `Include every medicine and supplement with the dose. AI can format it neatly; the details must come from the bottles.` },
@@ -53,7 +54,7 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
         `If an assistant offers a diagnosis or tells you to start, stop or change any medicine, don't act on it. Ask your doctor or pharmacist.`,
         'Check your medication list against the bottles, not against the AI version.',
       ],
-      privacy: `Health information is sensitive. Leave out your name, date of birth and insurance numbers. Consider a temporary or incognito chat, and check your assistant's settings on training.`,
+      privacy: `Health information is sensitive. Leave out your name, date of birth and insurance numbers. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers. Check your assistant's settings on training.`,
       tryIt: `Before your next appointment, turn your notes into a one-minute summary and five questions.`,
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds safety caveats: guardrails' },
     },
@@ -98,9 +99,9 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
       },
       checkWork: [
         `Compare every number in the explanation with your actual report. AI can misread values from photos.`,
-        `If anything in a result worries you, contact your care team rather than asking AI for reassurance.`,
+        `If anything in a result worries you, contact your care team rather than asking AI for reassurance. If you feel unwell or a result is marked urgent or critical, contact them right away, or call 911 if it's an emergency.`,
       ],
-      privacy: `Cover your name, date of birth, medical record and insurance numbers. Consider a temporary or incognito chat for health documents.`,
+      privacy: `Cover your name, date of birth, medical record and insurance numbers. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
       tryIt: `Take one result or term you never fully understood, get it explained, and write down one question for your doctor.`,
       goDeeper: { href: '/concepts/evaluation', label: 'Why AI answers need checking: evaluation' },
     },
@@ -227,6 +228,7 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
       checkWork: [
         `Ask for the counts behind any pattern, and check them against your log.`,
         `Patterns from a few weeks of data can be coincidence. Share them with your doctor as observations, not conclusions.`,
+        `Don't use a log to wait out symptoms that are getting worse. New, severe or worsening symptoms need a call to your doctor now, or 911 in an emergency.`,
       ],
       privacy: `A health log is sensitive. Keep the log in your own notes app, and paste only the columns you need into a chat.`,
       tryIt: `Start a 3-item daily log today. In two weeks, ask AI to look for patterns.`,
