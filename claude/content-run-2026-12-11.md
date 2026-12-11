@@ -49,3 +49,9 @@ There are 20 articles. Concepts with no article of their own: `search`, `metadat
 - Final pass: checked the 2000 cardinality default against the source.
 - Left out: finish-reason values for tool calls, the old `gen_ai.client.token.usage` metric name, and vendor tooling.
 - Lint 97 (= baseline), build ok.
+
+### 3. hybrid-search-and-reranking: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/3 (open)
+- Sources: Elasticsearch RRF and similarity docs, OpenSearch normalization processor and hybrid search docs, Weaviate hybrid search concepts, Sentence Transformers retrieve & re-rank and cross-encoder docs, pgvector README.
+- Checker: 28 confirmed, 6 fixed, 0 cut. RRF arithmetic recomputed. It fixed the candidate-count claim and the cross-encoder wording.
+- Left out: Qdrant docs (path 404, no API to find the new one) and RRF paper authors (the source doesn't name them). Exact-identifier weakness kept as reasoning.
+- Lint 97 (= baseline), build ok.
