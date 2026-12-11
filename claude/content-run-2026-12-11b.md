@@ -16,3 +16,10 @@ Continues `claude/content-run-2026-12-11.md` (on branch `claude/elegant-cannon-4
 - Fixes all 28 problems in `supabase/functions/` with no eslint-disables and no config change. Lint goes from 97 to 69 on its own, and to 0 together with #7. It doesn't conflict with #7.
 - The fixes: unused imports, variables and parameters removed; useless regex escapes dropped (same matches); 15 `any` types narrowed.
 - Checked with `deno check` (Deno 2.9.9, downloaded from GitHub releases) before and after: the same pre-existing type errors with the same messages, mostly from the untyped Supabase client. No function was deployed or run.
+
+### 8. model-cards-and-ai-documentation: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/10 (open)
+- Sources: Hugging Face hub-docs (model cards, annotated model card, dataset cards); huggingface_hub templates for model and dataset cards; abstracts for Mitchell et al. (dated 2018-10-05) and Gebru et al. (dated 2018-03-23).
+- Checker: 23 confirmed, 7 fixed, 1 cut. The cut was the unsourced claim that out-of-scope use is "most likely to prevent misuse". The fixes kept the Mitchell summary within its abstract and dated the Hub features.
+- Final pass: re-fetched both abstracts and the annotated guide, and confirmed the "sociotechnic" role and the electronics analogy.
+- Left out: the governance frameworks (blocked) and adoption figures.
+- Lint 97 (= baseline), build ok.
