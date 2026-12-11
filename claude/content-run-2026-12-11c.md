@@ -70,11 +70,33 @@ After the five handoff topics:
 - **Note:** 2026-07-28 makes MCP stateless (no `initialize`, no sessions, no GET stream, no resumability). `what-is-mcp` and `mcp-for-domain-tools` on main don't mention these. #15 already says `initialize` is gone.
 - Lint 97, build ok.
 
+## Continuation (same session, after Herb's go-ahead)
+Prompt caching and batch processing were skipped, because open PR #8 already has sections on both.
+
+### 22. evaluating-rag-systems: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/24 (open)
+- Sources: RAGAS and ARES abstracts; ragas README and metric docs (faithfulness, answer_relevance, context_precision, context_recall, nvidia_metrics, index); Sentence Transformers `information_retrieval.py`; platform.claude.com develop-tests.
+- Checker: 19 confirmed, 6 fixed, 0 cut. The fixes cover which metrics are LLM-judged, which need a reference, and where Context Relevance is listed.
+- Final pass: re-fetched the abstract quotes, "without evaluating factual accuracy", "always requires a reference", the Context Precision ranking line, the Response/Answer Relevancy naming, and the three Anthropic eval-guidance lines.
+- Lint 97, build ok.
+
+### 23. parsing-documents-for-rag: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/25 (open)
+- Sources: Docling report abstract (2408.09869); Docling README, chunking and DoclingDocument docs, supported formats, and three example notebooks; platform.claude.com pdf-support.
+- Checker: 21 confirmed, 2 fixed, 0 cut. The checker confirmed the code names against the released docling 2.158.0 / docling-core 2.110.0 wheels. Q1 was replaced because its answer stated an unsourced PDF claim as fact.
+- Final pass: re-fetched every quoted phrase. The two apparent misses were line wraps in the source.
+- Lint 97, build ok.
+
+### 24. agent-to-agent-protocol-a2a: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/26 (open)
+- Sources: a2aproject/A2A README, specification.md, CHANGELOG, a2a.proto and docs/topics pages (GitHub raw). api.github.com refuses this repo.
+- Checker: 36 confirmed, 3 fixed, 0 cut.
+- Final pass: re-fetched the "Latest Released Version 1.0.0" label, the 1.0.1 entry (2026-05-26), the patch-compatibility line, the MCP/A2A quotes, the artifact/message MUST/SHOULD lines, the `A2A-Version` MUST, empty meaning 0.3, and both examples.
+- Lint 97, build ok.
+
 ## Handoff: run stopped at about 75% context
 
 **Open PRs for Herb from this run, none merged:**
 - Handoff topics: #16 fine-tuning vs RAG vs prompting, #17 long context vs retrieval, #18 MCP authorization, #19 embedding models, #20 reasoning models.
 - Gap topics: #21 streaming, #22 vector index types, #23 MCP transports.
+- Continuation: #24 evaluating RAG, #25 parsing documents for RAG, #26 A2A.
 
 PRs #1–#15 from parts 1 and 2 are still open too:
 - Merge #5 before #6.
@@ -85,12 +107,11 @@ Every article PR is cut from `main` and only adds `content/articles/<slug>.md` a
 Process: the same in every article. Writer helper, then a separate checker helper that re-fetched every source, then my own final pass re-fetching the key claims, then `ship.sh` (lint 97 = baseline, build, sitemap entry).
 
 **Next topics (gaps with reachable primary sources):**
-1. **Agent-to-agent protocols** (Protocols): the A2A spec on GitHub raw (a2aproject/A2A). Check that the repo is reachable first.
-2. **Evaluating RAG** (Evaluation): retrieval vs answer metrics, from the RAGAS abstract and repo docs on GitHub, and the Sentence Transformers evaluator.
-3. **Document parsing and preparing PDFs for RAG** (Data): only if a primary source turns up (e.g. the docs of an open-source parser on GitHub).
-4. **Prompt caching in depth** (Integration): platform.claude.com prompt-caching. Check for overlap with #8 caching/batching first.
-5. **Batch processing** (Integration): Message Batches docs. Same overlap check with #8.
-6. Still skipped: the governance frameworks (NIST AI RMF, ISO/IEC 42001, EU AI Act), because nist.gov and similar hosts are blocked.
+1. **Guardrail and moderation classifiers** (Evaluation/Integration): e.g. Llama Guard abstracts on huggingface.co and model cards. Check for overlap with the guardrails article and #1 prompt injection first.
+2. **Text-to-SQL / LLMs over structured data** (Domain or Data): Spider/BIRD abstracts on huggingface.co. Keep it to the abstracts.
+3. **Agent evaluation** (Evaluation): SWE-bench / tau-bench abstracts, plus the platform.claude.com eval docs.
+4. **Knowledge-graph RAG (GraphRAG)** (Retrieval): the GraphRAG abstract (2404.16130) and the microsoft/graphrag docs on GitHub raw. Check for overlap with the knowledge-graph articles.
+5. Skipped: prompt caching and batches (covered in #8), and the governance frameworks (hosts blocked).
 
 **Follow-ups noticed:**
 - As of Dec 2026, sentence-transformers 6.x moved evaluators to `sentence_transformers.sentence_transformer.evaluation`, and the old `sentence_transformers.evaluation` path is gone on main and in 6.3.0.
