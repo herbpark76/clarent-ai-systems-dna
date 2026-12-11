@@ -70,3 +70,25 @@ There are 20 articles. Concepts with no article of their own: `search`, `metadat
 - Final pass: softened an unsourced approval-fatigue claim.
 - Left out: the default `max_turns` value (not in the docs fetched) and direct claims from Anthropic's "Building effective agents" post (anthropic.com is unreachable).
 - Lint 97 (= baseline), build ok.
+
+### 6. multi-agent-systems-and-handoffs: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/6 (open, merge after PR 5)
+- Sources: OpenAI Agents SDK docs (handoffs, multi_agent, tools, tracing, running_agents), Google ADK workflows/collaboration, A2A README and specification (1.0.0 listed as latest; a Linux Foundation project contributed by Google).
+- Checker: 27 confirmed, 3 fixed, 0 cut. The fixes: ADK mode names, `input_type` going to `on_handoff`, and what the filter strips.
+- Final pass: noted that the code sketch's `await` runs inside an async function.
+- Links to /articles/workflows-vs-agents, so PR 5 must merge first.
+- Lint 97 (= baseline), build ok.
+
+## Handoff: run stopped at 6 of 8 (context passed ~75%)
+
+**For Herb:** six PRs are open (1–6), none merged. Each adds one article and one quiz, and passes build with lint unchanged at the 97-problem baseline. Merge #5 before #6. The lint errors on `main` predate this run and are worth a separate cleanup PR.
+
+**Next topics, in order:**
+7. `caching-batching-and-rate-limits` (deployment concept; category Integration). Prompt caching, batch APIs, rate limits, retries with backoff and streaming. Sources: anthropics/claude-cookbooks (misc/prompt_caching, batch examples) and openai/openai-cookbook (prompt caching and Batch API notebooks) on raw.githubusercontent.com. Date every price and limit, or leave them out.
+8. `model-cards-and-ai-documentation` (governance; concepts evaluation and guardrails; category Evaluation). Sources: huggingface/hub-docs docs/hub/model-cards.md and the annotated template, plus Mitchell et al. 2019 (huggingface.co/papers/1810.03993).
+9. Structured outputs and JSON Schema for LLM APIs (the `apis` concept). Sources: json-schema-org specs on GitHub, SDK docs in GitHub repos.
+10. How agents plan: ReAct and plan-and-execute (the `planning` concept). Sources: the ReAct paper (huggingface.co/papers/2210.03629) and framework docs.
+11. AI governance frameworks: NIST AI RMF, ISO/IEC 42001 and the EU AI Act. **Blocked** until nist.gov, eur-lex.europa.eu and iso.org are on the session's network allowlist. Don't write it from secondary sources.
+
+**How to resume:** `claude/content-run-kit/` holds the writer brief, the checker brief and `ship.sh` (it branches from main, copies in the files, checks lint against the 97 baseline, builds, commits, pushes and opens the PR). The scratchpad paths in them need updating for a new session.
+
+**Network notes:** owasp.org, nist.gov, arxiv.org, anthropic.com, the vendor doc sites and api.github.com are unreachable from this environment; raw.githubusercontent.com and huggingface.co work. Several projects have moved: OWASP LLM Top 10 → GenAI-Security-Project/GenAI-LLM-Top10, OTel GenAI semconv → open-telemetry/semantic-conventions-genai, LangGraph docs → langchain-ai/docs.
