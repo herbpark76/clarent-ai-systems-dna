@@ -33,16 +33,23 @@ export interface ToolSection {
 export interface WorkedExample {
   /** One line setting the scene. */
   setup: string;
+  /** Fictional source material (receipts, letters) so readers can check the answer themselves. */
+  evidence?: { label: string; text: string }[];
   /** What the learner typed or pasted. */
   input: string;
   /** A typical answer (illustrative; real answers vary). */
   output: string;
-  /** 'good' = usable after a check; 'fix' = has a mistake worth catching. */
-  verdict: 'good' | 'fix';
+  /**
+   * 'good' = usable after a check; 'fix' = has a mistake a follow-up corrects;
+   * 'check' = the AI can't settle it, so the reader checks outside the chat.
+   */
+  verdict: 'good' | 'fix' | 'check';
   /** What a careful reader checks or spots. */
   review: string[];
   /** The follow-up that fixes it, when verdict is 'fix'. */
   followUp?: { input: string; output: string };
+  /** For 'check': what the reader did outside the chat to settle it. */
+  outsideCheck?: string;
 }
 
 export interface GuidePrompt {

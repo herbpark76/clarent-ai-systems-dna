@@ -16,7 +16,7 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
   tagline: 'Photos, email, documents and to-dos, in better order.',
   checked: 'December 2026',
   description:
-    `Ten short lessons that use the AI you already have, on your phone and in your email, to get your everyday stuff in order. No technical background needed. Each lesson shows a real-world example, including where AI gets it wrong and how to catch it. If you've never really used AI, start with lessons 1 to 3.`,
+    `Ten short lessons that use the AI you already have, on your phone and in your email, to get your everyday stuff in order. No technical background needed. Each lesson includes a worked example that shows what to check, including where AI gets it wrong. If you've never really used AI, start with lessons 1 to 3.`,
   lessons: [
     // ── 1 ────────────────────────────────────────────────────────────
     {
@@ -147,7 +147,7 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
       minutes: 8,
       youNeed: ['Your AI assistant'],
       why:
-        `Most disappointing AI answers come from short, vague requests. The assistant doesn't know your situation, so it guesses. A better request takes 30 seconds longer and saves several rounds of "no, not that." You'll still go back and forth; that's normal and part of how it works.`,
+        `A clear request is the part you control. The assistant doesn't know your situation, so with a vague request it guesses. Spending 30 seconds more on the request often saves several rounds of "no, not that." It won't fix everything: answers can still fall short because the assistant is missing information, like today's prices or your calendar, or because it simply makes a mistake. Going back and forth is normal.`,
       steps: [
         { title: '1. Goal: say what you want done', body: `Not "packing list" but "a packing list for a 4-day beach trip with two kids."` },
         { title: '2. Context: give the details only you know', body: `Budget, deadline, who it's for, what you already tried, what you don't want.` },
@@ -184,12 +184,28 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
           output:
             `Two quick questions so I get this right: Are there any allergies or foods anyone won't eat at all? And do you have a slow cooker or air fryer?
 
-(After you answer, it gives a five-row table, such as sheet-pan chicken fajitas, 25 min, and pasta with hidden-veggie sauce, 20 min, then one grocery list grouped by aisle with an estimated total of $104.)`,
+[You reply: "No allergies. One kid won't eat fish. We have an air fryer."]
+
+Meal | Time | Main ingredients
+Mon: Sheet-pan chicken fajitas | 25 min | Chicken thighs, peppers, onion, tortillas
+Tue: Pasta with hidden-veggie tomato sauce | 20 min | Pasta, jarred sauce, carrot, zucchini, parmesan
+Wed: Air-fryer chicken tenders and corn | 20 min | Chicken tenders, breadcrumbs, frozen corn
+Thu: Beef and bean tacos | 20 min | Ground beef, black beans, tortillas, cheese, lettuce
+Fri: Breakfast-for-dinner pancakes and eggs | 20 min | Pancake mix, eggs, bacon, berries
+
+Grocery list
+Produce: 3 bell peppers, 1 onion, 2 carrots, 1 zucchini, 1 head lettuce, 2 pints berries
+Meat: 2 lb chicken thighs, 1.5 lb chicken tenders, 1 lb ground beef, 1 lb bacon
+Pantry: 2 packs tortillas (24), 1 lb pasta, 1 jar tomato sauce, 1 can black beans, breadcrumbs, pancake mix
+Dairy: parmesan, shredded cheese, 1 dozen eggs
+Frozen: 1 bag corn
+
+Estimated total: about $104 at a typical US supermarket.`,
         },
       },
       checkWork: [
         `If the answer ignores one of your details, point it out ("you forgot the $120 budget"). You don't need to start over.`,
-        'Totals and prices are estimates. Treat "$104" as a rough guide, not a receipt.',
+        'Totals and prices are estimates; the assistant doesn\'t know your store\'s prices. Treat "$104" as a rough guide and check it against your own receipt.',
       ],
       privacy: `"Family of four" is helpful context. Names, birthdays and addresses aren't needed for this kind of task.`,
       tryIt: 'Take something on your to-do list this week and ask for help using the fill-in-the-blanks prompt.',
@@ -376,7 +392,7 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
         verdict: 'fix',
         review: [
           'Two mistakes, both easy to miss: the permission slip is due Thursday the 15th, not Friday, and the chaperone reply has a Wednesday deadline the summary dropped.',
-          'This is the most common summary error: dates from different messages get merged into one.',
+          'This is a common summary error: dates from different messages get merged into one.',
         ],
         followUp: {
           input: `Check the thread again and list every deadline separately, with the exact day and what it's for.`,
@@ -407,12 +423,12 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
         {
           title: 'iCloud Photos and Google Photos keep one library in sync',
           body:
-            `That's what lets you see the same photos on your phone, tablet and computer. It also means that deleting a photo on your phone deletes it everywhere: in iCloud, and in Google Photos if the photo is backed up there. Deleted photos sit in Recently Deleted (iCloud, 30 days) or Trash (Google Photos, 60 days for backed-up items), then they're gone for good.`,
+            `That's what lets you see the same photos on your phone, tablet and computer. It also means a normal delete removes the photo everywhere. On iPhone with iCloud Photos on, deleting a photo removes it from every device that uses iCloud Photos. In the Google Photos app, the regular Delete (trash) removes the photo from your phone and, if it's backed up, from your other devices with backup on. Deleted photos sit in Recently Deleted (iCloud) or Trash (Google Photos) for 30 days, then they're gone for good.`,
         },
         {
           title: `To free up space on your phone, don't delete; let the app slim down`,
           body:
-            `On iPhone, turn on Optimize iPhone Storage: your phone keeps smaller versions and the full-size originals stay in iCloud. On Android, use Free up space in Google Photos: it removes only the phone copies of photos that are already backed up. The steps are below.`,
+            `On iPhone, turn on Optimize iPhone Storage: your phone keeps smaller versions and the full-size originals stay in iCloud. In Google Photos, use Free up space to remove the phone copies of everything that's already backed up, or "Delete from device" (under More) for a single photo. Both leave the backed-up copy in your Google Photos library. The steps are below.`,
         },
         {
           title: 'Keep one real backup somewhere else',
@@ -436,6 +452,7 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
               `Ask Photos lets you ask full questions like "where did we camp last time we went to Yosemite?" Regular Search still understands descriptions if you don't have Ask.`,
               'Name faces under People & pets in Collections so you can search by name.',
               'Short on space? Tap your profile picture, then "Free up space on this device." It only removes phone copies that are already backed up.',
+              'To remove one photo from your phone but keep it in Google Photos, select it, tap More, then "Delete from device." The regular trash-can Delete removes it from Google Photos too.',
             ],
           },
           requires: {
@@ -488,7 +505,8 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
       tryIt: 'Check whether your photos are synced, set up Optimize iPhone Storage or Free up space if you need room, name your three most-photographed people or pets, and find one memory by describing it.',
       sources: [
         { label: 'Apple: iCloud Photos, deleting and Optimize Storage', url: 'https://support.apple.com/en-us/108782' },
-        { label: 'Google: Delete photos and videos', url: 'https://support.google.com/photos/answer/6128858' },
+        { label: 'Google: Delete photos and videos', url: 'https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DAndroid' },
+        { label: 'Google: Free up space on your device', url: 'https://support.google.com/photos/answer/6128843' },
         { label: 'Google: Use Ask Photos', url: 'https://support.google.com/photos/answer/15318661' },
       ],
       goDeeper: { href: '/concepts/embeddings', label: 'How AI searches by meaning: embeddings' },
@@ -548,7 +566,7 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
         `AI doesn't know how long things take you. If the plan looks too neat, it probably is.`,
       ],
       privacy: `A to-do list is usually fine to share. Leave out other people's private matters, like a friend's health or a coworker's situation.`,
-      tryIt: `Do a two-minute brain dump now and turn it into tomorrow's plan. Correct at least one thing it got wrong.`,
+      tryIt: `Do a two-minute brain dump now and turn it into tomorrow's plan. Check it against your calendar and correct any mistakes you find. There may be none.`,
       goDeeper: { href: '/concepts/planning', label: 'How AI breaks work into steps: planning' },
     },
 
@@ -612,16 +630,32 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
         },
       ],
       example: {
-        setup: 'Lee scanned three receipts and asked for a warranty list.',
-        input: 'From these three receipts, make a warranty table sorted by the soonest end date. Mark any date you had trouble reading.',
-        output:
-          `Item | Store | Bought | Warranty ends\nDishwasher | Lowe's | 2025-03-08 | 2026-03-08 (1 yr)\nAir fryer | Target | 2026-08-03* | 2027-08-03 (1 yr)\nCordless drill | Home Depot | 2024-11-20 | 2027-11-20 (3 yr)\n\n*The date on the air fryer receipt was faint; please confirm it.`,
-        verdict: 'good',
-        review: [
-          'The flagged date matters: the receipt reads 08/03/2026, which in the US is August 3, but it could be misread as March 8. Lee checked the paper and confirmed August 3.',
-          `The dishwasher warranty has already ended. Worth checking the manufacturer's warranty card, which sometimes covers some parts for longer.`,
-          'Asking it to "mark any date you had trouble reading" is what made the uncertain one easy to spot.',
+        setup: 'Lee scanned three receipts and the warranty pages that came with each item. Here is what the papers say.',
+        evidence: [
+          {
+            label: `Receipt 1: Lowe's`,
+            text: `LOWE'S #1842  PLANO TX\n03/08/2025  14:22\nWHIRLPOOL DISHWASHER WDT750   $649.00\n\nWarranty card (in the manual): "1-year limited warranty on parts and labor. 10-year limited warranty on the stainless tub."`,
+          },
+          {
+            label: 'Receipt 2: Home Depot',
+            text: `THE HOME DEPOT #0577\n11/20/2024\nDEWALT 20V CORDLESS DRILL KIT   $129.00\n\nBox insert: "3-Year Limited Warranty."`,
+          },
+          {
+            label: 'Receipt 3: Target (faded thermal paper)',
+            text: `TARGET T-2231\n0?/0?/2026   [the month and day are too faint to read]\nNINJA AIR FRYER AF101   $89.99\n\nManual: "One (1) year limited warranty from the date of purchase."`,
+          },
         ],
+        input: 'From these three receipts and warranty pages, make a warranty table sorted by the soonest end date. Mark anything you had trouble reading.',
+        output:
+          `Item | Bought | Warranty ends | What's covered\nDishwasher | 2025-03-08 | 2026-03-08 | 1 yr parts & labor (tub: 10 yrs, to 2035-03-08)\nCordless drill | 2024-11-20 | 2027-11-20 | 3-year limited\nAir fryer | 2026 (date unreadable) | Unknown | 1 year from purchase\n\nI can't read the air fryer's purchase date, so I can't work out when its warranty ends. Check your Target order history or bank statement for the date.`,
+        verdict: 'check',
+        review: [
+          'Compare each row with the receipts above: the dishwasher and drill dates and terms match the papers, and the 10-year tub coverage was picked up from the warranty card rather than assumed.',
+          `The dishwasher's main warranty has already ended, but the tub is covered to 2035. That detail is easy to lose if you only ask for "the warranty."`,
+          `The air fryer date can't be fixed in the chat. Asking again would only produce a guess, and a guessed date is worse than "unknown."`,
+        ],
+        outsideCheck:
+          `Lee found the purchase in the Target app's order history: August 3, 2026. So the air fryer warranty runs to August 3, 2027. Lee added that to the table by hand.`,
       },
       checkWork: [
         'AI can misread numbers on faint or blurry scans. Check every date and amount against the paper before you rely on it.',

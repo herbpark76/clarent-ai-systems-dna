@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft, ArrowRight, Clock, Copy, Check, Target, Package, ShieldAlert, SearchCheck, PlayCircle, BookOpen, CheckCircle2, Trophy,
-  ExternalLink, HelpCircle, Info, AlertTriangle, MessageSquare, Bot, CornerDownRight,
+  ExternalLink, HelpCircle, Info, AlertTriangle, MessageSquare, Bot, CornerDownRight, FileText, Search,
 } from 'lucide-react';
 import NavBar from '../components/NavBar';
 import { ToolTabs } from '../components/guides/ToolPicker';
@@ -103,19 +103,41 @@ function ExampleBubble({ who, text }: { who: 'you' | 'ai'; text: string }) {
   );
 }
 
+const VERDICT_STYLE = {
+  good: { box: 'border-emerald-400/25 bg-emerald-500/[0.06]', text: 'text-emerald-300', label: 'Good answer. What to check' },
+  fix: { box: 'border-amber-400/30 bg-amber-500/[0.07]', text: 'text-amber-300', label: 'What went wrong' },
+  check: { box: 'border-sky-400/30 bg-sky-500/[0.07]', text: 'text-sky-300', label: "The AI can't settle this one" },
+} as const;
+
 function WorkedExampleBlock({ example }: { example: WorkedExample }) {
-  const fix = example.verdict === 'fix';
+  const v = VERDICT_STYLE[example.verdict];
+  const Icon = example.verdict === 'fix' ? AlertTriangle : example.verdict === 'check' ? Search : CheckCircle2;
   return (
     <section className="mb-10">
       <h2 className="text-lg font-bold text-white mb-1">Worked example</h2>
       <p className="text-xs text-white/45 mb-4">{example.setup} <span className="text-white/35">(Illustration with made-up details. Real answers vary in wording.)</span></p>
       <div className="space-y-3 p-4 rounded-xl border border-white/[0.08] bg-white/[0.02]">
+        {example.evidence && example.evidence.length > 0 && (
+          <div>
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-white/40 mb-2">
+              <FileText className="w-3 h-3" /> The source papers (check the answer against these)
+            </div>
+            <div className="grid gap-2 sm:grid-cols-3">
+              {example.evidence.map((e) => (
+                <div key={e.label} className="rounded-lg border border-white/[0.1] bg-[#f5f1e6]/[0.04] p-2.5">
+                  <div className="text-[11px] font-semibold text-white/70 mb-1">{e.label}</div>
+                  <p className="text-[11px] text-white/60 leading-relaxed whitespace-pre-wrap font-mono">{e.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
         <ExampleBubble who="you" text={example.input} />
         <ExampleBubble who="ai" text={example.output} />
-        <div className={`p-3 rounded-lg border ${fix ? 'border-amber-400/30 bg-amber-500/[0.07]' : 'border-emerald-400/25 bg-emerald-500/[0.06]'}`}>
-          <div className={`flex items-center gap-1.5 text-xs font-bold mb-1.5 ${fix ? 'text-amber-300' : 'text-emerald-300'}`}>
-            {fix ? <AlertTriangle className="w-3.5 h-3.5" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
-            {fix ? 'What went wrong' : 'Good answer. What to check'}
+        <div className={`p-3 rounded-lg border ${v.box}`}>
+          <div className={`flex items-center gap-1.5 text-xs font-bold mb-1.5 ${v.text}`}>
+            <Icon className="w-3.5 h-3.5" />
+            {v.label}
           </div>
           <ul className="space-y-1.5">
             {example.review.map((r) => <li key={r} className="text-sm text-white/70 leading-relaxed">{r}</li>)}
@@ -124,10 +146,18 @@ function WorkedExampleBlock({ example }: { example: WorkedExample }) {
         {example.followUp && (
           <div className="space-y-3 pt-1">
             <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-cyan-300/80">
-              <CornerDownRight className="w-3 h-3" /> The fix: one follow-up message
+              <CornerDownRight className="w-3 h-3" /> The fix: a follow-up message
             </div>
             <ExampleBubble who="you" text={example.followUp.input} />
             <ExampleBubble who="ai" text={example.followUp.output} />
+          </div>
+        )}
+        {example.outsideCheck && (
+          <div className="p-3 rounded-lg border border-white/[0.1] bg-white/[0.03]">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-sky-300/80 mb-1.5">
+              <CornerDownRight className="w-3 h-3" /> The fix: check the source yourself
+            </div>
+            <p className="text-sm text-white/70 leading-relaxed">{example.outsideCheck}</p>
           </div>
         )}
       </div>

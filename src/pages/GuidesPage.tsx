@@ -79,7 +79,9 @@ export default function GuidesPage() {
                   </Link>
                 </div>
               </div>
-              <ol className="lg:w-3/5 grid sm:grid-cols-2 gap-x-6 gap-y-1 content-start">
+              <div className="lg:w-3/5">
+              <p className="mb-3 text-xs text-cyan-200/80"><span className="font-semibold text-cyan-200">New to AI?</span> Start with lessons 1 to 3. They cover picking an assistant, asking well, and what not to share.</p>
+              <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1 content-start">
                 {track.lessons.map((l, i) => {
                   const isDone = !!progress[lessonKey(track.slug, l.slug)];
                   return (
@@ -90,13 +92,13 @@ export default function GuidesPage() {
                           : <Circle className="w-4 h-4 text-white/20 flex-shrink-0 mt-0.5" />}
                         <span className="text-white/75 group-hover:text-cyan-200 transition-colors">
                           <span className="text-white/35 mr-1">{i + 1}.</span>{l.title}
-                          {i < 3 && <span className="ml-1.5 text-[10px] text-cyan-300/70">Start here</span>}
                         </span>
                       </Link>
                     </li>
                   );
                 })}
               </ol>
+              </div>
             </div>
           </section>
 
