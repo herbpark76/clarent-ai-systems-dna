@@ -78,17 +78,35 @@ There are 20 articles. Concepts with no article of their own: `search`, `metadat
 - Links to /articles/workflows-vs-agents, so PR 5 must merge first.
 - Lint 97 (= baseline), build ok.
 
-## Handoff: run stopped at 6 of 8 (context passed ~75%)
+## Session 2 (after the usage-limit reset)
 
-**For Herb:** six PRs are open (1–6), none merged. Each adds one article and one quiz, and passes build with lint unchanged at the 97-problem baseline. Merge #5 before #6. The lint errors on `main` predate this run and are worth a separate cleanup PR.
+### Lint cleanup: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/7 (open)
+- Fixes all 69 problems in `src/` and `api/`; lint goes from 97 to 28. **Correction:** this morning's log said all 97 were in `src/`. In fact 28 are in `supabase/functions/` (Deno edge functions), which this PR deliberately leaves alone.
+- 27 targeted eslint-disables, each with a reason listed in the PR: 24 for react-refresh/only-export-components, where the real fix is splitting modules, and 3 for react-hooks/exhaustive-deps. `eslint.config.js` is unchanged.
+- Typecheck and build pass. A Playwright smoke test of 6 routes found the same text and console output as main. Mergeable and clean against main 0b4f518.
+- Reviewer notes: an existing stale-state bug in the LearnPortal auth effect was left as is. `normalDrafts` (AdminSignalDesk) and `getQuizSlugs()` (ArticlePage) were moved.
+
+### 7. caching-batching-and-rate-limits: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/8 (open)
+- Sources: Anthropic docs on platform.claude.com (reachable here, unlike most vendor sites: prompt caching, rate limits, batches, streaming, errors, SDK), Claude cookbook notebooks, OpenAI cookbook notebooks (Prompt Caching 101/201, rate limits, batch), SDK READMEs and `_constants.py`.
+- Checker: 25 confirmed, 8 fixed, 0 cut. The fixes: ITPM excludes only cache reads; the "before GPT-5.6" scope is quoted exactly; vendor attributions.
+- OpenAI figures rest on cookbooks only (its docs site is blocked).
+- Lint 97 (= baseline), build ok.
+
+### Process notes
+- `main` moved during the run (0b4f518: vitest tests, guide prerender step). Re-run `npm ci` before building.
+- ESLint picks up helper worktrees under `.claude/`. `ship.sh` now lints with `--ignore-pattern '.claude/**'`.
+
+## Handoff: run stopped after article 7 (context limit)
+
+**Open PRs for Herb (none merged):** 1–6 and 8 are articles, and 7 is the lint cleanup. Merge #5 before #6.
 
 **Next topics, in order:**
-7. `caching-batching-and-rate-limits` (deployment concept; category Integration). Prompt caching, batch APIs, rate limits, retries with backoff and streaming. Sources: anthropics/claude-cookbooks (misc/prompt_caching, batch examples) and openai/openai-cookbook (prompt caching and Batch API notebooks) on raw.githubusercontent.com. Date every price and limit, or leave them out.
 8. `model-cards-and-ai-documentation` (governance; concepts evaluation and guardrails; category Evaluation). Sources: huggingface/hub-docs docs/hub/model-cards.md and the annotated template, plus Mitchell et al. 2019 (huggingface.co/papers/1810.03993).
-9. Structured outputs and JSON Schema for LLM APIs (the `apis` concept). Sources: json-schema-org specs on GitHub, SDK docs in GitHub repos.
-10. How agents plan: ReAct and plan-and-execute (the `planning` concept). Sources: the ReAct paper (huggingface.co/papers/2210.03629) and framework docs.
-11. AI governance frameworks: NIST AI RMF, ISO/IEC 42001 and the EU AI Act. **Blocked** until nist.gov, eur-lex.europa.eu and iso.org are on the session's network allowlist. Don't write it from secondary sources.
+9. Structured outputs and JSON Schema for LLM APIs (the `apis` concept). Sources: json-schema-org specs on GitHub and platform.claude.com structured-output docs.
+10. How agents plan: ReAct and plan-and-execute (the `planning` concept). Sources: the ReAct paper (huggingface.co/papers/2210.03629) and framework docs on GitHub.
+11. AI governance frameworks (NIST AI RMF, ISO/IEC 42001, EU AI Act): **skip until** nist.gov, eur-lex.europa.eu and iso.org are allowed on the network.
+12. A follow-up lint PR for the 28 problems in `supabase/functions/`, which needs Deno-aware lint config or fixes.
 
-**How to resume:** `claude/content-run-kit/` holds the writer brief, the checker brief and `ship.sh` (it branches from main, copies in the files, checks lint against the 97 baseline, builds, commits, pushes and opens the PR). The scratchpad paths in them need updating for a new session.
+**How to resume:** use `claude/content-run-kit/` (the writer brief, the checker brief and `ship.sh`). Update the scratchpad paths in them for a new session.
 
-**Network notes:** owasp.org, nist.gov, arxiv.org, anthropic.com, the vendor doc sites and api.github.com are unreachable from this environment; raw.githubusercontent.com and huggingface.co work. Several projects have moved: OWASP LLM Top 10 → GenAI-Security-Project/GenAI-LLM-Top10, OTel GenAI semconv → open-telemetry/semantic-conventions-genai, LangGraph docs → langchain-ai/docs.
+**Network notes:** owasp.org, nist.gov, arxiv.org, anthropic.com, OpenAI's docs and api.github.com are blocked. raw.githubusercontent.com, huggingface.co and platform.claude.com work. Moved projects: OWASP LLM Top 10 is now GenAI-Security-Project/GenAI-LLM-Top10, OTel GenAI semconv is now open-telemetry/semantic-conventions-genai, and the LangGraph docs are now langchain-ai/docs.

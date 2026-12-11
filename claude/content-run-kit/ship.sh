@@ -8,7 +8,7 @@ git checkout -q main && git pull -q origin main
 git checkout -q -B claude/elegant-cannon-4tufnf-$SUF main
 cp $D/checked.md content/articles/$SLUG.md
 python3 -c "import json,sys;d=json.load(open('$D/quiz.checked.json'));assert d['slug']=='$SLUG';assert all(len(q['options'])==4 and 0<=q['answer']<4 for q in d['questions']);json.dump(d,open('content/quizzes/$SLUG.json','w'),indent=2,ensure_ascii=False);open('content/quizzes/$SLUG.json','a').write('\n')"
-LINT=$(npm run lint 2>&1 | grep -o '[0-9]* problems' || true)
+LINT=$(npx eslint . --ignore-pattern '.claude/**' 2>&1 | grep -o '[0-9]* problems' || true)
 echo "lint: $LINT"; [ "$LINT" = "97 problems" ] || { echo "LINT CHANGED"; exit 1; }
 npm run build > $D/build.log 2>&1 || { tail -20 $D/build.log; exit 1; }
 grep -q "built in" $D/build.log && echo "build: ok"
