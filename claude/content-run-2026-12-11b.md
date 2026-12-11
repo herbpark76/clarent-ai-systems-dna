@@ -23,3 +23,32 @@ Continues `claude/content-run-2026-12-11.md` (on branch `claude/elegant-cannon-4
 - Final pass: re-fetched both abstracts and the annotated guide, and confirmed the "sociotechnic" role and the electronics analogy.
 - Left out: the governance frameworks (blocked) and adoption figures.
 - Lint 97 (= baseline), build ok.
+
+### 9. how-ai-agents-plan: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/11 (open)
+- Sources:
+  - Abstracts for CoT, ReAct, Plan-and-Solve and Reflexion (huggingface.co/papers).
+  - LangChain docs (agents.mdx, workflows-agents, Deep Agents overview).
+  - OpenAI Agents SDK `running_agents.md`.
+  - claude-cookbooks `patterns/agents`.
+  - platform.claude.com extended thinking.
+- Checker: 16 confirmed, 5 fixed, 0 cut.
+  - Paper claims kept within their abstracts.
+  - `max_turns` corrected: `error_handlers` can return a controlled output.
+  - The trace is labelled made-up.
+- Final pass:
+  - Re-fetched the 9,999 recursion limit, `write_todos` and `MaxTurnsExceeded` myself.
+  - Dated the framework descriptions.
+  - Removed quotes from the title, because the frontmatter parser in `src/lib/frontmatter.ts` doesn't strip them.
+- Left out: benchmark numbers, and a LangGraph plan-and-execute tutorial (no primary source found).
+- Lint 97 (= baseline), build ok.
+
+### 10. structured-outputs-and-json-schema: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/12 (open)
+- Sources: platform.claude.com (Structured outputs, Strict tool use, Define tools), the JSON Schema 2020-12 core and validation specs (GitHub), and the OpenAI cookbook Structured_Outputs_Intro.
+- Checker: 32 confirmed, 8 fixed, 0 cut.
+  - The schema location is now `output_config.format.schema`.
+  - "Parses" became "in most cases".
+  - Forced-tool alternatives completed.
+  - The example schema validates with jsonschema 4.26.0.
+- Final pass: re-fetched the forced-tool-use row, the enum capitalization caveat, the property ordering, `minItems` and the `reasoning_extraction` note; removed quotes from the title.
+- Left out: OpenAI's supported-keyword list (its docs are blocked).
+- Lint 97 (= baseline), build ok.
