@@ -55,3 +55,11 @@ There are 20 articles. Concepts with no article of their own: `search`, `metadat
 - Checker: 28 confirmed, 6 fixed, 0 cut. RRF arithmetic recomputed. It fixed the candidate-count claim and the cross-encoder wording.
 - Left out: Qdrant docs (path 404, no API to find the new one) and RRF paper authors (the source doesn't name them). Exact-identifier weakness kept as reasoning.
 - Lint 97 (= baseline), build ok.
+
+### 4. metadata-filtering-in-vector-search: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/4 (open)
+- Sources: pgvector README and CHANGELOG (iterative scans arrived in 0.8.0; 1.0.0 on 2026-12-08 enables them by default for HNSW), Qdrant indexing and filtering docs, Weaviate filtering, OpenSearch filtered k-NN, OWASP LLM08:2025, Postgres DDL docs.
+- Checker: 30 confirmed, 3 fixed, 0 cut. The fixes: OWASP wording, the RLS bypass rule, and the scan memory limit.
+- Final pass: verified the pgvector 1.0.0 changelog myself and added a `relaxed_order` re-sort note.
+- Flagged in the PR: the SQL wasn't executed because pgvector isn't available here.
+- Left out: the pgvector 1.0 default ordering mode, Qdrant's tenant-index parameter, and performance numbers.
+- Lint 97 (= baseline), build ok.
