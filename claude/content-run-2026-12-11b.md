@@ -52,3 +52,16 @@ Continues `claude/content-run-2026-12-11.md` (on branch `claude/elegant-cannon-4
 - Final pass: re-fetched the forced-tool-use row, the enum capitalization caveat, the property ordering, `minItems` and the `reasoning_extraction` note; removed quotes from the title.
 - Left out: OpenAI's supported-keyword list (its docs are blocked).
 - Lint 97 (= baseline), build ok.
+
+## Extra topics from gaps
+After the three handoff topics, I picked these from gaps in the site's sections:
+- **Evaluation** had no article on model-based grading.
+- **Foundation** had nothing on sampling and decoding.
+- **Protocols** has only `what-is-mcp`, plus `mcp-for-domain-tools`, which is filed under Domain.
+
+### 11. llm-as-a-judge: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/13 (open)
+- Sources: abstracts for Zheng 2306.05685, G-Eval 2303.16634, Wang 2305.17926, Panickssery 2404.13076 and Verga 2404.18796; the FastChat llm_judge README and judge prompts; Anthropic's evaluation guidance on platform.claude.com.
+- Checker: 12 confirmed, 10 fixed, 0 cut. The fixes: the FastChat grading modes, the length instruction (pairwise prompts only), and each number tied to its setting.
+- Final pass: re-fetched every abstract and the README myself. All the numbers match (over 80%, 0.514, 66 of 80, over seven times less expensive).
+- Left out: per-mode agreement figures, and kappa thresholds (no primary source).
+- Lint 97 (= baseline), build ok.
