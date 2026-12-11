@@ -1,0 +1,60 @@
+{
+  "slug": "long-context-vs-retrieval",
+  "questions": [
+    {
+      "question": "According to the Lost in the Middle study's abstract, where in a long input is relevant information used best?",
+      "options": [
+        "Evenly anywhere in the input",
+        "Only in the exact middle",
+        "At the beginning or end of the input",
+        "Only in the system prompt"
+      ],
+      "answer": 2,
+      "explanation": "Performance was often highest when relevant information sat at the beginning or end, and degraded significantly when it was in the middle."
+    },
+    {
+      "question": "Where does Anthropic's prompting guide recommend placing long documents?",
+      "options": [
+        "Near the top of the prompt, above the query and instructions",
+        "After the question, at the very end",
+        "In a separate request sent beforehand",
+        "Split evenly between system prompt and user message"
+      ],
+      "answer": 0,
+      "explanation": "The guide says to put long-form data at the top, with the query at the end."
+    },
+    {
+      "question": "Why must the stable part of a prompt come before the changing part when using prompt caching?",
+      "options": [
+        "Caching only works on output tokens",
+        "Only an identical prefix hits the cache, so changes early in the prompt cause misses",
+        "The cache stores only the last message",
+        "Cached content is always re-billed at full price"
+      ],
+      "answer": 1,
+      "explanation": "Changing anything at or before the cache breakpoint produces a miss, so stable documents go first and the question goes last."
+    },
+    {
+      "question": "Which situation points most clearly toward retrieval rather than long context?",
+      "options": [
+        "A few policy documents that rarely change",
+        "A single report that fits easily in the window",
+        "A low-volume tool over one stable manual",
+        "A corpus many times the size of the window that changes daily"
+      ],
+      "answer": 3,
+      "explanation": "A corpus far larger than the window, which also changes often and breaks the cache, is easier to handle with an index and retrieval."
+    },
+    {
+      "question": "What does the RULER benchmark suggest about simple needle-in-a-haystack tests?",
+      "options": [
+        "They fully measure long-context understanding",
+        "They only measure a superficial form of long-context understanding",
+        "They show performance improves as context grows",
+        "They are only useful for retrieval systems"
+      ],
+      "answer": 1,
+      "explanation": "RULER's authors say the simple needle test indicates only a superficial form of long-context understanding; models that scored nearly perfectly on it still showed large drops on RULER as context length increased."
+    }
+  ]
+}
