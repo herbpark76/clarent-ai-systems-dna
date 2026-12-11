@@ -156,7 +156,7 @@ function isAIRiskEntry(entry: ProcessedEntry): boolean {
 // ── Title cleaning ─────────────────────────────────────
 const TITLE_PREFIXES = [
   /^(roundtable|community\s*(ai\s*)?workflow|sponsored|deep\s*dive|quick\s*hit|bitesized|byte\s*sized|in\s*focus|spotlight|editor's\s*note|top\s*story|featured|breaking|update|exclusive|sneak\s*peek|q&a|ask\s*the\s*community|reader\s*question)\s*[:\-—–]\s*/i,
-  /^(\d+\.|\#)\s+/i,
+  /^(\d+\.|#)\s+/i,
 ];
 
 function cleanTitle(title: string): string {
@@ -470,7 +470,7 @@ function extractSiteName(url: string, html?: string): string | null {
     const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
     if (titleMatch) {
       const rawTitle = titleMatch[1].trim();
-      const cleaned = rawTitle.replace(/\s*[\|\-]\s*(beehiiv|substack)\s*$/i, '').replace(/\s*[\|\-]\s*Issue\s*#?\d+.*$/i, '').trim();
+      const cleaned = rawTitle.replace(/\s*[|-]\s*(beehiiv|substack)\s*$/i, '').replace(/\s*[|-]\s*Issue\s*#?\d+.*$/i, '').trim();
       if (cleaned.length > 0 && cleaned.length < 80 && !/beehiiv|substack/i.test(cleaned)) return cleaned;
     }
   }
@@ -541,16 +541,16 @@ function extractPublishDate(html: string): string | null {
 }
 
 // ── Normalize steps from various forms ─────────────────
-function normalizeSteps(raw: any): Array<{ text: string; prompt?: string }> {
+function normalizeSteps(raw: unknown): Array<{ text: string; prompt?: string }> {
   if (!raw) return [];
   if (Array.isArray(raw)) {
-    return raw.map((s: any) => {
+    return raw.map((s: string | { text?: unknown; prompt?: unknown } | null) => {
       if (typeof s === "string") return { text: s };
       if (s && typeof s === "object" && typeof s.text === "string") {
         return { text: s.text, ...(s.prompt ? { prompt: String(s.prompt) } : {}) };
       }
       return null;
-    }).filter((s: any): s is { text: string; prompt?: string } => s !== null);
+    }).filter((s): s is { text: string; prompt?: string } => s !== null);
   }
   if (typeof raw === "string") {
     try { const parsed = JSON.parse(raw); if (Array.isArray(parsed)) return normalizeSteps(parsed); } catch { /* not JSON */ }
@@ -774,7 +774,7 @@ Deno.serve(async (req: Request) => {
       }
       let applied = 0;
       for (const u of updates) {
-        const patch: Record<string, any> = {
+        const patch: Record<string, unknown> = {
           review_status: u.review_status,
           review_notes: u.review_notes,
         };
@@ -967,7 +967,7 @@ You MUST call the report_result tool with your finding.`;
           }
 
           const claudeData = await claudeResp.json();
-          const toolUse = (claudeData?.content ?? []).find((b: any) => b.type === "tool_use" && b.name === "report_result");
+          const toolUse = (claudeData?.content ?? []).find((b: { type?: string; name?: string }) => b.type === "tool_use" && b.name === "report_result");
 
           if (toolUse?.input) {
             proposals.push({
@@ -1078,8 +1078,8 @@ You MUST call the report_result tool with your finding.`;
       }
 
       const notesClaudeData = await notesClaudeResp.json();
-      const notesBlocks: Array<any> = notesClaudeData?.content ?? [];
-      const notesToolUse = notesBlocks.find((b: any) => b.type === "tool_use" && b.name === "save_entry");
+      const notesBlocks: Array<{ type?: string; name?: string; input?: ProcessedEntry & { concepts?: unknown } }> = notesClaudeData?.content ?? [];
+      const notesToolUse = notesBlocks.find((b) => b.type === "tool_use" && b.name === "save_entry");
 
       if (!notesToolUse || !notesToolUse.input) {
         return new Response(JSON.stringify({ error: "Claude did not return a structured entry. Please try again." }), { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -1102,7 +1102,7 @@ You MUST call the report_result tool with your finding.`;
       const { data: existingSlugs } = await supabase.from("signal_desk_entries").select("slug").eq("slug", baseSlug);
       let finalSlug = baseSlug;
       let suffix = 2;
-      while ((existingSlugs || []).some((r: any) => r.slug === finalSlug)) { finalSlug = `${baseSlug}-${suffix}`; suffix++; }
+      while ((existingSlugs || []).some((r: { slug: string }) => r.slug === finalSlug)) { finalSlug = `${baseSlug}-${suffix}`; suffix++; }
 
       const notesSource: SourceObj = { name: "Clarent Technologies", date: today, url: null };
 
@@ -1122,7 +1122,7 @@ You MUST call the report_result tool with your finding.`;
           sources: [notesSource], duplicate_of: null, duplicate_status: "none",
           slug: finalSlug, origin: "original", status: "draft",
           review_status: review.status, review_notes: review.notes.join("; ") || null,
-          concepts: detectConcepts(cleanEntry, Array.isArray((rawEntry as any).concepts) ? (rawEntry as any).concepts : null),
+          concepts: detectConcepts(cleanEntry, Array.isArray(notesToolUse.input.concepts) ? notesToolUse.input.concepts : null),
         })
         .select("id, title, type, system_layer, status, review_status, review_notes");
 
@@ -1196,8 +1196,8 @@ You MUST call the report_result tool with your finding.`;
       return new Response(JSON.stringify({ error: "The newsletter was too long for Claude to process in one pass. Try pasting a shorter excerpt or fewer items." }), { status: 413, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
-    const contentBlocks: Array<any> = claudeData?.content ?? [];
-    const toolUseBlock = contentBlocks.find((b: any) => b.type === "tool_use" && b.name === "save_entries");
+    const contentBlocks: Array<{ type?: string; name?: string; input?: { entries?: unknown } }> = claudeData?.content ?? [];
+    const toolUseBlock = contentBlocks.find((b) => b.type === "tool_use" && b.name === "save_entries");
 
     if (!toolUseBlock || !toolUseBlock.input) {
       return new Response(JSON.stringify({ error: "Claude did not return structured entries. Please try again." }), { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -1233,7 +1233,7 @@ You MUST call the report_result tool with your finding.`;
     const baseSlugs = cleanEntries.map((e) => generateBaseSlug(e.title));
     const uniqueBaseSlugs = [...new Set(baseSlugs)];
     const { data: existingSlugs } = await supabase.from("signal_desk_entries").select("slug").in("slug", uniqueBaseSlugs);
-    const usedSlugs = new Set((existingSlugs || []).map((r: any) => r.slug));
+    const usedSlugs = new Set((existingSlugs || []).map((r: { slug: string }) => r.slug));
     const batchSlugs = new Set<string>();
 
     const rows = reviewedEntries.map(({ entry: e, review }) => {
@@ -1275,9 +1275,9 @@ You MUST call the report_result tool with your finding.`;
       return new Response(JSON.stringify({ error: `Database insert failed: ${error.message}` }), { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
-    const duplicates = (data || []).filter((e: any) => e.duplicate_of);
-    const newEntries = (data || []).filter((e: any) => !e.duplicate_of);
-    const needsAttention = (data || []).filter((e: any) => e.review_status === "needs_attention");
+    const duplicates = (data || []).filter((e: { duplicate_of?: unknown }) => e.duplicate_of);
+    const newEntries = (data || []).filter((e: { duplicate_of?: unknown }) => !e.duplicate_of);
+    const needsAttention = (data || []).filter((e: { review_status?: unknown }) => e.review_status === "needs_attention");
 
     return new Response(JSON.stringify({
       entries: data, count: data.length,
