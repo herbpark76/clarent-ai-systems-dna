@@ -78,3 +78,40 @@ After the three handoff topics, I picked these from gaps in the site's sections:
 - **Note for the site:** as of Dec 2026, Claude 4.7 and later models (and any model on API `2026-10-21`) reject `temperature`, `top_p` and `top_k`. Other articles that suggest setting temperature for Claude may need a dated note.
 - Left out: why temperature 0 varies, min-p, and Claude parameter ranges.
 - Lint 97 (= baseline), build ok.
+
+### 13. mcp-resources-and-prompts: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/15 (open)
+- Sources: MCP spec 2026-07-28, which is the latest (docs.json labels it latest and `LATEST_PROTOCOL_VERSION` matches; only a `draft` folder is newer). Pages used: server index, resources, prompts, tools and discover; changelog; `schema.ts`. All from GitHub raw.
+- Checker: 30 confirmed, 6 fixed, 0 cut.
+  - Watch notifications now go through the `subscriptions/listen` filter and depend on the declared capabilities.
+  - Prompt argument fields are marked optional.
+  - The `https://` rule is "should".
+  - The `resources/read` example matches `schema.ts` field by field.
+- Final pass: re-fetched the control table, `subscriptions/listen`, `resourcesListChanged` and the version constant myself; toned down one overstated line.
+- **Note:** in 2026-07-28, `resources/subscribe` is replaced by `subscriptions/listen`. If the open MCP PRs or the existing MCP articles mention the old method, they need a check.
+- Lint 97 (= baseline), build ok.
+
+## Handoff: run stopped at about 75% context
+
+**Open PRs for Herb, all from this run, none merged:**
+- Articles: #10 model cards, #11 agent planning, #12 structured outputs, #13 LLM-as-a-judge, #14 sampling, #15 MCP resources and prompts.
+- Lint: #9 fixes the 28 problems in `supabase/functions/`.
+
+Part 1's PRs #1–#8 are still open too. Merge #5 before #6. #7 and #9 together take lint from 97 to 0, and they don't conflict.
+
+Each article PR is cut from `main` and only adds `content/articles/<slug>.md` and `content/quizzes/<slug>.json`, so they merge in any order. None links to an article that isn't on main.
+
+**Next topics (gaps that still have reachable primary sources):**
+1. **Fine-tuning vs RAG vs prompting** (Foundation). Sources: LoRA (huggingface.co/papers/2106.09685), Hugging Face PEFT docs on GitHub, and the platform.claude.com docs on choosing an approach.
+2. **Embedding models: choosing and evaluating** (Data, which has only 2 articles). Sources: MTEB (huggingface.co/papers/2210.07316), Sentence Transformers docs on GitHub.
+3. **Reasoning models and extended thinking** (Foundation/Agents). Sources: platform.claude.com extended/adaptive thinking docs.
+4. **Long-context vs retrieval, "lost in the middle"** (Retrieval). Source: huggingface.co/papers/2307.03172.
+5. **MCP authorization** (Protocols). Source: the MCP spec 2026-07-28 `basic/authorization` on GitHub.
+6. Still skipped: the governance frameworks (NIST AI RMF, ISO/IEC 42001, EU AI Act). nist.gov is blocked, and so are the others as far as I know. Allow those hosts to unblock them.
+
+**Follow-ups noticed:**
+- Claude 4.7 and later reject `temperature`, `top_p` and `top_k` (as of Dec 2026). No current article mentions temperature, but watch for it in new content.
+- The site's frontmatter parser (`src/lib/frontmatter.ts`) doesn't strip quotes, so titles must be unquoted. The writer brief should say so (the checkers enforced it in this run).
+
+**How to resume:** use `claude/content-run-kit/` on this branch. `ship.sh` there has this session's scratchpad path and branch prefix, so change both for a new session. Re-run `npm ci` before building.
+
+**Network (Dec 11):** huggingface.co, raw.githubusercontent.com and platform.claude.com work. arxiv.org, nist.gov, developers.openai.com, modelcontextprotocol.io, docs.python.org and esm.sh are blocked. Deno can be downloaded from GitHub releases if the edge functions need a type check.
