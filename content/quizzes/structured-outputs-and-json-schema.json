@@ -1,0 +1,60 @@
+{
+  "slug": "structured-outputs-and-json-schema",
+  "questions": [
+    {
+      "question": "What does constrained decoding (structured outputs) do that prompting for JSON does not?",
+      "options": [
+        "It makes the model's answers factually correct",
+        "It restricts the model's output, token by token, to text that matches your schema",
+        "It removes the need for a JSON Schema",
+        "It lets the model run your functions directly"
+      ],
+      "answer": 1,
+      "explanation": "Constrained decoding limits generation to schema-valid output. Prompting only asks for a format and guarantees nothing."
+    },
+    {
+      "question": "In JSON Schema, what happens if you leave out the `required` keyword?",
+      "options": [
+        "Every listed property becomes required",
+        "The schema is invalid",
+        "No field is required, so partial objects pass",
+        "Only the first property is required"
+      ],
+      "answer": 2,
+      "explanation": "Omitting `required` means no field is required, which is why forgetting it leads to partial objects."
+    },
+    {
+      "question": "As of December 2026, which of these does Anthropic's structured outputs feature NOT support?",
+      "options": [
+        "`enum`",
+        "`$ref` and `$defs`",
+        "`required`",
+        "Numeric constraints such as `minimum` and `maximum`"
+      ],
+      "answer": 3,
+      "explanation": "Numeric constraints, string length limits, `oneOf`, `not` and recursive schemas are not supported. `enum`, `$ref` and `required` are."
+    },
+    {
+      "question": "Why does the worked example make `order_number` required but allow `null`, instead of making it optional?",
+      "options": [
+        "So the output shape is the same every time",
+        "Because JSON Schema does not allow optional fields",
+        "So the model can invent an order number",
+        "Because `null` values are cheaper to generate"
+      ],
+      "answer": 0,
+      "explanation": "Required fields with nullable types keep the shape fixed. Optional fields also reorder to the end of the output and add compilation cost."
+    },
+    {
+      "question": "Your structured output request returns `stop_reason: \"max_tokens\"`. What should you assume?",
+      "options": [
+        "The JSON is guaranteed valid because structured outputs were on",
+        "The model refused the request",
+        "The JSON may be incomplete, so check `stop_reason` before parsing",
+        "The enum values will be lowercased"
+      ],
+      "answer": 2,
+      "explanation": "A response cut off at `max_tokens` may be incomplete and not match the schema, so check `stop_reason` first."
+    }
+  ]
+}
