@@ -1,0 +1,60 @@
+{
+  "slug": "temperature-top-p-and-sampling",
+  "questions": [
+    {
+      "question": "What does temperature do to the model's next-token scores?",
+      "options": [
+        "Removes every token outside the top 50",
+        "Divides the logits by a number before they become probabilities",
+        "Sets the maximum number of tokens to generate",
+        "Adds a penalty to tokens that already appeared"
+      ],
+      "answer": 1,
+      "explanation": "Temperature divides the logits before they are turned into probabilities. Below 1 sharpens the distribution, above 1 flattens it."
+    },
+    {
+      "question": "In the article's made-up example (Monday 0.50, Tuesday 0.30, Friday 0.15, banana 0.05), which tokens survive top-p = 0.9?",
+      "options": [
+        "Monday only",
+        "Monday and Tuesday",
+        "All four tokens",
+        "Monday, Tuesday and Friday"
+      ],
+      "answer": 3,
+      "explanation": "The running total is 0.50, 0.80, then 0.95. It first reaches 0.9 at Friday, so those three are kept and 'banana' is dropped."
+    },
+    {
+      "question": "How does top-p (nucleus sampling) differ from top-k?",
+      "options": [
+        "Top-p keeps the smallest set of likely tokens whose probabilities add up to at least p, so the set size changes with the model's confidence",
+        "Top-p always keeps exactly p tokens",
+        "Top-p only works with greedy decoding",
+        "Top-p controls when generation stops"
+      ],
+      "answer": 0,
+      "explanation": "Top-k keeps a fixed number of tokens. Top-p keeps a dynamic nucleus: small when the model is confident, larger when many continuations are plausible."
+    },
+    {
+      "question": "According to Anthropic's docs as of December 2026, what happens if you send temperature to a Claude model using API version 2026-10-21?",
+      "options": [
+        "It is silently ignored",
+        "It is converted to an effort setting",
+        "The request returns a 400 error, even at the default value",
+        "It only applies when streaming"
+      ],
+      "answer": 2,
+      "explanation": "Anthropic's docs say that from API version 2026-10-21, sending temperature, top_p or top_k at any value returns a 400 error, and recommend prompting instead."
+    },
+    {
+      "question": "Why should you check the stop reason on every response?",
+      "options": [
+        "It tells you which temperature was used",
+        "A reply that hit the max-token limit may be truncated, and passing it on unchecked is a quiet bug",
+        "It is required to enable sampling",
+        "It guarantees identical output on the next call"
+      ],
+      "answer": 1,
+      "explanation": "The stop reason shows whether the model finished naturally, hit a stop sequence or hit max tokens. Truncated output passed on unchecked is a quiet bug."
+    }
+  ]
+}
