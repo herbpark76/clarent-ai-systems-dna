@@ -6,14 +6,43 @@ export type EmailId = 'gmail' | 'outlook';
 
 export type ToolKind = 'assistant' | 'phone' | 'email';
 
+export type ToolId = AssistantId | PhoneId | EmailId;
+
+export interface HelpLink {
+  label: string;
+  url: string;
+}
+
 export interface ToolSection {
   /** Which picker this section follows. */
   kind: ToolKind;
   title: string;
   /** Steps per tool. A tool left out falls back to `fallback`. */
-  steps: Partial<Record<AssistantId | PhoneId | EmailId, string[]>>;
+  steps: Partial<Record<ToolId, string[]>>;
   /** Shown for a tool with no steps of its own. */
   fallback?: string[];
+  /** Plan, device or country a tool's steps need, shown beside them. */
+  requires?: Partial<Record<ToolId, string>>;
+  /** The tool maker's own help page for these steps. */
+  help?: Partial<Record<ToolId, HelpLink>>;
+  /** "Don't see this option?" advice, per tool. */
+  notFound?: Partial<Record<ToolId, string>>;
+}
+
+/** One realistic run of the lesson's task: what was typed, what came back, and how to check it. */
+export interface WorkedExample {
+  /** One line setting the scene. */
+  setup: string;
+  /** What the learner typed or pasted. */
+  input: string;
+  /** A typical answer (illustrative; real answers vary). */
+  output: string;
+  /** 'good' = usable after a check; 'fix' = has a mistake worth catching. */
+  verdict: 'good' | 'fix';
+  /** What a careful reader checks or spots. */
+  review: string[];
+  /** The follow-up that fixes it, when verdict is 'fix'. */
+  followUp?: { input: string; output: string };
 }
 
 export interface GuidePrompt {
@@ -46,6 +75,9 @@ export interface GuideLesson {
   /** Optional reference table (e.g. plan prices). */
   table?: { caption: string; headers: string[]; rows: string[][]; note?: string };
   prompts: GuidePrompt[];
+  example?: WorkedExample;
+  /** Official pages behind the lesson's facts. */
+  sources?: HelpLink[];
   /** What AI tends to get wrong here, and how to catch it. */
   checkWork: string[];
   privacy: string;
@@ -58,6 +90,8 @@ export interface GuideTrack {
   title: string;
   tagline: string;
   description: string;
+  /** When the tool steps were last checked, e.g. "December 2026". */
+  checked?: string;
   lessons: GuideLesson[];
 }
 

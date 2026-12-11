@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sparkles, FolderKanban, Briefcase, Wallet, HeartPulse, Home, BookOpen, Palette, ShieldCheck, Network,
-  ArrowRight, type LucideIcon,
+  ArrowRight, Clock, CheckCircle2, Circle, type LucideIcon,
 } from 'lucide-react';
 import NavBar from '../components/NavBar';
 import ToolPicker from '../components/guides/ToolPicker';
@@ -21,10 +21,16 @@ export default function GuidesPage() {
   useEffect(() => {
     setPageMeta({
       title: 'Use AI in everyday life | AI Systems DNA',
-      description: 'Short, practical lessons on using ChatGPT, Claude, Gemini and Copilot to organize your photos, email, documents and week. Pick what you want help with.',
+      description: 'Short, practical lessons on using ChatGPT, Claude, Gemini and Copilot to organize your photos, email, documents and week, with worked examples and steps for your phone and apps.',
       path: '/guides',
     });
   }, []);
+
+  const track = GUIDE_TRACKS[0];
+  const done = track.lessons.filter((l) => progress[lessonKey(track.slug, l.slug)]).length;
+  const next = track.lessons.find((l) => !progress[lessonKey(track.slug, l.slug)]) ?? track.lessons[0];
+  const totalMinutes = track.lessons.reduce((s, l) => s + l.minutes, 0);
+  const upcoming = AVENUES.filter((a) => !a.href);
 
   return (
     <div className="min-h-screen bg-[#080c14] text-white font-sans antialiased">
@@ -36,59 +42,99 @@ export default function GuidesPage() {
           <header className="text-center mb-10">
             <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs text-white/50">
               <Sparkles className="w-3 h-3 text-cyan-400" />
-              Practical guides
+              Use AI in everyday life
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">
-              What do you want <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">AI to help you with?</span>
+              Practical AI for <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">the stuff you deal with every day</span>
             </h1>
             <p className="max-w-2xl mx-auto text-base text-white/60 leading-relaxed">
-              Pick an area. Each one is a set of short lessons that use the phone, email and AI apps you already have. No technical background needed.
+              For everyday people, not engineers. Short lessons that use the phone, email and AI apps you already have, with a worked example in every lesson showing what a good answer looks like and where AI slips up.
             </p>
           </header>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-10">
-            {AVENUES.map((a) => {
-              const Icon = ICONS[a.icon] ?? Sparkles;
-              const live = !!a.href;
-              const track = GUIDE_TRACKS.find((t) => t.slug === a.id);
-              const done = track ? track.lessons.filter((l) => progress[lessonKey(track.slug, l.slug)]).length : 0;
-              const inner = (
-                <>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${live ? 'bg-gradient-to-br from-blue-500/30 to-cyan-400/20 text-cyan-300' : 'bg-white/[0.05] text-white/35'}`}>
-                      <Icon className="w-[18px] h-[18px]" />
-                    </div>
-                    {live ? (
-                      track && done > 0
-                        ? <span className="text-[10px] font-semibold text-emerald-300">{done} of {track.lessons.length} done</span>
-                        : <ArrowRight className="w-4 h-4 text-white/30 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all" />
-                    ) : (
-                      <span className="px-2 py-0.5 rounded-full border border-white/10 text-[10px] text-white/40">Coming soon</span>
-                    )}
-                  </div>
-                  <h2 className={`text-base font-bold mb-1 ${live ? 'text-white' : 'text-white/60'}`}>{a.title}</h2>
-                  <p className="text-xs text-white/50 italic mb-3">{a.says}</p>
-                  <p className="text-[11px] text-white/40">{a.examples.join(' · ')}</p>
-                </>
-              );
-              return live ? (
-                <Link key={a.id} to={a.href!} className="group p-5 rounded-xl border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.06] hover:border-cyan-400/30 transition-all">
-                  {inner}
-                </Link>
-              ) : (
-                <div key={a.id} className="p-5 rounded-xl border border-white/[0.05] bg-white/[0.015]">{inner}</div>
-              );
-            })}
-          </div>
+          {/* Featured course */}
+          <section className="mb-12 rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-blue-500/[0.08] via-cyan-500/[0.04] to-transparent p-6 sm:p-8">
+            <div className="flex flex-col lg:flex-row gap-8">
+              <div className="lg:w-2/5">
+                <div className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 rounded-full bg-cyan-500/15 text-[11px] font-semibold text-cyan-200">
+                  <FolderKanban className="w-3.5 h-3.5" /> Available now
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">{track.title}</h2>
+                <p className="text-sm text-white/60 leading-relaxed mb-4">{track.description}</p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/45 mb-5">
+                  <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {track.lessons.length} lessons, about {totalMinutes} min</span>
+                  {track.checked && <span>Steps checked {track.checked}</span>}
+                  {done > 0 && <span className="text-emerald-300">{done} of {track.lessons.length} done</span>}
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    to={`/guides/${track.slug}/${next.slug}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-sm font-semibold hover:from-blue-400 hover:to-cyan-400 transition-all shadow-lg shadow-blue-500/25"
+                  >
+                    {done === 0 ? 'Start lesson 1' : done === track.lessons.length ? 'Review the course' : 'Continue'}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link to={`/guides/${track.slug}`} className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-white/15 text-sm font-semibold text-white/75 hover:bg-white/[0.05] transition-all">
+                    See all lessons
+                  </Link>
+                </div>
+              </div>
+              <ol className="lg:w-3/5 grid sm:grid-cols-2 gap-x-6 gap-y-1 content-start">
+                {track.lessons.map((l, i) => {
+                  const isDone = !!progress[lessonKey(track.slug, l.slug)];
+                  return (
+                    <li key={l.slug}>
+                      <Link to={`/guides/${track.slug}/${l.slug}`} className="group flex items-start gap-2 py-1.5 text-sm">
+                        {isDone
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                          : <Circle className="w-4 h-4 text-white/20 flex-shrink-0 mt-0.5" />}
+                        <span className="text-white/75 group-hover:text-cyan-200 transition-colors">
+                          <span className="text-white/35 mr-1">{i + 1}.</span>{l.title}
+                          {i < 3 && <span className="ml-1.5 text-[10px] text-cyan-300/70">Start here</span>}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </section>
 
-          <div className="max-w-3xl mx-auto mb-8">
+          <div className="max-w-3xl mx-auto mb-14">
             <ToolPicker prefs={prefs} onChange={(kind, id) => setPrefs(saveToolPref(kind, id))} />
           </div>
 
-          <p className="max-w-3xl mx-auto text-center text-sm text-white/50">
-            New areas are added based on what people ask for. Don't see yours?{' '}
-            <Link to="/contact" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">Tell us what you want AI to help with</Link>.
-          </p>
+          {/* Upcoming */}
+          <section className="mb-10">
+            <h2 className="text-lg font-bold text-white mb-1">More areas on the way</h2>
+            <p className="text-sm text-white/45 mb-4">
+              We add areas based on what people ask for.{' '}
+              <Link to="/contact" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">Tell us what you want AI to help with</Link>.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {upcoming.map((a) => {
+                const Icon = ICONS[a.icon] ?? Sparkles;
+                return (
+                  <div key={a.id} className="p-3.5 rounded-xl border border-white/[0.06] bg-white/[0.015]">
+                    <div className="flex items-center gap-2 mb-1">
+                      <Icon className="w-4 h-4 text-white/35" />
+                      <h3 className="text-sm font-semibold text-white/70">{a.title}</h3>
+                    </div>
+                    <p className="text-[11px] text-white/40 italic">{a.says}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <Link to="/#learning-paths" className="group flex items-center gap-3 p-4 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] transition-all max-w-3xl mx-auto">
+            <Network className="w-5 h-5 text-violet-300 flex-shrink-0" />
+            <div className="flex-1">
+              <div className="text-sm font-semibold text-white group-hover:text-violet-200 transition-colors">Curious how AI actually works?</div>
+              <div className="text-xs text-white/45">Plain-English lessons on the ideas behind these tools: LLMs, tokens, agents and more.</div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-white/30 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
         </div>
       </div>
     </div>

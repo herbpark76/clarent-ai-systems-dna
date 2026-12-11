@@ -2,45 +2,51 @@ import type { GuideTrack } from './types';
 
 /**
  * Track 1: Organize your life with AI.
- * App and phone steps were checked against current versions in December 2026.
- * Menus move often: re-check a lesson's tool steps before changing it.
+ *
+ * App and phone steps, plans and prices were checked against the makers' own
+ * help pages in December 2026. Menus move often: re-check a lesson's tool steps
+ * (and its `help` links) before editing it.
+ *
+ * Worked examples are illustrations written to show a typical answer and a
+ * typical mistake. The page labels them that way; keep it true.
  */
 export const ORGANIZE_YOUR_LIFE: GuideTrack = {
   slug: 'organize-your-life',
   title: 'Organize your life with AI',
-  tagline: 'Photos, email, documents and to-dos, sorted.',
+  tagline: 'Photos, email, documents and to-dos, in better order.',
+  checked: 'December 2026',
   description:
-    'Ten short lessons that use the AI you already have, on your phone and in your email, to get your stuff in order. No technical background needed. Lessons 1 to 3 are the best place to start if you have never really used AI.',
+    `Ten short lessons that use the AI you already have, on your phone and in your email, to get your everyday stuff in order. No technical background needed. Each lesson shows a real-world example, including where AI gets it wrong and how to catch it. If you've never really used AI, start with lessons 1 to 3.`,
   lessons: [
     // ── 1 ────────────────────────────────────────────────────────────
     {
       slug: 'pick-your-assistant',
       title: 'Pick your assistant and set it up',
-      win: 'You will have one AI assistant set up on your phone and computer, and it will already know a little about you.',
+      win: `You'll have one AI assistant on your phone and computer that already knows a little about you.`,
       minutes: 10,
       youNeed: ['Your phone or computer', 'An email address to sign up with'],
       why:
-        'There are four big general assistants: ChatGPT, Claude, Gemini and Copilot. They are more alike than different, and all four have a free plan that is enough to start. The best one is usually the one that fits the apps you already use.',
+        `There are four big general assistants: ChatGPT, Claude, Gemini and Copilot. They're more alike than different, and all four have a free plan that's enough to start. The best one is usually the one that fits the apps you already use.`,
       steps: [
         {
           title: 'Choose one',
           body:
-            'Use Gmail, Google Photos or an Android phone? Start with Gemini. Use Outlook, Word or Excel? Start with Copilot. Want the best general writing and thinking partner? Try ChatGPT or Claude. You can switch later, so don\'t overthink it.',
+            `Use Gmail, Google Photos or an Android phone? Start with Gemini. Use Outlook, Word or Excel? Start with Copilot. Want a strong general writing and thinking partner? Try ChatGPT or Claude. You can switch later.`,
         },
         {
           title: 'Install it in two places',
           body:
-            'Get the app on your phone from the App Store or Google Play, and bookmark the website on your computer (chatgpt.com, claude.ai, gemini.google.com or copilot.com). Sign in with the same account on both so your chats follow you.',
+            `Get the app on your phone from the App Store or Google Play, and bookmark the website on your computer: chatgpt.com, claude.ai, gemini.google.com or copilot.com. Sign in with the same account on both so your chats follow you.`,
         },
         {
           title: 'Start free',
           body:
-            'Use the free plan for at least two weeks. Upgrade only when you keep hitting the daily limit or need a feature the free plan doesn\'t have.',
+            `Use the free plan for at least two weeks. Upgrade only if you keep hitting the daily limit or need a feature the free plan doesn't have.`,
         },
         {
           title: 'Tell it about you',
           body:
-            'Every assistant has a place to save a few lines about yourself, so you don\'t have to repeat them in every chat. Use the steps below for your assistant, then paste in the first prompt on this page.',
+            `Every assistant has a place to save a few lines about yourself, so you don't have to repeat them in every chat. Follow the steps for your assistant below, then paste in the first prompt on this page.`,
         },
       ],
       toolSections: [
@@ -49,25 +55,37 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
           title: 'Where to save your "about me"',
           steps: {
             chatgpt: [
-              'Open Settings, then Personalization.',
-              'Fill in the custom instructions: what ChatGPT should know about you and how you want it to answer.',
-              'Leave Memory on if you want ChatGPT to remember useful details between chats. You can review or delete memories in the same place.',
+              'Open Settings, then Personalization (on the phone app it may say Customize ChatGPT).',
+              'Make sure "Enable customization" is on, then fill in the custom instructions: what ChatGPT should know about you and how you want it to answer.',
+              'Memory is in the same place. Leave it on if you want ChatGPT to remember useful details between chats; you can review or delete what it saved.',
             ],
             claude: [
-              'Open Settings and find the personal preferences box ("What personal preferences should Claude consider in responses?").',
-              'Paste in a few lines about you and how you like answers.',
-              'Under Settings, Memory, choose whether Claude can remember things from past chats. You can see and edit what it remembers there.',
+              'Open Settings, then Your Claude.',
+              'Fill in Instructions: a few lines about you and how you like answers.',
+              'In the same area, choose whether Claude can generate memory from your chats. You can see and edit what it remembers there.',
             ],
             gemini: [
-              'Open Settings, then Personal context.',
-              'Add your details under Instructions for Gemini (called Saved info in some countries).',
-              'In the same area, choose whether Gemini can use your past chats to personalize answers.',
+              'Open Settings & help, then Personal context.',
+              `Click Add and enter your details or rules, such as "Remember that I don't own a car."`,
+              'In the same area, choose whether Gemini can use your past chats.',
             ],
             copilot: [
               'Open Settings, then Personalization, and make sure memory is on.',
-              'Then just tell Copilot in a chat: "Remember that…" followed by your details.',
+              'Then tell Copilot in a chat: "Remember that…" followed by your details.',
               'Ask "What do you know about me?" any time to check what it saved.',
             ],
+          },
+          help: {
+            chatgpt: { label: 'OpenAI: Custom instructions', url: 'https://help.openai.com/en/articles/8096356' },
+            claude: { label: 'Claude: Personalization features', url: 'https://support.claude.com/en/articles/10185728' },
+            gemini: { label: 'Google: Save info in Gemini', url: 'https://support.google.com/gemini/answer/16413516' },
+            copilot: { label: 'Microsoft: Copilot privacy controls', url: 'https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls' },
+          },
+          notFound: {
+            chatgpt: 'Older apps put custom instructions directly in the Settings menu. Search the settings for "custom instructions."',
+            claude: 'In the older settings layout this is under Profile (or Account), called "personal preferences" or "Instructions for Claude."',
+            gemini: 'Newer versions call this area Personal Intelligence, with a section named Instructions for Gemini. Some countries call it Saved info.',
+            copilot: `Copilot got a new app in 2026; older versions put this under Account, Privacy, Personalization. If you can't find it, just tell Copilot in a chat what to remember.`,
           },
         },
       ],
@@ -80,27 +98,44 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
           ['Gemini', 'Yes', 'Google AI Plus, $4.99/mo; AI Pro, $19.99/mo', 'Gmail, Google Photos, Android'],
           ['Copilot', 'Yes', 'Microsoft 365 Personal, $9.99/mo', 'Outlook, Word, Excel, Windows'],
         ],
-        note: 'Prices change often. Check the provider\'s pricing page before you pay.',
+        note: `Prices change often. Check the provider's pricing page before you pay.`,
       },
       prompts: [
         {
           label: 'Your "about me" (fill in the brackets, then save it in settings)',
           text:
-            'I\'m [first name]. I live in [city] and work as [job or "retired"]. My household: [who lives with you]. I use [iPhone/Android], [Gmail/Outlook] and [any other key apps]. I\'m new to AI, so explain things simply and skip the jargon. Keep answers short unless I ask for detail. When you\'re not sure about something, say so.',
+            `I'm [first name]. I live in [city] and work as [job or "retired"]. My household: [who lives with you]. I use [iPhone/Android], [Gmail/Outlook] and [any other key apps]. I'm new to AI, so explain things simply and skip the jargon. Keep answers short unless I ask for detail. When you're not sure about something, say so.`,
         },
         {
           label: 'First chat: get a feel for it',
           text:
-            'I just started using you. Based on what you know about me, suggest five small, practical things you could help me with this week. For each one, tell me exactly what to type.',
+            `I just started using you. Based on what you know about me, suggest five small, practical things you could help me with this week. For each one, tell me exactly what to type.`,
         },
       ],
+      example: {
+        setup: `Dana is a retired teacher in Plano with an iPhone and Gmail. She saved her "about me," then ran the first-chat prompt.`,
+        input: `I just started using you. Based on what you know about me, suggest five small, practical things you could help me with this week. For each one, tell me exactly what to type.`,
+        output:
+          `Here are five easy ones to try this week:
+
+1. Plan this week's dinners. Type: "Plan 5 simple dinners for two, under 30 minutes each, and give me one grocery list."
+2. Find old photos. Type: "How do I search my iPhone photos for pictures of my grandkids at the beach?"
+3. Write a tricky message. Type: "Help me write a friendly note declining the book club this month."
+4. Understand a letter. Type: "Explain this letter in plain English" and paste the text (remove account numbers first).
+5. Plan an outing. Type: "Suggest three free things to do in Plano this weekend for a 70-year-old and two kids."`,
+        verdict: 'good',
+        review: [
+          'Every idea is specific and comes with words to type. That is what a good first answer looks like.',
+          `Idea 5 depends on current events. Before you go, check dates and opening hours on the venue's own website.`,
+        ],
+      },
       checkWork: [
         'AI assistants sound confident even when they are wrong. Treat answers as a smart first draft, not the final word.',
-        'For anything about money, health or the law, ask it for its sources, then open them.',
+        'For anything about money, health or the law, ask for sources, then open them.',
       ],
       privacy:
-        'Your "about me" should help, not expose you. First name, city and the apps you use are fine. Skip your full address, birthday, account numbers and anything about your health you wouldn\'t tell a stranger.',
-      tryIt: 'Save your "about me" in your assistant\'s settings, then run the "first chat" prompt and pick one of its five ideas to try today.',
+        `Your "about me" should help, not expose you. First name, city and the apps you use are fine. Skip your full address, birthday, account numbers and anything about your health you wouldn't tell a stranger.`,
+      tryIt: `Save your "about me" in your assistant's settings, then run the "first chat" prompt and try one of its ideas today.`,
       goDeeper: { href: '/concepts/llms', label: 'How AI assistants work: large language models' },
     },
 
@@ -108,56 +143,56 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
     {
       slug: 'how-to-ask',
       title: 'How to ask for what you want',
-      win: 'You will be able to turn a vague request into one that gets a useful answer the first time.',
+      win: `You'll turn a vague request into one that gets a useful answer in fewer tries.`,
       minutes: 8,
       youNeed: ['Your AI assistant'],
       why:
-        'Most bad AI answers come from short, vague requests. The assistant doesn\'t know your situation, so it guesses. A good request takes 30 seconds longer and saves you five rounds of "no, not that."',
+        `Most disappointing AI answers come from short, vague requests. The assistant doesn't know your situation, so it guesses. A better request takes 30 seconds longer and saves several rounds of "no, not that." You'll still go back and forth; that's normal and part of how it works.`,
       steps: [
-        {
-          title: '1. Goal: say what you want done',
-          body: 'Not "packing list" but "a packing list for a 4-day beach trip with two kids."',
-        },
-        {
-          title: '2. Context: give the details only you know',
-          body: 'Budget, deadline, who it\'s for, what you already tried, what you don\'t want. The more specific, the better.',
-        },
-        {
-          title: '3. Format: say what the answer should look like',
-          body: 'A checklist, a table, a short email, three options to choose from, "under 100 words."',
-        },
-        {
-          title: '4. Check: ask it to show its work',
-          body: 'End with "ask me questions if anything is unclear" or "tell me what you\'re unsure about." This one line catches a lot of mistakes.',
-        },
-        {
-          title: 'Then keep talking',
-          body:
-            'The first answer is a starting point. Reply like you would to a helpful person: "shorter," "more casual," "drop option 2," "what if the budget is $500?"',
-        },
+        { title: '1. Goal: say what you want done', body: `Not "packing list" but "a packing list for a 4-day beach trip with two kids."` },
+        { title: '2. Context: give the details only you know', body: `Budget, deadline, who it's for, what you already tried, what you don't want.` },
+        { title: '3. Format: say what the answer should look like', body: `A checklist, a table, a short email, three options to choose from, "under 100 words."` },
+        { title: '4. Check: invite questions', body: `End with "ask me questions if anything is unclear" or "tell me what you're unsure about." This one line catches a lot of mistakes.` },
+        { title: 'Then keep talking', body: `Reply like you would to a helpful person: "shorter," "more casual," "drop option 2," "what if the budget is $500?"` },
       ],
       prompts: [
-        {
-          label: 'Before (vague)',
-          text: 'Help me plan meals.',
-        },
+        { label: 'Before (vague)', text: 'Help me plan meals.' },
         {
           label: 'After (goal, context, format, check)',
           text:
-            'Plan five weeknight dinners for a family of four. Two kids, 8 and 11, are picky about vegetables. Each dinner should take 30 minutes or less, and we have about $120 for the week. Give me a table with the meal, cooking time and main ingredients, then one combined grocery list grouped by store aisle. Ask me any questions first if you need to.',
+            `Plan five weeknight dinners for a family of four. Two kids, 8 and 11, are picky about vegetables. Each dinner should take 30 minutes or less, and we have about $120 for the week. Give me a table with the meal, cooking time and main ingredients, then one grocery list grouped by store aisle. Ask me any questions first if you need to.`,
         },
         {
           label: 'Fill-in-the-blanks version for any task',
           text:
-            'I need [what you want]. It\'s for [who/what situation]. Important details: [budget, deadline, preferences, things to avoid]. Please give me [format: list / table / short email / 3 options]. If anything is unclear, ask me before you start.',
+            `I need [what you want]. It's for [who/what situation]. Important details: [budget, deadline, preferences, things to avoid]. Please give me [format: list / table / short email / 3 options]. If anything is unclear, ask me before you start.`,
         },
       ],
+      example: {
+        setup: 'The same request, asked two ways.',
+        input: 'Help me plan meals.',
+        output:
+          `Sure! Here are some ideas: Monday, grilled chicken with roasted vegetables. Tuesday, salmon with quinoa. Wednesday, vegetable stir-fry with tofu. Thursday, homemade pizza. Friday, tacos. Would you like recipes for any of these?`,
+        verdict: 'fix',
+        review: [
+          `Nothing in it is wrong, but it doesn't fit this family: salmon and quinoa for picky kids, no budget, no grocery list.`,
+          `The fix isn't a better AI. It's a better request, with goal, context, format and an invitation to ask questions.`,
+        ],
+        followUp: {
+          input:
+            `Plan five weeknight dinners for a family of four. Two kids, 8 and 11, are picky about vegetables. Each dinner should take 30 minutes or less, and we have about $120 for the week. Give me a table, then one grocery list. Ask me any questions first if you need to.`,
+          output:
+            `Two quick questions so I get this right: Are there any allergies or foods anyone won't eat at all? And do you have a slow cooker or air fryer?
+
+(After you answer, it gives a five-row table, such as sheet-pan chicken fajitas, 25 min, and pasta with hidden-veggie sauce, 20 min, then one grocery list grouped by aisle with an estimated total of $104.)`,
+        },
+      },
       checkWork: [
-        'If the answer ignores one of your details, point it out ("you forgot the $120 budget"). Don\'t start over.',
-        'If you get the same generic answer twice, add more context rather than repeating the question.',
+        `If the answer ignores one of your details, point it out ("you forgot the $120 budget"). You don't need to start over.`,
+        'Totals and prices are estimates. Treat "$104" as a rough guide, not a receipt.',
       ],
-      privacy: 'Context means details about the task, not your personal identifiers. "Family of four" is helpful; names, birthdays and addresses are not needed.',
-      tryIt: 'Take something on your to-do list this week and ask for help with it using the fill-in-the-blanks prompt.',
+      privacy: `"Family of four" is helpful context. Names, birthdays and addresses aren't needed for this kind of task.`,
+      tryIt: 'Take something on your to-do list this week and ask for help using the fill-in-the-blanks prompt.',
       goDeeper: { href: '/concepts/prompt-engineering', label: 'Why wording matters: prompt engineering' },
     },
 
@@ -165,29 +200,29 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
     {
       slug: 'what-not-to-share',
       title: 'What never to paste into AI',
-      win: 'You will know what is safe to share, and your assistant\'s privacy settings will be the way you want them.',
+      win: `You'll know what's safe to share, and your assistant's privacy settings will be the way you want them.`,
       minutes: 7,
       youNeed: ['Your AI assistant'],
       why:
-        'Your chats are stored by the company that runs the assistant, and on free and personal plans they may be used to train future AI unless you turn that off. That\'s fine for meal plans. It\'s not fine for your bank details.',
+        `Your chats are stored by the company that runs the assistant. On free and personal plans they may be used to train future AI unless you turn that off. That's fine for meal plans. It's not fine for your bank details.`,
       steps: [
         {
           title: 'Never share',
           body:
-            'Passwords and one-time codes. Full card, bank or account numbers. Social Security or passport numbers. Anything an employer told you is confidential. Other people\'s private information without their OK.',
+            `Passwords and one-time codes. Full card, bank or account numbers. Social Security or passport numbers. Anything your employer has told you is confidential. Other people's private information without their OK.`,
         },
         {
           title: 'Share with care',
           body:
-            'Medical results, legal documents and financial statements can be really useful to have explained. Before you upload them, black out names, account numbers and addresses, or copy in only the part you need help with.',
+            `Medical results, legal documents and financial statements can be very useful to have explained. Before you upload them, cover names, account numbers and addresses, or paste only the part you need help with.`,
         },
         {
           title: 'Use a temporary or incognito chat for one-off sensitive questions',
-          body: 'ChatGPT and Gemini call it Temporary Chat; Claude calls it incognito. These chats aren\'t saved to your history or used for training.',
+          body: `ChatGPT and Gemini call it Temporary Chat; Claude calls it incognito. These chats aren't saved to your history or used for training.`,
         },
         {
-          title: 'Turn off training on your chats',
-          body: 'This is a personal choice. Turning it off doesn\'t change how well the assistant works for you. Steps for your assistant are below.',
+          title: 'Decide about training on your chats',
+          body: `This is your choice. Turning it off doesn't make the assistant work worse for you. The steps for your assistant are below.`,
         },
       ],
       toolSections: [
@@ -198,7 +233,7 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
             chatgpt: [
               'Open Settings, then Data controls.',
               'Turn off "Improve the model for everyone."',
-              'Your chat history stays; new chats just won\'t be used for training.',
+              `Your chat history stays; new chats won't be used for training.`,
             ],
             claude: [
               'Open Settings, then Privacy.',
@@ -206,15 +241,27 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
               'Incognito chats are never used for training, even when this is on.',
             ],
             gemini: [
-              'Open Settings and choose Gemini History (at the bottom of the list).',
+              'Open Settings & help and choose Gemini History (at the bottom of the list).',
               'Under "Help train generative AI models with," turn off "Chat content including text & attachments."',
-              'You can keep your chat history on while training is off. This option was new in late 2026, so if you don\'t see it yet, turn off Keep Activity under Activity instead.',
+              'This lets you keep your chat history while training is off.',
             ],
             copilot: [
-              'Open Settings and look under Privacy for the model training option for your conversations.',
-              'Turn it off. Microsoft says opting out excludes future conversations.',
+              'Open Settings and look under Privacy for model training on your conversations.',
+              'Turn it off. Microsoft says this excludes your future conversations from training.',
               'Under Personalization you can also review or delete what Copilot remembers.',
             ],
+          },
+          help: {
+            chatgpt: { label: 'OpenAI: Data controls', url: 'https://help.openai.com/en/articles/7730893-data-controls-faq' },
+            claude: { label: 'Claude: Model improvement settings', url: 'https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings' },
+            gemini: { label: 'Google: Gemini Apps activity', url: 'https://support.google.com/gemini/answer/13278892' },
+            copilot: { label: 'Microsoft: Copilot privacy controls', url: 'https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls' },
+          },
+          notFound: {
+            chatgpt: 'On the phone app: open the side menu, tap your name, then Data controls.',
+            claude: 'On the phone app: tap the menu, your name, Settings, then Privacy.',
+            gemini: `This separate training switch rolled out in late 2026. If you don't see Gemini History yet, go to Settings & help, Activity, and turn off Keep Activity instead (this also stops saving your chat history).`,
+            copilot: 'Older versions of the Copilot app put this under Account, Privacy, "Training on conversation activity."',
           },
         },
       ],
@@ -222,50 +269,74 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
         {
           label: 'Safe way to get a document explained',
           text:
-            'I\'m going to paste part of a letter from my insurance company. I\'ve removed my name and policy number. Explain in plain English what it says, what they\'re asking me to do, and any deadline.',
+            `I'm going to paste part of a letter from my insurance company. I've removed my name and policy number. Explain in plain English what it says, what they're asking me to do, and any deadline.`,
         },
         {
           label: 'Check before you share',
           text: 'Before I paste this in: what kinds of personal information should I remove from a [type of document] first?',
         },
       ],
+      example: {
+        setup: 'Sam got a confusing letter from his car insurer. He removed his name and policy number, then pasted the main paragraph.',
+        input:
+          `[Pasted text] "...Upon renewal effective 02/01/2027, your premium will reflect a surcharge pursuant to the at-fault incident dated 08/14/2026. You may submit documentation contesting fault within 30 days of the date of this notice..."`,
+        output:
+          `In plain English: when your policy renews on February 1, 2027, your price will go up because they've recorded you as at fault for an incident on August 14, 2026. If you don't think you were at fault, you can send them proof, such as a police report or photos, within 30 days of the date on this letter.`,
+        verdict: 'good',
+        review: [
+          'Clear and accurate to the pasted text.',
+          `"Within 30 days of the date on this letter": the letter's date wasn't in the pasted part. Look at the top of the letter and work out the real deadline yourself.`,
+          `The answer didn't need his name or policy number, so removing them first cost nothing.`,
+        ],
+      },
       checkWork: [
-        'Assistants that connect to your email, calendar or files can see what\'s in them. Only connect the ones you actually need.',
+        `Assistants that connect to your email, calendar or files can see what's in them. Only connect the ones you actually need.`,
         'If a website, email or app asks you to paste a password or code into an AI tool, it is a scam.',
       ],
-      privacy: 'Rule of thumb: if you wouldn\'t read it out loud on a crowded train, don\'t paste it into an AI chat as-is.',
-      tryIt: 'Turn off training in your assistant (or decide to leave it on), and start one temporary or incognito chat so you know where it is.',
+      privacy: `Rule of thumb: if you wouldn't read it out loud on a crowded train, don't paste it into an AI chat as-is.`,
+      tryIt: 'Decide about training in your assistant, and start one temporary or incognito chat so you know where it is.',
       goDeeper: { href: '/concepts/security', label: 'How AI systems are kept safe: security' },
     },
 
     // ── 4 ────────────────────────────────────────────────────────────
     {
       slug: 'tame-your-inbox',
-      stepsTitle: 'Make it a habit',
-      stepsAfterTools: true,
       title: 'Tame your inbox',
-      win: 'You will get long email threads summarized, replies drafted for you to edit, and a simple routine that keeps your inbox under control.',
+      win: `You'll get long threads summarized, replies drafted for you to edit, and a simple routine for keeping up.`,
       minutes: 12,
       youNeed: ['Gmail or Outlook', 'Your AI assistant (optional)'],
       why:
-        'Gmail and Outlook now have AI built in that can summarize threads and draft replies. Most people never notice it. Ten minutes of setup can save you a lot of reading every week.',
+        `Gmail and Outlook now have AI built in that can summarize threads and draft replies, and many people never notice it. A few minutes of setup can save a lot of reading every week, as long as you check the details that matter.`,
+      stepsTitle: 'Make it a habit',
+      stepsAfterTools: true,
       toolSections: [
         {
           kind: 'email',
           title: 'Summaries and drafts in your email app',
           steps: {
             gmail: [
-              'Open a long email thread. In the US, Gmail shows an AI Overview summary at the top on personal accounts (web, iPhone and Android).',
-              'To write or reply, open a draft and choose Help me write (the pencil with a sparkle). Type what you want to say in a few words; it drafts the email for you to edit.',
-              'Suggested replies at the bottom of an email give you one-tap answers for simple messages.',
-              'Google AI Plus and higher plans add an AI Inbox that pulls out to-dos like bills and appointments.',
+              'Open a long email thread. Gmail shows an AI Overview summary at the top.',
+              'To write or reply, open a draft and choose Help me write (the pencil with a sparkle). Say what you want in a few words; it drafts the email for you to edit.',
+              'Suggested replies at the bottom of an email give you quick answers for simple messages.',
+              'Google AI Plus and higher plans add AI Inbox, which pulls out to-dos like bills and appointments.',
             ],
             outlook: [
-              'Copilot in Outlook needs a Microsoft 365 Personal, Family or Premium plan, and an Outlook.com, Hotmail, Live or MSN address. (Gmail or Yahoo accounts added to Outlook don\'t get Copilot.)',
               'Open a long thread and select Summary by Copilot (or Summarize) at the top.',
               'To reply, start a reply, select the Copilot icon and choose Draft with Copilot. Say what you want in a few words, then edit the draft.',
               'No Copilot? Copy the email into any free assistant using the prompts below.',
             ],
+          },
+          requires: {
+            gmail: 'Thread summaries on personal Gmail: US only, in English and several other languages, on web, iPhone and Android. Help me write: free for everyone.',
+            outlook: `A Microsoft 365 Personal, Family or Premium plan and an Outlook.com, Hotmail, Live or MSN address. Gmail or Yahoo accounts added to Outlook don't get Copilot.`,
+          },
+          help: {
+            gmail: { label: 'Google: Gemini features in Gmail', url: 'https://support.google.com/mail/answer/16831098' },
+            outlook: { label: 'Microsoft: Copilot in Outlook FAQ', url: 'https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-outlook-07420c70-099e-4552-8522-7d426712917b' },
+          },
+          notFound: {
+            gmail: 'Outside the US, or on a work or school account, summaries may be missing or set by your employer. Use the "Summarize a pasted email" prompt with any assistant instead.',
+            outlook: `Using classic Outlook? Look for Summarize at the top of the message. If there's no Copilot icon at all, your plan or account type doesn't include it.`,
           },
         },
       ],
@@ -273,93 +344,153 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
         {
           title: 'A 10-minute daily routine',
           body:
-            'Once a day: summarize anything long, reply to what takes under two minutes (let AI draft it), turn the rest into to-dos, and archive. Unsubscribe from one newsletter you never read.',
+            `Once a day: summarize anything long, reply to what takes under two minutes (let AI draft it), turn the rest into to-dos, and archive. Unsubscribe from one newsletter you never read.`,
         },
         {
-          title: 'Let AI write your filters',
+          title: 'Let AI suggest your filters',
           body:
-            'Describe the mess ("receipts, school emails and newsletters all mixed in") and ask your assistant to tell you exactly which filters or rules to create in Gmail or Outlook. Then create them yourself.',
+            `Describe the mess ("receipts, school emails and newsletters all mixed in") and ask your assistant which filters or rules to create in Gmail or Outlook. Then create them yourself.`,
         },
       ],
       prompts: [
         {
           label: 'Summarize a pasted email',
-          text: 'Summarize this email in 3 bullet points. Then tell me: does it need a reply from me, by when, and what exactly are they asking for?\n\n[paste email]',
+          text: `Summarize this email in 3 bullet points. Then tell me: does it need a reply from me, by when, and what exactly are they asking for? List every date and amount separately.\n\n[paste email]`,
         },
         {
           label: 'Draft a reply in your voice',
-          text: 'Draft a short, friendly reply to this email. I want to say [yes / no / ask for more time until Friday]. Keep it under 80 words and don\'t sound stiff.\n\n[paste email]',
+          text: `Draft a short, friendly reply to this email. I want to say [yes / no / ask for more time until Friday]. Keep it under 80 words and don't sound stiff.\n\n[paste email]`,
         },
         {
           label: 'Design your folders and filters',
           text:
-            'I use [Gmail/Outlook]. My inbox is full of [describe: receipts, newsletters, kids\' school emails, work notifications…]. Suggest a simple set of 4 to 6 labels or folders and the exact filter or rule to create for each one, step by step.',
+            `I use [Gmail/Outlook]. My inbox is full of [describe: receipts, newsletters, kids' school emails, work notifications…]. Suggest 4 to 6 labels or folders and the exact filter or rule to create for each one, step by step.`,
         },
       ],
+      example: {
+        setup: 'A parent pastes a six-message thread about a school field trip.',
+        input:
+          `Summarize this email thread in 3 bullet points. Does it need a reply from me, and by when?\n\n[Thread, shortened] ...Permission slips are due back Thursday the 15th... The $15 bus fee can be paid online by Friday the 16th... Correction from Ms. Ruiz: we now need 2 more parent chaperones, please reply by Wednesday if you can help...`,
+        output:
+          `• The 4th-grade field trip to the science museum is on the 22nd.\n• Permission slip and $15 bus fee are due Friday the 16th.\n• Parents are needed as chaperones.\n\nReply needed: only if you want to chaperone.`,
+        verdict: 'fix',
+        review: [
+          'Two mistakes, both easy to miss: the permission slip is due Thursday the 15th, not Friday, and the chaperone reply has a Wednesday deadline the summary dropped.',
+          'This is the most common summary error: dates from different messages get merged into one.',
+        ],
+        followUp: {
+          input: `Check the thread again and list every deadline separately, with the exact day and what it's for.`,
+          output: `You're right, I merged them. The deadlines are:\n• Wednesday: reply to Ms. Ruiz if you can chaperone.\n• Thursday the 15th: permission slip.\n• Friday the 16th: $15 bus fee, paid online.`,
+        },
+      },
       checkWork: [
-        'Summaries can miss a detail buried in the middle, like a date or a dollar amount. For anything important, skim the original.',
-        'Read every AI draft before you hit send. It may invent a detail or promise something you didn\'t mean.',
+        'Summaries miss or merge details, especially dates and amounts spread across several messages. For anything with a deadline, ask for "every date separately," then skim the original.',
+        `Read every AI draft before you hit send. It may invent a detail or promise something you didn't mean.`,
       ],
-      privacy: 'Built-in tools in Gmail and Outlook keep your email with the provider you already use. When pasting into a separate assistant, remove account numbers and other people\'s private details first.',
-      tryIt: 'Find the longest thread in your inbox and get it summarized, then let AI draft one reply you\'ve been putting off.',
+      privacy:
+        `Built-in tools in Gmail and Outlook keep your email with the provider you already use. When pasting into a separate assistant, remove account numbers and other people's private details first.`,
+      tryIt: `Find the longest thread in your inbox, get it summarized, and check every date against the original. Then let AI draft one reply you've been putting off.`,
       goDeeper: { href: '/concepts/context-windows', label: 'How much AI can read at once: context windows' },
     },
 
     // ── 5 ────────────────────────────────────────────────────────────
     {
       slug: 'find-any-photo',
-      stepsTitle: 'Before you start',
       title: 'Find any photo on your phone',
-      win: 'You will find photos by describing them, have people and pets named, and clear out duplicates.',
-      minutes: 10,
+      win: `You'll find photos by describing them, name the people and pets in them, and free up space without losing anything.`,
+      minutes: 12,
       youNeed: ['Your phone with its photo library'],
       why:
-        'Your phone already uses AI to understand what is in your photos: people, pets, places, objects and even the text in a picture. Searching by description is much faster than scrolling, and naming people makes it work better.',
+        `Your phone already uses AI to recognize what's in your photos: people, pets, places, objects and even the text in a picture. Searching by description is much faster than scrolling, and naming people makes it work better. Before cleaning up, though, it's important to understand how your photos are stored.`,
+      stepsTitle: 'Before you delete anything: syncing is not a backup',
+      steps: [
+        {
+          title: 'iCloud Photos and Google Photos keep one library in sync',
+          body:
+            `That's what lets you see the same photos on your phone, tablet and computer. It also means that deleting a photo on your phone deletes it everywhere: in iCloud, and in Google Photos if the photo is backed up there. Deleted photos sit in Recently Deleted (iCloud, 30 days) or Trash (Google Photos, 60 days for backed-up items), then they're gone for good.`,
+        },
+        {
+          title: `To free up space on your phone, don't delete; let the app slim down`,
+          body:
+            `On iPhone, turn on Optimize iPhone Storage: your phone keeps smaller versions and the full-size originals stay in iCloud. On Android, use Free up space in Google Photos: it removes only the phone copies of photos that are already backed up. The steps are below.`,
+        },
+        {
+          title: 'Keep one real backup somewhere else',
+          body:
+            `A sync service isn't a separate copy. A few times a year, copy your library to a computer, an external drive or a second cloud service. Apple itself recommends keeping separate backup copies.`,
+        },
+      ],
       toolSections: [
         {
           kind: 'phone',
           title: 'Search, name and tidy',
           steps: {
             iphone: [
-              'Open Photos and tap Search. Describe what you want: "Sophie at the beach," "receipt from Home Depot," "birthday cake 2024," "whiteboard."',
-              'On iPhone 15 Pro, any iPhone 16 or later with Apple Intelligence turned on, you can type full sentences. Older iPhones still search by people, places, things and the text in photos.',
+              'Open Photos and tap Search. Describe what you want: "dog on the beach," "receipt Home Depot," "birthday cake," "whiteboard."',
               'Name the people and pets Photos has found (Collections, People & Pets). Search gets much better once faces have names.',
-              'Go to Collections, Utilities, Duplicates and merge the copies. Utilities also groups receipts, screenshots and other clutter you can delete in batches.',
+              'Go to Collections, scroll to Utilities, tap Duplicates and choose Merge. Photos keeps the best version and combines the details.',
+              'Short on space? Open Settings, then your name, iCloud, Photos, iPhone Storage, and choose Optimize Storage.',
             ],
             android: [
-              'Most Android phones use Google Photos (it also works on iPhone). Tap Search, or the Ask button at the bottom if you have it, and describe what you want.',
-              'Ask Photos lets you ask full questions, like "where did we camp last time we went to Yosemite?" It needs a personal Google account and is rolling out by country and language. If you don\'t have it, regular Search still understands descriptions.',
+              'Open Google Photos (it also works on iPhone). Tap Search, or Ask at the bottom if you have it, and describe what you want.',
+              `Ask Photos lets you ask full questions like "where did we camp last time we went to Yosemite?" Regular Search still understands descriptions if you don't have Ask.`,
               'Name faces under People & pets in Collections so you can search by name.',
-              'Use Free up space in Google Photos settings to remove phone copies of photos that are already backed up.',
+              'Short on space? Tap your profile picture, then "Free up space on this device." It only removes phone copies that are already backed up.',
             ],
           },
-        },
-      ],
-      steps: [
-        {
-          title: 'Get photos off your phone safely',
-          body:
-            'Make sure iCloud Photos or Google Photos backup is on before deleting anything. A full phone is not a backup.',
+          requires: {
+            iphone: 'Full-sentence search needs iPhone 15 Pro, any iPhone 16 or later, with Apple Intelligence on. Other iPhones search by people, places, things and text. Duplicates: iOS 16 or later.',
+            android: 'Ask Photos: personal Google account, 18 or older, in supported countries and languages, mobile app only.',
+          },
+          help: {
+            iphone: { label: 'Apple: Find your Duplicates album', url: 'https://support.apple.com/102260' },
+            android: { label: 'Google: Free up space on your device', url: 'https://support.google.com/photos/answer/6128843' },
+          },
+          notFound: {
+            iphone: 'No Duplicates album? Your iPhone may still be indexing your library (a message shows at the bottom of Library), or it found no duplicates. On iOS 26 or earlier, Optimize iPhone Storage sits directly on the Photos screen in iCloud settings, with no iPhone Storage step.',
+            android: 'No Ask button? Ask Photos is still rolling out; regular Search works for most things. Some Samsung phones open Gallery instead of Google Photos; install Google Photos to follow these steps.',
+          },
         },
       ],
       prompts: [
         {
           label: 'Plan a cleanup (ask your assistant)',
           text:
-            'I have about [number] photos on my [iPhone/Android] and can\'t find anything. Give me a simple 3-step weekend plan to clean up and organize them, using only built-in tools. Include what to back up first.',
+            `I have about [number] photos on my [iPhone/Android] and my phone storage is full. I use [iCloud Photos / Google Photos backup / neither]. Give me a safe 3-step weekend plan to free up space and organize them, using only built-in tools. Warn me before any step that deletes something from my other devices or the cloud.`,
         },
         {
           label: 'Turn a photo into text',
-          text: '[Attach a photo of a recipe, sign, or handwritten note] Type out the text in this photo exactly, then tidy it into a clean list.',
+          text: '[Attach a photo of a recipe, sign or handwritten note] Type out the text in this photo exactly, then tidy it into a clean list.',
         },
       ],
+      example: {
+        setup: `Maria's iPhone says storage is full. She has 14,000 photos and iCloud Photos turned on. She asks her assistant for help.`,
+        input: 'My iPhone storage is full because of photos. What should I delete?',
+        output:
+          `To free up space, select older photos and videos you no longer need and delete them. Videos take up the most space, so start there. Then empty the Recently Deleted album to free the space immediately.`,
+        verdict: 'fix',
+        review: [
+          'Risky for Maria: with iCloud Photos on, deleting from her phone deletes from iCloud and every other device too. Emptying Recently Deleted removes her only safety net.',
+          `The answer is generic because the question didn't say iCloud Photos is on.`,
+        ],
+        followUp: {
+          input: 'I have iCloud Photos turned on. Will deleting from my phone delete them from iCloud too? Is there a way to save space without deleting?',
+          output:
+            `Yes. With iCloud Photos on, deleting a photo on your iPhone deletes it everywhere. To save space without deleting, turn on Optimize iPhone Storage (Settings, your name, iCloud, Photos). Your iPhone keeps smaller versions and the originals stay in iCloud. Make sure your iCloud storage has room, and keep a separate backup on a computer or drive.`,
+        },
+      },
       checkWork: [
-        'Search can miss photos or show near-matches. If something important is missing, try a different word (a place or date instead of a description).',
-        'Duplicate tools are good but not perfect. Glance at each group before merging photos you care about.',
+        'Before following any advice that deletes photos, ask: "Does this delete them from my other devices and the cloud too?"',
+        'Search can miss photos or show near-matches. If something is missing, try a place or a year instead of a description.',
       ],
       privacy:
-        'Apple does much of its photo analysis on the phone itself. Google processes photos in its cloud and says it doesn\'t use your photos for ads. Either way, use the Hidden album or a locked folder for anything private, like ID cards.',
-      tryIt: 'Name your three most-photographed people or pets, then search for one specific memory by describing it.',
+        `Apple does much of its photo analysis on the phone itself. Google processes photos in its cloud and says it doesn't use your photos for ads. Either way, use the Hidden album or a Locked Folder for private images like ID cards.`,
+      tryIt: 'Check whether your photos are synced, set up Optimize iPhone Storage or Free up space if you need room, name your three most-photographed people or pets, and find one memory by describing it.',
+      sources: [
+        { label: 'Apple: iCloud Photos, deleting and Optimize Storage', url: 'https://support.apple.com/en-us/108782' },
+        { label: 'Google: Delete photos and videos', url: 'https://support.google.com/photos/answer/6128858' },
+        { label: 'Google: Use Ask Photos', url: 'https://support.google.com/photos/answer/15318661' },
+      ],
       goDeeper: { href: '/concepts/embeddings', label: 'How AI searches by meaning: embeddings' },
     },
 
@@ -367,142 +498,156 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
     {
       slug: 'brain-dump-to-weekly-plan',
       title: 'From brain dump to weekly plan',
-      win: 'You will turn the jumble of things in your head into a realistic plan for the week, with time blocked on your calendar.',
+      win: `You'll turn the jumble in your head into a realistic plan for the week, with time set aside on your calendar.`,
       minutes: 10,
       youNeed: ['Your AI assistant', 'Your calendar'],
       why:
-        'AI is very good at taking a messy list and making it tidy: grouping, putting things in order and spotting what\'s unrealistic. You stay in charge of what matters; it does the sorting.',
+        `AI is good at taking a messy list and making it tidy: grouping, ordering and spotting what's unrealistic. You stay in charge of what matters; it does the sorting. Expect to correct its first draft.`,
       steps: [
-        {
-          title: 'Dump everything',
-          body:
-            'Type, or use voice mode and just talk, for two minutes: everything on your mind, big and small. Don\'t organize it. Spelling doesn\'t matter.',
-        },
-        {
-          title: 'Let AI sort it',
-          body: 'Use the first prompt below. Tell it what your week actually looks like, including work hours and fixed commitments.',
-        },
-        {
-          title: 'Push back',
-          body: 'If the plan is too packed, say so: "that\'s too much for Tuesday" or "move errands to Saturday." Ask what can be dropped or delegated.',
-        },
-        {
-          title: 'Put it on the calendar',
-          body:
-            'Copy the top items into your calendar as time blocks. A to-do with a time slot is much more likely to happen than one on a list.',
-        },
+        { title: 'Dump everything', body: `Type, or use voice mode and just talk, for two minutes: everything on your mind, big and small. Don't organize it.` },
+        { title: 'Let AI sort it', body: 'Use the first prompt below. Include what your week actually looks like: work hours and fixed appointments.' },
+        { title: 'Check it against your real week', body: `Look for appointments moved to the wrong day and days with too much on them, then say so: "the dentist is Thursday," "that's too much for Tuesday."` },
+        { title: 'Put it on the calendar', body: 'Copy the top items into your calendar as time blocks. A task with a time slot is much more likely to happen than one on a list.' },
       ],
       prompts: [
         {
           label: 'Brain dump to plan',
           text:
-            'Here\'s everything on my mind, in no order:\n[paste or dictate your list]\n\nMy week: I work [hours], and I have these fixed commitments: [list]. Sort my list into: must do this week, should do, can wait, and can delegate or drop. Then make a realistic day-by-day plan for the must-dos, with no more than 3 tasks per day. Flag anything that looks like it needs to be broken into smaller steps.',
+            `Here's everything on my mind, in no order:\n[paste or dictate your list]\n\nMy week: I work [hours], and I have these fixed commitments: [list with days and times]. Sort my list into: must do this week, should do, can wait, and can delegate or drop. Then make a realistic day-by-day plan for the must-dos, with no more than 3 tasks per day. Keep my fixed commitments exactly where they are.`,
         },
         {
           label: 'Break down a big task',
-          text: 'Break "[big task, e.g. clean out the garage]" into steps that each take 30 minutes or less, in the right order. Tell me what to buy or prepare first.',
+          text: 'Break "[big task, e.g. clean out the garage]" into steps that each take 30 minutes or less, in order. Tell me what to buy or prepare first.',
         },
         {
           label: 'Sunday reset (save this one)',
           text:
-            'It\'s my weekly reset. Here\'s what I got done last week: [list]. Here\'s what didn\'t happen: [list]. Here\'s what\'s new: [list]. Help me plan next week, and point out anything I keep putting off.',
+            `It's my weekly reset. Last week I got done: [list]. Didn't happen: [list]. New this week: [list]. Help me plan next week, and point out anything I keep putting off.`,
         },
       ],
+      example: {
+        setup: 'Chris works 9 to 5 on weekdays and has a dentist appointment Thursday at 3:30.',
+        input:
+          `Everything on my mind: renew car registration, call mom, dentist Thursday 3:30, gift for Jen's birthday Saturday, fix the leaky faucet, book flights for March, return Amazon package, read the HOA letter, start running again.\n\nI work 9 to 5 weekdays. Make a realistic day-by-day plan, max 3 tasks a day, and keep the dentist where it is.`,
+        output:
+          `Must do: car registration, Jen's gift (before Saturday), return package, dentist.\nShould do: call mom, read HOA letter, book March flights.\nCan wait: faucet, running.\n\nMon: car registration online, call mom\nTue: return package, read HOA letter, buy Jen's gift, dentist 3:30\nWed: book March flights\nThu: start running (20 min)\nFri: fix faucet`,
+        verdict: 'fix',
+        review: [
+          'The dentist moved from Thursday to Tuesday, even though the request said to keep it where it is.',
+          `Tuesday has four items, breaking the "max 3" rule, and the "can wait" items crept back into the plan.`,
+          'The sorting into must, should and can-wait is genuinely useful. The schedule just needs correcting.',
+        ],
+        followUp: {
+          input: `The dentist is Thursday at 3:30, not Tuesday, and I'll leave work early that day. Max 3 items per day, and leave the "can wait" items off this week.`,
+          output:
+            `Thanks, fixed:\nMon: car registration online, call mom\nTue: return package, read HOA letter\nWed: buy Jen's gift, book March flights\nThu: dentist 3:30 (leave work early)\nFri: nothing scheduled; catch-up day\nFaucet and running moved to next week.`,
+        },
+      },
       checkWork: [
-        'AI doesn\'t know how long things really take you. If the plan looks too neat, it probably is.',
-        'Make sure every deadline it lists matches the real one. It can shift dates when it reorganizes.',
+        'Always compare the plan with your real calendar. AI can move fixed appointments when it reorganizes.',
+        `AI doesn't know how long things take you. If the plan looks too neat, it probably is.`,
       ],
-      privacy: 'A to-do list is usually fine to share. Leave out other people\'s private matters, like a friend\'s health or a coworker\'s situation.',
-      tryIt: 'Do a two-minute brain dump right now and turn it into tomorrow\'s plan.',
+      privacy: `A to-do list is usually fine to share. Leave out other people's private matters, like a friend's health or a coworker's situation.`,
+      tryIt: `Do a two-minute brain dump now and turn it into tomorrow's plan. Correct at least one thing it got wrong.`,
       goDeeper: { href: '/concepts/planning', label: 'How AI breaks work into steps: planning' },
     },
 
     // ── 7 ────────────────────────────────────────────────────────────
     {
       slug: 'documents-in-order',
-      stepsTitle: 'Keep it organized',
-      stepsAfterTools: true,
       title: 'Get your documents in order',
-      win: 'Your receipts, warranties and important papers will be scanned, clearly named, and easy to find and understand.',
+      win: 'Your receipts, warranties and important papers will be scanned, clearly named, and easier to find and understand.',
       minutes: 12,
       youNeed: ['Your phone', 'A pile of papers', 'Cloud storage (iCloud Drive, Google Drive, OneDrive or Dropbox)'],
       why:
-        'Your phone is already a good scanner. Add AI and every document becomes searchable and explainable: "when does the dishwasher warranty end?" becomes a 10-second question.',
+        `Your phone is already a good scanner. Add AI and documents become searchable and easier to understand: "when does the dishwasher warranty end?" becomes a quick question. The numbers still need a human check.`,
+      stepsTitle: 'Keep it organized',
+      stepsAfterTools: true,
       toolSections: [
         {
           kind: 'phone',
           title: 'Scan a document',
           steps: {
             iphone: [
-              'Open the Files app, go to the folder you want, tap the three dots (More) and choose Scan Documents. (You can also scan from inside a note in the Notes app.)',
-              'Hold the phone over the page; it captures it automatically. Add more pages, then tap Save.',
-              'The scan is saved as a PDF, and the text in it becomes searchable.',
+              'Open the Files app, go to the folder you want, tap More (the three dots) and choose Scan Documents. You can also scan from inside a note in Notes.',
+              'Hold the phone over the page; in Auto mode it captures automatically. Add more pages, then tap Save.',
+              'The scan is saved as a PDF in that folder.',
             ],
             android: [
-              'Open the Google Drive app, tap the plus (+) button and choose Scan (on some versions, tap the camera button).',
-              'Capture each page, then save. Drive stores it as a PDF in the folder you pick.',
-              'Drive search can find the text inside your scans.',
+              'Open the Google Drive app and tap the camera button (on some versions, tap + then Scan).',
+              'Capture each page, then save. Drive stores it as a PDF in the folder you choose.',
+              `Drive's search can find text inside your scans.`,
             ],
+          },
+          help: {
+            iphone: { label: 'Apple: Scan documents on iPhone', url: 'https://support.apple.com/108963' },
+            android: { label: 'Google: Scan documents with Drive', url: 'https://support.google.com/a/users/answer/9308884' },
+          },
+          notFound: {
+            iphone: 'No Scan Documents option? Update to a recent iOS version, or install Google Drive and use its scanner.',
+            android: `Some phones also have a scanner in the Camera app or the maker's own files app. Any scanner that saves a PDF works.`,
           },
         },
       ],
       steps: [
-        {
-          title: 'Use one simple folder setup',
-          body: 'For example: Home, Car, Health, Money, Taxes 2026, Warranties and manuals. Fewer folders are easier to keep up.',
-        },
-        {
-          title: 'Name files the same way every time',
-          body: 'Date first, then what it is: "2026-11-03 Dishwasher receipt Lowe\'s.pdf". Your assistant can suggest names if you upload a batch.',
-        },
-        {
-          title: 'Ask questions about a document',
-          body:
-            'Upload a PDF or a photo of it to your assistant and ask what it means. Remove or cover account numbers first.',
-        },
+        { title: 'Use one simple folder setup', body: 'For example: Home, Car, Health, Money, Taxes 2026, Warranties and manuals. Fewer folders are easier to keep up.' },
+        { title: 'Name files the same way every time', body: `Date first, then what it is: "2026-11-03 Dishwasher receipt Lowe's.pdf". Your assistant can suggest names if you upload a batch.` },
+        { title: 'Ask questions about a document', body: 'Upload a PDF or a photo to your assistant and ask what it means. Cover account numbers first.' },
       ],
       prompts: [
         {
           label: 'Explain a document',
           text:
-            '[Attach the document] Explain this in plain English. What is it, what do I need to do, by when, and what would happen if I ignore it? List any amounts or dates exactly as they appear.',
+            `[Attach the document] Explain this in plain English. What is it, what do I need to do, by when, and what happens if I ignore it? List any amounts and dates exactly as they appear.`,
         },
         {
           label: 'Name and file a batch',
           text:
-            '[Attach several scans] For each document, suggest a file name in the format "YYYY-MM-DD What it is Company" and which of these folders it belongs in: Home, Car, Health, Money, Taxes, Warranties. Put it in a table.',
+            `[Attach several scans] For each document, suggest a file name in the format "YYYY-MM-DD What it is Company" and which of these folders it belongs in: Home, Car, Health, Money, Taxes, Warranties. Put it in a table.`,
         },
         {
-          label: 'Build a warranty and renewal list',
+          label: 'Build a warranty list',
           text:
-            'From these receipts and warranty cards, make a table with the item, where I bought it, purchase date, warranty end date and what I need to keep (receipt, box, registration). Sort by the soonest end date.',
+            `From these receipts and warranty cards, make a table with the item, store, purchase date, warranty end date and what I need to keep (receipt, box, registration). Sort by the soonest end date. Mark any date you had trouble reading.`,
         },
       ],
+      example: {
+        setup: 'Lee scanned three receipts and asked for a warranty list.',
+        input: 'From these three receipts, make a warranty table sorted by the soonest end date. Mark any date you had trouble reading.',
+        output:
+          `Item | Store | Bought | Warranty ends\nDishwasher | Lowe's | 2025-03-08 | 2026-03-08 (1 yr)\nAir fryer | Target | 2026-08-03* | 2027-08-03 (1 yr)\nCordless drill | Home Depot | 2024-11-20 | 2027-11-20 (3 yr)\n\n*The date on the air fryer receipt was faint; please confirm it.`,
+        verdict: 'good',
+        review: [
+          'The flagged date matters: the receipt reads 08/03/2026, which in the US is August 3, but it could be misread as March 8. Lee checked the paper and confirmed August 3.',
+          `The dishwasher warranty has already ended. Worth checking the manufacturer's warranty card, which sometimes covers some parts for longer.`,
+          'Asking it to "mark any date you had trouble reading" is what made the uncertain one easy to spot.',
+        ],
+      },
       checkWork: [
-        'AI can misread numbers on blurry scans. Check every date and dollar amount against the original before relying on it.',
+        'AI can misread numbers on faint or blurry scans. Check every date and amount against the paper before you rely on it.',
         'For legal or tax documents, use the explanation to understand them, then confirm anything important with the sender or a professional.',
       ],
       privacy:
-        'Keep originals of IDs, tax returns and statements in your own storage. If you upload them to an AI assistant, cover account and ID numbers first, and consider a temporary chat.',
-      tryIt: 'Scan three papers from your kitchen counter, name them with the date-first pattern, and ask your assistant to explain the most confusing one.',
+        `Keep IDs, tax returns and statements in your own storage. If you upload them to an AI assistant, cover account and ID numbers first, and consider a temporary chat.`,
+      tryIt: 'Scan three papers from your counter, name them date-first, and ask your assistant to explain the most confusing one. Check its dates against the paper.',
       goDeeper: { href: '/concepts/rag', label: 'How AI answers from your own documents: RAG' },
     },
 
     // ── 8 ────────────────────────────────────────────────────────────
     {
       slug: 'meeting-notes',
-      stepsTitle: 'Before you record',
-      title: 'Never take meeting notes again',
-      win: 'You will get calls and meetings turned into a short summary with action items, with everyone\'s consent.',
+      title: 'Turn calls and meetings into useful notes',
+      win: `You'll turn a recording or transcript into a short summary with action items, then check it against what was said.`,
       minutes: 10,
       youNeed: ['Your phone or your video-call app'],
       why:
-        'Doctor visits, contractor calls, school meetings, work calls: it\'s hard to listen and write at the same time. Recording plus an AI summary lets you pay attention and still have everything in writing.',
+        `Doctor visits, contractor calls, school meetings: it's hard to listen and write at the same time. Recording (with permission) plus an AI summary lets you pay attention and still have it in writing. You'll still want to skim the transcript for anything important.`,
+      stepsTitle: 'Before you record',
       steps: [
         {
           title: 'Always ask first',
           body:
-            'Tell everyone you\'re recording and why. In many US states recording a call needs everyone\'s permission, and it\'s simply the right thing to do.',
+            `Tell everyone you're recording and why. In many US states, recording a call requires everyone's permission, and it's the right thing to do anyway.`,
         },
       ],
       toolSections: [
@@ -511,16 +656,26 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
           title: 'Phone calls and in-person conversations',
           steps: {
             iphone: [
-              'During a call, tap the record button on the call screen (iOS 18.1 or later). Everyone on the call hears that it\'s being recorded.',
-              'Afterwards, open Notes, then the Call Recordings folder. Tap the recording to see the transcript.',
-              'With Apple Intelligence (iPhone 15 Pro or later), tap Summary for a short recap.',
-              'For in-person meetings, start a note in Notes, add an audio recording, and get the transcript the same way.',
+              `During a call, tap the record button on the call screen. Everyone on the call hears that it's being recorded.`,
+              'Afterwards, open Notes, then the Call Recordings folder, and tap the recording to see the transcript.',
+              'With Apple Intelligence, tap Summary for a short recap.',
+              'For in-person meetings, open a note in Notes, add an audio recording, and get the transcript the same way.',
             ],
             android: [
               'Pixel phones have a Recorder app that transcribes as you record. Many other Android phones have a voice recorder with transcription too.',
-              'Copy the transcript into your AI assistant and use the summary prompt below.',
-              'For phone calls, check your phone\'s call settings for built-in recording; it isn\'t available on every phone or in every country.',
+              'Copy the transcript into your AI assistant and use the prompt below.',
+              `For phone calls, check your phone's call settings for built-in recording; it isn't on every phone or in every country.`,
             ],
+          },
+          requires: {
+            iphone: 'Call recording: iOS 18.1 or later, in supported regions and languages. Summaries: an iPhone with Apple Intelligence (iPhone 15 Pro or later).',
+          },
+          help: {
+            iphone: { label: 'Apple: Record and transcribe a call', url: 'https://support.apple.com/en-us/121583' },
+          },
+          notFound: {
+            iphone: `No record button during calls? It isn't available in every country. Instead, put the call on speaker and record with Voice Memos on a second device, with everyone's permission.`,
+            android: 'No transcription on your phone? Record a voice memo and upload it to an AI assistant that accepts audio files, or type up the key points yourself and ask for the summary.',
           },
         },
       ],
@@ -538,77 +693,94 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
         {
           label: 'Turn a transcript into notes',
           text:
-            'Here\'s a transcript of a [doctor appointment / contractor call / work meeting]. Give me: a 3-sentence summary, every decision that was made, a list of action items with who does what and by when, and any questions that were left open.\n\n[paste transcript]',
+            `Here's a transcript of a [doctor appointment / contractor call / work meeting]. Give me: a 3-sentence summary, every decision made, a list of action items with who does what and by when, and any questions left open. Where someone was unsure ("maybe," "probably"), keep that wording.\n\n[paste transcript]`,
         },
         {
           label: 'Prepare before an important call',
           text: 'I have a [type of meeting] with [who] about [topic]. Help me write the 5 most important questions to ask and what a good answer would sound like.',
         },
       ],
+      example: {
+        setup: 'Pat recorded a call with a roofer (with his OK) and pasted the transcript.',
+        input: `[Transcript, shortened] "...So the flashing around the chimney is the problem, not the shingles... I can probably get a crew out Tuesday, but I'll text you Monday to confirm... ballpark is 800 to 1,100 depending on what we find under there... you'll want to move the car out of the driveway..."`,
+        output:
+          `Summary: The leak is from the chimney flashing, not the shingles. Repair is estimated at $800 to $1,100.\n\nAction items:\n• Roofer: text Pat on Monday to confirm a Tuesday visit ("probably," not yet confirmed).\n• Pat: move the car out of the driveway before the crew arrives.\n\nOpen question: the final price depends on what they find under the flashing.`,
+        verdict: 'good',
+        review: [
+          `It kept "probably" and the price range instead of turning them into a firm date and price. That's why the prompt asks for it.`,
+          'Check the numbers against the recording: transcripts sometimes mishear figures ("800" vs "8,000").',
+          `Before work starts, ask the roofer for the price in writing. Call notes aren't a quote.`,
+        ],
+      },
       checkWork: [
-        'Transcripts get names, numbers and medical or technical terms wrong. Check them against the recording before acting.',
-        'Summaries can sound more certain than the conversation was. If someone said "probably Tuesday," make sure the notes don\'t say "Tuesday."',
+        'Transcripts get names, numbers and technical or medical terms wrong. Check them against the recording before acting.',
+        `Summaries can sound more certain than the conversation was. If someone said "probably Tuesday," make sure the notes don't just say "Tuesday."`,
       ],
       privacy:
-        'Recordings of medical, legal or money conversations are sensitive. Keep them on your phone or in your own storage, and only paste the parts you need into an assistant.',
-      tryIt: 'Record your next voice memo or call (with permission) and turn it into action items with the transcript prompt.',
+        'Recordings of medical, legal or money conversations are sensitive. Keep them on your phone or in your own storage, and paste only the parts you need into an assistant.',
+      tryIt: 'Record your next voice memo or call (with permission), turn it into action items with the transcript prompt, and check one number against the recording.',
+      sources: [
+        { label: 'Google: "Take notes for me" in Meet', url: 'https://blog.google/products-and-platforms/products/workspace/take-notes-for-me/' },
+      ],
       goDeeper: { href: '/concepts/tokens', label: 'How AI reads long text: tokens' },
     },
 
     // ── 9 ────────────────────────────────────────────────────────────
     {
       slug: 'household-admin',
-      title: 'Household admin on autopilot',
-      win: 'You will use AI to understand bills, compare options, fill in forms faster and keep track of appointments and renewals.',
+      title: 'Spend less time on household admin',
+      win: `You'll use AI to understand bills, compare quotes, draft form answers and keep track of renewals, while you make the decisions.`,
       minutes: 10,
-      youNeed: ['Your AI assistant', 'A bill, quote or form you\'re dealing with'],
+      youNeed: ['Your AI assistant', `A bill, quote or form you're dealing with`],
       why:
-        'Household admin is mostly reading, comparing and writing: exactly what AI is good at. It won\'t make the decisions for you, but it can turn an hour of confusion into ten minutes.',
+        `Household admin is mostly reading, comparing and writing, which AI is good at. It won't make decisions for you, and it can get numbers wrong, but it can turn an hour of confusion into a shorter, clearer job.`,
       steps: [
-        {
-          title: 'Understand a bill',
-          body: 'Paste or photograph a bill (account number covered) and ask what each charge is and whether anything looks unusual.',
-        },
-        {
-          title: 'Compare quotes',
-          body:
-            'Contractors, insurance, phone plans: give AI the quotes and ask for a side-by-side table. Then ask what\'s missing from each and what to ask before choosing.',
-        },
-        {
-          title: 'Fill forms faster',
-          body:
-            'Paste the questions from a form and ask for draft answers based on what you tell it. You copy the answers into the real form yourself.',
-        },
-        {
-          title: 'Keep one running list',
-          body:
-            'Keep a list of renewals and appointments (car registration, insurance, check-ups, subscriptions) in one note. Ask AI to sort it by date each month.',
-        },
+        { title: 'Understand a bill', body: 'Paste or photograph a bill (account number covered) and ask what each charge is and whether anything looks unusual.' },
+        { title: 'Compare quotes', body: `Contractors, insurance, phone plans: give AI the quotes and ask for a side-by-side table. Then ask what's missing from each and what to ask before choosing.` },
+        { title: 'Draft form answers', body: 'Paste the questions from a form and ask for draft answers based on what you tell it. You copy the answers into the real form yourself.' },
+        { title: 'Keep one running list', body: 'Keep renewals and appointments (car registration, insurance, check-ups, subscriptions) in one note. Ask AI to sort it by date each month.' },
       ],
       prompts: [
         {
           label: 'Explain a bill',
           text:
-            '[Attach or paste the bill, with account numbers removed] Explain each charge in plain English. Is anything unusual compared to a normal [utility/phone/medical] bill? What questions should I ask the company?',
+            `[Attach or paste the bill, with account numbers removed] Explain each charge in plain English. Is anything unusual compared to a normal [utility/phone/medical] bill? What questions should I ask the company?`,
         },
         {
           label: 'Compare quotes',
           text:
-            'Here are [number] quotes for [job]. Make a side-by-side table: price, what\'s included, what\'s not, timeline, warranty. Then list what\'s unclear in each quote and the questions I should ask before deciding.\n\n[paste quotes]',
+            `Here are [number] quotes for [job]. Make a side-by-side table: price, what's included, what's not, timeline, warranty. Show any math you do. Then list what's unclear in each quote and the questions I should ask before deciding.\n\n[paste quotes]`,
         },
         {
           label: 'Write the hard message',
           text:
-            'Help me write a polite but firm message to [company] about [problem: wrong charge, late repair, cancellation]. Here\'s what happened: [details]. I want [outcome]. Keep it under 150 words.',
+            `Help me write a polite but firm message to [company] about [problem: wrong charge, late repair, cancellation]. Here's what happened: [details]. I want [outcome]. Keep it under 150 words.`,
         },
       ],
+      example: {
+        setup: 'Two quotes for replacing 120 feet of backyard fence. The companies are made up.',
+        input:
+          `Compare these two quotes in a table: price, what's included, what's not, timeline, warranty. Then tell me what's missing.\n\nQuote A, Lone Star Fence: $4,850. 120 ft 6' cedar, posts set in concrete, removal and haul-away of old fence, 2-year workmanship warranty. Start in 2 weeks.\n\nQuote B, Metro Fencing: $4,400. 120 ft 6' cedar, posts set in concrete, 1-year warranty. Start next week.`,
+        output:
+          `                  Lone Star (A)   Metro (B)\nPrice             $4,850          $4,400\nOld fence removal Included        Not mentioned\nWarranty          2 years         1 year\nStart             2 weeks         Next week\n\nMetro is $600 cheaper, but its quote doesn't mention removing and hauling away the old fence. Ask Metro whether removal is included and what it costs; it often adds $300 to $800. Also ask both whether the price includes permits and gates.`,
+        verdict: 'fix',
+        review: [
+          'Spotting the missing removal is exactly what you want from a comparison.',
+          'But the math is wrong: $4,850 minus $4,400 is $450, not $600. Small, but this is how a "cheaper" option gets oversold.',
+          'The "$300 to $800" removal estimate is a general guess, not a local price. Get the real figure from Metro in writing.',
+        ],
+        followUp: {
+          input: 'Show the calculation for the price difference.',
+          output: `$4,850 − $4,400 = $450. I said $600 earlier; that was wrong. Metro is $450 cheaper before removal costs, so if removal is extra, the gap may shrink or disappear.`,
+        },
+      },
       checkWork: [
-        'AI doesn\'t know your local prices, your contract terms or the company\'s rules. Use its comparison to ask better questions, not as the final answer.',
-        'Double-check any math it does on bills or quotes; ask it to show the calculation.',
+        'Ask it to "show the math" for any totals or differences, and check them yourself.',
+        `AI doesn't know your local prices, contract terms or a company's rules. Use its comparison to ask better questions, not as the final answer.`,
       ],
       privacy:
         'Cover account numbers, policy numbers and your address before uploading bills. Never let an AI tool enter payment details for you.',
-      tryIt: 'Pick one bill or quote you\'ve been meaning to look at and get it explained.',
+      tryIt: `Pick one bill or quote you've been meaning to look at, get it explained, and check one number yourself.`,
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
 
@@ -616,52 +788,48 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
     {
       slug: 'daily-routine',
       title: 'Build your 5-minute daily routine',
-      win: 'You will have a short daily AI habit and a saved set of go-to prompts, so using AI becomes automatic.',
+      win: `You'll have a short daily AI habit and a saved set of go-to prompts.`,
       minutes: 8,
       youNeed: ['Your AI assistant', 'A notes app'],
       why:
-        'The people who get the most from AI aren\'t experts. They just use it a little every day, for real things. A small routine and a handful of saved prompts gets you there.',
+        `The people who get the most from AI aren't experts. They use it a little every day, for real things. A small routine and a handful of saved prompts gets you there.`,
       steps: [
-        {
-          title: 'Save your best prompts',
-          body:
-            'Make a note called "My AI prompts" and paste in the ones from this track that worked for you. Add your own as you go.',
-        },
-        {
-          title: 'Use your assistant\'s saved setups',
-          body:
-            'ChatGPT and Claude have Projects; Gemini has Gems. They keep instructions and files for a topic, like "Household" or "Health appointments," so you don\'t repeat yourself.',
-        },
-        {
-          title: 'Pick a trigger',
-          body: 'Attach the habit to something you already do: morning coffee, lunch, or the evening before bed.',
-        },
-        {
-          title: 'Try voice',
-          body: 'All four assistants have a voice mode. Talking through your day while you walk or drive is often easier than typing.',
-        },
+        { title: 'Save your best prompts', body: 'Make a note called "My AI prompts" and paste in the ones from this track that worked for you. Add your own as you go.' },
+        { title: 'Use saved setups', body: `ChatGPT and Claude have Projects; Gemini has Gems. They keep instructions and files for one topic, like "Household" or "Health appointments," so you don't repeat yourself.` },
+        { title: 'Pick a trigger', body: 'Attach the habit to something you already do: morning coffee, lunch, or the evening before bed.' },
+        { title: 'Try voice', body: 'All four assistants have a voice mode. Talking through your day on a walk is often easier than typing.' },
       ],
       prompts: [
         {
           label: 'Morning check-in (5 minutes)',
           text:
-            'Morning check-in. Today I have: [meetings, errands, deadlines]. On my mind: [anything]. Help me pick the 3 things that matter most today, suggest an order, and tell me one thing I could let go of.',
+            `Morning check-in. Today I have: [meetings, errands, deadlines]. On my mind: [anything]. Help me pick the 3 things that matter most today, suggest an order, and tell me one thing I could let go of.`,
         },
         {
           label: 'Evening wrap-up',
-          text: 'End of day. I finished: [list]. Didn\'t get to: [list]. Anything I should move to tomorrow, and what\'s the first thing I should do in the morning?',
+          text: `End of day. I finished: [list]. Didn't get to: [list]. What should I move to tomorrow, and what's the first thing I should do in the morning?`,
         },
         {
           label: 'Find your next use',
-          text:
-            'Based on what you know about me, what\'s one task I do every week that you could help with that I probably haven\'t thought of? Give me the exact prompt to use.',
+          text: `Based on what you know about me, what's one task I do every week that you could help with that I probably haven't thought of? Give me the exact prompt to use.`,
         },
       ],
+      example: {
+        setup: 'A Tuesday morning check-in, typed while the coffee brews.',
+        input: `Morning check-in. Today: team call 10am, pick up kids 3:15, Jen's birthday gift (party is Saturday). On my mind: the HOA letter, car is making a noise, haven't called mom in a week.`,
+        output:
+          `Your top 3 today:\n1. Order Jen's gift before the 10am call, so it arrives by Saturday.\n2. Call mom at lunch, even for 10 minutes.\n3. Book a time to get the car looked at (just book it today; the visit can be later this week).\n\nLet go of today: the HOA letter. Put it on Thursday's list unless it has a deadline this week.`,
+        verdict: 'good',
+        review: [
+          'Short, ordered and realistic around the fixed 10am call and 3:15 pickup.',
+          `"Unless it has a deadline this week" is a good hedge. Glance at the HOA letter's date before setting it aside.`,
+        ],
+      },
       checkWork: [
-        'If the daily check-in starts feeling like a chore, shorten it. Two minutes a day beats twenty minutes once.',
+        'If the check-in starts feeling like a chore, shorten it. Two minutes a day beats twenty once a week.',
         'Every few weeks, review what your assistant has saved about you in its memory settings and delete anything out of date.',
       ],
-      privacy: 'Saved projects and memories build up over time. Review them occasionally and remove anything sensitive you no longer need there.',
+      privacy: 'Saved projects and memories build up over time. Review them now and then and remove anything sensitive you no longer need there.',
       tryIt: 'Create your "My AI prompts" note with three prompts from this track, and do the morning check-in tomorrow.',
       goDeeper: { href: '/concepts/memory', label: 'How AI remembers you: memory' },
     },

@@ -171,7 +171,7 @@ const LEARNING_PATHS = [
 ];
 
 const INTEREST_OPTIONS = [
-  'Just exploring', 'LLMs & Prompt Engineering', 'Building RAG systems',
+  'Using AI in everyday life', 'Using AI at work', 'Just exploring', 'LLMs & Prompt Engineering', 'Building RAG systems',
   'AI Agents & Orchestration', 'Production AI Architecture',
   'Domain Platform Building', 'AI Evaluation & Safety',
 ];
@@ -402,7 +402,7 @@ export default function HomePage() {
             </span>
           </h1>
           <p className="max-w-2xl mx-auto text-base sm:text-lg text-white/60 leading-relaxed mb-7">
-            Short lessons on the {CONCEPTS.length} ideas behind tools like ChatGPT and Claude, in plain English. No background needed.
+            Use AI in everyday life, understand how it works, or build with it. Short lessons in plain English. Pick where you want to start.
           </p>
           {beginnerComplete && (
             <p className="inline-flex items-center gap-1.5 mb-4 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-sm text-emerald-300">
@@ -410,30 +410,41 @@ export default function HomePage() {
               You've finished the basics: all {beginnerIds.length} lessons done.
             </p>
           )}
-          <div className={`flex flex-col sm:flex-row items-center justify-center gap-3 ${beginnerComplete ? 'mb-4' : 'mb-10'}`}>
-            <button
-              onClick={() => handleStartPath(pathAfterBeginner ? pathAfterBeginner.id : 'beginner')}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-sm font-semibold hover:from-blue-400 hover:to-cyan-400 transition-all shadow-lg shadow-blue-500/25"
-            >
-              {pathAfterBeginner ? <ArrowRight className="w-4 h-4" /> : <GraduationCap className="w-4 h-4" />}
-              {pathAfterBeginner
-                ? `Next path: ${pathAfterBeginner.label}`
-                : beginnerComplete
-                  ? 'Review the basics'
-                  : beginnerStarted ? 'Continue the basics' : 'Start with the basics'}
-            </button>
+          <div className={`grid grid-cols-1 md:grid-cols-3 gap-3 max-w-4xl mx-auto text-left ${beginnerComplete ? 'mb-4' : 'mb-10'}`}>
             <Link
               to="/guides"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-cyan-400/40 bg-cyan-500/10 text-cyan-100 text-sm font-semibold hover:bg-cyan-500/20 transition-all"
+              className="group flex flex-col items-start justify-start p-5 rounded-2xl border border-cyan-400/40 bg-gradient-to-br from-cyan-500/15 to-blue-500/5 hover:from-cyan-500/20 transition-all"
             >
-              <Sparkles className="w-4 h-4" /> Use AI in everyday life
+              <Sparkles className="w-5 h-5 text-cyan-300 mb-3" />
+              <div className="text-base font-bold text-white mb-1">Use AI in daily life</div>
+              <p className="text-xs text-white/55 leading-relaxed mb-3">Photos, email, documents and your week, with ChatGPT, Claude, Gemini or Copilot. For everyone.</p>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-200">Start practical guides <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" /></span>
             </Link>
+            <button
+              onClick={() => handleStartPath(pathAfterBeginner ? pathAfterBeginner.id : 'beginner')}
+              className="group flex flex-col items-start justify-start p-5 rounded-2xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.07] transition-all text-left"
+            >
+              <GraduationCap className="w-5 h-5 text-blue-300 mb-3" />
+              <div className="text-base font-bold text-white mb-1">Understand AI</div>
+              <p className="text-xs text-white/55 leading-relaxed mb-3">The {CONCEPTS.length} ideas behind these tools, in plain English. No background needed.</p>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-200">
+                {pathAfterBeginner
+                  ? `Next path: ${pathAfterBeginner.label}`
+                  : beginnerComplete
+                    ? 'Review the basics'
+                    : beginnerStarted ? 'Continue the basics' : 'Start with the basics'}
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </button>
             <a
               href="#learning-paths"
               onClick={(e) => { e.preventDefault(); document.getElementById('learning-paths')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/15 bg-white/[0.04] text-white/80 text-sm font-semibold hover:bg-white/[0.08] transition-all"
+              className="group flex flex-col items-start justify-start p-5 rounded-2xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.07] transition-all"
             >
-              Choose a learning path <ChevronRight className="w-4 h-4" />
+              <Wrench className="w-5 h-5 text-emerald-300 mb-3" />
+              <div className="text-base font-bold text-white mb-1">Build with AI</div>
+              <p className="text-xs text-white/55 leading-relaxed mb-3">For leaders, developers and architects: RAG, agents, evaluation and production systems.</p>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-200">Choose a learning path <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" /></span>
             </a>
           </div>
           {pathAfterBeginner && (
@@ -444,7 +455,7 @@ export default function HomePage() {
               </button>
             </p>
           )}
-          <p className="text-sm text-white/50 mb-3">Or start from what you want to build:</p>
+          <p className="text-sm text-white/50 mb-3">Building something? Explore the system map by goal:</p>
 
           {/* Mode Toggle */}
           <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-white/[0.04]">

@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft, ArrowRight, Clock, Copy, Check, Target, Package, ShieldAlert, SearchCheck, PlayCircle, BookOpen, CheckCircle2, Trophy,
+  ExternalLink, HelpCircle, Info, AlertTriangle, MessageSquare, Bot, CornerDownRight,
 } from 'lucide-react';
 import NavBar from '../components/NavBar';
 import { ToolTabs } from '../components/guides/ToolPicker';
 import NotFoundPage from './NotFoundPage';
-import { getTrack, TOOL_OPTIONS, type ToolSection } from '../data/guides';
+import { getTrack, TOOL_OPTIONS, type ToolSection, type ToolId, type WorkedExample } from '../data/guides';
 import { loadGuideProgress, setLessonDone, loadToolPrefs, saveToolPref, lessonKey, type ToolPrefs } from '../lib/guideProgress';
 import { setPageMeta } from '../lib/seo';
 
@@ -43,14 +44,23 @@ function SectionTitle({ icon: Icon, children, color = 'text-cyan-400' }: { icon:
 
 function ToolSectionBlock({ section, prefs, onPick }: { section: ToolSection; prefs: ToolPrefs; onPick: (id: string) => void }) {
   const selected = prefs[section.kind];
-  const valid = TOOL_OPTIONS[section.kind].some((o) => o.id === selected) ? selected : TOOL_OPTIONS[section.kind][0].id;
-  const steps = section.steps[valid as keyof typeof section.steps] ?? section.fallback ?? [];
+  const valid = (TOOL_OPTIONS[section.kind].some((o) => o.id === selected) ? selected : TOOL_OPTIONS[section.kind][0].id) as ToolId;
+  const steps = section.steps[valid] ?? section.fallback ?? [];
+  const requires = section.requires?.[valid];
+  const help = section.help?.[valid];
+  const notFound = section.notFound?.[valid];
   return (
     <section className="mb-10">
       <h2 className="text-lg font-bold text-white mb-3">{section.title}</h2>
       <div className="mb-4">
         <ToolTabs kind={section.kind} value={valid} onChange={onPick} />
       </div>
+      {requires && (
+        <div className="flex gap-2 mb-4 px-3 py-2 rounded-lg border border-sky-400/20 bg-sky-500/[0.06] text-xs text-sky-100/80 leading-relaxed">
+          <Info className="w-3.5 h-3.5 text-sky-300 flex-shrink-0 mt-0.5" />
+          <span><span className="font-semibold text-sky-200">You'll need: </span>{requires}</span>
+        </div>
+      )}
       <ol className="space-y-2.5">
         {steps.map((s, i) => (
           <li key={i} className="flex gap-3 text-sm text-white/70 leading-relaxed">
@@ -59,6 +69,68 @@ function ToolSectionBlock({ section, prefs, onPick }: { section: ToolSection; pr
           </li>
         ))}
       </ol>
+      {(notFound || help) && (
+        <div className="mt-4 p-3 rounded-lg border border-white/[0.08] bg-white/[0.02] text-xs leading-relaxed">
+          {notFound && (
+            <p className="flex gap-2 text-white/60">
+              <HelpCircle className="w-3.5 h-3.5 text-white/40 flex-shrink-0 mt-0.5" />
+              <span><span className="font-semibold text-white/80">Don't see this option? </span>{notFound}</span>
+            </p>
+          )}
+          {help && (
+            <a href={help.url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 ${notFound ? 'mt-2 ml-5' : ''}`}>
+              Official help: {help.label} <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function ExampleBubble({ who, text }: { who: 'you' | 'ai'; text: string }) {
+  const you = who === 'you';
+  return (
+    <div className="flex gap-2.5">
+      <div className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${you ? 'bg-white/[0.08] text-white/60' : 'bg-violet-500/20 text-violet-300'}`}>
+        {you ? <MessageSquare className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="text-[10px] font-semibold uppercase tracking-widest text-white/35 mb-1">{you ? 'You typed' : 'AI answered'}</div>
+        <p className={`text-sm leading-relaxed whitespace-pre-wrap rounded-lg px-3 py-2.5 ${you ? 'bg-white/[0.04] text-white/75' : 'bg-violet-500/[0.07] border border-violet-400/15 text-white/80'}`}>{text}</p>
+      </div>
+    </div>
+  );
+}
+
+function WorkedExampleBlock({ example }: { example: WorkedExample }) {
+  const fix = example.verdict === 'fix';
+  return (
+    <section className="mb-10">
+      <h2 className="text-lg font-bold text-white mb-1">Worked example</h2>
+      <p className="text-xs text-white/45 mb-4">{example.setup} <span className="text-white/35">(Illustration with made-up details. Real answers vary in wording.)</span></p>
+      <div className="space-y-3 p-4 rounded-xl border border-white/[0.08] bg-white/[0.02]">
+        <ExampleBubble who="you" text={example.input} />
+        <ExampleBubble who="ai" text={example.output} />
+        <div className={`p-3 rounded-lg border ${fix ? 'border-amber-400/30 bg-amber-500/[0.07]' : 'border-emerald-400/25 bg-emerald-500/[0.06]'}`}>
+          <div className={`flex items-center gap-1.5 text-xs font-bold mb-1.5 ${fix ? 'text-amber-300' : 'text-emerald-300'}`}>
+            {fix ? <AlertTriangle className="w-3.5 h-3.5" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
+            {fix ? 'What went wrong' : 'Good answer. What to check'}
+          </div>
+          <ul className="space-y-1.5">
+            {example.review.map((r) => <li key={r} className="text-sm text-white/70 leading-relaxed">{r}</li>)}
+          </ul>
+        </div>
+        {example.followUp && (
+          <div className="space-y-3 pt-1">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-cyan-300/80">
+              <CornerDownRight className="w-3 h-3" /> The fix: one follow-up message
+            </div>
+            <ExampleBubble who="you" text={example.followUp.input} />
+            <ExampleBubble who="ai" text={example.followUp.output} />
+          </div>
+        )}
+      </div>
     </section>
   );
 }
@@ -148,6 +220,7 @@ export default function GuideLessonPage() {
             <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {lesson.minutes} min</span>
             <span className="inline-flex items-center gap-1"><Package className="w-3.5 h-3.5" /> You need: {lesson.youNeed.join(', ')}</span>
             {done && <span className="inline-flex items-center gap-1 text-emerald-300"><CheckCircle2 className="w-3.5 h-3.5" /> Done</span>}
+            {track.checked && <span>Steps checked {track.checked}</span>}
           </div>
 
           <div className="mb-8 p-4 rounded-xl border border-cyan-400/20 bg-cyan-500/[0.06]">
@@ -206,6 +279,8 @@ export default function GuideLessonPage() {
               ))}
             </div>
           </section>
+
+          {lesson.example && <WorkedExampleBlock example={lesson.example} />}
 
           {/* Check its work */}
           <section className="mb-10">
@@ -272,6 +347,21 @@ export default function GuideLessonPage() {
               </div>
               <ArrowRight className="w-4 h-4 text-white/30 group-hover:translate-x-0.5 transition-transform" />
             </Link>
+          )}
+
+          {lesson.sources && lesson.sources.length > 0 && (
+            <div className="mb-8 text-xs text-white/45">
+              <div className="font-semibold text-white/60 mb-1.5">Official sources for this lesson</div>
+              <ul className="space-y-1">
+                {lesson.sources.map((src) => (
+                  <li key={src.url}>
+                    <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-cyan-300/80 hover:text-cyan-200">
+                      {src.label} <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
 
           {/* Prev / next */}
