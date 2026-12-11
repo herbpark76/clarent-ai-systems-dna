@@ -87,7 +87,7 @@ After the three handoff topics, I picked these from gaps in the site's sections:
   - The `https://` rule is "should".
   - The `resources/read` example matches `schema.ts` field by field.
 - Final pass: re-fetched the control table, `subscriptions/listen`, `resourcesListChanged` and the version constant myself; toned down one overstated line.
-- **Note:** in 2026-07-28, `resources/subscribe` is replaced by `subscriptions/listen`. If the open MCP PRs or the existing MCP articles mention the old method, they need a check.
+- **Note:** in 2026-07-28, `resources/subscribe` is replaced by `subscriptions/listen`. I checked: no article on main or in the open PRs mentions the old method.
 - Lint 97 (= baseline), build ok.
 
 ## Handoff: run stopped at about 75% context
