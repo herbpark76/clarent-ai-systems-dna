@@ -1,0 +1,60 @@
+{
+  "slug": "mcp-authorization",
+  "questions": [
+    {
+      "question": "According to the MCP spec, how should an implementation using the stdio transport handle credentials?",
+      "options": [
+        "Run the full OAuth 2.1 flow like an HTTP server",
+        "Use Dynamic Client Registration",
+        "Retrieve credentials from the environment instead of following the authorization spec",
+        "Pass tokens in the URI query string"
+      ],
+      "answer": 2,
+      "explanation": "The spec says stdio implementations SHOULD NOT follow the authorization spec and should get credentials from the environment."
+    },
+    {
+      "question": "What role does a protected MCP server play in OAuth terms?",
+      "options": [
+        "OAuth 2.1 resource server",
+        "Authorization server",
+        "OAuth client",
+        "Identity provider for the user"
+      ],
+      "answer": 0,
+      "explanation": "The MCP server is the resource server that accepts access tokens; the client is the OAuth client and the authorization server issues tokens."
+    },
+    {
+      "question": "Why must the client include the resource parameter in authorization and token requests?",
+      "options": [
+        "To pick a refresh token lifetime",
+        "To register its redirect URI",
+        "To enable PKCE",
+        "To bind the token to the specific MCP server it will be used with"
+      ],
+      "answer": 3,
+      "explanation": "The resource parameter is set to the server's canonical URI so tokens are bound to their intended audience."
+    },
+    {
+      "question": "A client's token lacks a permission needed for an operation. What does the spec say the server SHOULD return?",
+      "options": [
+        "400 Bad Request with no headers",
+        "403 Forbidden with error=\"insufficient_scope\" and the required scope in WWW-Authenticate",
+        "401 Unauthorized with a new token",
+        "200 OK with an empty result"
+      ],
+      "answer": 1,
+      "explanation": "Insufficient scope gets a 403 with a Bearer challenge naming the needed scopes, so the client can step up."
+    },
+    {
+      "question": "Your MCP server calls an upstream API. Which token should it send upstream?",
+      "options": [
+        "The token it received from the MCP client",
+        "No token, since the user already authorized",
+        "A separate token issued by the upstream authorization server",
+        "The client's refresh token"
+      ],
+      "answer": 2,
+      "explanation": "Token passthrough is forbidden: the MCP server must not forward the client's token and uses its own upstream token instead."
+    }
+  ]
+}
