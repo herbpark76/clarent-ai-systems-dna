@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Loader2, Sparkles, CheckCircle2, XCircle, Brain, Mic, Trophy, RefreshCw, ChevronDown, ChevronUp } from 'lucide-react';
-import { supabase } from '../lib/supabase';
 import {
   getCoachFeedback, generateQuiz, gradeQuiz, generateInterviewQuestion, gradeInterview,
   type CoachFeedback, type QuizQuestion, type QuizAttempt, type InterviewPracticeRow,
@@ -8,7 +7,7 @@ import {
 import type { Task, TaskResource, Week, JournalEntry, ProgressRow } from './coachTypes';
 
 // ── Instant Feedback Modal ──────────────────────────────
-export function CoachFeedbackModal({ task, resources, existingProgress, learnerNote, learnerLink, attachmentFileNames, onClose, onComplete, onSkipWithoutFeedback }: {
+export function CoachFeedbackModal({ task, resources, learnerNote, learnerLink, attachmentFileNames, onClose, onComplete, onSkipWithoutFeedback }: {
   task: Task;
   resources: TaskResource[];
   existingProgress?: ProgressRow;

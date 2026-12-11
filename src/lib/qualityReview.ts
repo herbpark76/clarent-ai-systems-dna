@@ -36,7 +36,7 @@ export interface ReviewSummary {
 
 const TITLE_PREFIXES = [
   /^(roundtable|community\s*(ai\s*)?workflow|sponsored|deep\s*dive|quick\s*hit|bitesized|byte\s*sized|in\s*focus|spotlight|editor's\s*note|top\s*story|featured|breaking|update|exclusive|sneak\s*peek|q&a|ask\s*the\s*community|reader\s*question)\s*[:\-—–]\s*/i,
-  /^(\d+\.|\#)\s+/i,
+  /^(\d+\.|#)\s+/i,
 ];
 
 export function cleanTitle(title: string): string {

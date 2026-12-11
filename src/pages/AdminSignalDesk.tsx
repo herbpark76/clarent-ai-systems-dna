@@ -126,13 +126,14 @@ function AuthGate({ onSignedIn }: { onSignedIn: () => void }) {
 }
 
 // ── Normalization helpers (defend against stringified JSON) ──
-function normalizeSteps(raw: any): Array<{ text: string; prompt?: string }> {
+function normalizeSteps(raw: unknown): Array<{ text: string; prompt?: string }> {
   if (!raw) return [];
   if (Array.isArray(raw)) {
-    return raw.map((s: any) => {
+    return raw.map((s: unknown) => {
       if (typeof s === 'string') return { text: s };
-      if (s && typeof s === 'object' && typeof s.text === 'string')
-        return { text: s.text, ...(s.prompt ? { prompt: String(s.prompt) } : {}) };
+      const o = s as { text?: unknown; prompt?: unknown } | null;
+      if (o && typeof o === 'object' && typeof o.text === 'string')
+        return { text: o.text, ...(o.prompt ? { prompt: String(o.prompt) } : {}) };
       return null;
     }).filter((s): s is { text: string; prompt?: string } => s !== null);
   }
@@ -147,7 +148,7 @@ function normalizeSteps(raw: any): Array<{ text: string; prompt?: string }> {
   return [];
 }
 
-function normalizeStringArray(raw: any): string[] {
+function normalizeStringArray(raw: unknown): string[] {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw.filter((s): s is string => typeof s === 'string');
   if (typeof raw === 'string') {
@@ -160,7 +161,7 @@ function normalizeStringArray(raw: any): string[] {
   return [];
 }
 
-function normalizeSources(raw: any): SourceObj[] {
+function normalizeSources(raw: unknown): SourceObj[] {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw.filter((s): s is SourceObj => s && typeof s === 'object');
   if (typeof raw === 'string') {
@@ -1141,6 +1142,9 @@ export default function AdminSignalDesk() {
     setNotesProcessing(false);
   };
 
+  // Drafts excluding possible duplicates (declared before the handlers that read it)
+  const normalDrafts = entries.filter((e) => e.duplicate_status !== 'possible');
+
   const handleRecheck = async () => {
     if (normalDrafts.length === 0) return;
     setRecheckLoading(true);
@@ -1162,7 +1166,6 @@ export default function AdminSignalDesk() {
       }
 
       // Save check results to DB for ALL entries — not just those with changes
-      let savedCount = 0;
       let failedCount = 0;
       for (const p of allProposals) {
         const patch = {
@@ -1176,7 +1179,6 @@ export default function AdminSignalDesk() {
         if (error) {
           failedCount++;
         } else {
-          savedCount++;
           setEntries((prev) => prev.map((e) =>
             e.id === p.id ? { ...e, review_status: p.proposed_review_status, review_notes: p.proposed_review_notes } : e
           ));
@@ -1571,7 +1573,6 @@ export default function AdminSignalDesk() {
   }
 
   // Separate drafts and possible duplicates
-  const normalDrafts = entries.filter((e) => e.duplicate_status !== 'possible');
   const possibleDups = entries.filter((e) => e.duplicate_status === 'possible');
   const needsAttentionCount = normalDrafts.filter((e) => e.review_status === 'needs_attention').length;
   const filteredDrafts = reviewFilter === 'all' ? normalDrafts

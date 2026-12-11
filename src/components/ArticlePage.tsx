@@ -21,6 +21,11 @@ const fallbackContent: ContentData = {
   conceptsMap: Object.fromEntries(CONCEPTS.map((c) => [c.id, c])),
 };
 
+// getQuizSlugs() only reads the static import.meta.glob keys, so its result is
+// the same on every call; computing it once at module level keeps the effect
+// below free of a per-render Set dependency.
+const quizSlugs = getQuizSlugs();
+
 export default function ArticlePage() {
   const { slug } = useParams<{ slug: string }>();
   const [searchParams] = useSearchParams();
@@ -31,7 +36,6 @@ export default function ArticlePage() {
   const [quiz, setQuiz] = useState<QuizData | null | undefined>(undefined);
   const [read, setRead] = useState(false);
 
-  const quizSlugs = getQuizSlugs();
 
   useEffect(() => {
     loadContent().then(setContent);
