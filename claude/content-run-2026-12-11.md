@@ -1,0 +1,37 @@
+# Content run — 2026-12-11 (unattended, overnight)
+
+## Rules found in the repo
+- There is no CLAUDE.md, TEAM.md or docs/ folder. The README is the only written guidance. It says the site deploys to Vercel from `main`, and that articles live in `content/articles/*.md` with a quiz in `content/quizzes/<slug>.json`.
+- No CI workflows and no branch protection on `main`. The repo has no history of merged PRs to copy a convention from.
+- **Merge decision:** no rule allows content PRs to merge themselves, and merging to `main` deploys to production. All PRs are **left open for Herb to merge**.
+- Branches: one per article, named `claude/elegant-cannon-4tufnf-<topic>`, each cut from `main`. This log is on `claude/elegant-cannon-4tufnf`.
+
+## Checks baseline (main @ 8d819b8)
+- `npm run lint`: **already fails on main** with 97 problems (68 errors, 29 warnings), all in `src/`. ESLint does not lint markdown or JSON. Each PR must leave the count unchanged.
+- `npm run build` (typecheck + vite): passes.
+- The build rewrites `public/sitemap.xml` (only date stamps change, and Vercel rebuilds it on deploy), so it is not committed.
+
+## Network constraint
+This session cannot reach owasp.org, nist.gov, arxiv.org or vendor doc sites. raw.githubusercontent.com and huggingface.co are reachable, so topics were chosen where the primary source (spec, standard text, vendor docs or paper page) can be opened from those hosts. Topics that need blocked hosts are in the handoff list below.
+
+## Topic gaps (against the site's 24 concepts and its homepage/concept-page hubs)
+There are 20 articles. Concepts with no article of their own: `search`, `metadata`, `orchestration`, `multi-agent-systems`, `planning`, `monitoring`, `security`, `deployment`, `apis`. The whole Production cluster (monitoring, security, deployment) has almost nothing, and governance only appears inside the guardrails article.
+
+## Picked (8)
+| # | Slug | Concept gap | Category | Main primary sources |
+|---|------|-------------|----------|----------------------|
+| 1 | prompt-injection-explained | security | Integration | OWASP Top 10 for LLM Apps (GitHub), MCP spec security pages |
+| 2 | observability-for-llm-apps | monitoring | Evaluation | OpenTelemetry GenAI semantic conventions |
+| 3 | hybrid-search-and-reranking | search | Retrieval | Vector DB docs (GitHub), sentence-transformers docs |
+| 4 | metadata-filtering-in-vector-search | metadata | Retrieval | pgvector README, vector DB docs |
+| 5 | workflows-vs-agents | orchestration | Agents | Agent framework docs (GitHub), vendor cookbooks |
+| 6 | multi-agent-systems-and-handoffs | multi-agent-systems | Agents | OpenAI Agents SDK docs, Google ADK docs |
+| 7 | caching-batching-and-rate-limits | deployment | Integration | Vendor cookbooks (prompt caching, batch) |
+| 8 | model-cards-and-ai-documentation | governance (evaluation, guardrails) | Evaluation | Hugging Face model-card docs, Mitchell et al. 2019 |
+
+## Process per article
+1. Research and writer helper: opens primary sources, saves excerpts, writes the draft, a claims-to-source table and a quiz.
+2. Checker helper (separate, fresh context): re-opens each source, checks every claim, cuts or softens what it can't confirm, and logs the changes.
+3. Final pass by me for voice and accuracy, then lint and build, a branch, a PR, and an entry below.
+
+## Log
