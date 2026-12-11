@@ -50,3 +50,53 @@ After the five handoff topics:
 - **Data** has only 2 articles on main. Picked vector index types (HNSW, IVF).
 - **Protocols** has only `what-is-mcp` on main. Picked MCP transports.
 - **Integration** has 1 on main. Picked streaming responses.
+
+### 19. streaming-llm-responses: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/21 (open)
+- Sources: platform.claude.com streaming, errors / handling errors, fine-grained tool streaming and stop reasons; openai-openapi.yaml.
+- Checker: 30 confirmed, 2 fixed, 0 cut. The connection-alive quote now names the SDK's `.stream()`, and the SDK error behaviour matches the docs.
+- Final pass: re-fetched the idle-connection and 10-minute lines, "the SDK requires streaming to avoid HTTP timeouts", cumulative `usage`, the unknown-event-type line, "The SDK doesn't retry an error in a stream", the PHP `message_stop` check, and the OpenAI chunk and `[DONE]` lines.
+- Left out: time-to-first-token figures and the WHATWG SSE spec. Lint 97, build ok.
+
+### 20. vector-index-types-hnsw-and-ivf: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/22 (open)
+- Sources: the pgvector README (master, v1.0.0, plus v0.8.7 for the old post-filtering explanation, credited as such), the HNSW abstract and the FAISS README.
+- Checker: 30 confirmed, 12 fixed, 1 cut. The cut was an HNSW layer description that isn't in the abstract.
+- Final pass: re-fetched every pgvector default (16/64/40/-1), the lists guidance, iterative scans on by default for HNSW in 1.0, `ivfflat.iterative_scan = relaxed_order`, and the HNSW abstract. Recomputed the example (500,000/1000 = 500 lists; √500 ≈ 22.4 probes).
+- Lint 97, build ok.
+
+### 21. mcp-transports-stdio-and-streamable-http: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/23 (open)
+- Sources: MCP spec 2026-07-28 `basic/transports/` (index, stdio, streamable-http), basic/index, changelog, docs.json and schema.ts. All from GitHub raw.
+- Checker: 32 confirmed, 8 fixed, 0 cut.
+- Final pass: re-fetched the stateless model, `initialize` removal, "without parsing the body", -32020 `HeaderMismatch`, MUST re-issue, server-minted handles, cancellation MUST, 405 SHOULD, and HTTP+SSE SHOULD NOT adopt.
+- **Note:** 2026-07-28 makes MCP stateless (no `initialize`, no sessions, no GET stream, no resumability). `what-is-mcp` and `mcp-for-domain-tools` on main don't mention these. #15 already says `initialize` is gone.
+- Lint 97, build ok.
+
+## Handoff: run stopped at about 75% context
+
+**Open PRs for Herb from this run, none merged:**
+- Handoff topics: #16 fine-tuning vs RAG vs prompting, #17 long context vs retrieval, #18 MCP authorization, #19 embedding models, #20 reasoning models.
+- Gap topics: #21 streaming, #22 vector index types, #23 MCP transports.
+
+PRs #1–#15 from parts 1 and 2 are still open too:
+- Merge #5 before #6.
+- #7 and #9 together take lint from 97 to 0.
+
+Every article PR is cut from `main` and only adds `content/articles/<slug>.md` and `content/quizzes/<slug>.json`, so they merge in any order. None links to an article that isn't on main.
+
+Process: the same in every article. Writer helper, then a separate checker helper that re-fetched every source, then my own final pass re-fetching the key claims, then `ship.sh` (lint 97 = baseline, build, sitemap entry).
+
+**Next topics (gaps with reachable primary sources):**
+1. **Agent-to-agent protocols** (Protocols): the A2A spec on GitHub raw (a2aproject/A2A). Check that the repo is reachable first.
+2. **Evaluating RAG** (Evaluation): retrieval vs answer metrics, from the RAGAS abstract and repo docs on GitHub, and the Sentence Transformers evaluator.
+3. **Document parsing and preparing PDFs for RAG** (Data): only if a primary source turns up (e.g. the docs of an open-source parser on GitHub).
+4. **Prompt caching in depth** (Integration): platform.claude.com prompt-caching. Check for overlap with #8 caching/batching first.
+5. **Batch processing** (Integration): Message Batches docs. Same overlap check with #8.
+6. Still skipped: the governance frameworks (NIST AI RMF, ISO/IEC 42001, EU AI Act), because nist.gov and similar hosts are blocked.
+
+**Follow-ups noticed:**
+- As of Dec 2026, sentence-transformers 6.x moved evaluators to `sentence_transformers.sentence_transformer.evaluation`, and the old `sentence_transformers.evaluation` path is gone on main and in 6.3.0.
+- Claude 4.7 and later reject `budget_tokens` and non-default sampling parameters. Opus 5.5, Sonnet 5.5, and Fable/Mythos 5.1–5.2 reject forced `tool_choice`. Watch for these in new content.
+- Claude docs URL moves: `long-context-tips` redirects to prompting best practices, and `adaptive-thinking` serves "steering thinking".
+
+**How to resume:** use `claude/content-run-kit/` on this branch (`ship.sh`, the briefs). Change the scratchpad path, branch prefix and session link in `ship.sh` for a new session, and re-run `npm ci` before building.
+
+**Network (Dec 11):** huggingface.co (abstracts via `/api/papers/<id>`), raw.githubusercontent.com, pypi.org and platform.claude.com work. The GitHub contents API refuses repos not attached to the session, so use raw paths. arxiv.org, nist.gov, modelcontextprotocol.io, sbert.net, datatracker.ietf.org and rfc-editor.org are blocked.
