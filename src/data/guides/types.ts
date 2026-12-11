@@ -1,0 +1,73 @@
+/** Practical "Use AI for…" guides: avenues, tracks and lessons. */
+
+export type AssistantId = 'chatgpt' | 'claude' | 'gemini' | 'copilot';
+export type PhoneId = 'iphone' | 'android';
+export type EmailId = 'gmail' | 'outlook';
+
+export type ToolKind = 'assistant' | 'phone' | 'email';
+
+export interface ToolSection {
+  /** Which picker this section follows. */
+  kind: ToolKind;
+  title: string;
+  /** Steps per tool. A tool left out falls back to `fallback`. */
+  steps: Partial<Record<AssistantId | PhoneId | EmailId, string[]>>;
+  /** Shown for a tool with no steps of its own. */
+  fallback?: string[];
+}
+
+export interface GuidePrompt {
+  label: string;
+  text: string;
+}
+
+export interface GuideStep {
+  title: string;
+  body: string;
+}
+
+export interface GuideLesson {
+  slug: string;
+  title: string;
+  /** One line: what the learner can do at the end. */
+  win: string;
+  minutes: number;
+  youNeed: string[];
+  /** Two or three sentences on why this matters. */
+  why: string;
+  /** Steps that are the same for every tool. */
+  steps?: GuideStep[];
+  /** Heading for `steps` (default "How to do it"). */
+  stepsTitle?: string;
+  /** Show `steps` after the tool-specific sections instead of before. */
+  stepsAfterTools?: boolean;
+  /** Steps that depend on the learner's phone, email or assistant. */
+  toolSections?: ToolSection[];
+  /** Optional reference table (e.g. plan prices). */
+  table?: { caption: string; headers: string[]; rows: string[][]; note?: string };
+  prompts: GuidePrompt[];
+  /** What AI tends to get wrong here, and how to catch it. */
+  checkWork: string[];
+  privacy: string;
+  tryIt: string;
+  goDeeper?: { href: string; label: string };
+}
+
+export interface GuideTrack {
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  lessons: GuideLesson[];
+}
+
+export interface Avenue {
+  id: string;
+  title: string;
+  /** What people actually say when they want this. */
+  says: string;
+  examples: string[];
+  /** Where the tile goes. Missing = coming soon. */
+  href?: string;
+  icon: string;
+}

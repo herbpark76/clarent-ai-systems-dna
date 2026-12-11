@@ -82,6 +82,21 @@ function getExistingSignalDeskUrls() {
   return out;
 }
 
+// Practical guide tracks and lessons: one file per track in src/data/guides
+// (track slug first, then each lesson slug, all written as `slug: '...'`).
+function getGuidePaths() {
+  const dir = join(ROOT, 'src', 'data', 'guides');
+  if (!existsSync(dir)) return [];
+  const paths = [];
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts') && !['index.ts', 'types.ts'].includes(f))) {
+    const slugs = [...readFileSync(join(dir, file), 'utf-8').matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]);
+    if (slugs.length === 0) continue;
+    const [track, ...lessons] = slugs;
+    paths.push(track, ...lessons.map((l) => `${track}/${l}`));
+  }
+  return paths;
+}
+
 async function getPublishedEntries(url, anonKey) {
   const supabase = createClient(url, anonKey);
   const allEntries = [];
@@ -142,6 +157,11 @@ async function main() {
 
   for (const slug of getArticleSlugs()) {
     urls.push({ loc: `${SITE_ORIGIN}/articles/${slug}`, lastmod: today, priority: '0.7' });
+  }
+
+  urls.push({ loc: `${SITE_ORIGIN}/guides`, lastmod: today, priority: '0.8' });
+  for (const path of getGuidePaths()) {
+    urls.push({ loc: `${SITE_ORIGIN}/guides/${path}`, lastmod: today, priority: '0.7' });
   }
 
   for (const id of getConceptIds()) {

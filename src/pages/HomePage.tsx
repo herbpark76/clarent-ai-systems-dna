@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ChevronRight, ArrowRight,
   BookOpen, GraduationCap, Wrench, Layers, Building2, Briefcase,
-  Zap, Brain, Map, Compass, Newspaper, Clock, CheckCircle2,
+  Zap, Brain, Map, Compass, Newspaper, Clock, CheckCircle2, Sparkles,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { loadContent, type ContentData } from '../lib/contentService';
@@ -422,6 +422,12 @@ export default function HomePage() {
                   ? 'Review the basics'
                   : beginnerStarted ? 'Continue the basics' : 'Start with the basics'}
             </button>
+            <Link
+              to="/guides"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-cyan-400/40 bg-cyan-500/10 text-cyan-100 text-sm font-semibold hover:bg-cyan-500/20 transition-all"
+            >
+              <Sparkles className="w-4 h-4" /> Use AI in everyday life
+            </Link>
             <a
               href="#learning-paths"
               onClick={(e) => { e.preventDefault(); document.getElementById('learning-paths')?.scrollIntoView({ behavior: 'smooth' }); }}

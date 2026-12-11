@@ -9,6 +9,7 @@ const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: 'Learn',
     items: [
+      { label: 'Use AI in everyday life', href: '/guides', desc: 'Practical lessons: photos, email, documents and more' },
       { label: 'Learning Paths', href: '/#learning-paths', desc: 'Short lesson series, from beginner up' },
       { label: 'Deep Dives', href: '/#deep-dives', desc: 'One topic in depth, with a quiz' },
       { label: 'Labs', href: '/labs', desc: 'Hands-on tutorials with checklists' },

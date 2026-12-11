@@ -1,0 +1,294 @@
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import {
+  ArrowLeft, ArrowRight, Clock, Copy, Check, Target, Package, ShieldAlert, SearchCheck, PlayCircle, BookOpen, CheckCircle2, Trophy,
+} from 'lucide-react';
+import NavBar from '../components/NavBar';
+import { ToolTabs } from '../components/guides/ToolPicker';
+import NotFoundPage from './NotFoundPage';
+import { getTrack, TOOL_OPTIONS, type ToolSection } from '../data/guides';
+import { loadGuideProgress, setLessonDone, loadToolPrefs, saveToolPref, lessonKey, type ToolPrefs } from '../lib/guideProgress';
+import { setPageMeta } from '../lib/seo';
+
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch { /* clipboard blocked: the text is still selectable */ }
+  };
+  return (
+    <button
+      onClick={copy}
+      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-all ${
+        copied ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300' : 'border-white/10 bg-white/[0.04] text-white/60 hover:text-white hover:border-white/25'
+      }`}
+    >
+      {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+      {copied ? 'Copied' : 'Copy'}
+    </button>
+  );
+}
+
+function SectionTitle({ icon: Icon, children, color = 'text-cyan-400' }: { icon: typeof Target; children: React.ReactNode; color?: string }) {
+  return (
+    <h2 className="flex items-center gap-2 text-lg font-bold text-white mb-3">
+      <Icon className={`w-[18px] h-[18px] ${color}`} />
+      {children}
+    </h2>
+  );
+}
+
+function ToolSectionBlock({ section, prefs, onPick }: { section: ToolSection; prefs: ToolPrefs; onPick: (id: string) => void }) {
+  const selected = prefs[section.kind];
+  const valid = TOOL_OPTIONS[section.kind].some((o) => o.id === selected) ? selected : TOOL_OPTIONS[section.kind][0].id;
+  const steps = section.steps[valid as keyof typeof section.steps] ?? section.fallback ?? [];
+  return (
+    <section className="mb-10">
+      <h2 className="text-lg font-bold text-white mb-3">{section.title}</h2>
+      <div className="mb-4">
+        <ToolTabs kind={section.kind} value={valid} onChange={onPick} />
+      </div>
+      <ol className="space-y-2.5">
+        {steps.map((s, i) => (
+          <li key={i} className="flex gap-3 text-sm text-white/70 leading-relaxed">
+            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold flex items-center justify-center mt-0.5">{i + 1}</span>
+            <span>{s}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+export default function GuideLessonPage() {
+  const { track: trackSlug, lesson: lessonSlug } = useParams();
+  const navigate = useNavigate();
+  const track = getTrack(trackSlug);
+  const index = track ? track.lessons.findIndex((l) => l.slug === lessonSlug) : -1;
+  const lesson = track && index >= 0 ? track.lessons[index] : undefined;
+
+  const [prefs, setPrefs] = useState(loadToolPrefs);
+  const [progress, setProgress] = useState(loadGuideProgress);
+
+  useEffect(() => {
+    if (track && lesson) {
+      setPageMeta({
+        title: `${lesson.title} | ${track.title} | AI Systems DNA`,
+        description: lesson.win,
+        path: `/guides/${track.slug}/${lesson.slug}`,
+        type: 'article',
+      });
+    }
+  }, [track, lesson]);
+
+  if (!track || !lesson) return <NotFoundPage />;
+
+  const key = lessonKey(track.slug, lesson.slug);
+  const done = !!progress[key];
+  const prev = index > 0 ? track.lessons[index - 1] : null;
+  const next = index < track.lessons.length - 1 ? track.lessons[index + 1] : null;
+  const pick = (kind: ToolSection['kind']) => (id: string) => setPrefs(saveToolPref(kind, id));
+  const allDone = track.lessons.every((l) => (l.slug === lesson.slug ? true : progress[lessonKey(track.slug, l.slug)]));
+
+  const generalSteps = lesson.steps && lesson.steps.length > 0 ? (
+            <section className="mb-10">
+              <h2 className="text-lg font-bold text-white mb-4">{lesson.stepsTitle ?? 'How to do it'}</h2>
+              <div className="space-y-4">
+                {lesson.steps.map((s) => (
+                  <div key={s.title}>
+                    <h3 className="text-sm font-semibold text-white mb-1">{s.title}</h3>
+                    <p className="text-sm text-white/60 leading-relaxed">{s.body}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+  ) : null;
+
+  const markDone = () => {
+    setProgress(setLessonDone(key, true));
+    if (next) navigate(`/guides/${track.slug}/${next.slug}`);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#080c14] text-white font-sans antialiased">
+      <NavBar />
+      <div className="relative pt-14">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
+          <Link to={`/guides/${track.slug}`} className="inline-flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors mb-6 group">
+            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+            {track.title}
+          </Link>
+
+          {/* Lesson bar */}
+          <div className="mb-8 p-4 rounded-xl border border-white/[0.08] bg-white/[0.03]">
+            <div className="flex items-center justify-between gap-3 mb-2">
+              <span className="text-xs font-semibold text-white truncate">{track.title}</span>
+              <span className="text-xs text-white/50 flex-shrink-0">Lesson {index + 1} of {track.lessons.length}</span>
+            </div>
+            <div className="flex gap-1">
+              {track.lessons.map((l, i) => (
+                <Link
+                  key={l.slug}
+                  to={`/guides/${track.slug}/${l.slug}`}
+                  title={l.title}
+                  className={`h-1.5 flex-1 rounded-full transition-colors ${
+                    i === index ? 'bg-cyan-400' : progress[lessonKey(track.slug, l.slug)] ? 'bg-emerald-500/70' : 'bg-white/[0.12] hover:bg-white/25'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Header */}
+          <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-3">{lesson.title}</h1>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/40 mb-6">
+            <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {lesson.minutes} min</span>
+            <span className="inline-flex items-center gap-1"><Package className="w-3.5 h-3.5" /> You need: {lesson.youNeed.join(', ')}</span>
+            {done && <span className="inline-flex items-center gap-1 text-emerald-300"><CheckCircle2 className="w-3.5 h-3.5" /> Done</span>}
+          </div>
+
+          <div className="mb-8 p-4 rounded-xl border border-cyan-400/20 bg-cyan-500/[0.06]">
+            <div className="flex items-start gap-2.5">
+              <Target className="w-[18px] h-[18px] text-cyan-300 flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-white/85 leading-relaxed"><span className="font-semibold text-cyan-200">The win: </span>{lesson.win}</p>
+            </div>
+          </div>
+
+          <p className="text-white/65 leading-relaxed mb-10">{lesson.why}</p>
+
+          {!lesson.stepsAfterTools && generalSteps}
+
+          {/* Steps for the learner's tools */}
+          {lesson.toolSections?.map((section) => (
+            <ToolSectionBlock key={section.title} section={section} prefs={prefs} onPick={pick(section.kind)} />
+          ))}
+
+          {lesson.stepsAfterTools && generalSteps}
+
+          {/* Reference table */}
+          {lesson.table && (
+            <section className="mb-10">
+              <h2 className="text-lg font-bold text-white mb-3">{lesson.table.caption}</h2>
+              <div className="overflow-x-auto rounded-xl border border-white/[0.08]">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-white/[0.04]">
+                    <tr>{lesson.table.headers.map((h) => <th key={h} className="px-3 py-2 font-semibold text-white/60">{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {lesson.table.rows.map((row) => (
+                      <tr key={row[0]} className="border-t border-white/[0.05]">
+                        {row.map((cell, i) => <td key={i} className={`px-3 py-2.5 align-top ${i === 0 ? 'font-semibold text-white' : 'text-white/60'}`}>{cell}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {lesson.table.note && <p className="text-[11px] text-white/40 mt-2">{lesson.table.note}</p>}
+            </section>
+          )}
+
+          {/* Prompts */}
+          <section className="mb-10">
+            <h2 className="text-lg font-bold text-white mb-1">Copy-paste prompts</h2>
+            <p className="text-xs text-white/45 mb-4">Paste into your assistant, then replace anything in [brackets].</p>
+            <div className="space-y-3">
+              {lesson.prompts.map((p) => (
+                <div key={p.label} className="rounded-xl border border-white/[0.08] bg-white/[0.02] overflow-hidden">
+                  <div className="flex items-center justify-between gap-3 px-4 py-2 border-b border-white/[0.06] bg-white/[0.02]">
+                    <span className="text-xs font-semibold text-white/75">{p.label}</span>
+                    <CopyButton text={p.text} />
+                  </div>
+                  <p className="px-4 py-3 text-sm text-white/70 leading-relaxed whitespace-pre-wrap">{p.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Check its work */}
+          <section className="mb-10">
+            <SectionTitle icon={SearchCheck} color="text-amber-400">Check its work</SectionTitle>
+            <ul className="space-y-2">
+              {lesson.checkWork.map((c) => (
+                <li key={c} className="flex gap-2 text-sm text-white/65 leading-relaxed">
+                  <span className="text-amber-400/70 mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400/70 flex-shrink-0" />
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Privacy */}
+          <section className="mb-10 p-4 rounded-xl border border-rose-400/20 bg-rose-500/[0.05]">
+            <SectionTitle icon={ShieldAlert} color="text-rose-300">Privacy note</SectionTitle>
+            <p className="text-sm text-white/70 leading-relaxed">{lesson.privacy}</p>
+          </section>
+
+          {/* Try it */}
+          <section className="mb-8 p-5 rounded-xl border border-emerald-400/25 bg-emerald-500/[0.06]">
+            <SectionTitle icon={PlayCircle} color="text-emerald-300">Try it now</SectionTitle>
+            <p className="text-sm text-white/80 leading-relaxed mb-4">{lesson.tryIt}</p>
+            {done ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1.5 text-sm text-emerald-300"><CheckCircle2 className="w-4 h-4" /> Marked done</span>
+                <button onClick={() => setProgress(setLessonDone(key, false))} className="text-xs text-white/40 hover:text-white/70 underline underline-offset-2">Undo</button>
+                {next && (
+                  <Link to={`/guides/${track.slug}/${next.slug}`} className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200">
+                    Next: {next.title} <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
+              </div>
+            ) : (
+              <button
+                onClick={markDone}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-sm font-semibold hover:from-emerald-400 hover:to-teal-400 transition-all"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                {next ? `Mark done and go to lesson ${index + 2}` : 'Mark done and finish the track'}
+              </button>
+            )}
+          </section>
+
+          {done && allDone && (
+            <div className="mb-8 p-5 rounded-xl border border-amber-400/25 bg-amber-500/[0.06] text-center">
+              <Trophy className="w-7 h-7 text-amber-300 mx-auto mb-2" />
+              <p className="text-sm font-semibold text-white mb-1">You finished {track.title}.</p>
+              <p className="text-xs text-white/55 mb-3">More practical areas are on the way.</p>
+              <Link to="/guides" className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 hover:text-cyan-200">
+                See all practical guides <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          )}
+
+          {/* Go deeper */}
+          {lesson.goDeeper && (
+            <Link to={lesson.goDeeper.href} className="group flex items-center gap-3 p-4 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] transition-all mb-8">
+              <BookOpen className="w-5 h-5 text-violet-300 flex-shrink-0" />
+              <div className="flex-1">
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-white/35">Curious how it works?</div>
+                <div className="text-sm font-semibold text-white group-hover:text-violet-200 transition-colors">{lesson.goDeeper.label}</div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-white/30 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+          )}
+
+          {/* Prev / next */}
+          <div className="flex items-center justify-between gap-3 pt-6 border-t border-white/[0.06] text-sm">
+            {prev ? (
+              <Link to={`/guides/${track.slug}/${prev.slug}`} className="inline-flex items-center gap-1.5 text-white/50 hover:text-white transition-colors">
+                <ArrowLeft className="w-4 h-4" /> {prev.title}
+              </Link>
+            ) : <span />}
+            {next && (
+              <Link to={`/guides/${track.slug}/${next.slug}`} className="inline-flex items-center gap-1.5 text-white/50 hover:text-white transition-colors text-right">
+                {next.title} <ArrowRight className="w-4 h-4" />
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
