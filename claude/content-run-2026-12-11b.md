@@ -65,3 +65,16 @@ After the three handoff topics, I picked these from gaps in the site's sections:
 - Final pass: re-fetched every abstract and the README myself. All the numbers match (over 80%, 0.514, 66 of 80, over seven times less expensive).
 - Left out: per-mode agreement figures, and kappa thresholds (no primary source).
 - Lint 97 (= baseline), build ok.
+
+### 12. temperature-top-p-and-sampling: PR https://github.com/herbpark76/clarent-ai-systems-dna/pull/14 (open)
+- Sources: the Holtzman et al. abstract (1904.09751); Transformers generation docs and source; platform.claude.com (Messages examples, Create Message, the `2026-10-21` migration guide, the Opus 5.5 migration guide); `openai/openai-openapi` openapi.yaml.
+- Checker: 17 confirmed, 6 fixed, 1 cut.
+  - Claude models now named exactly as the docs do.
+  - The OpenAI "not both" advice is correctly scoped.
+  - Transformers' `do_sample` is described as the fallback default.
+- Final pass:
+  - Re-fetched the sampling-parameter sentence, the "never guaranteed identical outputs" note and Transformers' temperature check myself.
+  - Recomputed the made-up table.
+- **Note for the site:** as of Dec 2026, Claude 4.7 and later models (and any model on API `2026-10-21`) reject `temperature`, `top_p` and `top_k`. Other articles that suggest setting temperature for Claude may need a dated note.
+- Left out: why temperature 0 varies, min-p, and Claude parameter ranges.
+- Lint 97 (= baseline), build ok.
