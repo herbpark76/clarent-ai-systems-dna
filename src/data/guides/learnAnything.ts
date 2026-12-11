@@ -1,0 +1,254 @@
+import type { GuideTrack } from './types';
+
+/**
+ * Track: Learn anything. Checked December 2026.
+ */
+export const LEARN_ANYTHING: GuideTrack = {
+  slug: 'learn-anything',
+  title: 'Learn anything with AI',
+  tagline: 'A patient tutor for any subject, if you use it right.',
+  checked: 'December 2026',
+  description:
+    `Five lessons on using AI to actually learn: as a tutor that quizzes you, a conversation partner for a new language, a planner for a new skill, a guide through hard reading, and a fact-checking habit. The trick is making AI make you think, instead of thinking for you.`,
+  lessons: [
+    {
+      slug: 'ai-as-a-tutor',
+      title: 'Use AI as a tutor, not an answer machine',
+      win: `You'll set up your assistant to teach you a topic step by step and quiz you, so it sticks.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'Something you want to understand'],
+      why:
+        `If AI just gives you the answer, you'll forget it by tomorrow. Learning sticks when you have to explain, recall and get things wrong. All four assistants can act as a tutor that asks you questions, and three have a built-in study mode for it.`,
+      toolSections: [
+        {
+          kind: 'assistant',
+          title: 'Turn on tutor mode',
+          steps: {
+            chatgpt: [
+              'Start a new chat, tap or click the + next to the message box, and choose Study and learn.',
+              'Tell it what you want to learn, why, and what you already know.',
+              'It will ask you questions instead of giving full answers. If it starts lecturing, say "quiz me instead."',
+            ],
+            claude: [
+              'Claude offers a learning mode that guides with questions; where available, choose it from the options in the message box.',
+              'If you don\'t see it, start your chat with the tutor prompt on this page. It works the same way.',
+            ],
+            gemini: [
+              'In the message box, open Tools and choose Guided Learning.',
+              'Tell it what you want to learn. It breaks topics into steps and can make quizzes and flashcards.',
+            ],
+            copilot: [
+              'Start your chat with the tutor prompt on this page.',
+              'Ask for one question at a time, and for feedback after each answer.',
+            ],
+          },
+          notFound: {
+            chatgpt: 'You can also type @study in a new chat, or open chatgpt.com/studymode.',
+            gemini: 'If Tools doesn\'t show Guided Learning, use the tutor prompt instead.',
+            claude: 'Learning features have been offered mainly through Claude for Education; the tutor prompt gives you the same style anywhere.',
+          },
+        },
+      ],
+      prompts: [
+        {
+          label: 'Tutor prompt (any assistant)',
+          text: `I want to learn [topic]. I already know [what you know], and I want to be able to [goal]. Teach me in small steps. After each step, ask me one question and wait for my answer before moving on. Don't give me the answer if I get it wrong; give me a hint.`,
+        },
+        {
+          label: 'Explain it back',
+          text: `I'm going to explain [concept] in my own words. Tell me what I got right, what I got wrong, and what I left out.\n\nMy explanation: [your explanation]`,
+        },
+      ],
+      example: {
+        setup: `Sam wants to finally understand how interest on a mortgage works.`,
+        input: `Teach me how mortgage interest works, step by step. Ask me one question after each step and wait.`,
+        output:
+          `Step 1: Each month, part of your payment goes to interest and part pays down the loan itself (the principal). Interest is charged on what you still owe.\n\nQuick question: early in a 30-year mortgage, do you think more of your payment goes to interest or to principal? Why?`,
+        verdict: 'good',
+        review: [
+          `It taught one small idea and then made Sam think. That question is the whole point of tutor mode.`,
+          `If you answer and it just moves on, ask "was I right, and why?" Feedback is where the learning happens.`,
+        ],
+      },
+      checkWork: [
+        `Tutors can be wrong too. For anything you'll rely on, check key facts in a textbook or official source.`,
+        `If it gives you the answer straight away, remind it to quiz you first.`,
+      ],
+      privacy: `Learning topics are low-risk. If you upload class or work materials, check you're allowed to share them.`,
+      tryIt: `Pick one thing you've always meant to understand and do 10 minutes in tutor mode.`,
+      sources: [
+        { label: 'Lifehacker via Yahoo: testing study modes', url: 'https://tech.yahoo.com/ai/articles/put-chatgpt-gemini-study-modes-123000726.html' },
+        { label: 'TechCrunch: Gemini Guided Learning', url: 'https://techcrunch.com/2025/08/06/google-takes-on-chatgpts-study-mode-with-new-guided-learning-tool-in-gemini/' },
+      ],
+      goDeeper: { href: '/concepts/prompt-engineering', label: 'How instructions change AI behavior: prompt engineering' },
+    },
+    {
+      slug: 'practice-a-language',
+      title: 'Practice a new language by talking',
+      win: `You'll hold short spoken conversations in a new language and get gentle corrections.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant\'s phone app (voice mode)'],
+      why:
+        `Apps teach vocabulary, but speaking is what most learners avoid. Voice mode gives you a patient partner who never gets bored. It's great for practice; for pronunciation details and grammar rules, a teacher or course is still the better guide.`,
+      steps: [
+        { title: 'Open voice mode', body: `All four assistants have a voice mode in their phone apps. Look for the sound-wave or microphone button next to the message box.` },
+        { title: 'Set the level and the scene', body: `"I'm a beginner. Let's role-play ordering at a café in Spanish. Speak slowly and use simple words."` },
+        { title: 'Ask for corrections at the end', body: `Constant corrections kill the flow. Ask for the top three mistakes after the conversation.` },
+      ],
+      prompts: [
+        {
+          label: 'Role-play (say this in voice mode)',
+          text: `I'm a [beginner / intermediate] learner of [language]. Let's role-play [situation: ordering food, checking into a hotel, small talk with a neighbor]. Speak slowly, use simple words, and keep your turns short. At the end, tell me my 3 biggest mistakes and the correct way to say them.`,
+        },
+        {
+          label: 'Daily 5 phrases',
+          text: `Teach me 5 useful [language] phrases for [situation]. For each, give the phrase, a simple pronunciation guide and one example sentence. Then quiz me on them.`,
+        },
+      ],
+      example: {
+        setup: `Linda is learning Spanish before a trip and role-plays ordering at a café.`,
+        input: `[Voice] I'm a beginner in Spanish. Role-play ordering at a café. Slow and simple. Corrections at the end.`,
+        output:
+          `[Assistant, in Spanish] ¡Hola! Bienvenida. ¿Qué quieres tomar?\n[Linda] Quiero un café con leche, por favor. Y... un tostada.\n[Assistant] ¡Claro! Un café con leche y una tostada. ¿Algo más?\n...\n[At the end] Your top mistake: "tostada" is feminine, so it's "una tostada," not "un tostada." Nice job using "por favor"!`,
+        verdict: 'good',
+        review: [
+          `It kept the conversation going and saved corrections for the end, as asked.`,
+          `The correction is right: "tostada" is feminine. Still, check grammar rules you plan to rely on in a dictionary or course; AI can occasionally "correct" something that was fine.`,
+        ],
+      },
+      checkWork: [
+        `Look up any correction that surprises you in a trusted dictionary.`,
+        `AI voices can sound natural but don't always match how a region really speaks. Mix in real audio, like podcasts or shows.`,
+      ],
+      privacy: `Voice chats may be stored like text chats. Check your assistant's settings for voice recordings.`,
+      tryIt: `Do one 5-minute role-play in a language you're learning, and write down the three corrections.`,
+      goDeeper: { href: '/concepts/tokens', label: 'How AI handles different languages: tokens' },
+    },
+    {
+      slug: 'learning-plan',
+      title: 'Make a plan to learn a new skill',
+      win: `You'll turn "I want to learn X" into a realistic weekly plan with resources and milestones.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'A skill you want to learn'],
+      why:
+        `Most self-learning stalls in week two because there's no plan. AI is good at breaking a skill into steps that fit the time you really have. Its suggested resources are a starting point: check that books, courses and websites exist and are current.`,
+      steps: [
+        { title: 'Be specific about the goal', body: `"Make a basic budget spreadsheet" or "play three songs on guitar," not "learn Excel" or "learn guitar."` },
+        { title: 'Give your real time', body: `"Three 30-minute sessions a week" leads to a plan you can keep.` },
+        { title: 'Ask for checkpoints', body: `Ask what you should be able to do at the end of each week.` },
+        { title: 'Check the resources', body: `Look up each book, course or video it suggests. AI sometimes recommends things that don't exist.` },
+      ],
+      prompts: [
+        {
+          label: 'Weekly plan',
+          text: `I want to [specific goal] in [number] weeks. I can practice [sessions] times a week for [minutes] minutes. I'm starting from [your level]. Make a week-by-week plan with what to practice and what I should be able to do at the end of each week. Suggest free resources, and tell me which ones I should double-check exist.`,
+        },
+      ],
+      example: {
+        setup: `Ben wants to play three simple songs on guitar in 8 weeks.`,
+        input: `Play 3 simple songs on guitar in 8 weeks. 3 sessions a week, 20 minutes. Total beginner. Week-by-week plan with checkpoints and free resources.`,
+        output:
+          `Weeks 1–2: Hold the guitar, tune it with a free tuner app, learn chords E minor and G. Checkpoint: switch between them slowly.\nWeeks 3–4: Add C and D. Checkpoint: play G–C–D in time with a slow strum.\nWeeks 5–6: Learn your first song using G, C, D and E minor.\nWeeks 7–8: Two more songs with the same chords.\n\nResources: free beginner lessons on YouTube channels like JustinGuitar, and the "StrumLab Chord Trainer Pro" app.`,
+        verdict: 'check',
+        review: [
+          `The plan itself is sensible and the checkpoints are concrete.`,
+          `JustinGuitar is a well-known free course. The "StrumLab Chord Trainer Pro" app is the kind of specific-sounding name AI sometimes invents. Asking the AI "does this exist?" isn't reliable, because it may simply say yes.`,
+        ],
+        outsideCheck: `Ben searched the app store for the app name and found nothing by that name. He used a different chord app with good reviews instead, and kept the rest of the plan.`,
+      },
+      checkWork: [
+        `Search for every book, course, app or website it recommends before relying on it.`,
+        `If week one feels overwhelming, ask it to halve the plan.`,
+      ],
+      privacy: `Low risk. Share your level and time, nothing more.`,
+      tryIt: `Pick one skill, get a 4-week plan, and look up each resource it suggests.`,
+      goDeeper: { href: '/concepts/rag', label: 'Why AI invents sources, and how grounding helps: RAG' },
+    },
+    {
+      slug: 'hard-reading',
+      title: 'Get through hard reading',
+      win: `You'll understand a tough article, book chapter or report better by discussing it with AI, without skipping the reading.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'Something hard you want to read'],
+      why:
+        `AI summaries are tempting, but a summary of a book isn't the book. Used well, AI is a reading companion: it sets you up before you read, explains the hard parts while you read, and tests you after. You still do the reading.`,
+      steps: [
+        { title: 'Before: ask for a reading guide', body: `Key terms, the main question the text answers, and what to look for.` },
+        { title: 'During: ask about specific passages', body: `Paste a confusing paragraph and ask what it means in plain English.` },
+        { title: 'After: explain it back', body: `Summarize it yourself and ask what you missed.` },
+      ],
+      prompts: [
+        {
+          label: 'Reading guide',
+          text: `I'm about to read [title/topic]. Without summarizing it, give me: 5 key terms to know, the main question it tries to answer, and 3 things to watch for while reading.`,
+        },
+        {
+          label: 'Explain a passage',
+          text: `Explain this passage in plain English, then tell me how it connects to the main argument: [paste passage]`,
+        },
+      ],
+      example: {
+        setup: `Ruth is reading a dense article on inflation for her book club.`,
+        input: `Explain this paragraph in plain English: "Expectations of future inflation can become self-fulfilling, as workers bargain for higher wages and firms raise prices preemptively."`,
+        output:
+          `If people believe prices will rise, they act in ways that make prices rise. Workers ask for bigger raises to keep up, and businesses raise prices early to cover those higher wages. So the expectation itself helps cause the inflation.`,
+        verdict: 'good',
+        review: [
+          `A faithful, plain-English version of the passage, with nothing added.`,
+          `Next step: put the book down and explain it back in your own words. That's what makes it stick.`,
+        ],
+      },
+      checkWork: [
+        `If you ask about a book AI hasn't seen, it may make up its contents. Paste the actual passage instead of naming the book.`,
+        `Compare its explanation with the original. Plain English sometimes loses an important "may" or "sometimes."`,
+      ],
+      privacy: `Copyrighted books are fine to discuss in short passages. Don't upload whole books you don't own the rights to share.`,
+      tryIt: `Take one hard paragraph you've read recently, get it explained, then explain it back.`,
+      goDeeper: { href: '/concepts/context-windows', label: 'How much AI can read at once: context windows' },
+    },
+    {
+      slug: 'fact-check',
+      title: 'Fact-check what AI (and the internet) tells you',
+      win: `You'll have a quick routine for checking claims, from AI or anywhere else, before you repeat or rely on them.`,
+      minutes: 8,
+      youNeed: ['Your AI assistant', 'A web browser'],
+      why:
+        `AI can state false things in a confident voice, and it can invent sources that look real. A quick check habit protects you, and it also works on viral posts and forwarded messages.`,
+      steps: [
+        { title: 'Ask for sources, then open them', body: `If your assistant can search the web, ask it to link its sources. Open at least one and find the claim on the page.` },
+        { title: 'Prefer original sources', body: `Government sites, the company itself, the study itself, or established news outlets, over blogs that repeat each other.` },
+        { title: 'Check the date', body: `Is the information current? Prices, rules and "latest" anything go out of date.` },
+        { title: 'Be extra careful with numbers and quotes', body: `These are the details most likely to be wrong or made up.` },
+      ],
+      prompts: [
+        {
+          label: 'Show your sources',
+          text: `[Your question] Search the web, answer briefly, and link the 2 or 3 sources you used. For each key claim, say which source supports it.`,
+        },
+        {
+          label: 'Check a viral claim',
+          text: `Someone shared this claim: "[claim]". What would I need to check to know if it's true? What would a reliable source for this be? If you can search, look for the original source.`,
+        },
+      ],
+      example: {
+        setup: `Kate asked for a statistic for a presentation.`,
+        input: `What percentage of Americans use AI chatbots? Give me a source.`,
+        output:
+          `About 34% of US adults have used ChatGPT, according to a Pew Research Center survey.`,
+        verdict: 'check',
+        review: [
+          `It named a real, reputable organization, which makes it sound trustworthy. But surveys like this are repeated, and the number changes from year to year. Which survey, and from when?`,
+          `Without a link and a date, you can't use this number in a presentation.`,
+        ],
+        outsideCheck: `Kate went to pewresearch.org and searched "ChatGPT." She found the survey, checked its date and exact wording ("have ever used ChatGPT," not "AI chatbots" in general), and cited it directly with its date.`,
+      },
+      checkWork: [
+        `"According to [famous source]" isn't a source until you've opened it and found the claim.`,
+        `Note the date of any statistic you use.`,
+      ],
+      privacy: `Low risk. Be careful pasting forwarded messages that include other people's names or numbers.`,
+      tryIt: `Take one fact an AI told you this week and find it on an original source.`,
+      goDeeper: { href: '/concepts/search', label: 'How AI finds and cites information: search' },
+    },
+  ],
+};

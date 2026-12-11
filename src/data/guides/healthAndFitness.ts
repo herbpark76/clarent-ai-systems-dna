@@ -1,0 +1,236 @@
+import type { GuideTrack } from './types';
+
+/**
+ * Track: Health and fitness. Checked December 2026.
+ * Safety rule for this track: AI helps people understand and prepare; it never
+ * replaces a clinician, and lessons never suggest changing medication or
+ * treatment based on AI. Every lesson says when to call a professional.
+ */
+export const HEALTH_AND_FITNESS: GuideTrack = {
+  slug: 'health-and-fitness',
+  title: 'AI for health and fitness',
+  tagline: 'Understand, prepare and plan. Your doctor still decides.',
+  checked: 'December 2026',
+  description:
+    `Five lessons on using AI to prepare for appointments, understand medical paperwork, plan meals and workouts, and keep track of your health. AI can explain and organize, but it can't examine you and it can be confidently wrong. These lessons show where it helps and where to stop and ask a professional. In an emergency, call 911.`,
+  lessons: [
+    {
+      slug: 'prepare-for-appointments',
+      title: 'Prepare for a doctor visit',
+      win: `You'll walk into an appointment with a clear summary of your symptoms and the questions you want answered.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'Notes on what has been going on'],
+      why:
+        `Appointments are short, and it's easy to forget the question you most wanted to ask. AI is good at turning scattered notes into a clear one-page summary and a short list of questions. It shouldn't diagnose you, and you shouldn't ask it to.`,
+      steps: [
+        { title: 'Write down what you notice', body: `What, when it started, how often, what makes it better or worse, and what you've tried. Rough notes are fine.` },
+        { title: 'Ask for a summary and questions, not a diagnosis', body: `Ask AI to organize your notes into a short summary your doctor can read in a minute, and to suggest questions.` },
+        { title: 'Bring your medication list', body: `Include every medicine and supplement with the dose. AI can format it neatly; the details must come from the bottles.` },
+      ],
+      prompts: [
+        {
+          label: 'Visit summary and questions',
+          text: `Help me prepare for a doctor's appointment. Don't diagnose me. Turn these notes into a short summary my doctor can read in one minute (what, when it started, how often, what helps or makes it worse, what I've tried), then list 5 questions I should ask.\n\nMy notes: [notes]`,
+        },
+        {
+          label: 'After the visit',
+          text: `Here are my notes from my appointment: [notes]. Organize them into: what the doctor said, what I need to do and when, and anything I should call back about. Don't add any medical advice of your own.`,
+        },
+      ],
+      example: {
+        setup: `Elena has had headaches for three weeks and an appointment on Thursday.`,
+        input: `Don't diagnose me. Turn these notes into a 1-minute summary and 5 questions. Notes: headaches 3 weeks, mostly afternoons, worse at my computer, ibuprofen helps a bit, started around when I got new glasses, drinking less water lately, no fever.`,
+        output:
+          `Summary for the doctor:\n• Headaches for about 3 weeks, mostly in the afternoon.\n• Worse during computer work. Ibuprofen helps a little.\n• Started around the time of a new glasses prescription.\n• Drinking less water than usual. No fever.\n\nQuestions to ask:\n1. Could my new glasses or screen time be causing this?\n2. Should I get my prescription rechecked?\n3. How often is it safe to take ibuprofen for this?\n4. What symptoms would mean I should come back sooner or go to urgent care?\n5. Is there anything I should track before a follow-up?`,
+        verdict: 'good',
+        review: [
+          `It stuck to the facts in the notes and didn't guess a diagnosis. That's what the prompt asked for.`,
+          `Question 4, "what would mean I should come back sooner," is one of the most useful questions you can ask at any appointment.`,
+          `It didn't tell Elena how much ibuprofen to take. Dosing questions belong with the doctor or pharmacist.`,
+        ],
+      },
+      checkWork: [
+        `If an assistant offers a diagnosis or tells you to start, stop or change any medicine, don't act on it. Ask your doctor or pharmacist.`,
+        'Check your medication list against the bottles, not against the AI version.',
+      ],
+      privacy: `Health information is sensitive. Leave out your name, date of birth and insurance numbers. Consider a temporary or incognito chat, and check your assistant's settings on training.`,
+      tryIt: `Before your next appointment, turn your notes into a one-minute summary and five questions.`,
+      goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds safety caveats: guardrails' },
+    },
+    {
+      slug: 'understand-medical-paperwork',
+      title: 'Understand test results and medical paperwork',
+      win: `You'll get medical terms and test reports explained in plain English, and know what to ask your care team.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'A result, letter or bill you want explained'],
+      why:
+        `Lab reports and visit summaries are written for clinicians. AI can define terms and explain what a test measures. It can't interpret results for you, because that depends on your history, other results and the lab's own ranges. Your care team is the one to say what a result means.`,
+      steps: [
+        { title: 'Remove identifying details', body: `Cover your name, date of birth and record numbers. Keep the test names, values and ranges.` },
+        { title: 'Ask what it measures, not what it means for you', body: `"What does this test measure, and what do the flags mean in general?" is a safer question than "Am I sick?"` },
+        { title: 'Use the lab\'s ranges', body: `Reference ranges differ between labs. Always use the range printed on your report.` },
+        { title: 'Take questions to your care team', body: `Ask AI for questions to send through your patient portal or bring to your next visit.` },
+      ],
+      prompts: [
+        {
+          label: 'Explain a lab report',
+          text: `[Paste results with name and record numbers removed] Explain in plain English what each test measures and what "high" or "low" flags generally mean. Use the reference ranges printed here. Don't tell me whether I'm sick. Then list questions I should ask my doctor.`,
+        },
+        {
+          label: 'Explain a term',
+          text: `My visit summary says "[term]." What does that mean in plain English, and what questions should I ask my doctor about it?`,
+        },
+      ],
+      example: {
+        setup: `Greg got routine blood work back with one value flagged.`,
+        evidence: [
+          { label: 'Lab report (excerpt)', text: `Test             Result   Flag   Reference range\nLDL cholesterol  142      H      0-99 mg/dL\nHDL cholesterol  52              >39 mg/dL\nGlucose, fasting 94              65-99 mg/dL` },
+        ],
+        input: `Explain these results in plain English using the ranges shown. Don't tell me if I'm sick. What should I ask my doctor?`,
+        output:
+          `• LDL cholesterol (142, flagged high): often called "bad" cholesterol. Your result is above this lab's range of 0 to 99.\n• HDL cholesterol (52): often called "good" cholesterol. Within this lab's range.\n• Fasting glucose (94): blood sugar after not eating. Within this lab's range.\n\nWhether a high LDL needs action depends on things like your age, blood pressure, family history and other risk factors, which your doctor will weigh.\n\nQuestions: Is this LDL level a concern for me? Should we recheck it, and when? Would diet or exercise changes be enough, or do we need to discuss other options?`,
+        verdict: 'good',
+        review: [
+          `Check each line against the report above: the values and ranges match, and it used this lab's ranges rather than general ones.`,
+          `It explained what the tests measure and stopped short of telling Greg what to do, which is right.`,
+          `The questions are good ones to send through the patient portal.`,
+        ],
+      },
+      checkWork: [
+        `Compare every number in the explanation with your actual report. AI can misread values from photos.`,
+        `If anything in a result worries you, contact your care team rather than asking AI for reassurance.`,
+      ],
+      privacy: `Cover your name, date of birth, medical record and insurance numbers. Consider a temporary or incognito chat for health documents.`,
+      tryIt: `Take one result or term you never fully understood, get it explained, and write down one question for your doctor.`,
+      goDeeper: { href: '/concepts/evaluation', label: 'Why AI answers need checking: evaluation' },
+    },
+    {
+      slug: 'meal-planning',
+      title: 'Plan meals that fit your life',
+      win: `You'll get a week of meals and a grocery list that fit your schedule, budget and food preferences.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant'],
+      why:
+        `Deciding what to eat every night is tiring. AI can plan a week around your schedule, budget and preferences in seconds. If you have a medical diet, allergies or diabetes, use AI for ideas and recipes, and check the plan with your doctor or a registered dietitian.`,
+      steps: [
+        { title: 'Give it your real constraints', body: `How many people, how much time on weeknights, budget, foods you avoid, equipment you have.` },
+        { title: 'Ask it to reuse ingredients', body: `"Use the same ingredients across meals" cuts waste and cost.` },
+        { title: 'Check allergens yourself', body: `If anyone has an allergy, read the labels. AI can miss hidden ingredients in sauces or packaged foods.` },
+      ],
+      prompts: [
+        {
+          label: 'Week of dinners',
+          text: `Plan 5 weeknight dinners for [number] people. Max [minutes] minutes each. Budget about [amount]. We avoid [foods]. Equipment: [e.g. air fryer, slow cooker]. Reuse ingredients across meals. Give a table, then one grocery list by store section.`,
+        },
+        {
+          label: 'Fridge rescue',
+          text: `[Attach a photo of your fridge, or list what's in it] What can I make tonight in under 30 minutes with mostly these ingredients? Give me 3 options.`,
+        },
+      ],
+      example: {
+        setup: `Nina cooks for two, has a nut allergy in the house, and asked for a week of dinners.`,
+        input: `5 dinners for 2, max 30 min, about $80, NO nuts (allergy), we have an air fryer. Reuse ingredients.`,
+        output:
+          `Mon: Air-fryer chicken thighs with roasted broccoli\nTue: Chicken and broccoli stir-fry with rice (uses leftover chicken)\nWed: Pesto pasta with cherry tomatoes\nThu: Black bean tacos\nFri: Salmon with rice and green beans`,
+        verdict: 'fix',
+        review: [
+          `Wednesday's pesto: traditional pesto contains pine nuts, and many store-bought pestos contain cashews or other nuts. For a nut allergy, that's a serious miss.`,
+          `Even when a plan says "nut-free," read every label. Sauces and packaged foods are where allergens hide.`,
+        ],
+        followUp: {
+          input: `Pesto usually has nuts. Replace Wednesday, and flag any other meal where a common store-bought ingredient might contain nuts.`,
+          output:
+            `You're right. Wednesday is now: pasta with cherry tomatoes, garlic, olive oil and parmesan.\n\nOther things to check labels on: stir-fry sauces (some contain peanut), taco seasoning mixes and tortillas (some are made in facilities that handle nuts). For an allergy, read each label.`,
+        },
+      },
+      checkWork: [
+        `For allergies, read every label yourself. Don't rely on AI to know what's in a specific product.`,
+        `For medical diets (diabetes, kidney disease, heart conditions), check plans with a doctor or registered dietitian.`,
+      ],
+      privacy: `Preferences and allergies are fine to share for planning. You don't need to share medical diagnoses to get a good meal plan.`,
+      tryIt: `Plan next week's dinners with the first prompt, and check one ingredient label it couldn't know about.`,
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
+      slug: 'build-a-workout-habit',
+      title: 'Build a workout habit',
+      win: `You'll get a simple starter routine that fits your schedule and level, and a way to adjust it week by week.`,
+      minutes: 8,
+      youNeed: ['Your AI assistant'],
+      why:
+        `The best workout plan is one you'll actually do. AI can build a beginner-friendly routine around your time, space and equipment, and adjust it as you go. If you have a health condition, an injury, or haven't exercised in a long time, check with your doctor before starting something new.`,
+      steps: [
+        { title: 'Be honest about your starting point', body: `How active you are now, any injuries, how many days and minutes you really have.` },
+        { title: 'Start smaller than you think', body: `Ask for a plan that feels a little too easy for the first two weeks. Consistency beats intensity.` },
+        { title: 'Check in weekly', body: `Tell it what you did and how it felt, and ask it to adjust.` },
+        { title: 'Stop if something hurts', body: `Pain, dizziness or chest discomfort mean stop and talk to a doctor, not ask AI.` },
+      ],
+      prompts: [
+        {
+          label: 'Starter plan',
+          text: `Make me a 4-week beginner plan. I'm [age range], currently [activity level], with [injuries or none]. I have [days] days a week, [minutes] minutes each, at [home/gym], with [equipment]. Keep the first 2 weeks easy. Explain each exercise in one line.`,
+        },
+        {
+          label: 'Weekly check-in',
+          text: `Week [number] check-in: I did [what], it felt [easy / right / too hard], and [any aches]. Adjust next week's plan.`,
+        },
+      ],
+      example: {
+        setup: `Mike is 55, hasn't exercised in years, and has a stiff left knee.`,
+        input: `4-week beginner plan. I'm 55, mostly inactive, stiff left knee. 3 days a week, 20 minutes, at home, no equipment. Keep weeks 1 and 2 easy.`,
+        output:
+          `Before starting: since you've been inactive and have knee stiffness, it's worth checking with your doctor first.\n\nWeeks 1 and 2 (3 days a week, 20 min):\n• 10-minute walk at an easy pace\n• Wall push-ups, 2 sets of 8\n• Sit-to-stand from a chair, 2 sets of 8 (stop if your knee hurts)\n• Seated leg raises, 2 sets of 10 each leg\n• 2 minutes of gentle stretching\n\nWeeks 3 and 4: walk 12 minutes, 3 sets of each exercise.`,
+        verdict: 'good',
+        review: [
+          `It suggested a doctor check first, which is appropriate here, and kept the plan gentle.`,
+          `"Stop if your knee hurts" is the right instinct. If it does hurt, ask a doctor or physical therapist, not AI, what to change.`,
+        ],
+      },
+      checkWork: [
+        `AI can't watch your form. For anything beyond basic movements, a trainer or physical therapist can check you're doing it safely.`,
+        `If a plan feels too hard, it is. Ask it to scale down.`,
+      ],
+      privacy: `General details like age range and activity level are enough. You don't need to share medical records.`,
+      tryIt: `Get a starter plan, do the first session this week, and check in with how it felt.`,
+      goDeeper: { href: '/concepts/memory', label: 'How AI remembers your progress: memory' },
+    },
+    {
+      slug: 'track-and-spot-patterns',
+      title: 'Track how you feel and spot patterns',
+      win: `You'll keep a simple log of sleep, mood, symptoms or energy, and use AI to spot patterns worth mentioning to your doctor.`,
+      minutes: 8,
+      youNeed: ['Your AI assistant', 'A notes app or spreadsheet'],
+      why:
+        `Patterns are hard to see day to day: headaches after poor sleep, low energy on certain days. A simple log plus AI can surface patterns worth discussing with your doctor. A pattern is a clue, not a cause, and AI can see patterns that aren't really there.`,
+      steps: [
+        { title: 'Log a few things daily', body: `Pick 3 or 4: sleep hours, energy 1 to 5, symptoms, caffeine, exercise. Keep it to 30 seconds a day.` },
+        { title: 'Wait at least two weeks', body: `A few days of data shows almost nothing. Two to four weeks is better.` },
+        { title: 'Ask for patterns, carefully', body: `Ask it to point out possible patterns and to say how confident it is, given how little data there is.` },
+      ],
+      prompts: [
+        {
+          label: 'Look for patterns',
+          text: `Here's my log for the last [number] days: [paste]. Point out any possible patterns between sleep, energy, symptoms and habits. For each one, say how many days support it and how confident you are. Don't diagnose anything. List what I could mention to my doctor.`,
+        },
+      ],
+      example: {
+        setup: `After 14 days of logging, Rosa asked about her afternoon headaches.`,
+        input: `14-day log: sleep hours, coffee cups, headache yes/no. [Log shows: headaches on 5 of 14 days; on 4 of those she slept under 6 hours; she had 3+ coffees on 6 days, 2 of them headache days.] Any patterns? How confident are you?`,
+        output:
+          `Possible pattern: headaches were more common after short sleep. 4 of your 5 headache days followed nights under 6 hours. With only 14 days, that's a weak signal, not proof.\n\nCoffee doesn't show a clear link here: only 2 of 6 high-coffee days had headaches.\n\nWorth mentioning to your doctor: the possible sleep link, and keeping the log going for another few weeks.`,
+        verdict: 'good',
+        review: [
+          `It gave the counts (4 of 5, 2 of 6) so you can check them against the log, and it was honest that 14 days is not much.`,
+          `"Weak signal, not proof" is the right way to treat any pattern from a small log.`,
+        ],
+      },
+      checkWork: [
+        `Ask for the counts behind any pattern, and check them against your log.`,
+        `Patterns from a few weeks of data can be coincidence. Share them with your doctor as observations, not conclusions.`,
+      ],
+      privacy: `A health log is sensitive. Keep the log in your own notes app, and paste only the columns you need into a chat.`,
+      tryIt: `Start a 3-item daily log today. In two weeks, ask AI to look for patterns.`,
+      goDeeper: { href: '/concepts/evaluation', label: 'Why patterns need checking: evaluation' },
+    },
+  ],
+};

@@ -1,0 +1,260 @@
+import type { GuideTrack } from './types';
+
+/**
+ * Track: Stay safe. Checked December 2026.
+ * Facts from FTC consumer alerts and Apple/Google help and announcements.
+ */
+export const STAY_SAFE: GuideTrack = {
+  slug: 'stay-safe',
+  title: 'Stay safe from AI scams',
+  tagline: 'Spot fakes, protect your accounts, help your family.',
+  checked: 'December 2026',
+  description:
+    `Five lessons on the scams and fakes that AI has made more convincing: cloned voices, phishing messages, fake images and video, and account takeovers. You'll set up a few simple protections and learn to use AI itself as a second opinion, while remembering that no tool, AI included, can promise something is safe.`,
+  lessons: [
+    {
+      slug: 'family-safe-word',
+      title: 'Beat voice-cloning scams with a family safe word',
+      win: `Your family will have a safe word and a plan for any urgent call asking for money, even if the voice sounds exactly right.`,
+      minutes: 8,
+      youNeed: ['A few minutes with your family'],
+      why:
+        `Scammers can copy a voice from a short clip posted online, then call a parent or grandparent sounding exactly like a loved one in trouble. The FTC's advice is simple: don't trust the voice. A family safe word and a habit of calling back stop most of these scams.`,
+      steps: [
+        { title: 'Pick a safe word, in person', body: `Something no one would guess and that isn't online: not a pet's name or street. Say it out loud once so everyone remembers it. Don't text or post it.` },
+        { title: 'Agree on the rule', body: `Any call or message asking for money urgently, from anyone, needs the safe word, even if the voice sounds right.` },
+        { title: 'Hang up and call back', body: `Call the person on the number you already have for them, or another family member. Scammers can fake the caller ID.` },
+        { title: 'Watch for the payment method', body: `Requests for gift cards, wire transfers, crypto or cash pickup are classic scam signs.` },
+      ],
+      prompts: [
+        {
+          label: 'Explain it to your parents',
+          text: `Help me explain AI voice-cloning scams to my parents in under 150 words, in a calm, non-scary way. Include why we need a family safe word and what to do if they get an urgent call.`,
+        },
+        {
+          label: 'Practice script',
+          text: `Role-play a scam call pretending to be my grandson in trouble, so I can practice asking for the safe word and hanging up. Keep it short and obviously a practice.`,
+        },
+      ],
+      example: {
+        setup: `Margaret, 74, practices with her daughter using the role-play prompt.`,
+        input: `Role-play a scam call from my "grandson" so I can practice. Keep it short.`,
+        output:
+          `[Practice] "Grandma? It's me, Jake. I'm in trouble. I was in a car accident and they're saying I need bail money. Please don't tell Mom. Can you send $2,000 in gift cards?"\n\n[Margaret] "What's our family word?"\n\n[Practice] "Grandma, there's no time for that, please!"\n\n[Margaret] "I'm going to hang up and call you back on your number."`,
+        verdict: 'good',
+        review: [
+          `The practice hits all the warning signs: urgency, secrecy ("don't tell Mom"), and gift cards.`,
+          `Pushing back on the safe word is exactly what a scammer does. Practicing that moment makes it easier to hold firm for real.`,
+        ],
+      },
+      checkWork: [
+        `If anyone asks for money urgently, hang up and call back on a number you already know, even if the voice and caller ID look right.`,
+        `Real emergencies can wait the two minutes it takes to call back.`,
+      ],
+      privacy: `Keep the safe word offline. Never type it into an AI chat, text or social media post.`,
+      tryIt: `Choose a family safe word this week, in person or on a call, and agree on the call-back rule.`,
+      sources: [
+        { label: 'FTC: Family emergency scams', url: 'https://consumer.ftc.gov/scams/family-emergency-scams' },
+        { label: 'FTC: Scammers use AI to enhance family emergency schemes', url: 'https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes' },
+      ],
+      goDeeper: { href: '/concepts/security', label: 'How AI is misused, and defended: security' },
+    },
+    {
+      slug: 'screen-calls-and-texts',
+      title: 'Let your phone screen scam calls and texts',
+      win: `Your phone will screen unknown callers and flag likely scam messages before they reach you.`,
+      minutes: 8,
+      youNeed: ['Your phone'],
+      why:
+        `Both iPhone and Android now use built-in tools to screen unknown callers and flag suspicious messages. Turning them on takes a minute and filters out a lot of scam attempts. They aren't perfect, so the habits from the other lessons still matter.`,
+      toolSections: [
+        {
+          kind: 'phone',
+          title: 'Turn on call and message screening',
+          steps: {
+            iphone: [
+              'Open Settings, then Apps, then Phone.',
+              'Under Screen Unknown Callers, choose Ask Reason for Calling. Your iPhone answers unknown numbers silently and asks the caller to say who they are and why they\'re calling, then shows you the answer.',
+              'In Messages, texts from unknown senders and likely spam are sorted into their own lists, so they don\'t mix with your real messages.',
+            ],
+            android: [
+              'Calls: open the Phone app (Phone by Google), tap More, then Settings, then Scam Detection, and turn it on. It\'s off by default, and it beeps at the start of calls so the other person knows it\'s on.',
+              'Texts: in Google Messages, tap your profile picture, then Messages settings, then Protection & Safety (or Spam protection), and make sure protection is on. It is usually on by default.',
+              'On Pixel phones you can also open Settings, Security & privacy, More security & privacy, Scam Detection to warn you about scam messages in other chat apps.',
+              'When a call or message is flagged, you\'ll see a warning on screen. Hang up or don\'t reply.',
+            ],
+          },
+          requires: {
+            iphone: 'Call Screening: iOS 26 or later (iPhone 11 and newer). No Apple Intelligence needed.',
+            android: 'Scam Detection for calls: Pixel phones in supported countries, expanding to some Samsung phones. Message protection: Google Messages in 20+ countries.',
+          },
+          help: {
+            android: { label: 'Google: Use Scam Detection (Phone app)', url: 'https://support.google.com/phoneapp/answer/15654065' },
+          },
+          notFound: {
+            iphone: 'On iOS 18 or earlier, use Silence Unknown Callers in the same place. It sends unknown numbers to voicemail.',
+            android: 'Samsung and other phones may have their own spam settings in their Phone app. Look for "Caller ID and spam protection."',
+          },
+        },
+      ],
+      prompts: [
+        {
+          label: 'Is this text a scam?',
+          text: `I got this text. Without clicking anything, tell me the warning signs of a scam you see, how confident you are, and what I should do. Remind me how to check with the company directly.\n\n[paste the text, without clicking any link]`,
+        },
+      ],
+      example: {
+        setup: `Luis gets a text and pastes it into his assistant without clicking the link.`,
+        input: `Is this a scam? "USPS: Your package could not be delivered due to an incomplete address. Update within 24 hrs: usps-redelivery-help.com"`,
+        output:
+          `This has strong signs of a scam:\n• Urgency ("within 24 hrs").\n• The link isn't usps.com. Real USPS links use usps.com.\n• USPS doesn't usually text you to fix an address unless you signed up for text tracking for that package.\n\nDon't click. If you're expecting a package, go to usps.com yourself and enter the tracking number from the seller.`,
+        verdict: 'good',
+        review: [
+          `The advice to go to usps.com directly, rather than "use the link carefully," is the key point.`,
+          `AI can be wrong in either direction. Even if it says a message looks fine, check with the company using a number or website you find yourself.`,
+        ],
+      },
+      checkWork: [
+        `No screening tool catches everything. Treat unexpected requests for money, codes or passwords as scams until proven otherwise.`,
+        `Never click links in messages to "check" them. Go to the company's site yourself.`,
+      ],
+      privacy: `Call screening on iPhone runs on the device. Google says call Scam Detection on Android also runs on the device and isn't stored or shared.`,
+      tryIt: `Turn on call screening and message protection on your phone today, and help one family member do the same.`,
+      sources: [
+        { label: 'Apple: scam and fraud protections (iOS 26)', url: 'https://www.apple.com/sg/newsroom/2025/10/apple-helps-safeguard-users-from-scams-and-fraud-while-protecting-personal-data/' },
+        { label: 'Google: Android scam protection', url: 'https://blog.google/security/new-android-scam-protections/' },
+      ],
+      goDeeper: { href: '/concepts/guardrails', label: 'How AI filters and protects: guardrails' },
+    },
+    {
+      slug: 'spot-phishing',
+      title: 'Spot AI-written phishing emails',
+      win: `You'll recognize phishing emails even when the spelling and grammar are perfect, and know how to check safely.`,
+      minutes: 10,
+      youNeed: ['Your email', 'Your AI assistant (optional)'],
+      why:
+        `The old advice was "look for bad spelling." AI now writes scam emails with perfect grammar, in your language, sometimes mentioning your real bank or employer. You need to look at what the email asks you to do, not how it's written.`,
+      steps: [
+        { title: 'Look at the request, not the writing', body: `Sign in, pay, confirm details, buy gift cards, open an attachment, or act fast. Any of these in an unexpected email is a warning sign.` },
+        { title: 'Check the sender\'s real address', body: `Tap or hover over the sender's name to see the actual address. "Chase Support <alerts@chase-secure-mail.co>" is not Chase.` },
+        { title: 'Go around the email', body: `Open the company's app or type its website yourself. Never use the email's links or phone numbers to check.` },
+        { title: 'Turn on two-step verification', body: `Even if you're fooled once, a second step (a code or approval on your phone) can stop someone getting into your account.` },
+      ],
+      prompts: [
+        {
+          label: 'Second opinion on an email',
+          text: `Here's an email I got (I haven't clicked anything). List the warning signs, what the sender wants me to do, and how I can check safely without using any link or number in the email.\n\n[paste email text, including the sender address]`,
+        },
+      ],
+      example: {
+        setup: `Pat got a convincing email that looked like it was from her company's IT team.`,
+        input: `Is this phishing? From: "IT Service Desk" <it-support@company-helpdesk-portal.com> Subject: Action required: password expires today. "Hi Pat, your Microsoft 365 password expires at 5:00 PM today. To avoid losing access to email and Teams, confirm your credentials here: [link]. Thanks, IT Service Desk"`,
+        output:
+          `This is very likely phishing:\n• The sender domain (company-helpdesk-portal.com) doesn't look like your company's real domain.\n• It creates urgency ("expires at 5:00 PM today").\n• It asks you to "confirm your credentials" through a link. Real password resets usually happen through your normal sign-in page or IT portal.\n\nDon't click. Forward it to your IT or security team using your company's usual reporting method, and if you're worried about your password, go to your normal sign-in page directly.`,
+        verdict: 'good',
+        review: [
+          `Notice the email was well written and used her real name. Spelling is no longer a reliable sign.`,
+          `"Report it to IT" matters at work: your IT team can warn colleagues who got the same email.`,
+        ],
+      },
+      checkWork: [
+        `AI can't confirm an email is safe. If in doubt, contact the company or your IT team through a channel you already trust.`,
+        `If you did click or enter a password, change it right away from the real site and tell your bank or IT team.`,
+      ],
+      privacy: `Pasting a suspicious email into AI is fine, but remove your own account numbers and anything personal in it first.`,
+      tryIt: `Turn on two-step verification for your main email account, if it isn't already.`,
+      goDeeper: { href: '/concepts/security', label: 'How AI is misused, and defended: security' },
+    },
+    {
+      slug: 'fake-images-and-video',
+      title: 'Spot fake images, video and news',
+      win: `You'll have a quick routine for checking a shocking image, video or story before you believe or share it.`,
+      minutes: 10,
+      youNeed: ['A web browser'],
+      why:
+        `AI can now make realistic photos, video and audio of events that never happened and people saying things they never said. Looking closely for glitches still sometimes works, but the better habit is checking where something came from.`,
+      steps: [
+        { title: 'Pause on strong emotions', body: `Fakes are designed to make you angry, scared or excited. That feeling is the cue to check before sharing.` },
+        { title: 'Find the source', body: `Who first posted it? Is a reputable news organization reporting it? Search the claim plus "fact check."` },
+        { title: 'Do a reverse image search', body: `Use Google Lens or another reverse image search to see where an image first appeared and whether it's been debunked.` },
+        { title: 'Look for content labels', body: `Some platforms and AI tools label AI-made content. A label helps, but no label doesn't mean it's real.` },
+      ],
+      prompts: [
+        {
+          label: 'How do I check this?',
+          text: `I saw this [image / video / story]: [describe it and where you saw it]. Give me a checklist to verify it: what to search, which kinds of sources to trust, and signs it might be fake. Don't tell me whether it's real unless you can point to a reliable source.`,
+        },
+      ],
+      example: {
+        setup: `A friend shares a dramatic "photo" of a shark swimming on a flooded highway during a hurricane.`,
+        input: `My friend shared a photo of a shark on a flooded highway after the hurricane. How do I check it?`,
+        output:
+          `Good instinct to check. "Shark on a flooded highway" images have circulated during many past storms and have repeatedly been shown to be edited or fake.\n\n1. Do a reverse image search (Google Lens). If the same photo appears from earlier storms, it's recycled.\n2. Search "shark highway hurricane fact check."\n3. Check whether local news or official agencies mention it.`,
+        verdict: 'check',
+        review: [
+          `It gave a sensible checking routine and useful background, without declaring this specific image fake.`,
+          `It can't see the image or know about recent events for certain, so the answer has to come from your own search.`,
+        ],
+        outsideCheck: `The reverse image search showed the same photo had been posted during several earlier storms, years apart. That settled it. A fact-checking site had already flagged it as edited.`,
+      },
+      checkWork: [
+        `AI can't reliably tell you whether an image or video is fake. Use the source and reverse search instead.`,
+        `When unsure, don't share it. Not sharing has no downside.`,
+      ],
+      privacy: `Low risk. Be careful about uploading private photos to detection tools you don't know.`,
+      tryIt: `The next time something shocking crosses your feed, run a reverse image search before reacting.`,
+      sources: [
+        { label: 'Google: Search with an image (Google Lens)', url: 'https://support.google.com/websearch/answer/1325808' },
+      ],
+      goDeeper: { href: '/concepts/evaluation', label: 'How to judge AI outputs: evaluation' },
+    },
+    {
+      slug: 'if-you-get-scammed',
+      title: 'What to do if you think you\'ve been scammed',
+      win: `You'll know the first steps to take in the first hour, and where to report it.`,
+      minutes: 8,
+      youNeed: ['Nothing yet. Save this page for when you need it.'],
+      why:
+        `Scams happen to careful people. Acting quickly can stop more money leaving, and reporting helps authorities spot patterns. Being embarrassed is normal; it's not a reason to wait.`,
+      steps: [
+        { title: 'Stop contact', body: `Hang up, stop replying, and don't send anything else, even if they promise a refund.` },
+        { title: 'Call your bank or card company', body: `Use the number on the back of your card. Ask them to stop or reverse payments and watch your account.` },
+        { title: 'Secure your accounts', body: `If you shared a password or code, change it from the real site, turn on two-step verification, and sign out of other devices.` },
+        { title: 'Report it', body: `In the US, report to the FTC at ReportFraud.ftc.gov. For internet crimes, also report to the FBI at ic3.gov. Report gift card scams to the card company too.` },
+        { title: 'Tell someone you trust', body: `Scammers often come back with "recovery" offers. Having someone else know helps you avoid a second scam.` },
+      ],
+      prompts: [
+        {
+          label: 'Help me make a plan (calm)',
+          text: `I think I've been scammed. Here's what happened: [describe, without account numbers or passwords]. Help me make a calm, step-by-step plan for the next hour: who to call first, what to say, and what to report where. Keep it short.`,
+        },
+        {
+          label: 'Write down what happened',
+          text: `Help me write a clear timeline of what happened for my bank and a police or FTC report: [details]. Include dates, amounts, how they contacted me and what I sent.`,
+        },
+      ],
+      example: {
+        setup: `Carl paid $500 in gift cards to someone pretending to be from his utility company.`,
+        input: `I just paid $500 in gift cards to a scammer pretending to be the electric company. What do I do right now?`,
+        output:
+          `I'm sorry. This happens to a lot of people. Right now:\n1. Stop all contact with the caller.\n2. Call the gift card company's number (on the back of the card or their website) right away. Tell them the cards were used in a scam and ask if any money can be frozen. Keep the cards and receipts.\n3. Report it to the FTC at ReportFraud.ftc.gov.\n4. Call your electric company on the number on your bill to confirm your account is fine.\n5. Watch out for anyone who calls offering to "recover" your money. That's often a second scam.`,
+        verdict: 'good',
+        review: [
+          `Calm, ordered and specific to gift cards. Calling the card company quickly is the step most likely to save money.`,
+          `Check the official reporting sites yourself (ReportFraud.ftc.gov and ic3.gov) rather than trusting any link in a search result.`,
+        ],
+      },
+      checkWork: [
+        `Use official websites and phone numbers you find yourself. Scammers advertise fake "recovery" services.`,
+        `No legitimate agency will ask you to pay to get your money back.`,
+      ],
+      privacy: `Never paste passwords, PINs or full account numbers into an AI chat, even while sorting out a scam.`,
+      tryIt: `Save ReportFraud.ftc.gov and your bank's fraud number in your phone now.`,
+      sources: [
+        { label: 'FTC: ReportFraud.ftc.gov', url: 'https://reportfraud.ftc.gov/' },
+        { label: 'FBI: Internet Crime Complaint Center', url: 'https://www.ic3.gov/' },
+      ],
+      goDeeper: { href: '/concepts/security', label: 'How AI is misused, and defended: security' },
+    },
+  ],
+};

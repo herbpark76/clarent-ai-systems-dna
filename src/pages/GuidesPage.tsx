@@ -30,7 +30,8 @@ export default function GuidesPage() {
   const done = track.lessons.filter((l) => progress[lessonKey(track.slug, l.slug)]).length;
   const next = track.lessons.find((l) => !progress[lessonKey(track.slug, l.slug)]) ?? track.lessons[0];
   const totalMinutes = track.lessons.reduce((s, l) => s + l.minutes, 0);
-  const upcoming = AVENUES.filter((a) => !a.href);
+  const others = GUIDE_TRACKS.slice(1);
+  const iconFor = (slug: string) => ICONS[AVENUES.find((a) => a.id === slug)?.icon ?? ''] ?? Sparkles;
 
   return (
     <div className="min-h-screen bg-[#080c14] text-white font-sans antialiased">
@@ -57,7 +58,7 @@ export default function GuidesPage() {
             <div className="flex flex-col lg:flex-row gap-8">
               <div className="lg:w-2/5">
                 <div className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 rounded-full bg-cyan-500/15 text-[11px] font-semibold text-cyan-200">
-                  <FolderKanban className="w-3.5 h-3.5" /> Available now
+                  <FolderKanban className="w-3.5 h-3.5" /> Start here
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">{track.title}</h2>
                 <p className="text-sm text-white/60 leading-relaxed mb-4">{track.description}</p>
@@ -106,27 +107,36 @@ export default function GuidesPage() {
             <ToolPicker prefs={prefs} onChange={(kind, id) => setPrefs(saveToolPref(kind, id))} />
           </div>
 
-          {/* Upcoming */}
-          <section className="mb-10">
-            <h2 className="text-lg font-bold text-white mb-1">More areas on the way</h2>
-            <p className="text-sm text-white/45 mb-4">
-              We add areas based on what people ask for.{' '}
-              <Link to="/contact" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">Tell us what you want AI to help with</Link>.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-              {upcoming.map((a) => {
-                const Icon = ICONS[a.icon] ?? Sparkles;
+          {/* All other courses */}
+          <section className="mb-12">
+            <h2 className="text-xl font-bold text-white mb-1">More courses</h2>
+            <p className="text-sm text-white/45 mb-5">Pick whatever you need. Each course stands on its own, though lessons 1 to 3 above are the best foundation.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {others.map((t) => {
+                const Icon = iconFor(t.slug);
+                const tDone = t.lessons.filter((l) => progress[lessonKey(t.slug, l.slug)]).length;
+                const minutes = t.lessons.reduce((sum, l) => sum + l.minutes, 0);
                 return (
-                  <div key={a.id} className="p-3.5 rounded-xl border border-white/[0.06] bg-white/[0.015]">
-                    <div className="flex items-center gap-2 mb-1">
-                      <Icon className="w-4 h-4 text-white/35" />
-                      <h3 className="text-sm font-semibold text-white/70">{a.title}</h3>
+                  <Link key={t.slug} to={`/guides/${t.slug}`} className="group flex flex-col p-5 rounded-xl border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.06] hover:border-cyan-400/30 transition-all">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-gradient-to-br from-blue-500/30 to-cyan-400/20 text-cyan-300">
+                        <Icon className="w-[18px] h-[18px]" />
+                      </div>
+                      {tDone > 0
+                        ? <span className="text-[10px] font-semibold text-emerald-300">{tDone} of {t.lessons.length} done</span>
+                        : <ArrowRight className="w-4 h-4 text-white/30 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all" />}
                     </div>
-                    <p className="text-[11px] text-white/40 italic">{a.says}</p>
-                  </div>
+                    <h3 className="text-base font-bold text-white mb-1">{t.title}</h3>
+                    <p className="text-xs text-white/55 mb-3 flex-1">{t.tagline}</p>
+                    <p className="text-[11px] text-white/40">{t.lessons.length} lessons · about {minutes} min</p>
+                  </Link>
                 );
               })}
             </div>
+            <p className="text-sm text-white/45 mt-5">
+              Want help with something else?{' '}
+              <Link to="/contact" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">Tell us what you want AI to help with</Link>.
+            </p>
           </section>
 
           <Link to="/#learning-paths" className="group flex items-center gap-3 p-4 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] transition-all max-w-3xl mx-auto">
