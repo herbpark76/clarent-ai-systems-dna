@@ -1,0 +1,60 @@
+{
+  "slug": "vector-index-types-hnsw-and-ivf",
+  "questions": [
+    {
+      "question": "What does an approximate nearest-neighbour index give up in exchange for speed?",
+      "options": [
+        "Support for SQL queries",
+        "Some recall: it may miss a few of the true nearest neighbours",
+        "The ability to store more than one vector per row",
+        "Support for cosine distance"
+      ],
+      "answer": 1,
+      "explanation": "Exact search finds every true nearest neighbour. An approximate index searches only part of the data, trading some recall for speed."
+    },
+    {
+      "question": "How does an IVFFlat index decide where to search?",
+      "options": [
+        "It walks a multi-layer graph from the top layer down",
+        "It compares the query with every stored vector",
+        "It divides vectors into lists and searches the lists closest to the query",
+        "It searches a random sample of rows"
+      ],
+      "answer": 2,
+      "explanation": "IVFFlat clusters vectors into lists, then searches only the lists whose centres are nearest the query vector."
+    },
+    {
+      "question": "According to the pgvector README, which index can be created on an empty table?",
+      "options": [
+        "HNSW, because it has no training step",
+        "IVFFlat, because it builds faster",
+        "Both, as long as lists is set",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanation": "HNSW has no training step, so it can be built with no data. IVFFlat learns its lists from the data, so it should be created after the table has some."
+    },
+    {
+      "question": "Your HNSW index is returning results with low recall. Which query-time setting would you raise first?",
+      "options": [
+        "ivfflat.probes",
+        "lists",
+        "max_parallel_maintenance_workers",
+        "hnsw.ef_search"
+      ],
+      "answer": 3,
+      "explanation": "hnsw.ef_search sets the candidate list size during search (default 40 as of December 2026). Higher values give better recall at the cost of speed."
+    },
+    {
+      "question": "How does pgvector recommend you monitor the recall of an approximate index?",
+      "options": [
+        "Check the index size on disk",
+        "Rebuild the index every night",
+        "Compare results from approximate search with results from exact search on the same queries",
+        "Count the rows returned by each query"
+      ],
+      "answer": 2,
+      "explanation": "Turn off index scans to get exact results, then measure how many of those the approximate search also returned."
+    }
+  ]
+}
