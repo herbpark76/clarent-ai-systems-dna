@@ -1,0 +1,60 @@
+{
+  "slug": "llm-as-a-judge",
+  "questions": [
+    {
+      "question": "Which grading mode gives the judge a correct answer to compare the output against?",
+      "options": [
+        "Single-answer grading",
+        "Pairwise comparison",
+        "Reference-guided grading",
+        "Exact-match grading"
+      ],
+      "answer": 2,
+      "explanation": "Reference-guided grading adds a reference answer, which turns a matter of taste into a matter of checking. The MT-Bench judge prompts do this for math questions."
+    },
+    {
+      "question": "What is the recommended way to handle position bias in pairwise grading?",
+      "options": [
+        "Run each pair twice with the positions swapped and treat disagreement as a tie or a case for a human",
+        "Always put the newer model's answer first",
+        "Use a 1 to 100 scale instead",
+        "Ask the judge to ignore the question"
+      ],
+      "answer": 0,
+      "explanation": "Wang et al. found that changing the order of responses could skew results; aggregating results across different orders is part of their fix."
+    },
+    {
+      "question": "Why does the example judge prompt ask for a list of claims before the verdict?",
+      "options": [
+        "It makes the output shorter",
+        "It hides the reasoning from reviewers",
+        "It lets the judge skip the sources",
+        "It makes the judge reason before deciding and gives reviewers something concrete to check"
+      ],
+      "answer": 3,
+      "explanation": "The claim list makes the judge reason before deciding, and gives a reviewer something concrete to check when they disagree with the verdict."
+    },
+    {
+      "question": "What is self-preference bias?",
+      "options": [
+        "A judge favoring longer answers",
+        "An evaluator scoring its own outputs higher than others' that humans rate as equal",
+        "A judge favoring the first answer it sees",
+        "A human reviewer favoring the judge's verdict"
+      ],
+      "answer": 1,
+      "explanation": "Panickssery et al. describe self-preference this way, which is why grading with a different model than the one that produced the output is advised."
+    },
+    {
+      "question": "What should you do before trusting a judge's scores?",
+      "options": [
+        "Raise the judge's temperature",
+        "Switch to a larger judge model",
+        "Compare its verdicts with human labels on the same sample and fix the rubric where they disagree",
+        "Grade several criteria in a single call"
+      ],
+      "answer": 2,
+      "explanation": "Agreement reported in a paper is not agreement on your data. Measure the judge against domain experts using the same rubric, then keep re-checking."
+    }
+  ]
+}
