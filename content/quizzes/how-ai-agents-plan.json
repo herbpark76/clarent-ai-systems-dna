@@ -1,0 +1,60 @@
+{
+  "slug": "how-ai-agents-plan",
+  "questions": [
+    {
+      "question": "What does the ReAct pattern do?",
+      "options": [
+        "Writes a complete plan before taking any action",
+        "Interleaves short reasoning steps with actions, using each result to decide the next step",
+        "Retrains the model on its own mistakes",
+        "Runs several models in parallel and votes on the answer"
+      ],
+      "answer": 1,
+      "explanation": "ReAct alternates thought, action and observation, so each step responds to real results from tools."
+    },
+    {
+      "question": "Which step of plan-and-execute does the article say people forget?",
+      "options": [
+        "Breaking the task into subtasks",
+        "Delegating subtasks to workers",
+        "Combining worker outputs",
+        "Re-planning after each result"
+      ],
+      "answer": 3,
+      "explanation": "A plan written before any tool runs is a guess, so the agent should check each result and rewrite the remaining steps if needed."
+    },
+    {
+      "question": "How do Reflexion agents improve across attempts?",
+      "options": [
+        "They reflect on feedback in words and keep that reflective text in an episodic memory buffer",
+        "Their weights are fine-tuned after every attempt",
+        "They switch to a larger model when they fail",
+        "They ask a human to rewrite their plan"
+      ],
+      "answer": 0,
+      "explanation": "Reflexion uses linguistic feedback stored in episodic memory rather than updating the model's weights."
+    },
+    {
+      "question": "When does an evaluator-optimizer (reflection) loop fit best?",
+      "options": [
+        "When the task is a single quick lookup",
+        "When there is no way to judge the output",
+        "When you have clear evaluation criteria and feedback demonstrably improves the output",
+        "When you want to avoid any extra model calls"
+      ],
+      "answer": 2,
+      "explanation": "Anthropic's cookbook says the loop is particularly effective with clear evaluation criteria, and that a sign of good fit is that responses can be demonstrably improved when feedback is provided."
+    },
+    {
+      "question": "What is the fix for the 'no step limit' mistake?",
+      "options": [
+        "Give the agent more tools",
+        "Write a longer, more detailed plan up front",
+        "Remove the reflection step",
+        "Set a turn or recursion limit and decide what the agent returns when it hits it"
+      ],
+      "answer": 3,
+      "explanation": "Without a limit an agent can keep calling tools; frameworks provide settings such as max_turns or recursion_limit for this."
+    }
+  ]
+}
