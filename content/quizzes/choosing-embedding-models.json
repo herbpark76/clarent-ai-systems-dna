@@ -1,0 +1,60 @@
+{
+  "slug": "choosing-embedding-models",
+  "questions": [
+    {
+      "question": "What did the original MTEB paper find about text embedding methods?",
+      "options": [
+        "One method was best on every task",
+        "Larger models always won on retrieval",
+        "No particular method dominated across all tasks",
+        "Only multilingual models performed well"
+      ],
+      "answer": 2,
+      "explanation": "The paper states that no particular text embedding method dominates across all tasks, so an overall rank is only a starting point."
+    },
+    {
+      "question": "A model card says input longer than 256 word pieces is truncated. What happens to text beyond that limit?",
+      "options": [
+        "It is ignored when the embedding is computed",
+        "It is embedded as a second vector automatically",
+        "It is summarised by the model first",
+        "It causes an error"
+      ],
+      "answer": 0,
+      "explanation": "Text past the maximum sequence length is silently cut off, which is why chunks should fit within the model's limit."
+    },
+    {
+      "question": "What does a Matryoshka-trained embedding model let you do?",
+      "options": [
+        "Mix vectors from different models in one index",
+        "Skip query and document prefixes",
+        "Embed text in any language without training",
+        "Keep only the first N dimensions of a vector and still get useful results"
+      ],
+      "answer": 3,
+      "explanation": "Matryoshka Representation Learning trains embeddings that stay useful after truncation, so you can trade size for accuracy."
+    },
+    {
+      "question": "In a retrieval eval, what does MRR measure?",
+      "options": [
+        "The share of all relevant documents found in the top k",
+        "The reciprocal of the rank of the first relevant result, averaged over queries",
+        "How fast the model embeds a query",
+        "The number of dimensions in each vector"
+      ],
+      "answer": 1,
+      "explanation": "MRR scores 1 for a first hit at rank 1, 0.5 at rank 2 and so on, averaged across queries."
+    },
+    {
+      "question": "Why does switching embedding models usually mean re-embedding your whole corpus?",
+      "options": [
+        "Vector databases delete old vectors automatically",
+        "Licences require it",
+        "Each model produces its own vector space, so its query vectors cannot be meaningfully compared with another model's document vectors",
+        "New models only accept longer chunks"
+      ],
+      "answer": 2,
+      "explanation": "Vectors from different models live in different spaces, often with different dimensions, so the index must be rebuilt with the new model."
+    }
+  ]
+}
