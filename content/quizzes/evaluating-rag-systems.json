@@ -1,0 +1,60 @@
+{
+  "slug": "evaluating-rag-systems",
+  "questions": [
+    {
+      "question": "Why should you measure retrieval and generation separately in a RAG system?",
+      "options": [
+        "Because generation metrics are always cheaper to run",
+        "Because retrieval metrics replace the need for answer checks",
+        "Because both failures look like a wrong answer, and you need to know which part to fix",
+        "Because LLM judges cannot read retrieved context"
+      ],
+      "answer": 2,
+      "explanation": "A missed passage and an unsupported answer both show up as a wrong answer. Separate metrics tell you whether to fix the retriever or the generation step."
+    },
+    {
+      "question": "In the Sentence Transformers evaluator, how is recall@k calculated for a query?",
+      "options": [
+        "Relevant documents in the top k divided by the total number of relevant documents for that query",
+        "Relevant documents in the top k divided by k",
+        "One divided by the rank of the first relevant result",
+        "Whether at least one relevant document appears in the top k"
+      ],
+      "answer": 0,
+      "explanation": "Recall@k divides the relevant hits in the top k by all relevant documents. Dividing by k gives precision@k, and the other two options describe MRR and accuracy@k."
+    },
+    {
+      "question": "What does the ragas Faithfulness metric measure?",
+      "options": [
+        "Whether the answer matches a human-written reference answer word for word",
+        "The share of claims in the response that the retrieved context supports",
+        "How highly relevant chunks are ranked",
+        "How similar the answer's embedding is to the question's"
+      ],
+      "answer": 1,
+      "explanation": "Faithfulness splits the response into claims and checks each against the retrieved context. It is the groundedness check."
+    },
+    {
+      "question": "Which ragas metric does the documentation say always requires a reference?",
+      "options": [
+        "Faithfulness",
+        "Answer Relevancy",
+        "Context Relevance",
+        "Context Recall"
+      ],
+      "answer": 3,
+      "explanation": "Context Recall checks how much of a reference answer can be attributed to the retrieved context, so it always needs a reference."
+    },
+    {
+      "question": "In the hypothetical HR assistant example, recall@5 drops after an embedding swap while faithfulness holds. What does that suggest?",
+      "options": [
+        "The prompt needs rewriting",
+        "Retrieval is now missing relevant sections, while the model still sticks to what it is given",
+        "The test set is too large",
+        "The LLM judge has become unreliable"
+      ],
+      "answer": 1,
+      "explanation": "Steady faithfulness means generation is still grounded in its context. Lower recall points at the retriever, so you would look into retrieval rather than the prompt."
+    }
+  ]
+}
