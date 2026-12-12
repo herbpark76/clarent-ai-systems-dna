@@ -151,7 +151,7 @@ async function handleQuiz(
   const { action } = body as { action: "generate" | "grade" };
 
   if (action === "generate") {
-    const { week_title, week_goal, tasks, resources, target_learner_id } = body as {
+    const { week_title, week_goal, tasks, resources } = body as {
       week_title: string;
       week_goal?: string;
       tasks: Array<{ title: string; description?: string }>;
@@ -256,11 +256,9 @@ ${resourceList || "(none)"}`;
     // Grade multiple choice deterministically, short answer via Claude
     const shortAnswerIndices: number[] = [];
     let mcCorrect = 0;
-    let mcTotal = 0;
 
     for (let i = 0; i < questions.length; i++) {
       if (questions[i].type === "multiple_choice") {
-        mcTotal++;
         if (answers[i] !== undefined && parseInt(answers[i], 10) === questions[i].correct_index) {
           mcCorrect++;
         }
