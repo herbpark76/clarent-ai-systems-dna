@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ComponentType } from 'react';
+import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import HomePage from './pages/HomePage';
@@ -6,9 +6,9 @@ import ErrorBoundary from './components/ErrorBoundary';
 import ScrollToTop from './components/ScrollToTop';
 import { Loader2 } from 'lucide-react';
 
-function lazyRetry<T extends { default: React.ComponentType<any> }>(
-  factory: () => Promise<T>,
-): React.LazyExoticComponent<React.ComponentType<any>> {
+function lazyRetry<C extends ComponentType<object>>(
+  factory: () => Promise<{ default: C }>,
+): LazyExoticComponent<C> {
   return lazy(() =>
     factory().catch((err) => {
       const KEY = '__vite_retry_ts';

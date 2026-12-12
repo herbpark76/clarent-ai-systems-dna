@@ -8,7 +8,7 @@ import {
   FileText, Link2, MessageSquare, Send, Edit3,
   ClipboardCheck, Hourglass, CalendarDays,
   Video, Lightbulb, Plus, Trash2, ExternalLink, BookMarked, ChevronUp, ChevronDown,
-  KeyRound, ShieldCheck, Sparkles, Mic, Lock, ClipboardList, Flame, Award, Unlock,
+  KeyRound, ShieldCheck, Sparkles, Mic, Lock, ClipboardList,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import NavBar from '../components/NavBar';
@@ -25,14 +25,13 @@ import { AttachmentDropzone, AttachmentGallery } from '../components/Attachments
 import {
   type PendingFile, type AttachmentRow,
   uploadFile, createAttachmentRecord, deleteAttachment,
-  fetchAttachments, getSignedUrl,
+  fetchAttachments,
 } from '../lib/attachments';
 import { generateInterviewQuestion, gradeInterview, type QuizAttempt, type InterviewPracticeRow, type CoachFeedback } from '../lib/learnCoach';
 import {
   computeWeekUnlock, computeStreak, computeBadges, StreakBadgesSection,
   CelebrationOverlay, SessionPrepModal, AdminUnlockButton, fetchManualUnlocks,
   isWeekUnlockedForLearner,
-  type WeekUnlockInfo,
 } from '../components/weekProgress';
 import { setPageMeta } from '../lib/seo';
 
@@ -765,7 +764,7 @@ function ChangePasswordModal({ onClose }: { onClose: () => void }) {
 }
 
 // ── Task Complete Modal ────────────────────────────────
-function TaskCompleteModal({ task, computedDueDate, existingProgress, onClose, onSubmit, learnerId, existingAttachments, onRemoveAttachment }: {
+function TaskCompleteModal({ task, computedDueDate, existingProgress, onClose, onSubmit, existingAttachments, onRemoveAttachment }: {
   task: Task;
   computedDueDate: string | null;
   existingProgress: ProgressRow | undefined;
@@ -1007,6 +1006,7 @@ function LearnerDashboard({
   const submittedCount = Array.from(progress.values()).filter((p) => p.status === 'submitted').length;
   const pct = totalTasks > 0 ? Math.round((approvedCount / totalTasks) * 100) : 0;
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- memoising this would change when the dependent useMemo recomputes; left as-is for a lint-only PR
   const unlockSet = manualUnlocks || new Set<string>();
 
   const taskDueDates = useMemo(() => buildTaskDueDates(startDate, weeks, tasks), [startDate, weeks, tasks]);
@@ -1660,6 +1660,7 @@ function LearnerDetailTabs({
   const [showInterviewPreview, setShowInterviewPreview] = useState(false);
   const [showSessionPrep, setShowSessionPrep] = useState(false);
   const [adminTaskAttachments, setAdminTaskAttachments] = useState<AttachmentRow[]>([]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- memoising this would change when the dependent useMemos recompute; left as-is for a lint-only PR
   const progressMap = new Map(learnerProgress.map((p) => [p.task_id, p]));
   const sortedWeeks = [...weeks].sort((a, b) => a.week_number - b.week_number);
   const adminBadges = useMemo(() => computeBadges(weeks, tasks, progressMap, learnerQuizAttempts), [weeks, tasks, progressMap, learnerQuizAttempts]);
@@ -2380,7 +2381,6 @@ export default function LearnPortal() {
     const hash = window.location.hash;
     const params = new URLSearchParams(hash.replace(/^#/, ''));
     const query = new URLSearchParams(window.location.search);
-    const urlType = params.get('type') || query.get('type');
     const hasRecoveryToken = params.get('type') === 'recovery' || query.get('type') === 'recovery';
     const hasInviteToken = params.get('type') === 'invite' || query.get('type') === 'invite';
     if (hasRecoveryToken || hasInviteToken) {
@@ -2431,6 +2431,7 @@ export default function LearnPortal() {
       setAuthChecked(true);
     });
     return () => sub.subscription.unsubscribe();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- adding passwordRecovery would re-subscribe the auth listener whenever it changes (behaviour change); intentionally mount-only
   }, []);
 
   // ── Effect 1: Load curriculum once per session ──
