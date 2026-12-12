@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { Analytics } from '@vercel/analytics/react';
 import App from './App.tsx';
 import './index.css';
+import { applySavedTextSize } from './components/guides/TextSizeControl';
+
+// Apply the reader's saved text size (set on the guide pages) before first paint.
+applySavedTextSize();
 
 // Handle stale chunk errors after deploys: Vite fires 'vite:preloadError'
 // when a dynamically imported module (hashed chunk) no longer exists on the

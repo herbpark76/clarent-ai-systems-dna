@@ -241,5 +241,97 @@ export const HOME_AND_FAMILY: GuideTrack = {
       tryIt: `Paste this week's school and activity emails, get the table, and check each date against its quote.`,
       goDeeper: { href: '/concepts/agents', label: 'Where this is heading: AI agents' },
     },
+    {
+      slug: 'hire-a-contractor',
+      title: 'Compare contractor estimates and avoid scams',
+      win: `You'll compare written estimates side by side, know what to check before you hire, and recognize the classic home-repair scam signs.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'Two or three written estimates'],
+      why:
+        `Estimates for the same job rarely list the same things, so totals are hard to compare. AI is good at putting them in one table and spotting what's missing. Checking licenses, insurance and reviews is your job, using official sites, not the assistant.`,
+      steps: [
+        { title: 'Get three written estimates', body: `Ask people you trust for recommendations, and get each estimate in writing. Remove your address and phone number before pasting them anywhere.` },
+        { title: 'Compare what’s included, not just the total', body: `Ask AI for a table: materials, labor, permits, cleanup, timeline, warranty, and payment schedule. The cheapest estimate often leaves something out.` },
+        { title: 'Check license and insurance yourself', body: `Confirm the license with your state or county, and ask for proof of insurance. Don't rely on AI for this: it can't see those records and may guess.` },
+        { title: 'Get a signed contract before work starts', body: `Don't pay everything up front, and don't pay in cash or by wire transfer. If you sign at your home rather than the contractor's place of business, the FTC's Cooling-Off Rule may give you three business days to cancel.` },
+      ],
+      prompts: [
+        {
+          label: 'Side-by-side estimates',
+          text: `Compare these estimates for [job] in a table: total, materials, labor, permits, cleanup, timeline, warranty and payment schedule. Put "not listed" where an estimate doesn't say. Then list what I should ask each contractor about. Don't recommend one.\n\nEstimate A: [paste]\nEstimate B: [paste]\nEstimate C: [paste]`,
+        },
+        {
+          label: 'Red-flag check',
+          text: `A contractor [describe what happened: how they contacted me, what they asked for, how they want to be paid]. Which of these are common home-repair scam warning signs, and what should I do before going further?`,
+        },
+      ],
+      example: {
+        setup: `Sam is replacing a water heater and has two estimates. The companies are made up.`,
+        evidence: [
+          { label: 'Estimate A (fictional: Riverbend Plumbing)', text: `50-gal gas water heater, installed: $2,150. Includes haul-away of old unit and city permit. 6-year parts warranty, 1-year labor. 10% deposit, balance on completion.` },
+          { label: 'Estimate B (fictional: QuickFix Home)', text: `New water heater installed: $1,600. Cash discount available. 50% due today to reserve the unit.` },
+        ],
+        input: `Compare these two estimates in a table and tell me what to ask.`,
+        output: `| | A: Riverbend | B: QuickFix |\n|---|---|---|\n| Total | $2,150 | $1,600 |\n| Unit | 50-gal gas | not listed |\n| Permit | included | not listed |\n| Haul-away | included | not listed |\n| Warranty | 6 yr parts, 1 yr labor | not listed |\n| Payment | 10% deposit, rest on completion | 50% today, cash discount |\n\nAsk B: what size and type of heater, whether the permit and haul-away are included, what the warranty is, and why half is due today. Ask both for proof of license and insurance.`,
+        verdict: 'good',
+        review: [
+          `It marked what B leaves out as "not listed" instead of guessing, which is exactly what you want.`,
+          `B's cash discount and 50% due today match two of the FTC's warning signs (pressure, and large or cash payments up front). That's worth more weight than the $550 difference.`,
+          `It didn't check licenses itself, and shouldn't: do that on your state's or county's licensing site.`,
+        ],
+      },
+      sources: [
+        { label: 'FTC: How to avoid a home improvement scam', url: 'https://www.consumer.ftc.gov/articles/0242-hiring-contractor' },
+        { label: 'FTC: Home repair scams', url: 'https://consumer.ftc.gov/features/pass-it-on/home-repair-scams' },
+      ],
+      checkWork: [
+        'Check every total and line item in the table against the written estimates.',
+        'Confirm licenses, insurance and reviews on official or independent sites yourself.',
+      ],
+      privacy: `Remove your address and phone number from estimates before pasting. The job details and prices are what matter.`,
+      tryIt: `Next time you need work done, collect three written estimates and get them into one table before you decide.`,
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
+      slug: 'prepare-for-a-vet-visit',
+      title: 'Prepare for a vet visit',
+      win: `You'll bring your vet a clear summary of what's going on with your pet and the questions you want answered.`,
+      minutes: 8,
+      youNeed: ['Your AI assistant', 'Notes on what you’ve noticed'],
+      why:
+        `Pets can't describe their symptoms, so your notes are the history the vet works from. AI turns scattered observations into a short summary and a list of questions. It can't examine your pet, and some things that are safe for people are dangerous for animals, so treatment decisions belong to your vet.`,
+      steps: [
+        { title: 'Know when not to wait', body: `Trouble breathing, collapse, a swollen hard belly, seizures, or eating something poisonous needs a vet now: call your vet or an emergency animal hospital. For a possible poisoning you can also call ASPCA Animal Poison Control at (888) 426-4435, 24 hours a day (a fee may apply). Don't ask AI first.` },
+        { title: 'Write down what you notice', body: `What changed, when it started, how often, eating, drinking, energy, bathroom habits, and anything new: food, treats, medicines, plants, travel.` },
+        { title: 'Ask for a summary and questions', body: `Ask AI to turn your notes into a short summary your vet can read in a minute, plus questions to ask. Not a diagnosis.` },
+        { title: 'Never give human medicine without asking', body: `Many medicines that are safe for people, including common pain relievers, can seriously harm pets. Only give what your vet says, at the dose your vet gives.` },
+      ],
+      prompts: [
+        {
+          label: 'Vet visit summary',
+          text: `Help me prepare for a vet visit. Don't diagnose. Turn these notes into a short summary my vet can read in one minute (what changed, when it started, how often, eating, drinking, energy, bathroom habits, anything new), then list 5 questions to ask.\n\nPet: [species, age, weight]\nNotes: [what you've noticed]`,
+        },
+      ],
+      example: {
+        setup: `Jamie's 9-year-old dog has been drinking more water. The details are made up.`,
+        input: `My 9-year-old, 30-lb dog has been drinking a lot more water for about 2 weeks and peeing more, including one accident inside. Eating normally, normal energy. No new food. Summary and questions for the vet, no diagnosis.`,
+        output: `Summary: 9-year-old dog, 30 lb. For about 2 weeks: noticeably more drinking and urinating, one indoor accident. Appetite and energy normal. No diet changes.\n\nQuestions:\n1. What could cause increased thirst at this age?\n2. Which tests do you recommend, and what do they cost?\n3. Should I measure how much water she drinks before the next visit?\n4. Should I bring a urine sample?\n5. What changes should make me call sooner?`,
+        verdict: 'good',
+        review: [
+          `It stayed with what you told it and didn't guess at a diagnosis, which is what you asked for.`,
+          `Question 3 is a practical idea: measuring the water bowl for a day gives your vet real numbers instead of "a lot".`,
+        ],
+      },
+      sources: [
+        { label: 'ASPCA Animal Poison Control', url: 'https://www.aspca.org/pet-care/animal-poison-control' },
+      ],
+      checkWork: [
+        `If an assistant suggests a diagnosis, a medicine or a dose for your pet, don't act on it. Ask your vet.`,
+        'Check that the summary says only what you observed.',
+      ],
+      privacy: `Pet health details aren't very sensitive, but leave out your address and payment details. Your pet's name is fine.`,
+      tryIt: `Before your pet's next checkup, write two lines on how they've been and get five questions ready.`,
+      goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds caveats: guardrails' },
+    },
   ],
 };

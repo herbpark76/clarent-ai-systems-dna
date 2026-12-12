@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Clock, CheckCircle2, Circle, ArrowRight, Dumbbell } from 'lucide-react';
 import { PRACTICE } from '../data/guides/practice';
 import NavBar from '../components/NavBar';
+import TextSizeControl from '../components/guides/TextSizeControl';
 import ToolPicker from '../components/guides/ToolPicker';
 import NotFoundPage from './NotFoundPage';
 import { getTrack } from '../data/guides';
@@ -33,10 +34,13 @@ export default function GuideTrackPage() {
       <NavBar />
       <div className="relative pt-14">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
-          <Link to="/guides" className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white/70 transition-colors mb-6 group">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <Link to="/guides" className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white/70 transition-colors group">
             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
             All practical guides
           </Link>
+            <TextSizeControl />
+          </div>
 
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-2">{track.title}</h1>
           <p className="text-cyan-300/80 text-sm mb-4">{track.tagline}</p>
@@ -75,11 +79,11 @@ export default function GuideTrackPage() {
                         <h2 className="text-sm font-bold text-white group-hover:text-cyan-200 transition-colors">
                           <span className="text-white/55 mr-1.5">{i + 1}.</span>{l.title}
                         </h2>
-                        <span className="text-[11px] text-white/55 flex-shrink-0">{l.minutes} min</span>
+                        <span className="text-xs text-white/55 flex-shrink-0">{l.minutes} min</span>
                       </div>
                       <p className="text-xs text-white/60 mt-1 leading-relaxed">{l.win}</p>
                       {PRACTICE[lessonKey(track.slug, l.slug)] && (
-                        <span className="inline-flex items-center gap-1 mt-1.5 text-[11px] font-medium text-violet-300">
+                        <span className="inline-flex items-center gap-1 mt-1.5 text-xs font-medium text-violet-300">
                           <Dumbbell className="w-3 h-3" aria-hidden="true" />
                           {practice[lessonKey(track.slug, l.slug)] ? 'Practice done' : 'Includes practice'}
                         </span>

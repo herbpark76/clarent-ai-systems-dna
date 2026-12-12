@@ -32,7 +32,7 @@ async function loadGuideData() {
   const entry = join(outDir, 'entry.ts');
   writeFileSync(
     entry,
-    `export { GUIDE_TRACKS } from ${JSON.stringify(join(ROOT, 'src/data/guides/index.ts'))};\n`,
+    `export { GUIDE_TRACKS } from ${JSON.stringify(join(ROOT, 'src/data/guides/index.ts'))};\nexport { ADULTS_60_PLUS } from ${JSON.stringify(join(ROOT, 'src/data/guides/pathways.ts'))};\n`,
   );
   const outfile = join(outDir, 'guides.mjs');
   await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile, logLevel: 'silent' });
@@ -91,7 +91,7 @@ const link = (path, text) => `<a href="${path}">${esc(text)}</a>`;
 
 async function main() {
   const template = readFileSync(join(DIST, 'index.html'), 'utf-8');
-  const { GUIDE_TRACKS } = await loadGuideData();
+  const { GUIDE_TRACKS, ADULTS_60_PLUS } = await loadGuideData();
   let count = 0;
 
   // Hub
@@ -131,6 +131,30 @@ async function main() {
       jsonLd: [
         { '@context': 'https://schema.org', '@type': 'Article', headline: 'Your first 5 minutes with AI', description, url: `${SITE_ORIGIN}${path}`, image: OG_IMAGE, publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN }, inLanguage: 'en-US' },
         breadcrumb([['Home', '/'], ['Practical guides', '/guides'], ['Your first 5 minutes with AI', path]]),
+      ],
+      body,
+    }));
+    count++;
+  }
+
+  // Adults 60+ pathway
+  {
+    const pw = ADULTS_60_PLUS;
+    const path = `/guides/${pw.slug}`;
+    const title = `${pw.title} | AI Systems DNA`;
+    const description = 'A path through the practical AI guides for adults 60 and over: getting started, staying safe from scams, health paperwork and medical bills, and everyday family life.';
+    const body = [
+      `<p>${link('/guides', 'All practical guides')}</p>`,
+      `<h1>${esc(pw.title)}</h1>`,
+      `<p>${esc(pw.intro)}</p>`,
+      `<h2>Good to know</h2>`, list(pw.tips.map(esc)),
+      ...pw.sections.map((sec) => `<h2>${esc(sec.title)}</h2><ol>${sec.steps.map((st) => `<li>${link(st.href, st.title)}: ${esc(st.why)}</li>`).join('')}</ol>`),
+    ].join('\n');
+    writeRoute(path, renderPage(template, {
+      path, title, description,
+      jsonLd: [
+        { '@context': 'https://schema.org', '@type': 'ItemList', name: pw.title, itemListElement: pw.sections.flatMap((sec) => sec.steps).map((st, i) => ({ '@type': 'ListItem', position: i + 1, name: st.title, url: `${SITE_ORIGIN}${st.href}` })) },
+        breadcrumb([['Home', '/'], ['Practical guides', '/guides'], [pw.title, path]]),
       ],
       body,
     }));

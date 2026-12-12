@@ -4,6 +4,7 @@ import {
   ArrowLeft, ArrowRight, CheckCircle2, Circle, Copy, Check, ExternalLink, ShieldCheck, Download, Mic, RotateCcw,
 } from 'lucide-react';
 import NavBar from '../components/NavBar';
+import TextSizeControl from '../components/guides/TextSizeControl';
 import { ToolTabs } from '../components/guides/ToolPicker';
 import { loadToolPrefs, saveToolPref } from '../lib/guideProgress';
 import { setPageMeta } from '../lib/seo';
@@ -114,10 +115,13 @@ export default function FirstFiveMinutesPage() {
       <NavBar />
       <main className="relative pt-14">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
-          <Link to="/guides" className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white/80 transition-colors mb-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <Link to="/guides" className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded">
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             All practical guides
           </Link>
+            <TextSizeControl />
+          </div>
 
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-3">Your first 5 minutes with AI</h1>
           <p className="text-white/70 mb-2">

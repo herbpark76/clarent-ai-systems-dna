@@ -15,7 +15,7 @@ function ContextCard({ c }: { c: PracticeContext }) {
   const { icon: Icon, cls } = CONTEXT_STYLE[c.kind];
   return (
     <div className={`p-3 rounded-lg border ${cls}`}>
-      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/60 mb-1">
+      <div className="flex items-center gap-1.5 text-xs font-semibold text-white/60 mb-1">
         <Icon className="w-3.5 h-3.5" aria-hidden="true" /> {c.label}
       </div>
       <p className="text-sm text-white/85 leading-relaxed">{c.text}</p>

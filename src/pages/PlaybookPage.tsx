@@ -4,6 +4,7 @@ import {
   ArrowLeft, ArrowRight, BookMarked, Check, CheckCircle2, Copy, Download, Dumbbell, HardDrive, Pencil, Plus, Search, Trash2, Undo2,
 } from 'lucide-react';
 import NavBar from '../components/NavBar';
+import TextSizeControl from '../components/guides/TextSizeControl';
 import PlaybookEditor, { type EditorValue } from '../components/guides/PlaybookEditor';
 import { GUIDE_TRACKS } from '../data/guides';
 import { PRACTICE } from '../data/guides/practice';
@@ -93,9 +94,12 @@ export default function PlaybookPage() {
       <NavBar />
       <main className="pt-14">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
-          <Link to="/guides" className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white mb-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <Link to="/guides" className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded">
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> All practical guides
           </Link>
+            <TextSizeControl />
+          </div>
           <h1 className="flex items-center gap-3 text-3xl sm:text-4xl font-bold mb-3">
             <BookMarked className="w-8 h-8 text-cyan-300" aria-hidden="true" /> My AI playbook
           </h1>
@@ -280,7 +284,7 @@ export default function PlaybookPage() {
                     <>
                       <div className="flex flex-wrap items-center gap-2 px-4 py-2 border-b border-white/[0.06]">
                         <h3 className="text-sm font-bold text-white mr-auto">{item.title}</h3>
-                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-white/15 text-white/65">{item.category}</span>
+                        <span className="text-xs px-2 py-0.5 rounded-full border border-white/15 text-white/65">{item.category}</span>
                         <CopyBtn text={item.text} />
                         <button type="button" onClick={() => { setEditing(item.id); setAdding(false); }} aria-label={`Edit ${item.title}`} className={`${btn} border-white/15 text-white/75 hover:text-white`}>
                           <Pencil className="w-3.5 h-3.5" aria-hidden="true" /> Edit

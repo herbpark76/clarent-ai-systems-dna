@@ -93,7 +93,7 @@ export default function FamilySafetyCardPage() {
               Call your bank or card company right away using the number on your card. Then report it at <strong>reportfraud.ftc.gov</strong>.
               For losses online, you can also report to <strong>ic3.gov</strong>.
             </p>
-            <p className="mt-5 text-[11px] text-slate-500">From aisystems.clarenttech.com, the &ldquo;Beat voice-cloning scams with a family safe word&rdquo; lesson.</p>
+            <p className="mt-5 text-xs text-slate-500">From aisystems.clarenttech.com, the &ldquo;Beat voice-cloning scams with a family safe word&rdquo; lesson.</p>
           </article>
         </div>
       </main>

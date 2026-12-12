@@ -100,11 +100,11 @@ export default function GuideTaskSearch() {
                     className="group flex items-start gap-3 p-4 rounded-xl border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.06] hover:border-cyan-400/30 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                   >
                     <div className="flex-1 min-w-0">
-                      <div className="text-[11px] text-cyan-300/80 mb-0.5">{track.title}</div>
+                      <div className="text-xs text-cyan-300/80 mb-0.5">{track.title}</div>
                       <div className="text-sm font-bold text-white group-hover:text-cyan-100">{lesson.title}</div>
                       <p className="text-xs text-white/60 mt-1 leading-relaxed">{lesson.win}</p>
                     </div>
-                    <span className="flex-shrink-0 inline-flex items-center gap-1 text-[11px] text-white/60 mt-0.5">
+                    <span className="flex-shrink-0 inline-flex items-center gap-1 text-xs text-white/60 mt-0.5">
                       <Clock className="w-3 h-3" aria-hidden="true" /> {lesson.minutes} min
                     </span>
                     <ArrowRight className="w-4 h-4 text-white/30 group-hover:text-cyan-300 flex-shrink-0 mt-0.5" aria-hidden="true" />

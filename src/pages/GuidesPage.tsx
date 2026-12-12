@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import {
   Sparkles, FolderKanban, Briefcase, Wallet, HeartPulse, Home, BookOpen, Palette, ShieldCheck, Network,
   ArrowRight, Clock, CheckCircle2, Circle, type LucideIcon,
-  BookMarked,
+  BookMarked, Compass,
 } from 'lucide-react';
 import NavBar from '../components/NavBar';
+import TextSizeControl from '../components/guides/TextSizeControl';
 import ToolPicker from '../components/guides/ToolPicker';
 import GuideTaskSearch from '../components/guides/GuideTaskSearch';
 import { AVENUES, GUIDE_TRACKS } from '../data/guides';
@@ -42,6 +43,7 @@ export default function GuidesPage() {
 
       <div className="relative pt-14">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
+          <div className="flex justify-end mb-4"><TextSizeControl /></div>
           <header className="text-center mb-10">
             <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs text-white/60">
               <Sparkles className="w-3 h-3 text-cyan-400" aria-hidden="true" />
@@ -70,6 +72,18 @@ export default function GuidesPage() {
           </Link>
 
           <Link
+            to="/guides/adults-60-plus"
+            className="group mb-4 flex items-center gap-3 p-4 rounded-2xl border border-amber-300/25 bg-amber-400/[0.05] hover:bg-amber-400/[0.09] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+          >
+            <Compass className="w-5 h-5 text-amber-300 flex-shrink-0" aria-hidden="true" />
+            <div className="flex-1">
+              <div className="text-sm font-bold text-white">AI for adults 60+</div>
+              <p className="text-xs text-white/60">A path through the guides: getting started, scam protection, health paperwork and medical bills.</p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-white/45 group-hover:text-white" aria-hidden="true" />
+          </Link>
+
+          <Link
             to="/guides/playbook"
             className="group mb-12 flex items-center gap-3 p-4 rounded-2xl border border-white/12 bg-white/[0.03] hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
@@ -85,7 +99,7 @@ export default function GuidesPage() {
           <section className="mb-12 rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-blue-500/[0.08] via-cyan-500/[0.04] to-transparent p-6 sm:p-8">
             <div className="flex flex-col lg:flex-row gap-8">
               <div className="lg:w-2/5">
-                <div className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 rounded-full bg-cyan-500/15 text-[11px] font-semibold text-cyan-200">
+                <div className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 rounded-full bg-cyan-500/15 text-xs font-semibold text-cyan-200">
                   <FolderKanban className="w-3.5 h-3.5" /> Start here
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">{track.title}</h2>
@@ -156,7 +170,7 @@ export default function GuidesPage() {
                     </div>
                     <h3 className="text-base font-bold text-white mb-1">{t.title}</h3>
                     <p className="text-xs text-white/55 mb-3 flex-1">{t.tagline}</p>
-                    <p className="text-[11px] text-white/55">{t.lessons.length} lessons · about {minutes} min</p>
+                    <p className="text-xs text-white/55">{t.lessons.length} lessons · about {minutes} min</p>
                   </Link>
                 );
               })}

@@ -237,5 +237,111 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       tryIt: `Turn one thing you want into a monthly savings amount and set up the automatic transfer.`,
       goDeeper: { href: '/concepts/planning', label: 'How AI breaks goals into steps: planning' },
     },
+    {
+      slug: 'check-a-medical-bill',
+      title: 'Check a medical bill before you pay it',
+      win: `You'll compare a medical bill with your insurer's Explanation of Benefits, spot what doesn't match, and know who to call.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'The bill', 'The Explanation of Benefits (EOB) from your insurer, if you have insurance'],
+      why:
+        `Medical bills are often sent before insurance has finished processing, or include charges you didn't get. Your insurer's Explanation of Benefits says what you owe, and it isn't a bill itself. AI is good at lining the two up and explaining the codes, as long as the numbers you check come from the papers.`,
+      steps: [
+        { title: 'Wait for the EOB', body: `If you have insurance, don't pay a bill until you've seen the matching EOB. It shows what the provider charged, what the plan allowed and paid, and what you owe.` },
+        { title: 'Remove what identifies you', body: `Cover your name, date of birth, member ID and account numbers. Keep dates, services and amounts.` },
+        { title: 'Line them up', body: `Ask AI to put the bill and the EOB side by side, service by service, and flag any difference in what you owe.` },
+        { title: 'Ask for an itemized bill', body: `If anything is unclear, ask the provider's billing office for an itemized bill with the service codes. You're entitled to know what you're paying for.` },
+        { title: 'Know your protections', body: `Federal rules protect most people with insurance from surprise out-of-network bills for emergency care and some care at in-network facilities. If you're uninsured or paying yourself, you can ask for a good faith estimate before scheduled care, and may be able to dispute a bill that's at least $400 more than it. The federal help line is 1-800-985-3059.` },
+      ],
+      prompts: [
+        {
+          label: 'Bill vs EOB',
+          text: `I'm going to paste a medical bill and the Explanation of Benefits from my insurer, with personal details removed. Make a table with one row per service: date, service, what the provider billed, what the plan allowed, what the plan paid, what the EOB says I owe, and what the bill says I owe. Flag every row where the bill and the EOB don't match. Don't guess any numbers.\n\nBill: [paste]\nEOB: [paste]`,
+        },
+        {
+          label: 'Call script',
+          text: `Write a short, polite script for calling a hospital billing office. My bill says I owe [amount] for [service on date], but my insurer's EOB says I owe [amount]. Ask them to explain the difference, confirm the claim was processed by my insurance, and send an itemized bill. Include a line asking them to hold the bill while it's reviewed.`,
+        },
+      ],
+      example: {
+        setup: `Robin got a $410 bill from an imaging center for an MRI. The company and numbers are made up.`,
+        evidence: [
+          { label: 'Bill (fictional: Northside Imaging)', text: `MRI, lower back, March 3. Total charges $1,850.00. Insurance payment: pending. Amount due: $410.00.` },
+          { label: 'EOB from the insurer', text: `MRI, lower back, March 3. Provider charged $1,850.00. Allowed amount $640.00. Plan paid $555.00. You may owe the provider: $85.00.` },
+        ],
+        input: `Here's my bill and my EOB, personal details removed. Do they match? What do I actually owe?`,
+        output: `They don't match. The EOB says you may owe $85.00 for the March 3 MRI. The bill asks for $410.00 and says the insurance payment is "pending," so it was probably sent before your plan finished processing the claim.\n\nBefore paying, call the billing office: tell them your EOB shows the claim was processed with a $640 allowed amount and $555 paid by the plan, and ask for an updated bill. You shouldn't owe more than the EOB amount for an in-network provider.`,
+        verdict: 'good',
+        review: [
+          `Every number it uses ($85, $410, $640, $555) is on one of the two documents above. Check that yourself before calling.`,
+          `"You shouldn't owe more than the EOB amount" holds for in-network care. If the provider is out of network, the rules are different, so confirm network status with your insurer.`,
+          `It didn't tell you to ignore the bill. It told you to call, which is right: unpaid bills can still go to collections while things get sorted out.`,
+        ],
+      },
+      sources: [
+        { label: 'CMS: Your rights and protections against surprise medical bills', url: 'https://www.cms.gov/medical-bill-rights' },
+        { label: 'CMS: Reading your Explanation of Benefits (EOB)', url: 'https://www.cms.gov/files/document/printable-explanation-benefits-eob.pdf' },
+      ],
+      checkWork: [
+        'Check every amount in the table against the bill and the EOB yourself. AI can misread a column.',
+        `It may not know whether your provider is in network, or your state's rules. Confirm with your insurer.`,
+      ],
+      privacy: `Remove your name, date of birth, member ID and account numbers before pasting. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
+      tryIt: `Find your most recent medical bill and its EOB, line them up, and check that the amounts match before you pay.`,
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
+      slug: 'insurance-letters',
+      title: 'Understand an insurance letter or denial',
+      win: `You'll know what an insurance letter is really telling you, what deadline applies, and how to start an appeal if a claim was denied.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'The letter, with personal details removed'],
+      why:
+        `Insurance letters bury the important parts: what changed, what was denied, and how long you have to respond. AI can pull those out and help you draft a clear reply. It can also confidently invent policy rules, so anything it quotes has to come from your letter or your plan documents.`,
+      steps: [
+        { title: 'Find the three key facts', body: `What happened (denied, changed, renewed), why, and the deadline to respond. Ask AI to quote the sentences from the letter where it found each one.` },
+        { title: 'Know the appeal basics for health plans', body: `For most health plans you can ask the insurer to reconsider a denial (an internal appeal) within 180 days of the denial notice. If they still say no, you can usually ask for an independent external review. Urgent cases move faster.` },
+        { title: 'Draft, then fill in the facts yourself', body: `AI can write a clear appeal letter. You add the real details: dates, the treatment, and a letter from your doctor if the denial says the care wasn't medically necessary.` },
+        { title: 'Send it the way the letter says', body: `Use the address or portal in the letter, keep a copy, and note the date you sent it.` },
+      ],
+      prompts: [
+        {
+          label: 'What is this letter telling me?',
+          text: `Here's a letter from my insurance company with personal details removed: [paste]. In plain English: what happened, why, what I need to do, and by when. For each answer, quote the sentence from the letter it comes from. If the letter doesn't say something, say "not in the letter."`,
+        },
+        {
+          label: 'Draft an appeal',
+          text: `Help me draft a short, polite appeal of this denial. Use only facts from the letter and from this list I'm giving you: [dates, treatment, doctor's name, why it's needed]. Leave [brackets] for anything you'd need from me. Don't cite any policy section or law unless it's in the letter.`,
+        },
+      ],
+      example: {
+        setup: `Pat's insurer denied coverage for physical therapy. The insurer and details are made up.`,
+        evidence: [
+          { label: 'Denial letter (fictional: Brightpath Health)', text: `Claim for physical therapy visits 7–12 (Apr 2 – Apr 30) is denied. Reason: services exceed the plan limit of 6 visits without prior authorization. You may file an appeal within 180 days of this notice.` },
+        ],
+        input: `Explain this denial and draft an appeal.`,
+        output: `Your claim for therapy visits 7 to 12 was denied because the plan covers 6 visits unless they're approved in advance ("prior authorization"). You have 180 days from the notice to appeal.\n\nDraft: "I am appealing the denial of physical therapy visits 7–12. Under Section 4.2(b) of my policy, additional visits are covered when medically necessary, and federal law requires coverage of rehabilitative services…"`,
+        verdict: 'fix',
+        review: [
+          `The explanation is right and matches the letter: 6-visit limit, no prior authorization, 180 days to appeal.`,
+          `"Section 4.2(b)" isn't in the letter. The assistant made it up, and the claim about federal law is too broad to put in an appeal. Never send a citation you can't find in your own plan documents.`,
+          `A stronger appeal: ask your therapist or doctor whether they can request authorization now, and include a short letter from them on why the extra visits were needed.`,
+        ],
+        followUp: {
+          input: `Remove any policy sections or laws that aren't in the letter. Leave [brackets] for the doctor's letter and dates.`,
+          output: `"I am appealing the denial of physical therapy visits 7–12 (April 2–30). My [doctor/therapist] recommended these visits because [reason]. A letter from them is enclosed. I am also asking whether these visits can be authorized retroactively. Please review the enclosed information."`,
+        },
+      },
+      sources: [
+        { label: 'HealthCare.gov: Internal appeals', url: 'https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/' },
+      ],
+      checkWork: [
+        'Make it quote the letter for every fact. If it can’t, the fact isn’t there.',
+        'Delete any policy section, law or deadline in a draft that you can’t find in your own documents.',
+        'Appeal rules differ for Medicare, Medicaid, auto and home insurance. Use the instructions in your letter.',
+      ],
+      privacy: `Remove your name, member ID, claim number and date of birth before pasting. Add them back only when you send the final letter to the insurer.`,
+      tryIt: `Take an insurance letter you've only skimmed and get the three key facts out of it: what happened, why, and the deadline.`,
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
   ],
 };

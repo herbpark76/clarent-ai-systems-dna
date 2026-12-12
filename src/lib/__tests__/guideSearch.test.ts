@@ -15,7 +15,11 @@ describe('toKeys', () => {
 
 describe('searchLessons', () => {
   const cases: [string, string[]][] = [
-    ["my insurance company sent me a letter I don't understand", ['money-and-shopping/understand-financial-paperwork', 'organize-your-life/what-not-to-share']],
+    ["my insurance company sent me a letter I don't understand", ['money-and-shopping/understand-financial-paperwork', 'organize-your-life/what-not-to-share', 'money-and-shopping/insurance-letters']],
+    ['my insurance denied a claim', ['money-and-shopping/insurance-letters']],
+    ['the hospital bill looks too high', ['money-and-shopping/check-a-medical-bill']],
+    ['compare contractor quotes for a new roof', ['home-and-family/hire-a-contractor']],
+    ['my dog is sick', ['home-and-family/prepare-for-a-vet-visit']],
     ['deal with my emails', ['organize-your-life/tame-your-inbox']],
     ['prepare for a doctor visit', ['health-and-fitness/prepare-for-appointments']],
     ['how can I save money', ['money-and-shopping/simple-budget']],

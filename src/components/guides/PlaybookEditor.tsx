@@ -62,7 +62,7 @@ export default function PlaybookEditor({
           className={inputCls}
           aria-describedby={`${id}-hint`}
         />
-        <p id={`${id}-hint`} className="text-[11px] text-white/55 mt-1">Save the reusable wording, not your private details. Use [placeholders] for names, numbers and documents.</p>
+        <p id={`${id}-hint`} className="text-xs text-white/55 mt-1">Save the reusable wording, not your private details. Use [placeholders] for names, numbers and documents.</p>
       </div>
 
       {hits.length > 0 && (

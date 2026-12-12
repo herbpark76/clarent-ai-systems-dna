@@ -8,6 +8,7 @@ import PracticeExercise from '../components/guides/PracticeExercise';
 import { PRACTICE } from '../data/guides/practice';
 import { LESSON_RESOURCES } from '../data/guides/samples';
 import NavBar from '../components/NavBar';
+import TextSizeControl from '../components/guides/TextSizeControl';
 import { ToolTabs } from '../components/guides/ToolPicker';
 import NotFoundPage from './NotFoundPage';
 import { getTrack, TOOL_OPTIONS, type ToolSection, type ToolId, type WorkedExample } from '../data/guides';
@@ -27,7 +28,7 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={copy}
-      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-all ${
+      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border transition-all ${
         copied ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300' : 'border-white/10 bg-white/[0.04] text-white/60 hover:text-white hover:border-white/25'
       }`}
     >
@@ -41,7 +42,7 @@ function SavePromptButton({ title, text, trackSlug, source }: { title: string; t
   const [saved, setSaved] = useState(() => hasText(loadPlaybook(), text));
   if (saved) {
     return (
-      <Link to="/guides/playbook" className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 hover:text-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+      <Link to="/guides/playbook" className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 hover:text-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
         <BookMarked className="w-3 h-3" aria-hidden="true" /> In playbook<span className="sr-only">: open my playbook</span>
       </Link>
     );
@@ -54,7 +55,7 @@ function SavePromptButton({ title, text, trackSlug, source }: { title: string; t
         if (!hasText(items, text)) savePlaybook(addItem(items, makeItem({ title, text, category: TRACK_CATEGORY[trackSlug] ?? 'Other', source })));
         setSaved(true);
       }}
-      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-white/10 bg-white/[0.04] text-white/70 hover:text-white hover:border-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border border-white/10 bg-white/[0.04] text-white/70 hover:text-white hover:border-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
     >
       <BookMarked className="w-3 h-3" aria-hidden="true" /> Save<span className="sr-only"> "{title}" to my playbook</span>
     </button>
@@ -98,7 +99,7 @@ function ToolSectionBlock({ section, prefs, onPick }: { section: ToolSection; pr
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-[11px] text-white/55">
+      <p className="mt-3 text-xs text-white/55">
         {checked
           ? <>Checked against the official help page on {checked}. Menus change; if yours looks different, see below.</>
           : <>These steps haven't been re-checked against an official help page yet. If your screen looks different, see below.</>}
@@ -159,8 +160,8 @@ function WorkedExampleBlock({ example }: { example: WorkedExample }) {
             <div className="grid gap-2 sm:grid-cols-3">
               {example.evidence.map((e) => (
                 <div key={e.label} className="rounded-lg border border-white/[0.1] bg-[#f5f1e6]/[0.04] p-2.5">
-                  <div className="text-[11px] font-semibold text-white/70 mb-1">{e.label}</div>
-                  <p className="text-[11px] text-white/60 leading-relaxed whitespace-pre-wrap font-mono">{e.text}</p>
+                  <div className="text-xs font-semibold text-white/70 mb-1">{e.label}</div>
+                  <p className="text-xs text-white/60 leading-relaxed whitespace-pre-wrap font-mono">{e.text}</p>
                 </div>
               ))}
             </div>
@@ -256,10 +257,13 @@ export default function GuideLessonPage() {
       <NavBar />
       <div className="relative pt-14">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
-          <Link to={`/guides/${track.slug}`} className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white/70 transition-colors mb-6 group">
-            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
-            {track.title}
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <Link to={`/guides/${track.slug}`} className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white/70 transition-colors group">
+              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+              {track.title}
+            </Link>
+            <TextSizeControl />
+          </div>
 
           {/* Lesson bar */}
           <div className="mb-8 p-4 rounded-xl border border-white/[0.08] bg-white/[0.03]">
@@ -327,7 +331,7 @@ export default function GuideLessonPage() {
                   </tbody>
                 </table>
               </div>
-              {lesson.table.note && <p className="text-[11px] text-white/55 mt-2">{lesson.table.note}</p>}
+              {lesson.table.note && <p className="text-xs text-white/55 mt-2">{lesson.table.note}</p>}
             </section>
           )}
 
