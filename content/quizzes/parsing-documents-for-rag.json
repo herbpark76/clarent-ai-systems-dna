@@ -1,0 +1,60 @@
+{
+  "slug": "parsing-documents-for-rag",
+  "questions": [
+    {
+      "question": "In Docling's DoclingDocument, how are page headers and footers handled?",
+      "options": [
+        "They are deleted during conversion",
+        "They are kept apart from the main body as furniture",
+        "They are merged into the first paragraph of each page",
+        "They are converted into table rows"
+      ],
+      "answer": 1,
+      "explanation": "DoclingDocument separates the main body from headers and footers (furniture), so they don't get mixed into your text."
+    },
+    {
+      "question": "What does a scanned page need before any text can be extracted?",
+      "options": [
+        "Table structure recognition",
+        "A larger chunk size",
+        "OCR (optical character recognition)",
+        "A Markdown export"
+      ],
+      "answer": 2,
+      "explanation": "A scan is an image of text, so OCR has to turn it into characters first."
+    },
+    {
+      "question": "Why keep page numbers and section paths as chunk metadata?",
+      "options": [
+        "They make embeddings smaller",
+        "They are required by every vector database",
+        "They replace the need for chunking",
+        "So answers can cite their source and retrieval can be filtered by section or document"
+      ],
+      "answer": 3,
+      "explanation": "The article recommends storing page numbers and section paths as metadata for citations and filtering."
+    },
+    {
+      "question": "In Docling, what does the HybridChunker's repeat_table_header option do?",
+      "options": [
+        "Repeats a table's header row in each chunk when the table spans several chunks",
+        "Turns tables into prose",
+        "Removes tables from the output",
+        "Runs OCR on table images"
+      ],
+      "answer": 0,
+      "explanation": "With repeat_table_header (on by default), each chunk of a split table keeps the header row so the values stay labelled."
+    },
+    {
+      "question": "Why does Docling's HybridChunker skip OCR text found inside pictures by default?",
+      "options": [
+        "OCR is disabled for PDFs",
+        "Pictures never contain text",
+        "OCR on images often yields low-quality text that can pollute RAG, so you opt in with traverse_pictures=True in a custom serializer",
+        "Picture text is stored only in page footers"
+      ],
+      "answer": 2,
+      "explanation": "The docs say image OCR often produces noisy text, so including it is a deliberate opt-in."
+    }
+  ]
+}
