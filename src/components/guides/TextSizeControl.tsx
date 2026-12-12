@@ -1,27 +1,5 @@
 import { useEffect, useState } from 'react';
-
-const KEY = 'ai-systems-dna-text-size';
-const SIZES = [
-  { id: 'normal', label: 'A', name: 'Normal text', pct: '100%' },
-  { id: 'large', label: 'A+', name: 'Larger text', pct: '112.5%' },
-  { id: 'xlarge', label: 'A++', name: 'Largest text', pct: '125%' },
-] as const;
-type SizeId = (typeof SIZES)[number]['id'];
-
-function readSize(): SizeId {
-  try {
-    const v = localStorage.getItem(KEY);
-    return SIZES.some((s) => s.id === v) ? (v as SizeId) : 'normal';
-  } catch {
-    return 'normal';
-  }
-}
-
-/** Applies the saved text size to the page. Call once near the app root. */
-export function applySavedTextSize() {
-  const s = SIZES.find((x) => x.id === readSize());
-  if (s && typeof document !== 'undefined') document.documentElement.style.fontSize = s.id === 'normal' ? '' : s.pct;
-}
+import { SIZES, TEXT_SIZE_KEY, readSize, type SizeId } from '../../lib/textSize';
 
 /**
  * Three-step text size control. Scales everything sized in rem (nearly all
@@ -33,7 +11,7 @@ export default function TextSizeControl({ className = '' }: { className?: string
   useEffect(() => {
     const s = SIZES.find((x) => x.id === size)!;
     document.documentElement.style.fontSize = s.id === 'normal' ? '' : s.pct;
-    try { localStorage.setItem(KEY, size); } catch { /* storage unavailable */ }
+    try { localStorage.setItem(TEXT_SIZE_KEY, size); } catch { /* storage unavailable */ }
   }, [size]);
 
   return (

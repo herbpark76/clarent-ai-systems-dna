@@ -1,0 +1,565 @@
+import type { PracticeExercise } from './practice';
+
+/**
+ * Practice for the lessons beyond the Phase 2 pilot. Same rules: every name,
+ * company and number is made up, and each question has exactly one right answer.
+ */
+export const PRACTICE_MORE: Record<string, PracticeExercise> = {
+  'organize-your-life/brain-dump-to-weekly-plan': {
+    title: 'Is this plan realistic?',
+    intro: 'You dumped 12 to-dos into your assistant and asked for a weekly plan.',
+    context: [{ kind: 'ai', label: 'Assistant’s plan (illustrative)', text: 'Monday: call insurance, book dentist, clean garage, file taxes, grocery shop, return package, plan birthday party, fix gutter, reply to 30 emails. Tuesday–Friday: free.' }],
+    questions: [{
+      id: 'q1', prompt: 'What’s the best follow-up?',
+      choices: [
+        { id: 'a', text: 'Great, follow it as written.', feedback: 'Nine jobs on one day, including filing taxes and cleaning the garage, is a plan you’ll abandon by noon.' },
+        { id: 'b', correct: true, text: 'Spread these across the week, no more than 3 per day, and put the hardest ones in my free mornings.', feedback: 'Right. Push back with your real limits; the second plan is usually much better than the first.' },
+        { id: 'c', text: 'Start a new chat and paste the list again.', feedback: 'You’d lose the context. A follow-up with your limits works faster.' },
+      ],
+    }],
+    wrapUp: 'Tell it your real limits (time, energy, fixed commitments) and push back until the plan fits your week.',
+  },
+
+  'organize-your-life/meeting-notes': {
+    title: 'Check the action items',
+    intro: 'You asked for action items from a call transcript.',
+    context: [
+      { kind: 'doc', label: 'Transcript excerpt (fictional)', text: 'Lena: I’ll send the revised quote by Thursday. Marcus: Great. And I’ll book the site visit for next week.' },
+      { kind: 'ai', label: 'Assistant’s action items', text: '1. Marcus: send revised quote by Thursday. 2. Lena: book site visit next week.' },
+    ],
+    questions: [{
+      id: 'q1', prompt: 'What’s wrong?',
+      choices: [
+        { id: 'a', correct: true, text: 'It swapped who does what: Lena sends the quote, Marcus books the visit.', feedback: 'Right. Names attached to tasks are easy for AI to mix up. Check each one against the transcript before sending notes.' },
+        { id: 'b', text: 'The deadline is wrong.', feedback: 'Thursday matches. Look at who’s doing each task.' },
+        { id: 'c', text: 'Nothing, it’s correct.', feedback: 'Read the transcript again: who said "I’ll send the revised quote"?' },
+      ],
+    }],
+    wrapUp: 'Before sharing meeting notes, check every name, date and number against the transcript.',
+  },
+
+  'organize-your-life/household-admin': {
+    title: 'Check the renewal date',
+    intro: 'You asked an assistant to pull the key dates out of a home insurance renewal.',
+    context: [
+      { kind: 'doc', label: 'Renewal notice (fictional: Harbor Home Insurance)', text: 'Your policy renews automatically on March 15. To make changes or cancel, contact us at least 10 days before renewal.' },
+      { kind: 'ai', label: 'Assistant’s summary', text: 'Auto-renews March 1. To cancel, contact them by February 19.' },
+    ],
+    questions: [{
+      id: 'q1', prompt: 'When is your real deadline to make changes?',
+      choices: [
+        { id: 'a', text: 'February 19', feedback: 'That’s from the assistant’s wrong renewal date. The notice says March 15.' },
+        { id: 'b', correct: true, text: 'March 5, which is 10 days before the March 15 renewal', feedback: 'Right. The assistant got the renewal date wrong, so its deadline was wrong too. Put the deadline from the document on your calendar.' },
+        { id: 'c', text: 'March 15', feedback: 'That’s the renewal date. Changes need to be in 10 days before it.' },
+      ],
+    }],
+    wrapUp: 'Check every date against the document, and work out deadlines yourself from it.',
+  },
+
+  'organize-your-life/daily-routine': {
+    title: 'A routine you’ll keep',
+    intro: 'You want a daily AI habit that actually sticks.',
+    questions: [{
+      id: 'q1', prompt: 'Which routine is most likely to last?',
+      choices: [
+        { id: 'a', text: 'A 45-minute AI planning session every morning.', feedback: 'Ambitious routines tend to fade by week two. Start smaller.' },
+        { id: 'b', correct: true, text: 'Five minutes with your coffee: paste today’s calendar and ask for the top 3 things to focus on.', feedback: 'Right. Small, tied to something you already do, and useful from day one.' },
+        { id: 'c', text: 'Use AI only when something goes wrong.', feedback: 'That works, but you won’t build the habit or find the everyday uses.' },
+      ],
+    }],
+    wrapUp: 'Keep it short and attach it to something you already do every day.',
+  },
+
+  'email-and-work/write-clear-emails': {
+    title: 'Did it change what you meant?',
+    intro: 'You asked an assistant to make an email to a customer clearer.',
+    context: [
+      { kind: 'you', label: 'Your draft', text: 'Sorry the order was late. We’re looking into it and I’ll update you by Friday.' },
+      { kind: 'ai', label: 'Assistant’s version', text: 'I’m sorry your order arrived late. We’ll refund your shipping in full and I’ll update you by Friday on what happened.' },
+    ],
+    questions: [{
+      id: 'q1', prompt: 'What should you do before sending?',
+      choices: [
+        { id: 'a', text: 'Send it. It’s clearer.', feedback: 'It also promises a refund you never offered. Once sent, that’s a commitment.' },
+        { id: 'b', correct: true, text: 'Remove the refund promise unless you actually mean to offer it.', feedback: 'Right. Polishing can quietly add promises or facts. Read for anything new, not just for tone.' },
+      ],
+    }],
+    wrapUp: 'Check rewritten emails for anything you didn’t say: promises, numbers, dates or names.',
+  },
+
+  'email-and-work/read-long-documents': {
+    title: 'Check the summary against the policy',
+    intro: 'You asked for the key points of a long HR policy.',
+    context: [
+      { kind: 'doc', label: 'Policy excerpt (fictional: Brightline Co.)', text: 'Vacation requests of 3 or more days must be submitted at least 30 days in advance.' },
+      { kind: 'ai', label: 'Assistant’s summary', text: 'Submit vacation requests at least 14 days ahead.' },
+    ],
+    questions: [{
+      id: 'q1', prompt: 'You’re planning a 5-day trip. What’s right?',
+      choices: [
+        { id: 'a', text: 'Request it 14 days ahead.', feedback: 'That’s the summary’s number. The policy says 30 days for requests of 3+ days.' },
+        { id: 'b', correct: true, text: 'Request it at least 30 days ahead, as the policy says.', feedback: 'Right. Summaries are for finding what matters; the document decides.' },
+      ],
+    }],
+    wrapUp: 'Ask the assistant to quote the exact sentence for any rule or deadline, and check it.',
+  },
+
+  'email-and-work/spreadsheets-without-formulas': {
+    title: 'Test the formula before trusting it',
+    intro: 'You asked for a formula that totals grocery spending in the sample transactions file.',
+    context: [{ kind: 'ai', label: 'Assistant’s formula', text: '=SUMIF(B:B,"*FreshMart*",C:C)' }],
+    questions: [{
+      id: 'q1', prompt: 'What’s the best way to check it?',
+      choices: [
+        { id: 'a', text: 'If it gives a number, it’s right.', feedback: 'A formula can run and still be wrong, for example by missing stores like Corner Market or Valley Foods.' },
+        { id: 'b', correct: true, text: 'Add up a few grocery rows by hand and compare, and check which stores it includes.', feedback: 'Right. Here it only counts FreshMart, so other grocery stores are left out.' },
+        { id: 'c', text: 'Ask the assistant if it’s sure.', feedback: 'It will usually say yes. Test it on rows where you know the answer.' },
+      ],
+    }],
+    wrapUp: 'Test every formula on a few rows you can check by hand, and confirm what it includes and leaves out.',
+  },
+
+  'email-and-work/prepare-for-meetings': {
+    title: 'Check your talking points',
+    intro: 'Your assistant wrote talking points for a budget meeting.',
+    context: [{ kind: 'ai', label: 'Talking point (illustrative)', text: '"Studies show teams that switch to project software save 23% of their time."' }],
+    questions: [{
+      id: 'q1', prompt: 'What should you do with that statistic?',
+      choices: [
+        { id: 'a', text: 'Use it. It sounds convincing.', feedback: 'If someone asks for the source and you don’t have one, it undermines everything else you said.' },
+        { id: 'b', correct: true, text: 'Find the actual study, or drop the number.', feedback: 'Right. AI can produce precise-sounding statistics that don’t exist. Only use numbers you can source.' },
+        { id: 'c', text: 'Round it to 20% so it’s less specific.', feedback: 'A rounded made-up number is still made up.' },
+      ],
+    }],
+    wrapUp: 'Every statistic in your talking points needs a source you’ve seen yourself.',
+  },
+
+  'email-and-work/job-search': {
+    title: 'Keep your resume honest',
+    intro: 'You asked an assistant to tailor your resume to a job posting.',
+    context: [{ kind: 'ai', label: 'Added to your resume', text: 'Certified Project Management Professional (PMP). Managed budgets of $2M+.' }],
+    questions: [{
+      id: 'q1', prompt: 'You don’t have a PMP, and your largest budget was $400K. What now?',
+      choices: [
+        { id: 'a', text: 'Keep it. Everyone stretches a bit.', feedback: 'Certifications are easy to check, and invented claims can cost you the job even after you’re hired.' },
+        { id: 'b', correct: true, text: 'Remove the PMP and change the budget to what you actually managed.', feedback: 'Right. Tailoring means choosing and wording your real experience, never adding experience you don’t have.' },
+      ],
+    }],
+    wrapUp: 'Read every line AI adds to your resume and delete anything that isn’t true.',
+  },
+
+  'stay-safe/family-safe-word': {
+    title: 'Choose a good safe word',
+    intro: 'Your family is picking a safe word.',
+    questions: [
+      {
+        id: 'q1', prompt: 'Which is the best choice?',
+        choices: [
+          { id: 'a', text: 'The dog’s name', feedback: 'Pet names are often on social media. Pick something that isn’t online.' },
+          { id: 'b', text: 'Your street name', feedback: 'Addresses are easy to find. Choose something nobody could look up.' },
+          { id: 'c', correct: true, text: 'An odd phrase only your family knows, like an old inside joke, agreed on in person', feedback: 'Right. Hard to guess, not online, and shared face to face.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'Where should you keep a note of it?',
+        choices: [
+          { id: 'a', text: 'In a group text so everyone has it', feedback: 'Texts can be seen, forwarded or hacked. Keep it out of writing.' },
+          { id: 'b', correct: true, text: 'Nowhere. Remember it, and say it out loud to new family members in person.', feedback: 'Right. Your printable safety card deliberately leaves it off.' },
+        ],
+      },
+    ],
+    wrapUp: 'Pick something unguessable, agree on it in person, and never write it down or type it anywhere.',
+  },
+
+  'stay-safe/fake-images-and-video': {
+    title: 'A shocking photo is going around',
+    intro: 'A friend shares a dramatic photo of a flooded city street with "This is happening right now!"',
+    questions: [{
+      id: 'q1', prompt: 'What’s the best first step before you share it?',
+      choices: [
+        { id: 'a', text: 'Ask an AI detector whether it’s fake.', feedback: 'AI detectors are often wrong in both directions. They’re a weak signal, not an answer.' },
+        { id: 'b', correct: true, text: 'Do a reverse image search and look for the same story from established news outlets.', feedback: 'Right. Old photos recycled as "now" are as common as AI fakes; reverse search catches both.' },
+        { id: 'c', text: 'Share it with a warning to be careful.', feedback: 'Sharing still spreads it. Check first.' },
+      ],
+    }],
+    wrapUp: 'Pause, reverse-search the image, and look for the story from sources you trust before you share.',
+  },
+
+  'stay-safe/if-you-get-scammed': {
+    title: 'The first hour',
+    intro: 'You just realized you paid a fake "tech support" company $300 with your debit card and let them onto your computer.',
+    questions: [{
+      id: 'q1', prompt: 'What should you do first?',
+      choices: [
+        { id: 'a', correct: true, text: 'Call your bank using the number on your card, then disconnect the computer from the internet and change your passwords from another device.', feedback: 'Right. Stop the money first, then cut off their access. Report it at reportfraud.ftc.gov afterward.' },
+        { id: 'b', text: 'Call the "tech support" number back to ask for a refund.', feedback: 'That puts you back in touch with the scammers, and fake refund offers are a common second scam.' },
+        { id: 'c', text: 'Wait to see if any more money disappears.', feedback: 'Speed matters. Banks can sometimes stop or reverse payments if you call right away.' },
+      ],
+    }],
+    wrapUp: 'Call your bank first, cut off access, change passwords from a clean device, then report it.',
+  },
+
+  'money-and-shopping/simple-budget': {
+    title: 'Do the categories add up?',
+    intro: 'You gave an assistant a month of transactions (like the sample file) and got category totals back.',
+    context: [{ kind: 'ai', label: 'Assistant’s budget (illustrative)', text: 'Rent $1,450 · Groceries $620 · Eating out $210 · Gas $130 · Subscriptions $95 · Total spending: $2,350' }],
+    questions: [{
+      id: 'q1', prompt: 'What’s the quickest check?',
+      choices: [
+        { id: 'a', correct: true, text: 'Add up the categories and compare with the stated total.', feedback: 'Right. These add to $2,505, not $2,350, so something was dropped or double-counted. Ask it to show which transactions are in each category.' },
+        { id: 'b', text: 'Check that the categories sound reasonable.', feedback: 'They do, but the math is off by $155. Always add them up.' },
+      ],
+    }],
+    wrapUp: 'Add up the categories yourself and make sure they match total spending before you rely on the budget.',
+  },
+
+  'money-and-shopping/find-subscriptions': {
+    title: 'Spot the double charge',
+    intro: 'In the sample transactions file, StreamFlix appears twice in one month: November 3 and November 18, $15.49 each.',
+    questions: [{
+      id: 'q1', prompt: 'What’s the most likely explanation, and what should you do?',
+      choices: [
+        { id: 'a', text: 'It’s normal; streaming charges twice a month.', feedback: 'A monthly plan charges once a month. Two charges is worth checking.' },
+        { id: 'b', correct: true, text: 'You may have two accounts or a duplicate charge. Check your StreamFlix account, then cancel one or contact the company.', feedback: 'Right. Duplicate subscriptions are one of the most common money leaks that a transaction review catches.' },
+      ],
+    }],
+    wrapUp: 'Look for the same company twice, then check the account itself before cancelling.',
+  },
+
+  'money-and-shopping/understand-financial-paperwork': {
+    title: 'Read the fine print',
+    intro: 'A store card offers "No interest if paid in full in 12 months" on a $1,200 TV.',
+    questions: [{
+      id: 'q1', prompt: 'You pay $1,150 within 12 months and owe $50 at the end. What usually happens with this kind of "deferred interest" offer?',
+      choices: [
+        { id: 'a', text: 'You pay interest only on the $50.', feedback: 'That’s how a true 0% APR offer works. Deferred interest is different.' },
+        { id: 'b', correct: true, text: 'Interest can be charged on the whole $1,200, back to the purchase date.', feedback: 'Right. That’s the trap in deferred-interest offers. Check the exact terms and plan to pay it all off in time.' },
+      ],
+    }],
+    wrapUp: 'Ask AI to explain the terms, then check the exact wording in the offer before you sign.',
+  },
+
+  'money-and-shopping/plan-a-savings-goal': {
+    title: 'Check the math',
+    intro: 'You want $3,000 for a trip in 10 months and already have $600 saved.',
+    context: [{ kind: 'ai', label: 'Assistant’s answer', text: 'You need to save $300 a month.' }],
+    questions: [{
+      id: 'q1', prompt: 'What’s the right monthly amount?',
+      choices: [
+        { id: 'a', text: '$300', feedback: 'That’s $3,000 ÷ 10. It forgot the $600 you already have.' },
+        { id: 'b', correct: true, text: '$240', feedback: 'Right. ($3,000 − $600) ÷ 10 = $240. Ask it to show its math so you can catch this.' },
+        { id: 'c', text: '$360', feedback: 'That adds the $600 instead of subtracting it.' },
+      ],
+    }],
+    wrapUp: 'Ask for the math step by step and check it with a calculator.',
+  },
+
+  'money-and-shopping/check-a-medical-bill': {
+    title: 'Bill or not a bill?',
+    intro: 'A letter from your health insurer arrives. At the top it says "Explanation of Benefits. This is not a bill." It shows "You may owe the provider: $85."',
+    questions: [{
+      id: 'q1', prompt: 'What should you do?',
+      choices: [
+        { id: 'a', text: 'Pay the insurer $85 right away.', feedback: 'An EOB isn’t a bill, and you don’t pay the insurer for it. Payment goes to the provider when they bill you.' },
+        { id: 'b', correct: true, text: 'Keep it, and when the provider’s bill arrives, check that it matches the $85.', feedback: 'Right. The EOB is what you check the bill against.' },
+        { id: 'c', text: 'Throw it away; it’s not a bill.', feedback: 'Keep it. It’s your best evidence if the provider bills you more than the EOB says.' },
+      ],
+    }],
+    wrapUp: 'Keep every EOB and compare it with the provider’s bill before paying.',
+  },
+
+  'money-and-shopping/insurance-letters': {
+    title: 'Spot the invented citation',
+    intro: 'Your plan denied a claim. The letter says the service "requires prior authorization" and you can appeal within 180 days. You asked AI for an appeal letter.',
+    context: [{ kind: 'ai', label: 'From the AI draft', text: '"Under Section 9.1 of my policy and the federal Patient Access Act, this service must be covered without prior authorization."' }],
+    questions: [{
+      id: 'q1', prompt: 'Neither "Section 9.1" nor that law appears in your letter or plan documents. What do you do?',
+      choices: [
+        { id: 'a', text: 'Keep them. Citations make an appeal stronger.', feedback: 'A citation the insurer can show is wrong makes your appeal weaker, not stronger.' },
+        { id: 'b', correct: true, text: 'Delete them, and base the appeal on the letter, your dates and your doctor’s reasons.', feedback: 'Right. Only cite what you can find in your own documents.' },
+      ],
+    }],
+    wrapUp: 'Make the assistant quote your letter, and delete any rule or law you can’t find yourself.',
+  },
+
+  'home-and-family/plan-a-trip': {
+    title: 'Check the details that change',
+    intro: 'Your AI itinerary says the art museum is open Monday 10–5 and costs $15.',
+    questions: [{
+      id: 'q1', prompt: 'What should you do?',
+      choices: [
+        { id: 'a', text: 'Trust it; museums don’t change hours.', feedback: 'Hours, prices and closures change often, and many museums close on Mondays.' },
+        { id: 'b', correct: true, text: 'Check the museum’s own website for hours, closures and tickets.', feedback: 'Right. Use AI for the shape of the trip, official sites for the details.' },
+      ],
+    }],
+    wrapUp: 'Confirm opening hours, prices and bookings on official sites before you go.',
+  },
+
+  'home-and-family/cook-from-what-you-have': {
+    title: 'Check the food safety advice',
+    intro: 'Your assistant gave you a chicken recipe.',
+    context: [{ kind: 'ai', label: 'Recipe step (illustrative)', text: 'Cook the chicken breasts until they reach 145°F inside.' }],
+    questions: [{
+      id: 'q1', prompt: 'What’s the safe minimum internal temperature for chicken?',
+      choices: [
+        { id: 'a', text: '145°F', feedback: 'That’s the USDA minimum for beef, pork and lamb steaks, chops and roasts (with a 3-minute rest), not for chicken.' },
+        { id: 'b', correct: true, text: '165°F', feedback: 'Right. USDA says all poultry should reach 165°F. Food safety numbers are worth checking every time.' },
+      ],
+    }],
+    wrapUp: 'Check cooking temperatures and allergy information against trusted sources, not just the recipe.',
+  },
+
+  'home-and-family/homework-helper-rules': {
+    title: 'Tutor, not answer machine',
+    intro: 'Your 13-year-old has a history essay due and wants to use ChatGPT.',
+    questions: [{
+      id: 'q1', prompt: 'Which setup helps them learn?',
+      choices: [
+        { id: 'a', text: '"Write a 500-word essay on the causes of the Civil War."', feedback: 'That does the homework for them, and often breaks school rules.' },
+        { id: 'b', correct: true, text: '"I’m writing an essay on the causes of the Civil War. Ask me questions to help me plan it. Don’t write any of it for me."', feedback: 'Right. They do the thinking and writing; AI asks the questions a good tutor would.' },
+        { id: 'c', text: 'Ban AI completely.', feedback: 'You can, but used as a tutor it can help them learn. Check the school’s rules and set yours together.' },
+      ],
+    }],
+    wrapUp: 'Set the assistant up to ask questions, not give answers, and check your school’s AI rules.',
+  },
+
+  'home-and-family/fix-things-around-the-house': {
+    title: 'When to stop and call',
+    intro: 'You smell gas in the kitchen and want to ask your assistant how to find the leak.',
+    questions: [{
+      id: 'q1', prompt: 'What should you do?',
+      choices: [
+        { id: 'a', text: 'Ask AI to walk you through finding the leak.', feedback: 'A gas smell isn’t a DIY problem. Get out first.' },
+        { id: 'b', correct: true, text: 'Leave the house, don’t flip switches, and call your gas company or 911 from outside.', feedback: 'Right. Some problems need a professional right away: gas, sparking electrics, major leaks.' },
+        { id: 'c', text: 'Open the windows and keep cooking.', feedback: 'Don’t use flames or switches. Leave, then call from outside.' },
+      ],
+    }],
+    wrapUp: 'Use AI to understand problems, but gas, electrical and structural hazards mean stop and call a professional.',
+  },
+
+  'home-and-family/family-schedule': {
+    title: 'Find the missing change',
+    intro: 'You pasted this week’s school and sports emails and got a schedule table.',
+    context: [
+      { kind: 'email', label: 'Coach email, Thursday (fictional)', text: 'Practice Saturday is moved to 5:30 p.m. because of the field booking.' },
+      { kind: 'ai', label: 'Assistant’s table', text: 'Saturday: Soccer practice, 9:00 a.m.' },
+    ],
+    questions: [{
+      id: 'q1', prompt: 'What happened?',
+      choices: [
+        { id: 'a', correct: true, text: 'The table kept the old time and missed the change to 5:30 p.m.', feedback: 'Right. "Moved to" and "changed" messages are the ones summaries most often miss.' },
+        { id: 'b', text: 'The table is right; the coach’s email is the old one.', feedback: 'The Thursday email is the latest. It moves practice to 5:30.' },
+      ],
+    }],
+    wrapUp: 'Check every date and time against the latest message before it goes on the family calendar.',
+  },
+
+  'home-and-family/hire-a-contractor': {
+    title: 'After the storm',
+    intro: 'The day after a hailstorm, someone knocks: "We’re doing your neighbor’s roof and have leftover shingles. We can start today if you pay cash up front."',
+    questions: [{
+      id: 'q1', prompt: 'How many FTC home-repair scam warning signs is that?',
+      choices: [
+        { id: 'a', text: 'None. Leftover materials mean a discount.', feedback: '"Leftover materials" is one of the classic lines scammers use.' },
+        { id: 'b', correct: true, text: 'Several: door-to-door after a storm, "leftover materials", pressure to start today, and cash up front.', feedback: 'Right. Get three written estimates, check licenses, and never pay cash up front.' },
+      ],
+    }],
+    wrapUp: 'Door-to-door offers, leftover materials, pressure and cash up front are all reasons to say no and check.',
+  },
+
+  'home-and-family/prepare-for-a-vet-visit': {
+    title: 'An emergency, or a question for later?',
+    intro: 'Your dog just ate most of a bag of chocolate chips.',
+    questions: [{
+      id: 'q1', prompt: 'What should you do?',
+      choices: [
+        { id: 'a', text: 'Ask your assistant how much chocolate is dangerous.', feedback: 'Chocolate can be toxic to dogs. This needs expert help now, not an AI estimate.' },
+        { id: 'b', correct: true, text: 'Call your vet, an emergency vet, or ASPCA Animal Poison Control at (888) 426-4435 right away.', feedback: 'Right. Possible poisoning is a call-now situation. Poison Control is open 24/7 (a fee may apply).' },
+        { id: 'c', text: 'Wait and see if symptoms appear.', feedback: 'Some poisonings are easier to treat before symptoms start. Call now.' },
+      ],
+    }],
+    wrapUp: 'Use AI to prepare for routine visits. Possible poisoning or sudden serious symptoms mean call a vet now.',
+  },
+
+  'health-and-fitness/understand-medical-paperwork': {
+    title: 'Reassurance isn’t its job',
+    intro: 'You pasted a lab result and asked what it means.',
+    context: [{ kind: 'ai', label: 'Assistant’s answer (illustrative)', text: 'Your result is slightly above the reference range. This is usually nothing to worry about, so you don’t need to follow up.' }],
+    questions: [{
+      id: 'q1', prompt: 'Which part should you not rely on?',
+      choices: [
+        { id: 'a', text: '"Slightly above the reference range"', feedback: 'You can check that yourself against the range printed on the report.' },
+        { id: 'b', correct: true, text: '"You don’t need to follow up"', feedback: 'Right. Whether a result matters depends on your history and other results. That’s your care team’s call.' },
+      ],
+    }],
+    wrapUp: 'Use AI to understand the terms; leave decisions about what a result means for you to your care team.',
+  },
+
+  'health-and-fitness/meal-planning': {
+    title: 'Check for the allergy',
+    intro: 'A dinner guest has a peanut allergy. Your assistant’s menu includes "chicken satay with dipping sauce."',
+    questions: [{
+      id: 'q1', prompt: 'What should you do?',
+      choices: [
+        { id: 'a', text: 'Trust it; you told it about the allergy.', feedback: 'Satay sauce is usually made with peanuts. AI can miss allergens, even after being told.' },
+        { id: 'b', correct: true, text: 'Swap that dish, and check every ingredient and package label yourself.', feedback: 'Right. For allergies, the labels and your own check are what count.' },
+      ],
+    }],
+    wrapUp: 'For allergies and medical diets, check every ingredient and label yourself.',
+  },
+
+  'health-and-fitness/build-a-workout-habit': {
+    title: 'Start small, and know when to stop',
+    intro: 'You haven’t exercised in years and asked for a starter plan.',
+    questions: [
+      {
+        id: 'q1', prompt: 'Which plan is the best start?',
+        choices: [
+          { id: 'a', text: 'An hour a day, seven days a week', feedback: 'That’s a recipe for soreness and quitting. Build up gradually.' },
+          { id: 'b', correct: true, text: 'A 15–20 minute walk, three days a week, adding a little each week', feedback: 'Right. Small and regular beats big and occasional. Check with your doctor first if you have health conditions.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'During a walk you get chest pain and feel short of breath. What do you do?',
+        choices: [
+          { id: 'a', correct: true, text: 'Stop, and call 911 if it’s severe or doesn’t go away quickly.', feedback: 'Right. Chest pain during exercise needs medical attention, not a tweak to your plan.' },
+          { id: 'b', text: 'Slow down and ask your assistant about it later.', feedback: 'Chest pain with shortness of breath can be serious. Get medical help.' },
+        ],
+      },
+    ],
+    wrapUp: 'Start small, build slowly, and stop for warning signs like chest pain or dizziness.',
+  },
+
+  'health-and-fitness/track-and-spot-patterns': {
+    title: 'A pattern, or a coincidence?',
+    intro: 'After a week of notes, your assistant says: "Your headaches happen on days you sleep under 6 hours, so lack of sleep is causing them."',
+    questions: [{
+      id: 'q1', prompt: 'How should you treat that?',
+      choices: [
+        { id: 'a', text: 'As the cause. Problem solved.', feedback: 'A week is a small sample, and other things may change on those days too.' },
+        { id: 'b', correct: true, text: 'As a possible pattern worth bringing to your doctor, with your log.', feedback: 'Right. AI can spot patterns; working out causes is a job for you and your doctor.' },
+      ],
+    }],
+    wrapUp: 'Treat patterns as questions to bring to your doctor, not conclusions.',
+  },
+
+  'learn-anything/ai-as-a-tutor': {
+    title: 'Set up a real tutor',
+    intro: 'You want to understand how compound interest works.',
+    questions: [{
+      id: 'q1', prompt: 'Which request will help you learn it best?',
+      choices: [
+        { id: 'a', text: '"Explain compound interest."', feedback: 'You’ll get a good explanation, but reading isn’t the same as understanding.' },
+        { id: 'b', correct: true, text: '"Teach me compound interest step by step. After each step, ask me a question and wait for my answer before moving on."', feedback: 'Right. Answering questions yourself is what makes it stick.' },
+      ],
+    }],
+    wrapUp: 'Ask it to quiz you one question at a time and wait for your answer.',
+  },
+
+  'learn-anything/practice-a-language': {
+    title: 'Get useful corrections',
+    intro: 'You’re practicing Spanish by talking with your assistant.',
+    questions: [{
+      id: 'q1', prompt: 'Which instruction gets you the most out of it?',
+      choices: [
+        { id: 'a', correct: true, text: '"Talk with me in simple Spanish. After each of my replies, gently correct one mistake, then keep the conversation going."', feedback: 'Right. One correction at a time keeps it a conversation, not a grammar lecture.' },
+        { id: 'b', text: '"Correct every mistake I make in detail."', feedback: 'You’ll learn a lot, but constant corrections make it hard to keep talking.' },
+        { id: 'c', text: '"Just chat, don’t correct me."', feedback: 'Fun, but you’ll repeat the same mistakes.' },
+      ],
+    }],
+    wrapUp: 'Keep it conversational, with one gentle correction per turn.',
+  },
+
+  'learn-anything/learning-plan': {
+    title: 'A plan you’ll actually follow',
+    intro: 'You want to learn basic guitar and have about 3 hours a week.',
+    questions: [{
+      id: 'q1', prompt: 'What should you tell the assistant to get a realistic plan?',
+      choices: [
+        { id: 'a', text: '"Make me a guitar learning plan."', feedback: 'Without your time and goal, it may plan for someone practicing every day.' },
+        { id: 'b', correct: true, text: '"I have 3 hours a week, I’m a beginner, and I want to play 5 simple songs in 3 months. Make a weekly plan with free resources and a milestone each month."', feedback: 'Right. Your time, level and goal make the plan realistic.' },
+      ],
+    }],
+    wrapUp: 'Give it your time, level and goal, and ask for milestones you can check off.',
+  },
+
+  'learn-anything/hard-reading': {
+    title: 'Read first, then discuss',
+    intro: 'You have a dense 20-page report to understand for a community meeting.',
+    questions: [{
+      id: 'q1', prompt: 'Which approach will help you understand it best?',
+      choices: [
+        { id: 'a', text: 'Read only the AI summary.', feedback: 'Summaries can drop the nuance or the exact point people will argue about.' },
+        { id: 'b', correct: true, text: 'Skim it, ask AI to explain the hard parts, then explain it back in your own words and ask what you got wrong.', feedback: 'Right. AI helps most as a discussion partner while you do the reading.' },
+      ],
+    }],
+    wrapUp: 'Use AI to get through the hard parts, not to skip the reading.',
+  },
+
+  'learn-anything/fact-check': {
+    title: 'How to check a claim',
+    intro: 'An assistant tells you a new law takes effect next month and lowers property taxes for everyone over 65.',
+    questions: [{
+      id: 'q1', prompt: 'What’s the best way to check it?',
+      choices: [
+        { id: 'a', text: 'Ask the same assistant again.', feedback: 'It may repeat the same mistake. Check outside it.' },
+        { id: 'b', text: 'Ask a different AI.', feedback: 'Better than nothing, but two AIs can repeat the same error.' },
+        { id: 'c', correct: true, text: 'Look it up on your state or county government website, or in established news.', feedback: 'Right. Go to the source that would actually publish it.' },
+      ],
+    }],
+    wrapUp: 'Check important claims with the source that would publish them: government sites, the company, or established news.',
+  },
+
+  'create/make-images': {
+    title: 'Check before you print',
+    intro: 'An image tool made a lovely birthday invitation. The text on it reads "Happy Birthdya, Grandma Rose! Saturday June 14, 2 p.m."',
+    questions: [{
+      id: 'q1', prompt: 'What should you do?',
+      choices: [
+        { id: 'a', text: 'Print 30 copies.', feedback: 'Look closely at the spelling first.' },
+        { id: 'b', correct: true, text: 'Fix "Birthdya", and check the date and time, before printing. Or add the text yourself in a card app.', feedback: 'Right. Image tools often get text wrong. Check every word, or add the words yourself.' },
+      ],
+    }],
+    wrapUp: 'Check every word and detail in AI images before printing or posting.',
+  },
+
+  'create/small-business-writing': {
+    title: 'Claims you can back up',
+    intro: 'You asked for a product description for your homemade skin balm.',
+    context: [{ kind: 'ai', label: 'Assistant’s draft (illustrative)', text: 'Dermatologist-recommended and clinically proven to heal eczema. The best balm in Texas!' }],
+    questions: [{
+      id: 'q1', prompt: 'No dermatologist recommended it and there are no studies. What do you do?',
+      choices: [
+        { id: 'a', text: 'Keep it. Marketing always exaggerates.', feedback: 'Health claims you can’t back up can get you in legal trouble and lose customers’ trust.' },
+        { id: 'b', correct: true, text: 'Remove the medical and "best" claims and describe what’s actually in it and how people use it.', feedback: 'Right. Write only what you can back up.' },
+      ],
+    }],
+    wrapUp: 'Delete any claim you can’t prove, especially health claims.',
+  },
+
+  'create/social-posts': {
+    title: 'Real reviews only',
+    intro: 'Your assistant planned a month of posts for your bakery, including: "Customer spotlight: ‘Best sourdough I’ve ever had!’ — Jen M."',
+    questions: [{
+      id: 'q1', prompt: 'There’s no Jen M. What do you do?',
+      choices: [
+        { id: 'a', text: 'Post it. It’s just an example quote.', feedback: 'Posted as a real review, it’s a fake testimonial, which misleads customers and can break FTC rules.' },
+        { id: 'b', correct: true, text: 'Replace it with a real review you have permission to share, or cut it.', feedback: 'Right. Use real customers’ words, with their OK.' },
+      ],
+    }],
+    wrapUp: 'Never post invented reviews or quotes. Use real ones, with permission.',
+  },
+
+  'create/use-ai-honestly': {
+    title: 'Where’s the line?',
+    intro: 'For the neighborhood newsletter, you’re thinking of using an image tool to make a picture of the mayor shaking hands with you.',
+    questions: [{
+      id: 'q1', prompt: 'What’s the honest choice?',
+      choices: [
+        { id: 'a', text: 'Use it. Everyone knows images can be fake.', feedback: 'Many people won’t know, and a realistic fake of a real person can mislead and cause harm.' },
+        { id: 'b', correct: true, text: 'Don’t make realistic images of real people doing things they didn’t do. Use a real photo or an illustration.', feedback: 'Right. Realistic fakes of real people cross the line, even as a joke.' },
+      ],
+    }],
+    wrapUp: 'Say when AI helped if people would expect to know, and don’t fake real people.',
+  },
+};

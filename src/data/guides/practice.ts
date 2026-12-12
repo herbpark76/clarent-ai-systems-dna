@@ -6,6 +6,8 @@
  * right answer and for each wrong one, so a retry teaches something.
  */
 
+import { PRACTICE_MORE } from './practiceMore';
+
 export interface PracticeChoice {
   id: string;
   text: string;
@@ -38,7 +40,7 @@ export interface PracticeExercise {
   wrapUp: string;
 }
 
-export const PRACTICE: Record<string, PracticeExercise> = {
+const PRACTICE_PILOT: Record<string, PracticeExercise> = {
   'organize-your-life/pick-your-assistant': {
     title: 'What goes in your "about me"?',
     intro: 'Most assistants let you save a few lines about yourself so you don’t repeat them every time. Decide what belongs there.',
@@ -368,5 +370,7 @@ export const PRACTICE: Record<string, PracticeExercise> = {
     wrapUp: 'Ask for edits that keep your tone and details, and read the result aloud: if it doesn’t sound like you, say so.',
   },
 };
+
+export const PRACTICE: Record<string, PracticeExercise> = { ...PRACTICE_PILOT, ...PRACTICE_MORE };
 
 export const PRACTICE_COUNT = Object.keys(PRACTICE).length;

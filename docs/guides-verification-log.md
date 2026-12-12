@@ -74,6 +74,19 @@ Rules for keeping this honest:
 | All four assistants have a free plan with image upload (with daily limits) | Verified (Dec 11) | Limits vary and change, so the page gives no numbers. |
 | Voice: ChatGPT and Copilot apps; Claude voice in the phone app; Gemini Live in the phone app | Verified (Dec 11) | The page says voice is easiest in the phone app and offers a skip. |
 
+## December 12, 2026
+
+| Claim | Source | Status | Notes |
+|---|---|---|---|
+| EOB is not a bill; compare it with the provider's bill | https://www.cms.gov/files/document/printable-explanation-benefits-eob.pdf | Verified | New lesson: Check a medical bill |
+| Surprise billing protections; good faith estimate; dispute if ≥ $400 over; help line 1-800-985-3059 | https://www.cms.gov/medical-bill-rights | Verified | New lesson: Check a medical bill |
+| Internal appeal within 180 days; insurer decides in 30 days (not yet received) / 60 days (received); urgent ≤ 4 business days; external review | https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/ | Verified | New lesson: Insurance letters |
+| Licensed and insured; 3 written estimates; signed contract before work; no cash/wire; scam signs (door-to-door, leftover materials, pressure, pay up front) | https://www.consumer.ftc.gov/articles/0242-hiring-contractor, https://consumer.ftc.gov/features/pass-it-on/home-repair-scams | Verified (search excerpts) | New lesson: Hire a contractor. The full FTC article page refused the fetch tool; the claims come from FTC pages' own text in search results. |
+| Cooling-Off Rule: 3 business days to cancel if signed away from the seller's place of business | https://consumer.ftc.gov/articles/how-save-money-heating-and-cooling-your-home | Verified | New lesson: Hire a contractor ("may" apply) |
+| ASPCA Animal Poison Control (888) 426-4435, 24/7, fee may apply | https://www.aspca.org/pet-care/animal-poison-control | Verified | New lesson: Vet visit |
+| Claude web composer shows a voice (sound-wave) button | Screenshot in Chrome, paid account | Partial | First 5 minutes now says voice is in the phone app "and on the web for many accounts". Not confirmed on a free web account. |
+| Poultry safe minimum 165°F; beef/pork/veal/lamb steaks, chops and roasts 145°F with a 3-minute rest | https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart | Verified | Used in the "Cook from what you have" practice question. |
+
 ## Not yet checked (do next)
 
 - ChatGPT custom instructions/memory path (L1). The help page couldn't be read.

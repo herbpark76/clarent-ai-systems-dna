@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Analytics } from '@vercel/analytics/react';
 import App from './App.tsx';
 import './index.css';
-import { applySavedTextSize } from './components/guides/TextSizeControl';
+import { applySavedTextSize } from './lib/textSize';
 
 // Apply the reader's saved text size (set on the guide pages) before first paint.
 applySavedTextSize();

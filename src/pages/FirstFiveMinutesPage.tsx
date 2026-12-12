@@ -154,6 +154,12 @@ export default function FirstFiveMinutesPage() {
                   {start.web.label} <ExternalLink className="w-3 h-3" aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span>
                 </a>. {start.appNote}
               </p>
+              {start.screenshot && (
+                <figure className="rounded-xl overflow-hidden border border-white/10">
+                  <img src={start.screenshot.src} alt={start.screenshot.alt} width={start.screenshot.width} height={start.screenshot.height} loading="lazy" className="w-full h-auto bg-white" />
+                  <figcaption className="px-3 py-2 text-xs text-white/60 bg-white/[0.03]">What the message box looks like. {start.screenshot.caption}</figcaption>
+                </figure>
+              )}
               <p className="text-xs text-white/60">You'll likely be asked to sign in or make a free account; some let you try a few questions first. Only download apps from the official app store, and check the maker's name.</p>
             </Step>
 

@@ -8,6 +8,10 @@ import { LESSON_RESOURCES } from '../../data/guides/samples';
 const lessonKeys = new Set(GUIDE_TRACKS.flatMap((t) => t.lessons.map((l) => `${t.slug}/${l.slug}`)));
 
 describe('practice exercises', () => {
+  it('every lesson has a practice exercise', () => {
+    for (const k of lessonKeys) expect(PRACTICE[k], k).toBeDefined();
+  });
+
   it('cover the 10 pilot lessons from the brief', () => {
     const pilot = [
       'organize-your-life/pick-your-assistant', 'organize-your-life/how-to-ask', 'organize-your-life/what-not-to-share',
