@@ -1,0 +1,60 @@
+{
+  "slug": "agent-to-agent-protocol-a2a",
+  "questions": [
+    {
+      "question": "According to the A2A docs, how do A2A and MCP divide the work?",
+      "options": [
+        "MCP connects agents to tools and resources; A2A connects agents to other agents",
+        "A2A replaces MCP for all tool calls",
+        "MCP handles authentication and A2A handles streaming",
+        "They are two names for the same protocol"
+      ],
+      "answer": 0,
+      "explanation": "The A2A docs say MCP connects agents to tools and resources, while A2A enables agent-to-agent collaboration. The two are complementary."
+    },
+    {
+      "question": "Where does an A2A server publish its Agent Card by default?",
+      "options": [
+        "/a2a/agent.json",
+        "/.well-known/agent-card.json",
+        "/api/v1/card",
+        "In the response to every SendMessage call"
+      ],
+      "answer": 1,
+      "explanation": "The standard location is https://{server_domain}/.well-known/agent-card.json, though registries and direct configuration also work."
+    },
+    {
+      "question": "How should an A2A agent return the results of a task?",
+      "options": [
+        "As a status message attached to the task",
+        "In a push notification only",
+        "As artifacts associated with the task",
+        "In the Agent Card"
+      ],
+      "answer": 2,
+      "explanation": "The spec says messages SHOULD NOT be used to deliver task outputs; results SHOULD be returned as artifacts."
+    },
+    {
+      "question": "Which protocol bindings does the A2A specification define?",
+      "options": [
+        "WebSockets only",
+        "GraphQL and SOAP",
+        "MCP and OpenAPI",
+        "JSON-RPC 2.0, gRPC and HTTP+JSON/REST"
+      ],
+      "answer": 3,
+      "explanation": "The spec defines JSON-RPC 2.0, gRPC and HTTP+JSON/REST bindings, all offering the same operations."
+    },
+    {
+      "question": "A task you sent is in TASK_STATE_INPUT_REQUIRED. What does that mean?",
+      "options": [
+        "The task failed and must be restarted",
+        "The agent is waiting on the client; it is an interrupted state, not a failure",
+        "The task is complete and its artifacts are ready",
+        "The agent rejected the task"
+      ],
+      "answer": 1,
+      "explanation": "Input-required and auth-required are interrupted states where the agent waits on the client. Completed, failed, canceled and rejected are the terminal states."
+    }
+  ]
+}
