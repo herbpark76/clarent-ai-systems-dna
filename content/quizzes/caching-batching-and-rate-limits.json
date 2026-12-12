@@ -1,0 +1,60 @@
+{
+  "slug": "caching-batching-and-rate-limits",
+  "questions": [
+    {
+      "question": "Why does putting today's date at the very top of a system prompt hurt prompt caching?",
+      "options": [
+        "Dates are counted as output tokens",
+        "Caching needs an exact prefix match, so a value that changes at the start breaks the match for everything after it",
+        "Providers refuse to cache prompts that contain dates",
+        "It makes the prompt shorter than the minimum cacheable length"
+      ],
+      "answer": 1,
+      "explanation": "Prompt caching works on prefixes. Stable content should go first and changing values like dates and names should go last."
+    },
+    {
+      "question": "In an Anthropic API response, which usage field shows how many tokens were served from the cache?",
+      "options": [
+        "input_tokens",
+        "cache_creation_input_tokens",
+        "output_tokens",
+        "cache_read_input_tokens"
+      ],
+      "answer": 3,
+      "explanation": "cache_read_input_tokens counts tokens read from the cache; cache_creation_input_tokens counts tokens written to it; input_tokens is the uncached part after the last breakpoint."
+    },
+    {
+      "question": "When is a batch API the right choice?",
+      "options": [
+        "When nobody is waiting for the answer, such as bulk tagging or summarising",
+        "For a live chat where the user is watching the reply",
+        "Whenever you hit a 429 error",
+        "Only when prompts are under 1,024 tokens"
+      ],
+      "answer": 0,
+      "explanation": "Batches run asynchronously at a discount (50% for Anthropic as of December 2026) and can take up to 24 hours, so they suit work no one is waiting on."
+    },
+    {
+      "question": "What is the recommended way to handle a 429 rate-limit error?",
+      "options": [
+        "Resend the request immediately in a loop until it succeeds",
+        "Switch off streaming",
+        "Retry with exponential backoff and jitter, waiting at least as long as any retry-after header says",
+        "Increase max_tokens"
+      ],
+      "answer": 2,
+      "explanation": "Failed requests still count toward per-minute limits, so tight retry loops make things worse. Growing, randomised waits spread retries out."
+    },
+    {
+      "question": "What is the main risk of caching complete answers in your own application?",
+      "options": [
+        "It makes the provider's prompt cache stop working",
+        "It can return an answer that is out of date or was written for a different user",
+        "It doubles the token bill",
+        "It counts against the provider's output token limit"
+      ],
+      "answer": 1,
+      "explanation": "Unlike prompt caching, your own response cache skips the model, so include the document version and user permission scope in the key and set an expiry."
+    }
+  ]
+}
