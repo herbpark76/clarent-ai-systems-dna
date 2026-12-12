@@ -161,6 +161,8 @@ async function main() {
 
   urls.push({ loc: `${SITE_ORIGIN}/guides`, lastmod: today, priority: '0.8' });
   urls.push({ loc: `${SITE_ORIGIN}/guides/first-5-minutes`, lastmod: today, priority: '0.8' });
+  urls.push({ loc: `${SITE_ORIGIN}/guides/family-safety-card`, lastmod: today, priority: '0.6' });
+  urls.push({ loc: `${SITE_ORIGIN}/guides/playbook`, lastmod: today, priority: '0.5' });
   for (const path of getGuidePaths()) {
     urls.push({ loc: `${SITE_ORIGIN}/guides/${path}`, lastmod: today, priority: '0.7' });
   }

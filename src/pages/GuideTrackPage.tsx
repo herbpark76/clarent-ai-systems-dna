@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock, CheckCircle2, Circle, ArrowRight } from 'lucide-react';
+import { ArrowLeft, Clock, CheckCircle2, Circle, ArrowRight, Dumbbell } from 'lucide-react';
+import { PRACTICE } from '../data/guides/practice';
 import NavBar from '../components/NavBar';
 import ToolPicker from '../components/guides/ToolPicker';
 import NotFoundPage from './NotFoundPage';
 import { getTrack } from '../data/guides';
-import { loadGuideProgress, loadToolPrefs, saveToolPref, lessonKey } from '../lib/guideProgress';
+import { loadGuideProgress, loadToolPrefs, saveToolPref, lessonKey, loadPracticeProgress } from '../lib/guideProgress';
 import { setPageMeta } from '../lib/seo';
 
 export default function GuideTrackPage() {
@@ -13,6 +14,7 @@ export default function GuideTrackPage() {
   const track = getTrack(trackSlug);
   const [prefs, setPrefs] = useState(loadToolPrefs);
   const [progress] = useState(loadGuideProgress);
+  const [practice] = useState(loadPracticeProgress);
 
   useEffect(() => {
     if (track) {
@@ -76,6 +78,12 @@ export default function GuideTrackPage() {
                         <span className="text-[11px] text-white/55 flex-shrink-0">{l.minutes} min</span>
                       </div>
                       <p className="text-xs text-white/60 mt-1 leading-relaxed">{l.win}</p>
+                      {PRACTICE[lessonKey(track.slug, l.slug)] && (
+                        <span className="inline-flex items-center gap-1 mt-1.5 text-[11px] font-medium text-violet-300">
+                          <Dumbbell className="w-3 h-3" aria-hidden="true" />
+                          {practice[lessonKey(track.slug, l.slug)] ? 'Practice done' : 'Includes practice'}
+                        </span>
+                      )}
                     </div>
                   </Link>
                 </li>

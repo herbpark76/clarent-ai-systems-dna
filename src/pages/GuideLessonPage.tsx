@@ -2,14 +2,18 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft, ArrowRight, Clock, Copy, Check, Target, Package, ShieldAlert, SearchCheck, PlayCircle, BookOpen, CheckCircle2, Trophy,
-  ExternalLink, HelpCircle, Info, AlertTriangle, MessageSquare, Bot, CornerDownRight, FileText, Search,
+  ExternalLink, HelpCircle, Info, AlertTriangle, MessageSquare, Bot, CornerDownRight, FileText, Search, Download, Dumbbell, BookMarked,
 } from 'lucide-react';
+import PracticeExercise from '../components/guides/PracticeExercise';
+import { PRACTICE } from '../data/guides/practice';
+import { LESSON_RESOURCES } from '../data/guides/samples';
 import NavBar from '../components/NavBar';
 import { ToolTabs } from '../components/guides/ToolPicker';
 import NotFoundPage from './NotFoundPage';
 import { getTrack, TOOL_OPTIONS, type ToolSection, type ToolId, type WorkedExample } from '../data/guides';
-import { loadGuideProgress, setLessonDone, loadToolPrefs, saveToolPref, lessonKey, type ToolPrefs } from '../lib/guideProgress';
+import { loadGuideProgress, setLessonDone, loadToolPrefs, saveToolPref, lessonKey, loadPracticeProgress, setPracticeDone, type ToolPrefs } from '../lib/guideProgress';
 import { setPageMeta } from '../lib/seo';
+import { TRACK_CATEGORY, addItem, hasText, loadPlaybook, makeItem, savePlaybook } from '../lib/playbook';
 
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
@@ -29,6 +33,30 @@ function CopyButton({ text }: { text: string }) {
     >
       {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
       {copied ? 'Copied' : 'Copy'}
+    </button>
+  );
+}
+
+function SavePromptButton({ title, text, trackSlug, source }: { title: string; text: string; trackSlug: string; source: string }) {
+  const [saved, setSaved] = useState(() => hasText(loadPlaybook(), text));
+  if (saved) {
+    return (
+      <Link to="/guides/playbook" className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 hover:text-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+        <BookMarked className="w-3 h-3" aria-hidden="true" /> In playbook<span className="sr-only">: open my playbook</span>
+      </Link>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        const items = loadPlaybook();
+        if (!hasText(items, text)) savePlaybook(addItem(items, makeItem({ title, text, category: TRACK_CATEGORY[trackSlug] ?? 'Other', source })));
+        setSaved(true);
+      }}
+      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold border border-white/10 bg-white/[0.04] text-white/70 hover:text-white hover:border-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+    >
+      <BookMarked className="w-3 h-3" aria-hidden="true" /> Save<span className="sr-only"> "{title}" to my playbook</span>
     </button>
   );
 }
@@ -180,6 +208,7 @@ export default function GuideLessonPage() {
 
   const [prefs, setPrefs] = useState(loadToolPrefs);
   const [progress, setProgress] = useState(loadGuideProgress);
+  const [practice, setPractice] = useState(loadPracticeProgress);
 
   useEffect(() => {
     if (track && lesson) {
@@ -196,6 +225,8 @@ export default function GuideLessonPage() {
 
   const key = lessonKey(track.slug, lesson.slug);
   const done = !!progress[key];
+  const exercise = PRACTICE[key];
+  const resources = LESSON_RESOURCES[key] ?? [];
   const prev = index > 0 ? track.lessons[index - 1] : null;
   const next = index < track.lessons.length - 1 ? track.lessons[index + 1] : null;
   const pick = (kind: ToolSection['kind']) => (id: string) => setPrefs(saveToolPref(kind, id));
@@ -256,6 +287,7 @@ export default function GuideLessonPage() {
             <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {lesson.minutes} min</span>
             <span className="inline-flex items-center gap-1"><Package className="w-3.5 h-3.5" /> You need: {lesson.youNeed.join(', ')}</span>
             {done && <span className="inline-flex items-center gap-1 text-emerald-300"><CheckCircle2 className="w-3.5 h-3.5" /> Done</span>}
+            {exercise && <a href="#practice-heading" className="inline-flex items-center gap-1 text-violet-300 hover:text-violet-200"><Dumbbell className="w-3.5 h-3.5" aria-hidden="true" /> {practice[key] ? 'Practice done' : 'Includes practice'}</a>}
             {track.checked && <span>Steps checked {track.checked}</span>}
           </div>
 
@@ -302,13 +334,16 @@ export default function GuideLessonPage() {
           {/* Prompts */}
           <section className="mb-10">
             <h2 className="text-lg font-bold text-white mb-1">Copy-paste prompts</h2>
-            <p className="text-xs text-white/60 mb-4">Paste into your assistant, then replace anything in [brackets].</p>
+            <p className="text-xs text-white/60 mb-4">Paste into your assistant, then replace anything in [brackets]. Use Save to keep the ones you like in <Link to="/guides/playbook" className="text-cyan-300 underline underline-offset-2">your playbook</Link>.</p>
             <div className="space-y-3">
               {lesson.prompts.map((p) => (
                 <div key={p.label} className="rounded-xl border border-white/[0.08] bg-white/[0.02] overflow-hidden">
                   <div className="flex items-center justify-between gap-3 px-4 py-2 border-b border-white/[0.06] bg-white/[0.02]">
                     <span className="text-xs font-semibold text-white/75">{p.label}</span>
-                    <CopyButton text={p.text} />
+                    <div className="flex items-center gap-1.5">
+                      <SavePromptButton title={p.label} text={p.text} trackSlug={track.slug} source={key} />
+                      <CopyButton text={p.text} />
+                    </div>
                   </div>
                   <p className="px-4 py-3 text-sm text-white/70 leading-relaxed whitespace-pre-wrap">{p.text}</p>
                 </div>
@@ -317,6 +352,43 @@ export default function GuideLessonPage() {
           </section>
 
           {lesson.example && <WorkedExampleBlock example={lesson.example} />}
+
+          {exercise && (
+            <PracticeExercise
+              key={key}
+              exercise={exercise}
+              done={!!practice[key]}
+              onDone={(d) => setPractice(setPracticeDone(key, d))}
+            />
+          )}
+
+          {resources.length > 0 && (
+            <section className="mb-10" aria-labelledby="resources-heading">
+              <h2 id="resources-heading" className="text-lg font-bold text-white mb-1">Practice files</h2>
+              <p className="text-xs text-white/60 mb-3">Made up for practice, so you can try this lesson without using your own documents.</p>
+              <ul className="space-y-2">
+                {resources.map((r) => {
+                  const inner = (
+                    <>
+                      {r.kind === 'file' ? <Download className="w-4 h-4 text-cyan-300 flex-shrink-0 mt-0.5" aria-hidden="true" /> : <FileText className="w-4 h-4 text-cyan-300 flex-shrink-0 mt-0.5" aria-hidden="true" />}
+                      <span>
+                        <span className="block text-sm font-semibold text-white">{r.label}</span>
+                        <span className="block text-xs text-white/60 leading-relaxed">{r.note}</span>
+                      </span>
+                    </>
+                  );
+                  const cls = 'flex items-start gap-3 p-3 rounded-xl border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400';
+                  return (
+                    <li key={r.href}>
+                      {r.kind === 'file'
+                        ? <a href={r.href} download className={cls}>{inner}</a>
+                        : <Link to={r.href} className={cls}>{inner}</Link>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
           {/* Check its work */}
           <section className="mb-10">

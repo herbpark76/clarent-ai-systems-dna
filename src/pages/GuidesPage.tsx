@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   Sparkles, FolderKanban, Briefcase, Wallet, HeartPulse, Home, BookOpen, Palette, ShieldCheck, Network,
   ArrowRight, Clock, CheckCircle2, Circle, type LucideIcon,
+  BookMarked,
 } from 'lucide-react';
 import NavBar from '../components/NavBar';
 import ToolPicker from '../components/guides/ToolPicker';
@@ -58,7 +59,7 @@ export default function GuidesPage() {
 
           <Link
             to="/guides/first-5-minutes"
-            className="group mb-12 flex flex-col sm:flex-row sm:items-center gap-3 p-5 rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.06] hover:bg-emerald-500/[0.1] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+            className="group mb-4 flex flex-col sm:flex-row sm:items-center gap-3 p-5 rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.06] hover:bg-emerald-500/[0.1] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
           >
             <div className="flex-1">
               <div className="text-xs font-semibold text-emerald-300 mb-1">Never really used AI?</div>
@@ -66,6 +67,18 @@ export default function GuidesPage() {
               <p className="text-sm text-white/60">Pick an assistant, ask it something useful, try a photo and your voice. No sign-up here needed.</p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-200">Start <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" /></span>
+          </Link>
+
+          <Link
+            to="/guides/playbook"
+            className="group mb-12 flex items-center gap-3 p-4 rounded-2xl border border-white/12 bg-white/[0.03] hover:bg-white/[0.06] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          >
+            <BookMarked className="w-5 h-5 text-cyan-300 flex-shrink-0" aria-hidden="true" />
+            <div className="flex-1">
+              <div className="text-sm font-bold text-white">My AI playbook</div>
+              <p className="text-xs text-white/60">Your saved prompts, starter routines and progress. Kept in this browser only.</p>
+            </div>
+            <ArrowRight className="w-4 h-4 text-white/45 group-hover:text-white" aria-hidden="true" />
           </Link>
 
           {/* Featured course */}

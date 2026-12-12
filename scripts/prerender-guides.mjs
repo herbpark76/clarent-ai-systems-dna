@@ -137,6 +137,45 @@ async function main() {
     count++;
   }
 
+  // Playbook
+  {
+    const path = '/guides/playbook';
+    const title = 'My AI playbook | AI Systems DNA';
+    const description = 'Save, edit and export the AI prompts and workflows you use most, and see your progress through the practical guides. Stored only in your browser.';
+    const body = [
+      `<p>${link('/guides', 'All practical guides')}</p>`,
+      `<h1>My AI playbook</h1>`,
+      `<p>${esc(description)}</p>`,
+      `<p>Nothing is sent to us and there is no account. Starter workflows: plan my week, understand a medical report, compare contractor quotes.</p>`,
+    ].join('\n');
+    writeRoute(path, renderPage(template, {
+      path, title, description,
+      jsonLd: [breadcrumb([['Home', '/'], ['Practical guides', '/guides'], ['My AI playbook', path]])],
+      body,
+    }));
+    count++;
+  }
+
+  // Family safety card
+  {
+    const path = '/guides/family-safety-card';
+    const title = 'Printable family safety card for phone scams | AI Systems DNA';
+    const description = 'A one-page card for the fridge: the call-back rule for urgent money requests, warning signs, and space to write trusted numbers by hand. Your safe word never goes on it.';
+    const body = [
+      `<p>${link('/guides/stay-safe/family-safe-word', 'Beat voice-cloning scams with a family safe word')}</p>`,
+      `<h1>Printable family safety card</h1>`,
+      `<p>${esc(description)}</p>`,
+      `<ol><li>Any call, text or message asking for money urgently gets checked, even if the voice sounds exactly right.</li><li>Ask for the family safe word, then hang up and call back on a number you already have, even if they knew the word.</li><li>No one in the family will ask for gift cards, wire transfers, crypto or a cash pickup.</li><li>"Don't tell anyone" is a warning sign.</li><li>If someone may be in immediate danger, call 911.</li></ol>`,
+      `<p>Never write the safe word on the card. Report scams at reportfraud.ftc.gov.</p>`,
+    ].join('\n');
+    writeRoute(path, renderPage(template, {
+      path, title, description,
+      jsonLd: [breadcrumb([['Home', '/'], ['Practical guides', '/guides'], ['Stay safe from AI scams', '/guides/stay-safe'], ['Family safety card', path]])],
+      body,
+    }));
+    count++;
+  }
+
   for (const track of GUIDE_TRACKS) {
     const tPath = `/guides/${track.slug}`;
     {

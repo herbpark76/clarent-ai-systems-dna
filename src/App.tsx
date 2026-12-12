@@ -38,6 +38,8 @@ const LearnPortal = lazyRetry(() => import('./pages/LearnPortal'));
 const ContactPage = lazyRetry(() => import('./pages/ContactPage'));
 const PrivacyPage = lazyRetry(() => import('./pages/PrivacyPage'));
 const UnsubscribePage = lazyRetry(() => import('./pages/UnsubscribePage'));
+const PlaybookPage = lazyRetry(() => import('./pages/PlaybookPage'));
+const FamilySafetyCardPage = lazyRetry(() => import('./pages/FamilySafetyCardPage'));
 const FirstFiveMinutesPage = lazyRetry(() => import('./pages/FirstFiveMinutesPage'));
 const GuidesPage = lazyRetry(() => import('./pages/GuidesPage'));
 const GuideTrackPage = lazyRetry(() => import('./pages/GuideTrackPage'));
@@ -74,6 +76,8 @@ export default function App() {
         <Route path="/signal-desk" element={withSuspense(<SignalDeskPage />)} />
         <Route path="/signal-desk/:slug" element={withSuspense(<EntryDetailPage />)} />
         <Route path="/guides" element={withSuspense(<GuidesPage />)} />
+        <Route path="/guides/playbook" element={withSuspense(<PlaybookPage />)} />
+        <Route path="/guides/family-safety-card" element={withSuspense(<FamilySafetyCardPage />)} />
         <Route path="/guides/first-5-minutes" element={withSuspense(<FirstFiveMinutesPage />)} />
         <Route path="/guides/:track" element={withSuspense(<GuideTrackPage />)} />
         <Route path="/guides/:track/:lesson" element={withSuspense(<GuideLessonPage />)} />
