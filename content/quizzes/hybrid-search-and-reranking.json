@@ -1,0 +1,60 @@
+{
+  "slug": "hybrid-search-and-reranking",
+  "questions": [
+    {
+      "question": "A user searches for part number 4471-B. Which retrieval method is most likely to match the exact string?",
+      "options": [
+        "Vector search on embeddings",
+        "A cross-encoder over the whole collection",
+        "Keyword search with BM25",
+        "Random sampling of chunks"
+      ],
+      "answer": 2,
+      "explanation": "Keyword search matches literal strings like part numbers, while an identifier carries little meaning for an embedding model."
+    },
+    {
+      "question": "Why can't you simply add BM25 scores and vector similarity scores together?",
+      "options": [
+        "They use different scales to calculate relevance scores",
+        "BM25 scores are always negative",
+        "Vector scores are only available after reranking",
+        "Adding scores is too slow"
+      ],
+      "answer": 0,
+      "explanation": "The two methods use different scales. You either normalise them first or use rank-based fusion such as RRF."
+    },
+    {
+      "question": "In Reciprocal Rank Fusion, what does a document receive from each result list that contains it?",
+      "options": [
+        "Its raw score multiplied by k",
+        "1 / (k + rank), where rank starts at 1",
+        "A min-max normalised score",
+        "A fixed score of 1"
+      ],
+      "answer": 1,
+      "explanation": "RRF adds 1 / (k + rank) for every list that contains the document. Elasticsearch defaults k to 60 as of December 2026."
+    },
+    {
+      "question": "Why is a cross-encoder used only to rerank the top candidates?",
+      "options": [
+        "It cannot read the query",
+        "It only works on keyword results",
+        "It is less accurate than a bi-encoder",
+        "It needs computation for every query-document pair, which is too slow for a whole collection"
+      ],
+      "answer": 3,
+      "explanation": "A cross-encoder performs better because it attends across query and document together, but it needs computation for each pair, which makes it slow over a whole collection."
+    },
+    {
+      "question": "In the worked example, why does chunk A win under RRF even though neither retriever ranked it first?",
+      "options": [
+        "It has the highest BM25 score",
+        "The cross-encoder ran before fusion",
+        "It appears in both result lists, so it collects a score from each",
+        "It was given a higher weight by alpha"
+      ],
+      "answer": 2,
+      "explanation": "RRF sums contributions across lists, so a chunk found by both retrievers can beat chunks that top only one."
+    }
+  ]
+}
