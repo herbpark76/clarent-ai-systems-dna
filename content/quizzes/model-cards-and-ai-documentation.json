@@ -1,0 +1,60 @@
+{
+  "slug": "model-cards-and-ai-documentation",
+  "questions": [
+    {
+      "question": "On the Hugging Face Hub, where does a model card live?",
+      "options": [
+        "In a separate PDF attached to the release",
+        "In a JSON file called card.json",
+        "In the README.md file of the model repository",
+        "In the model's config.json"
+      ],
+      "answer": 2,
+      "explanation": "A model card is the README.md in a model repo: Markdown with a YAML metadata section at the top."
+    },
+    {
+      "question": "What does the 'Out-of-Scope Use' section of a model card cover?",
+      "options": [
+        "Misuse, malicious use, and uses the model will not work well for",
+        "The license terms for commercial use",
+        "Hardware needed to run the model",
+        "Hyperparameters used in training"
+      ],
+      "answer": 0,
+      "explanation": "The template describes out-of-scope use as misuse, malicious use and uses the model will not work well for."
+    },
+    {
+      "question": "What does the YAML metadata header in a Hugging Face model card do?",
+      "options": [
+        "It stores the model weights",
+        "It replaces the written sections of the card",
+        "It encrypts the card for private models",
+        "It holds machine-readable fields like license and datasets that the Hub uses for filtering and display"
+      ],
+      "answer": 3,
+      "explanation": "Fields such as license, language, datasets and base_model let the Hub filter models, show the license and link datasets."
+    },
+    {
+      "question": "Why do both the original model cards paper and the Hugging Face guidance favour disaggregated evaluation?",
+      "options": [
+        "It makes benchmark scores higher",
+        "A single average can hide where the model fails for particular groups or conditions",
+        "It removes the need for a test set",
+        "It is required for the YAML header to validate"
+      ],
+      "answer": 1,
+      "explanation": "Breaking results down by factors such as task, domain and subgroup shows where performance differs."
+    },
+    {
+      "question": "Your team builds an LLM app on a provider's model and trains nothing. What should you document?",
+      "options": [
+        "Nothing, because the provider's model card covers it",
+        "Only the provider's benchmark scores",
+        "A card for your system: pinned model versions, uses, out-of-scope requests, the data you add, your own evaluation, and an owner",
+        "Only the prompt template"
+      ],
+      "answer": 2,
+      "explanation": "The model card sections translate to your system; link to the provider's card and document what you add."
+    }
+  ]
+}

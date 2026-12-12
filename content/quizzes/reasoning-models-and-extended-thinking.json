@@ -1,0 +1,60 @@
+{
+  "slug": "reasoning-models-and-extended-thinking",
+  "questions": [
+    {
+      "question": "How are the tokens Claude spends thinking billed?",
+      "options": [
+        "As input tokens",
+        "They are free when display is set to omitted",
+        "As output tokens, even when the thinking text isn't returned",
+        "Only the summary tokens you see are billed"
+      ],
+      "answer": 2,
+      "explanation": "Thinking tokens are billed as output tokens. Omitting the display speeds up streaming but doesn't reduce cost."
+    },
+    {
+      "question": "As of December 2026, what is the main control for how much an adaptive Claude model thinks?",
+      "options": [
+        "The effort level set at output_config.effort",
+        "The temperature parameter",
+        "A budget_tokens value inside the thinking object",
+        "The length of the system prompt"
+      ],
+      "answer": 0,
+      "explanation": "On adaptive models, effort (low, medium, high, xhigh, max) is the main control. budget_tokens belongs to the legacy manual mode."
+    },
+    {
+      "question": "What must you do with thinking blocks when returning tool results?",
+      "options": [
+        "Delete them to save tokens",
+        "Rewrite them into a shorter summary",
+        "Move them after the tool_use block",
+        "Pass them back complete and unmodified"
+      ],
+      "answer": 3,
+      "explanation": "Thinking blocks must be passed back unchanged during tool use. Edited blocks are rejected with a 400 error."
+    },
+    {
+      "question": "Your responses keep ending with stop_reason \"max_tokens\" after you enabled high effort. What does the article suggest?",
+      "options": [
+        "Turn on forced tool use",
+        "Raise max_tokens or lower effort, depending on whether those answers needed the reasoning",
+        "Ask for the reasoning in the response text instead",
+        "Change effort on every request in the conversation"
+      ],
+      "answer": 1,
+      "explanation": "Thinking counts toward max_tokens. Raise the cap if the reasoning was needed, or lower effort if the answers were over-thought."
+    },
+    {
+      "question": "What did the self-consistency paper change about chain-of-thought prompting?",
+      "options": [
+        "It removed the intermediate reasoning steps",
+        "It trained the model with reinforcement learning",
+        "It sampled several reasoning paths and selected the most consistent answer",
+        "It limited the model to one greedy reasoning path"
+      ],
+      "answer": 2,
+      "explanation": "Self-consistency samples a diverse set of reasoning paths instead of only the greedy one, then picks the most consistent answer."
+    }
+  ]
+}

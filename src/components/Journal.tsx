@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabase';
 import { AttachmentDropzone, AttachmentGallery } from './AttachmentsUI';
 import {
   type PendingFile, type AttachmentRow,
-  uploadFile, createAttachmentRecord, deleteAttachment,
+  uploadFile, createAttachmentRecord,
   fetchAttachmentsByJournalIds,
 } from '../lib/attachments';
 
@@ -63,7 +63,7 @@ function fmtDate(d: string): string {
 
 // ── New Entry Form ─────────────────────────────────────
 function EntryForm({
-  weeks, onSave, onCancel, learnerId, initialEntry,
+  weeks, onSave, onCancel, initialEntry,
 }: {
   weeks: Week[];
   learnerId: string;
@@ -641,6 +641,7 @@ export function AdminJournal({
 }
 
 // ── Helper: count entries per week ─────────────────────
+// eslint-disable-next-line react-refresh/only-export-components -- pure helper shared with LearnPortal; splitting the module is out of scope for a lint-only change
 export function getEntryCountByWeek(entries: JournalEntry[]): Map<string, number> {
   const m = new Map<string, number>();
   for (const e of entries) {
@@ -650,6 +651,7 @@ export function getEntryCountByWeek(entries: JournalEntry[]): Map<string, number
 }
 
 // ── Helper: latest entry date ──────────────────────────
+// eslint-disable-next-line react-refresh/only-export-components -- pure helper shared with LearnPortal; splitting the module is out of scope for a lint-only change
 export function getLatestEntryDate(entries: JournalEntry[]): string | null {
   if (entries.length === 0) return null;
   return [...entries].sort((a, b) => b.entry_date.localeCompare(a.entry_date))[0].entry_date;

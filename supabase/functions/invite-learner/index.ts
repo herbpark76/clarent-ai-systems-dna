@@ -86,7 +86,7 @@ Deno.serve(async (req: Request) => {
       }
 
       const existingUser = (listData.users || []).find(
-        (u: any) => u.email?.toLowerCase() === normalizedEmail
+        (u: { email?: string | null }) => u.email?.toLowerCase() === normalizedEmail
       );
 
       if (!existingUser) {

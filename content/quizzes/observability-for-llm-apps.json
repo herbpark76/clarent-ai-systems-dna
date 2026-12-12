@@ -1,0 +1,60 @@
+{
+  "slug": "observability-for-llm-apps",
+  "questions": [
+    {
+      "question": "In OpenTelemetry terms, what is a span?",
+      "options": [
+        "A count of tokens aggregated over a day",
+        "A unit of work or operation, which can be nested under a parent span",
+        "A configuration file for an exporter",
+        "The full text of a prompt"
+      ],
+      "answer": 1,
+      "explanation": "A span represents a unit of work or operation. Spans nest, and each has a parent span ID except the root."
+    },
+    {
+      "question": "By default, should OpenTelemetry GenAI instrumentation capture prompts and model outputs?",
+      "options": [
+        "Yes, always on spans",
+        "Yes, but only on events",
+        "Only for tool calls",
+        "No. Capture is opt-in, and the default for the environment variable is NO_CONTENT"
+      ],
+      "answer": 3,
+      "explanation": "The conventions treat prompts and outputs as sensitive: instrumentations should not capture them by default, and OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT defaults to NO_CONTENT."
+    },
+    {
+      "question": "Which pair of attributes helps you notice that a different model answered than the one you asked for?",
+      "options": [
+        "gen_ai.request.model and gen_ai.response.model",
+        "gen_ai.tool.name and gen_ai.agent.name",
+        "gen_ai.usage.input_tokens and gen_ai.usage.output_tokens",
+        "error.type and gen_ai.conversation.id"
+      ],
+      "answer": 0,
+      "explanation": "gen_ai.request.model is what you asked for and gen_ai.response.model is what answered. Comparing them reveals silent model changes."
+    },
+    {
+      "question": "Why shouldn't you add up gen_ai.usage.* across every span in a trace to get token totals?",
+      "options": [
+        "Token attributes are always empty",
+        "Spans never record tokens",
+        "Agent and inference spans can report the same tokens, so you would count them twice",
+        "Tokens are only recorded on tool spans"
+      ],
+      "answer": 2,
+      "explanation": "The spec warns that agent and inference spans can report the same tokens and recommends the token metrics for totals, since they aren't affected by trace sampling."
+    },
+    {
+      "question": "As of December 2026, what is the status of the OpenTelemetry GenAI semantic conventions?",
+      "options": [
+        "Stable, with no further changes planned",
+        "Deprecated",
+        "Development, so names may still change and you should pin a version",
+        "Withdrawn in favour of vendor formats"
+      ],
+      "answer": 2,
+      "explanation": "The GenAI conventions are marked Development, the earliest maturity level, where breaking changes are expected, so names may still change."
+    }
+  ]
+}

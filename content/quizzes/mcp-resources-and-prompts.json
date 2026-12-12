@@ -1,0 +1,60 @@
+{
+  "slug": "mcp-resources-and-prompts",
+  "questions": [
+    {
+      "question": "According to the MCP specification, who controls resources?",
+      "options": [
+        "The model",
+        "The user",
+        "The application",
+        "The server operator"
+      ],
+      "answer": 2,
+      "explanation": "The spec's control table lists prompts as user-controlled, resources as application-controlled and tools as model-controlled."
+    },
+    {
+      "question": "How does a client get notified when a specific resource changes in spec version 2026-07-28?",
+      "options": [
+        "It lists the resource URI under resourceSubscriptions on a subscriptions/listen stream",
+        "It calls resources/subscribe once per resource",
+        "It polls tools/list every few seconds",
+        "It calls prompts/get with the resource URI"
+      ],
+      "answer": 0,
+      "explanation": "subscriptions/listen with resourceSubscriptions delivers notifications/resources/updated; the schema says this replaces the former resources/subscribe method."
+    },
+    {
+      "question": "What should a server return when a client reads a resource that does not exist?",
+      "options": [
+        "An empty contents array",
+        "A resultType of input_required",
+        "A resource_link to a similar resource",
+        "A JSON-RPC error with code -32602"
+      ],
+      "answer": 3,
+      "explanation": "The spec requires error code -32602 and forbids an empty contents array, which would be ambiguous."
+    },
+    {
+      "question": "What example does the spec give for how clients might surface prompts?",
+      "options": [
+        "Background context attached automatically",
+        "Slash commands",
+        "Tool calls chosen by the model",
+        "Cached HTTP responses"
+      ],
+      "answer": 1,
+      "explanation": "Prompts are user-controlled, and the spec's example is exposing them as slash commands, though it does not mandate any particular interface."
+    },
+    {
+      "question": "When should a server use an https:// URI for a resource?",
+      "options": [
+        "Whenever the server downloads the content from the internet",
+        "Only for binary content",
+        "Only when the client can fetch the resource from the web itself",
+        "For every resource, since it is the default scheme"
+      ],
+      "answer": 2,
+      "explanation": "The spec says servers should use https:// only when the client can fetch the resource directly, and otherwise prefer another or a custom scheme."
+    }
+  ]
+}

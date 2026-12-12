@@ -21,7 +21,26 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
-async function fetchEntryBySlug(slug: string): Promise<any | null> {
+interface EntryRow {
+  title: string;
+  summary?: string | null;
+  slug: string;
+}
+
+interface VercelLikeRequest {
+  query: { slug?: string };
+  url?: string;
+  headers: Record<string, string | undefined>;
+}
+
+interface VercelLikeResponse {
+  status(code: number): VercelLikeResponse;
+  setHeader(name: string, value: string): VercelLikeResponse;
+  json(body: unknown): void;
+  send(body: string): void;
+}
+
+async function fetchEntryBySlug(slug: string): Promise<EntryRow | null> {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return null;
   try {
     const resp = await fetch(
@@ -41,7 +60,7 @@ async function fetchEntryBySlug(slug: string): Promise<any | null> {
   }
 }
 
-function renderEntryHtml(entry: any, origin: string): string {
+function renderEntryHtml(entry: EntryRow, origin: string): string {
   const title = `${entry.title} — AI Systems DNA`;
   const description = entry.summary || '';
   const url = `${origin}/signal-desk/${entry.slug}`;
@@ -72,7 +91,7 @@ function renderEntryHtml(entry: any, origin: string): string {
 </html>`;
 }
 
-export default async function handler(req: any, res: any) {
+export default async function handler(req: VercelLikeRequest, res: VercelLikeResponse) {
   const slug = req.query.slug || (req.url || '').match(/\/signal-desk\/([^/?]+)/)?.[1] || '';
   const userAgent = req.headers['user-agent'] || '';
 

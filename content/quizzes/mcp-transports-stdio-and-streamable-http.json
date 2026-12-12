@@ -1,0 +1,60 @@
+{
+  "slug": "mcp-transports-stdio-and-streamable-http",
+  "questions": [
+    {
+      "question": "On the stdio transport, where may an MCP server write its log messages?",
+      "options": [
+        "To stdout, mixed with protocol messages",
+        "To stderr",
+        "Into the stdin stream",
+        "Nowhere; stdio servers cannot log"
+      ],
+      "answer": 1,
+      "explanation": "The server MAY write UTF-8 strings to stderr for logging, and MUST NOT write anything to stdout that is not a valid MCP message."
+    },
+    {
+      "question": "How are messages framed on the stdio transport?",
+      "options": [
+        "One JSON-RPC message per line, with no embedded newlines",
+        "Length-prefixed binary frames",
+        "SSE events with event IDs",
+        "One HTTP request per message"
+      ],
+      "answer": 0,
+      "explanation": "Messages are delimited by newlines and MUST NOT contain embedded newlines."
+    },
+    {
+      "question": "In the 2026-07-28 Streamable HTTP transport, how does the client send a JSON-RPC request?",
+      "options": [
+        "Over a GET stream opened once per session",
+        "On a WebSocket",
+        "As a new HTTP POST to the single MCP endpoint",
+        "By writing to a shared SSE stream"
+      ],
+      "answer": 2,
+      "explanation": "Every JSON-RPC message from the client MUST be a new HTTP POST to the MCP endpoint; the GET stream was removed in 2026-07-28."
+    },
+    {
+      "question": "What happens if a Streamable HTTP request's MCP-Protocol-Version header does not match the version in the body's _meta?",
+      "options": [
+        "The server uses the header value",
+        "The server uses the body value and ignores the header",
+        "The server opens a new session",
+        "The server returns 400 Bad Request with a HeaderMismatch (-32020) error"
+      ],
+      "answer": 3,
+      "explanation": "The body is the source of truth; mismatched or missing required headers are rejected with 400 and JSON-RPC error -32020 (HeaderMismatch)."
+    },
+    {
+      "question": "Which of these was removed from Streamable HTTP in revision 2026-07-28?",
+      "options": [
+        "Origin header validation",
+        "Protocol-level sessions and the Mcp-Session-Id header",
+        "SSE response streams",
+        "The single MCP endpoint"
+      ],
+      "answer": 1,
+      "explanation": "2026-07-28 removed sessions, the GET stream and Last-Event-ID resumability. SSE response streams and Origin validation remain."
+    }
+  ]
+}

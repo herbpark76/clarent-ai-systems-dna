@@ -1,0 +1,60 @@
+{
+  "slug": "metadata-filtering-in-vector-search",
+  "questions": [
+    {
+      "question": "Why can post-filtering an approximate nearest neighbor result return zero rows?",
+      "options": [
+        "Post-filtering deletes the matching vectors from the index",
+        "The filter is applied only to the top candidates the index returned, and none of them may match a restrictive filter",
+        "Approximate indexes cannot store metadata",
+        "Post-filtering always switches to exact search"
+      ],
+      "answer": 1,
+      "explanation": "Post-filtering drops non-matching items from the candidates the ANN search already returned. If a tenant owns a small share of the rows, none of those candidates may belong to it."
+    },
+    {
+      "question": "What do pgvector's iterative index scans do?",
+      "options": [
+        "Rebuild the HNSW index after each insert",
+        "Convert every query to exact search",
+        "Encrypt vectors per tenant",
+        "Scan more of the index until enough rows are found or a limit such as hnsw.max_scan_tuples is hit"
+      ],
+      "answer": 3,
+      "explanation": "Added in pgvector 0.8.0, iterative scans keep scanning the index until enough filtered results are found or a scan limit is reached."
+    },
+    {
+      "question": "As of December 2026, what changed about iterative scans in pgvector 1.0.0?",
+      "options": [
+        "They are enabled by default for HNSW",
+        "They were removed",
+        "They now only work with IVFFlat",
+        "They require a separate extension"
+      ],
+      "answer": 0,
+      "explanation": "pgvector 1.0.0, released 2026-12-08, enables iterative index scans by default for HNSW. The upgrade notes suggest a materialized CTE for queries that filter on distance."
+    },
+    {
+      "question": "What does pgvector's README recommend for tenant isolation?",
+      "options": [
+        "A single shared HNSW index for all tenants",
+        "Raising hnsw.ef_search",
+        "List partitioning or separate tables",
+        "Storing the tenant ID inside the chunk text"
+      ],
+      "answer": 2,
+      "explanation": "The README warns that a shared approximate index lets one tenant's vectors affect recall and speed for others, and recommends list partitioning or separate tables."
+    },
+    {
+      "question": "Where should the tenant ID in a retrieval filter come from?",
+      "options": [
+        "The model's tool-call arguments",
+        "The authenticated session on your server",
+        "The text of the user's question",
+        "The most similar chunk's metadata"
+      ],
+      "answer": 1,
+      "explanation": "A filter only protects data if the server decides its value. If the model writes it, a prompt injection can ask for another tenant."
+    }
+  ]
+}

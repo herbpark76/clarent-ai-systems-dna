@@ -1,0 +1,60 @@
+{
+  "slug": "prompt-injection-explained",
+  "questions": [
+    {
+      "question": "What makes a prompt injection 'indirect'?",
+      "options": [
+        "The attacker types the instructions straight into the chat box",
+        "The instructions arrive in content the model reads from elsewhere, such as a web page, email or tool response",
+        "The model is retrained on malicious data",
+        "The attacker steals the application's API key"
+      ],
+      "answer": 1,
+      "explanation": "Indirect injection rides in external content the model ingests. The user neither wrote nor saw the instructions."
+    },
+    {
+      "question": "According to OWASP, why are language models open to prompt injection in the first place?",
+      "options": [
+        "Their context windows are too small",
+        "They are trained on too little data",
+        "They make no architectural distinction between instructions and data",
+        "They cannot read JSON"
+      ],
+      "answer": 2,
+      "explanation": "System prompt, user input, documents and tool results arrive as one stream of tokens, so there is no clean equivalent to parameterized queries."
+    },
+    {
+      "question": "Under the Rule of Two cited by OWASP, which agent needs human approval for each action?",
+      "options": [
+        "Any agent that uses more than two tools",
+        "An agent that only reads public web pages",
+        "An agent that runs for more than two steps",
+        "An agent with untrusted input, sensitive data, and the ability to change state or communicate externally"
+      ],
+      "answer": 3,
+      "explanation": "OWASP says an agent with all three of these at once needs per-action human approval."
+    },
+    {
+      "question": "In the inbox example, why does the injected 'forward these emails' instruction do no harm?",
+      "options": [
+        "The summariser has only a read-only mail tool, or sending needs the user to approve the exact recipient and body",
+        "The model always detects hidden text",
+        "The email was written in JSON",
+        "The system prompt tells the model to ignore emails"
+      ],
+      "answer": 0,
+      "explanation": "Least privilege and human approval limit what a fooled model can do, without relying on the model spotting the trick."
+    },
+    {
+      "question": "What does OWASP say about separating and labelling untrusted content?",
+      "options": [
+        "It fully prevents prompt injection",
+        "An attacker who knows your marking scheme can imitate it",
+        "It is only needed for image inputs",
+        "It replaces the need for human approval"
+      ],
+      "answer": 1,
+      "explanation": "Marking external content helps the model tell data from instructions, but it is one layer and can be imitated by an attacker who knows the scheme."
+    }
+  ]
+}
