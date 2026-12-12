@@ -1,0 +1,60 @@
+{
+  "slug": "workflows-vs-agents",
+  "questions": [
+    {
+      "question": "What separates a workflow from an agent?",
+      "options": [
+        "Workflows use one LLM call; agents use several",
+        "Workflows can't call tools; agents can",
+        "In a workflow your code fixes the order of steps; in an agent the model picks the next action in a loop",
+        "Workflows run in parallel; agents run one step at a time"
+      ],
+      "answer": 2,
+      "explanation": "Workflows follow predetermined code paths. An agent chooses its next action based on what the last action returned."
+    },
+    {
+      "question": "When does orchestrator-workers fit better than plain parallelization?",
+      "options": [
+        "When the subtasks can't be predicted and must be decided at run time",
+        "When latency is critical",
+        "When the task has a single, simple output",
+        "When the subtasks are always the same"
+      ],
+      "answer": 0,
+      "explanation": "In orchestrator-workers the subtasks are decided at run time. The cookbook warns against it when latency is critical or the subtasks are predictable."
+    },
+    {
+      "question": "What happens in the OpenAI Agents SDK, as of December 2026, when a run goes past max_turns?",
+      "options": [
+        "The run silently returns the last tool result",
+        "The limit doubles and the run continues",
+        "The model is asked to summarize its progress",
+        "It raises MaxTurnsExceeded, unless you registered a max_turns error handler that returns a controlled final output"
+      ],
+      "answer": 3,
+      "explanation": "The runner raises MaxTurnsExceeded unless you register a max_turns error handler that returns a controlled final output."
+    },
+    {
+      "question": "Why should side effects placed before a LangGraph interrupt() call be idempotent?",
+      "options": [
+        "Because interrupts discard all saved state",
+        "Because on resume the node runs again from the beginning, so that code runs again",
+        "Because interrupts only work with in-memory checkpointers",
+        "Because the model re-plans every step after an interrupt"
+      ],
+      "answer": 1,
+      "explanation": "LangGraph restarts the node from the beginning when it resumes, so an API write before interrupt() would run again."
+    },
+    {
+      "question": "In the support-ticket example, which part uses an agent?",
+      "options": [
+        "Classifying every incoming ticket",
+        "Drafting replies to billing and account tickets",
+        "Investigating technical faults, with read-only tools, a turn limit and a required output shape",
+        "Sending approved replies to customers"
+      ],
+      "answer": 2,
+      "explanation": "Only the technical-fault branch has steps that can't be written down in advance. Routing, drafting and approval stay as fixed workflow steps."
+    }
+  ]
+}
