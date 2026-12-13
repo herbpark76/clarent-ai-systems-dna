@@ -87,6 +87,23 @@ Rules for keeping this honest:
 | Claude web composer shows a voice (sound-wave) button | Screenshot in Chrome, paid account | Partial | First 5 minutes now says voice is in the phone app "and on the web for many accounts". Not confirmed on a free web account. |
 | Poultry safe minimum 165°F; beef/pork/veal/lamb steaks, chops and roasts 145°F with a 3-minute rest | https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart | Verified | Used in the "Cook from what you have" practice question. |
 
+## December 12, 2026 (evening): outside review follow-up
+
+An outside review (ChatGPT, Dec 12) flagged deadline, privacy and clarity issues. Each consequential finding was re-checked against the official source before changing the site.
+
+| Finding | Source checked | Result |
+|---|---|---|
+| Uninsured/self-pay dispute needs the first bill dated within 120 calendar days, plus the $400 threshold | https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/dispute-bill | Confirmed. Added to the medical bill lesson. |
+| EOB may not subtract payments made directly to the provider | https://www.cms.gov/files/document/printable-explanation-benefits-eob.pdf | Confirmed. Added "already paid" to the steps, prompt and worked example. |
+| Original Medicare appeal deadline | https://www.medicare.gov/providers-services/claims-appeals-complaints/appeals/original-medicare | The page says to use the date on your Medicare Summary Notice and gives no number. The site now says that; it doesn't state "120 days". |
+| ChatGPT temporary chats can use existing memories when Personalized; saving turns it into a regular chat | https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt | Confirmed. Privacy lesson updated, with how to start one. |
+| Rating an answer (thumbs up/down) can make the whole conversation eligible for training even with training off | https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt (search excerpt; the page itself refused the fetch tool) | Confirmed from OpenAI's own page text. Added beside the switch. |
+| Gemini Temporary chat: next to New chat on the web; personal accounts only | https://support.google.com/gemini/answer/13275745 | Confirmed. Added. |
+| Google Photos "Free up space" on iPhone deletes device photos; with iCloud Photos, deletions sync everywhere | https://support.google.com/photos/answer/6128843?co=GENIE.Platform%3DiOS, https://support.apple.com/en-us/108782 | Confirmed. Warning added next to the Free up space step. |
+| FTC contractor warning signs are "pay everything up front or accept only cash"; some states limit down payments | https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam | Confirmed. The worked example no longer claims B "matches" two signs. |
+| Cooling-Off Rule: Saturday counts; midnight of the third business day; exclusions; cancel in writing, postmarked, certified mail | https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help | Confirmed. Added as its own step. |
+| After paying a scammer: contact the gift card issuer, wire service, payment app or crypto exchange used | https://consumer.ftc.gov/articles/what-do-if-you-were-scammed | Confirmed. Family safety card updated. |
+
 ## Not yet checked (do next)
 
 - ChatGPT custom instructions/memory path (L1). The help page couldn't be read.

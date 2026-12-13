@@ -90,8 +90,8 @@ export default function FamilySafetyCardPage() {
 
             <h3 className="text-lg font-bold mb-1">If it already happened</h3>
             <p className="text-sm leading-relaxed">
-              Call your bank or card company right away using the number on your card. Then report it at <strong>reportfraud.ftc.gov</strong>.
-              For losses online, you can also report to <strong>ic3.gov</strong>.
+              Right away, contact whoever you used to send the money and ask them to stop or reverse it: your bank or card company (use the number on your card), the gift card company (number on the back of the card), the wire transfer service, the payment app, or the crypto exchange or ATM operator. Keep the cards and receipts.
+              Then report it at <strong>reportfraud.ftc.gov</strong>. For losses online, you can also report to <strong>ic3.gov</strong>.
             </p>
             <p className="mt-5 text-xs text-slate-500">From aisystems.clarenttech.com, the &ldquo;Beat voice-cloning scams with a family safe word&rdquo; lesson.</p>
           </article>

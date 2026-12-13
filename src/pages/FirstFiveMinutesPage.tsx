@@ -93,8 +93,8 @@ export default function FirstFiveMinutesPage() {
 
   useEffect(() => {
     setPageMeta({
-      title: 'Your first 5 minutes with AI | AI Systems DNA',
-      description: 'Never really used ChatGPT, Claude, Gemini or Copilot? Pick one, ask it something useful, try a photo and your voice, in about five minutes. No sign-up here needed.',
+      title: 'Your first session with AI | AI Systems DNA',
+      description: 'Never really used ChatGPT, Claude, Gemini or Copilot? Pick one, ask it something useful, try a photo and your voice. Most people take 10 to 15 minutes, including signing up. Nothing to sign up for on this site.',
       path: '/guides/first-5-minutes',
     });
   }, []);
@@ -123,9 +123,10 @@ export default function FirstFiveMinutesPage() {
             <TextSizeControl />
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-3">Your first 5 minutes with AI</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-3">Your first session with AI</h1>
           <p className="text-white/70 mb-2">
             Six small steps. By the end you'll have asked an AI assistant a real question, shown it a picture and talked to it out loud.
+            Most people take 10 to 15 minutes, a little longer if you need to create an account. Skip any step you like.
           </p>
           <p className="text-xs text-white/60 mb-8">
             Free plans are enough. Nothing to sign up for on this site; your ticks are saved only in this browser.
@@ -167,6 +168,15 @@ export default function FirstFiveMinutesPage() {
               <p>Copy this, paste it into the message box and send it. Swap in what's actually in your kitchen if you like.</p>
               <blockquote className="p-3 rounded-lg bg-white/[0.04] border border-white/10 text-white/85">{FIRST_PROMPT}</blockquote>
               <CopyButton text={FIRST_PROMPT} label="Copy the question" />
+              <details className="rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2">
+                <summary className="cursor-pointer text-sm font-semibold text-white/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded">New to copying and pasting?</summary>
+                <ul className="mt-2 space-y-1.5 text-sm text-white/75 list-disc pl-5">
+                  <li>Press <strong>Copy the question</strong> above. That puts the words on your device’s clipboard, out of sight.</li>
+                  <li><strong>On a phone:</strong> tap the assistant’s message box, press and hold for a second, then tap <strong>Paste</strong>.</li>
+                  <li><strong>On a computer:</strong> click in the message box, then press Ctrl+V (Windows) or Command+V (Mac).</li>
+                  <li>Then tap or click the send arrow. Or just type the question yourself; that works too.</li>
+                </ul>
+              </details>
               <p>Then reply with a follow-up, like <em>"Make the second one without cheese"</em>. Going back and forth is the whole trick.</p>
             </Step>
 
@@ -181,6 +191,14 @@ export default function FirstFiveMinutesPage() {
                 </a>
                 <CopyButton text={SAMPLE_IMAGE.prompt} label="Copy what to ask" />
               </div>
+              <details className="rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2">
+                <summary className="cursor-pointer text-sm font-semibold text-white/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded">How do I find the image I saved?</summary>
+                <ul className="mt-2 space-y-1.5 text-sm text-white/75 list-disc pl-5">
+                  <li><strong>iPhone:</strong> after saving, it’s in the Photos app. In the assistant, tap <strong>+</strong>, then Photos.</li>
+                  <li><strong>Android:</strong> it’s usually in your Downloads or Photos/Gallery. In the assistant, tap <strong>+</strong>, then choose the photo or file.</li>
+                  <li><strong>Computer:</strong> it’s in your Downloads folder. Click <strong>+</strong>, choose to upload a file, and pick <em>sample-recipe-card.png</em>. You can also drag the file onto the message box.</li>
+                </ul>
+              </details>
               <p>Use the <strong>+</strong> or paperclip button next to the message box to attach it, then ask: <em>"{SAMPLE_IMAGE.prompt}"</em></p>
               <p className="text-xs text-white/60">Free plans limit how many pictures you can send a day. On a phone, press and hold the image above to save it to your photos.</p>
             </Step>

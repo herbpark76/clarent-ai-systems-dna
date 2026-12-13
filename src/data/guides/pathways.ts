@@ -31,15 +31,16 @@ export const ADULTS_60_PLUS: Pathway = {
     {
       title: 'Get comfortable',
       steps: [
-        { href: '/guides/first-5-minutes', title: 'Your first 5 minutes with AI', why: 'Ask a real question, show it a photo, and try talking to it.' },
+        { href: '/guides/first-5-minutes', title: 'Your first session with AI', why: 'Ask a real question, show it a photo, and try talking to it.' },
         { href: '/guides/organize-your-life/pick-your-assistant', title: 'Pick your assistant and set it up', why: 'Choose one, and tell it a little about how you like answers.' },
         { href: '/guides/organize-your-life/what-not-to-share', title: 'What never to paste into AI', why: 'The short list of things to keep to yourself, and the privacy settings to check.' },
+        { href: '/guides/organize-your-life/prepare-a-document', title: 'Get a letter or bill ready to ask AI about', why: 'The safe way to get paperwork explained: copy only what you need and leave out what identifies you.' },
       ],
     },
     {
       title: 'Stay safe',
       steps: [
-        { href: '/guides/stay-safe/family-safe-word', title: 'Beat voice-cloning scams with a family safe word', why: 'Scammers can now copy a grandchild’s voice. A family plan stops that cold.' },
+        { href: '/guides/stay-safe/family-safe-word', title: 'Beat voice-cloning scams with a family safe word', why: 'Scammers can now copy a grandchild’s voice. Practice checking independently before anyone sends money.' },
         { href: '/guides/stay-safe/screen-calls-and-texts', title: 'Let your phone screen scam calls and texts', why: 'Turn on the protections already built into your phone, and practice spotting three common scams.' },
         { href: '/guides/stay-safe/spot-phishing', title: 'Spot AI-written phishing emails', why: 'Fake emails no longer have spelling mistakes. Here’s what to look at instead.' },
         { href: '/guides/family-safety-card', title: 'Print your family safety card', why: 'A one-page card for the fridge with the call-back rule and trusted numbers.' },
@@ -57,7 +58,7 @@ export const ADULTS_60_PLUS: Pathway = {
     {
       title: 'Family and everyday life',
       steps: [
-        { href: '/guides/organize-your-life/find-any-photo', title: 'Find any photo on your phone', why: 'Find pictures by describing them, and free up space without losing any.' },
+        { href: '/guides/organize-your-life/find-any-photo', title: 'Find photos faster on your phone', why: 'Find pictures by describing them, and free up space without losing any.' },
         { href: '/guides/home-and-family/plan-a-trip', title: 'Plan a trip', why: 'A realistic day-by-day plan, with the details to double-check before you go.' },
         { href: '/guides/create/improve-your-writing', title: 'Improve your writing, keep your voice', why: 'Letters, cards and notes that still sound like you.' },
         { href: '/guides/home-and-family/hire-a-contractor', title: 'Compare contractor estimates and avoid scams', why: 'Line up estimates and spot the pressure tactics home-repair scammers use.' },

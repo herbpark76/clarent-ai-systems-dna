@@ -8,6 +8,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'organize-your-life/pick-your-assistant': 'start beginner which ai to use chatgpt claude gemini copilot free plan set up account first time',
   'organize-your-life/how-to-ask': 'how to ask prompt prompting better answers questions start beginner wording',
   'organize-your-life/what-not-to-share': 'privacy safe share personal information insurance letter explain document temporary chat training settings',
+  'organize-your-life/prepare-a-document': 'letter bill paperwork document remove personal details redact hide account number before pasting upload scan safely explain a letter privacy',
   'organize-your-life/tame-your-inbox': 'email inbox too many emails summarize reply unread overwhelmed gmail outlook filters',
   'organize-your-life/find-any-photo': 'photos pictures find search organize phone storage full delete duplicates backup icloud google photos',
   'organize-your-life/brain-dump-to-weekly-plan': 'plan week to-do list organize overwhelmed schedule calendar tasks priorities',

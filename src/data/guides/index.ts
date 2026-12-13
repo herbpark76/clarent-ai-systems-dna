@@ -45,7 +45,7 @@ export const AVENUES: Avenue[] = [
     id: 'organize-your-life',
     title: 'Organize your life',
     says: '"My photos, email and papers are a mess."',
-    examples: ['Find any photo', 'Tame your inbox', 'Weekly plan'],
+    examples: ['Find photos faster', 'Tame your inbox', 'Weekly plan'],
     href: '/guides/organize-your-life',
     icon: 'FolderKanban',
   },

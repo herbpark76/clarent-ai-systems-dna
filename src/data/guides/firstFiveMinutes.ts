@@ -1,7 +1,7 @@
 import type { AssistantId } from './types';
 
 /**
- * "Your first 5 minutes with AI": a short on-ramp for people who have never
+ * "Your first session with AI": a short on-ramp for people who have never
  * really used an assistant. It hands off to the first three lessons of
  * "Organize your life with AI" rather than repeating them.
  *
@@ -72,7 +72,7 @@ export const ASSISTANT_START: Record<AssistantId, AssistantStart> = {
 
 /** The question in step 4: useful, harmless, and personal without being private. */
 export const FIRST_PROMPT =
-  'I have chicken, rice, a bag of spinach, an onion and some cheese. Suggest three easy dinners I could make in 30 minutes, with short steps for each.';
+  'I have a cooked rotisserie chicken from the store, rice, a bag of spinach, an onion and some cheese. Suggest three easy dinners I could make in 30 minutes, with short steps for each.';
 
 export const SAMPLE_IMAGE = {
   src: '/guides/samples/sample-recipe-card.png',

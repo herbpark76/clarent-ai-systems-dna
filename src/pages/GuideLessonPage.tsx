@@ -86,14 +86,14 @@ function ToolSectionBlock({ section, prefs, onPick }: { section: ToolSection; pr
         <ToolTabs kind={section.kind} value={valid} onChange={onPick} />
       </div>
       {requires && (
-        <div className="flex gap-2 mb-4 px-3 py-2 rounded-lg border border-sky-400/20 bg-sky-500/[0.06] text-xs text-sky-100/80 leading-relaxed">
-          <Info className="w-3.5 h-3.5 text-sky-300 flex-shrink-0 mt-0.5" />
+        <div className="flex gap-2 mb-4 px-3 py-2.5 rounded-lg border border-sky-400/30 bg-sky-500/[0.08] text-sm text-sky-50 leading-relaxed">
+          <Info className="w-4 h-4 text-sky-300 flex-shrink-0 mt-0.5" aria-hidden="true" />
           <span><span className="font-semibold text-sky-200">You'll need: </span>{requires}</span>
         </div>
       )}
       <ol className="space-y-2.5">
         {steps.map((s, i) => (
-          <li key={i} className="flex gap-3 text-sm text-white/70 leading-relaxed">
+          <li key={i} className="flex gap-3 text-sm text-white/80 leading-relaxed">
             <span className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold flex items-center justify-center mt-0.5">{i + 1}</span>
             <span>{s}</span>
           </li>
@@ -105,9 +105,9 @@ function ToolSectionBlock({ section, prefs, onPick }: { section: ToolSection; pr
           : <>These steps haven't been re-checked against an official help page yet. If your screen looks different, see below.</>}
       </p>
       {(notFound || help) && (
-        <div className="mt-4 p-3 rounded-lg border border-white/[0.08] bg-white/[0.02] text-xs leading-relaxed">
+        <div className="mt-4 p-3 rounded-lg border border-white/[0.1] bg-white/[0.03] text-sm leading-relaxed">
           {notFound && (
-            <p className="flex gap-2 text-white/60">
+            <p className="flex gap-2 text-white/75">
               <HelpCircle className="w-3.5 h-3.5 text-white/55 flex-shrink-0 mt-0.5" />
               <span><span className="font-semibold text-white/80">Don't see this option? </span>{notFound}</span>
             </p>
@@ -292,7 +292,7 @@ export default function GuideLessonPage() {
             <span className="inline-flex items-center gap-1"><Package className="w-3.5 h-3.5" /> You need: {lesson.youNeed.join(', ')}</span>
             {done && <span className="inline-flex items-center gap-1 text-emerald-300"><CheckCircle2 className="w-3.5 h-3.5" /> Done</span>}
             {exercise && <a href="#practice-heading" className="inline-flex items-center gap-1 text-violet-300 hover:text-violet-200"><Dumbbell className="w-3.5 h-3.5" aria-hidden="true" /> {practice[key] ? 'Practice done' : 'Includes practice'}</a>}
-            {track.checked && <span>Steps checked {track.checked}</span>}
+            {track.checked && <span>Content reviewed {track.checked}</span>}
           </div>
 
           <div className="mb-8 p-4 rounded-xl border border-cyan-400/20 bg-cyan-500/[0.06]">

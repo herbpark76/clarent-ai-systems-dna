@@ -253,7 +253,8 @@ export const HOME_AND_FAMILY: GuideTrack = {
         { title: 'Get three written estimates', body: `Ask people you trust for recommendations, and get each estimate in writing. Remove your address and phone number before pasting them anywhere.` },
         { title: 'Compare what’s included, not just the total', body: `Ask AI for a table: materials, labor, permits, cleanup, timeline, warranty, and payment schedule. The cheapest estimate often leaves something out.` },
         { title: 'Check license and insurance yourself', body: `Confirm the license with your state or county, and ask for proof of insurance. Don't rely on AI for this: it can't see those records and may guess.` },
-        { title: 'Get a signed contract before work starts', body: `Don't pay everything up front, and don't pay in cash or by wire transfer. If you sign at your home rather than the contractor's place of business, the FTC's Cooling-Off Rule may give you three business days to cancel.` },
+        { title: 'Get a signed contract before work starts', body: `Don't pay the whole job up front, and be wary of anyone who only takes cash. Some states limit how big a down payment can be, so check with your state or local consumer agency. Don't make the final payment until the work is done and you're happy with it.` },
+        { title: 'Know your three days to cancel', body: `If you sign at your home (not at the contractor's office or shop), the FTC's Cooling-Off Rule usually lets you cancel for a full refund until midnight of the third business day after the sale. Saturdays count; Sundays and federal holidays don't, so a Monday sale gives you until midnight Thursday. Some sales are excluded, including genuine emergencies. To cancel, sign and mail the cancellation form you were given (or a letter if you got none) postmarked before the deadline, by certified mail, and keep a copy.` },
       ],
       prompts: [
         {
@@ -272,16 +273,18 @@ export const HOME_AND_FAMILY: GuideTrack = {
           { label: 'Estimate B (fictional: QuickFix Home)', text: `New water heater installed: $1,600. Cash discount available. 50% due today to reserve the unit.` },
         ],
         input: `Compare these two estimates in a table and tell me what to ask.`,
-        output: `| | A: Riverbend | B: QuickFix |\n|---|---|---|\n| Total | $2,150 | $1,600 |\n| Unit | 50-gal gas | not listed |\n| Permit | included | not listed |\n| Haul-away | included | not listed |\n| Warranty | 6 yr parts, 1 yr labor | not listed |\n| Payment | 10% deposit, rest on completion | 50% today, cash discount |\n\nAsk B: what size and type of heater, whether the permit and haul-away are included, what the warranty is, and why half is due today. Ask both for proof of license and insurance.`,
+        output: `Total: A $2,150 · B $1,600\nUnit: A 50-gal gas · B not listed\nPermit: A included · B not listed\nHaul-away of old unit: A included · B not listed\nWarranty: A 6 years parts, 1 year labor · B not listed\nPayment: A 10% deposit, rest on completion · B 50% due today, cash discount offered\n\nAsk B: what size and type of heater, whether the permit and haul-away are included, what the warranty is, and why half is due today. Ask both for proof of license and insurance.`,
         verdict: 'good',
         review: [
           `It marked what B leaves out as "not listed" instead of guessing, which is exactly what you want.`,
-          `B's cash discount and 50% due today match two of the FTC's warning signs (pressure, and large or cash payments up front). That's worth more weight than the $550 difference.`,
+          `B's terms deserve questions, not an automatic no. The FTC's warning signs are demanding everything up front or accepting only cash; B asks for half today and offers a cash discount, which is close enough to ask: will they take a card or check, why half now, and what happens to the deposit if the job is delayed?`,
+          `The $550 gap may simply be the permit, haul-away and warranty that B didn't list. Get B's answers in writing before comparing prices.`,
           `It didn't check licenses itself, and shouldn't: do that on your state's or county's licensing site.`,
         ],
       },
       sources: [
-        { label: 'FTC: How to avoid a home improvement scam', url: 'https://www.consumer.ftc.gov/articles/0242-hiring-contractor' },
+        { label: 'FTC: How to avoid a home improvement scam', url: 'https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam' },
+        { label: 'FTC: The Cooling-Off Rule', url: 'https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help' },
         { label: 'FTC: Home repair scams', url: 'https://consumer.ftc.gov/features/pass-it-on/home-repair-scams' },
       ],
       checkWork: [

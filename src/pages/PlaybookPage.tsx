@@ -217,16 +217,17 @@ export default function PlaybookPage() {
               <div>
                 <h2 id="saved-heading" className="text-xl font-bold">Saved prompts</h2>
                 <p className="text-sm text-white/60">{items.length ? `${items.length} saved` : 'Nothing saved yet. Use "Save" on any prompt in a lesson, or add your own.'}</p>
+                {items.length > 0 && <p className="text-xs text-white/55 mt-1">The readable copy is a plain text file you can open, print or email to yourself. The data file is for moving your prompts to another app; this site can’t load it back in yet.</p>}
               </div>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => { setAdding(true); setEditing(null); }} className={`${btn} border-cyan-400/40 bg-cyan-500/15 text-cyan-50 hover:bg-cyan-500/25`}>
                   <Plus className="w-3.5 h-3.5" aria-hidden="true" /> Add a prompt
                 </button>
-                <button type="button" disabled={!items.length} onClick={() => download(exportFileName('md'), toMarkdown(items), 'text/markdown')} className={`${btn} border-white/15 text-white/75 hover:text-white disabled:opacity-40`}>
-                  <Download className="w-3.5 h-3.5" aria-hidden="true" /> Export (.md)
+                <button type="button" disabled={!items.length} onClick={() => download(exportFileName('txt'), toMarkdown(items), 'text/plain')} className={`${btn} border-white/15 text-white/75 hover:text-white disabled:opacity-40`}>
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" /> Download a readable copy
                 </button>
                 <button type="button" disabled={!items.length} onClick={() => download(exportFileName('json'), toJson(items), 'application/json')} className={`${btn} border-white/15 text-white/75 hover:text-white disabled:opacity-40`}>
-                  <Download className="w-3.5 h-3.5" aria-hidden="true" /> Export (.json)
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" /> Download as data (.json)
                 </button>
               </div>
             </div>

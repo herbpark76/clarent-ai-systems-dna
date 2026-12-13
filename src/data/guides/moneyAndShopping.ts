@@ -246,16 +246,16 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       why:
         `Medical bills are often sent before insurance has finished processing, or include charges you didn't get. Your insurer's Explanation of Benefits says what you owe, and it isn't a bill itself. AI is good at lining the two up and explaining the codes, as long as the numbers you check come from the papers.`,
       steps: [
-        { title: 'Wait for the EOB', body: `If you have insurance, don't pay a bill until you've seen the matching EOB. It shows what the provider charged, what the plan allowed and paid, and what you owe.` },
-        { title: 'Remove what identifies you', body: `Cover your name, date of birth, member ID and account numbers. Keep dates, services and amounts.` },
-        { title: 'Line them up', body: `Ask AI to put the bill and the EOB side by side, service by service, and flag any difference in what you owe.` },
+        { title: 'Compare with the EOB before paying', body: `If you have insurance, compare the bill with the matching EOB before you pay. The EOB shows what the provider charged, what the plan allowed and paid, and what you owe. If the EOB hasn't arrived, don't just wait: contact your insurer and the billing office before the bill's due date, ask whether the claim has been processed, and ask them to confirm any hold on payment or collections.` },
+        { title: 'Type only what’s needed', body: `Don't upload the original bill. In a new message, type just the service, date and amounts from each document, and write [removed] for your name, date of birth, member ID and account numbers. Drawing over a photo or PDF may not actually remove the text. What's left is still health information, so share only what the question needs.` },
+        { title: 'Line them up, including what you’ve paid', body: `Ask AI to put the bill and the EOB side by side, service by service, and flag any difference in what you owe. Add anything you've already paid, like a copay at check-in or a deposit, with your receipts. The EOB may not subtract payments you made directly to the provider.` },
         { title: 'Ask for an itemized bill', body: `If anything is unclear, ask the provider's billing office for an itemized bill with the service codes. You're entitled to know what you're paying for.` },
-        { title: 'Know your protections', body: `Federal rules protect most people with insurance from surprise out-of-network bills for emergency care and some care at in-network facilities. If you're uninsured or paying yourself, you can ask for a good faith estimate before scheduled care, and may be able to dispute a bill that's at least $400 more than it. The federal help line is 1-800-985-3059.` },
+        { title: 'Know your protections', body: `Federal rules protect most people with insurance from surprise out-of-network bills for emergency care and some care at in-network facilities. If you didn't use insurance, you can ask for a good faith estimate before scheduled care. If the bill is at least $400 more than that estimate, you may be able to dispute it, but act quickly: the federal process requires the first bill to be dated within the last 120 calendar days. Keep the estimate and the bill. The federal help line is 1-800-985-3059.` },
       ],
       prompts: [
         {
           label: 'Bill vs EOB',
-          text: `I'm going to paste a medical bill and the Explanation of Benefits from my insurer, with personal details removed. Make a table with one row per service: date, service, what the provider billed, what the plan allowed, what the plan paid, what the EOB says I owe, and what the bill says I owe. Flag every row where the bill and the EOB don't match. Don't guess any numbers.\n\nBill: [paste]\nEOB: [paste]`,
+          text: `I'm going to paste the amounts from a medical bill and the Explanation of Benefits from my insurer, with personal details removed. Make a table with one row per service: date, service, what the provider billed, what the plan allowed, what the plan paid, what the EOB says I owe, what I've already paid, and what the bill says I owe. Flag every row where the bill doesn't match the EOB minus what I've paid. Don't guess any numbers.\n\nBill: [service, date, amounts]\nEOB: [service, date, amounts]\nAlready paid: [copays or deposits, with dates]`,
         },
         {
           label: 'Call script',
@@ -267,12 +267,14 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
         evidence: [
           { label: 'Bill (fictional: Northside Imaging)', text: `MRI, lower back, March 3. Total charges $1,850.00. Insurance payment: pending. Amount due: $410.00.` },
           { label: 'EOB from the insurer', text: `MRI, lower back, March 3. Provider charged $1,850.00. Allowed amount $640.00. Plan paid $555.00. You may owe the provider: $85.00.` },
+          { label: 'Robin’s receipt', text: `March 3, Northside Imaging. Copay paid at check-in: $50.00.` },
         ],
-        input: `Here's my bill and my EOB, personal details removed. Do they match? What do I actually owe?`,
-        output: `They don't match. The EOB says you may owe $85.00 for the March 3 MRI. The bill asks for $410.00 and says the insurance payment is "pending," so it was probably sent before your plan finished processing the claim.\n\nBefore paying, call the billing office: tell them your EOB shows the claim was processed with a $640 allowed amount and $555 paid by the plan, and ask for an updated bill. You shouldn't owe more than the EOB amount for an in-network provider.`,
+        input: `Here are the amounts from my bill, my EOB and my receipt, personal details removed. Do they match? What do I actually owe?`,
+        output: `They don't match. The EOB says you may owe $85.00 for the March 3 MRI, and you already paid a $50.00 copay at check-in, so the remaining balance should be about $35.00. The bill asks for $410.00, says the insurance payment is "pending," and doesn't show your $50 payment, so it was probably sent before your plan finished processing the claim.\n\nBefore the bill's due date, call the billing office: tell them your EOB shows the claim was processed ($640 allowed, $555 paid by the plan), that you paid $50 at check-in, and ask for an updated bill. You shouldn't owe more than the EOB amount for an in-network provider.`,
         verdict: 'good',
         review: [
-          `Every number it uses ($85, $410, $640, $555) is on one of the two documents above. Check that yourself before calling.`,
+          `Every number it uses ($85, $50, $410, $640, $555) is on one of the three documents above, and $85 minus $50 is $35. Check that yourself before calling.`,
+          `It counted the copay. The EOB may not subtract payments made directly to the provider, so without the receipt Robin could have paid $85 on top of the $50.`,
           `"You shouldn't owe more than the EOB amount" holds for in-network care. If the provider is out of network, the rules are different, so confirm network status with your insurer.`,
           `It didn't tell you to ignore the bill. It told you to call, which is right: unpaid bills can still go to collections while things get sorted out.`,
         ],
@@ -280,26 +282,30 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       sources: [
         { label: 'CMS: Your rights and protections against surprise medical bills', url: 'https://www.cms.gov/medical-bill-rights' },
         { label: 'CMS: Reading your Explanation of Benefits (EOB)', url: 'https://www.cms.gov/files/document/printable-explanation-benefits-eob.pdf' },
+        { label: 'CMS: Dispute a medical bill (uninsured or self-pay)', url: 'https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/dispute-bill' },
       ],
       checkWork: [
         'Check every amount in the table against the bill and the EOB yourself. AI can misread a column.',
+        'Make sure anything you’ve already paid is counted, and keep the receipts.',
         `It may not know whether your provider is in network, or your state's rules. Confirm with your insurer.`,
       ],
-      privacy: `Remove your name, date of birth, member ID and account numbers before pasting. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
+      privacy: `Type just the services, dates and amounts, and write [removed] for your name, date of birth, member ID and account numbers rather than uploading the bill. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
       tryIt: `Find your most recent medical bill and its EOB, line them up, and check that the amounts match before you pay.`,
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
     {
       slug: 'insurance-letters',
       title: 'Understand an insurance letter or denial',
-      win: `You'll know what an insurance letter is really telling you, what deadline applies, and how to start an appeal if a claim was denied.`,
+      win: `You'll know what an insurance letter is really telling you, where to find the deadline that applies to you, and how to start an appeal if a claim was denied.`,
       minutes: 12,
       youNeed: ['Your AI assistant', 'The letter, with personal details removed'],
       why:
         `Insurance letters bury the important parts: what changed, what was denied, and how long you have to respond. AI can pull those out and help you draft a clear reply. It can also confidently invent policy rules, so anything it quotes has to come from your letter or your plan documents.`,
       steps: [
+        { title: 'First, know which coverage this is', body: `Medicare, a Medicare Advantage plan, Medicaid, a job-based plan, a Marketplace plan, or auto or home insurance. Appeal rules and deadlines are different for each, so the letter itself is your guide.` },
         { title: 'Find the three key facts', body: `What happened (denied, changed, renewed), why, and the deadline to respond. Ask AI to quote the sentences from the letter where it found each one.` },
-        { title: 'Know the appeal basics for health plans', body: `For most health plans you can ask the insurer to reconsider a denial (an internal appeal) within 180 days of the denial notice. If they still say no, you can usually ask for an independent external review. Urgent cases move faster.` },
+        { title: 'Use the deadline in your notice', body: `Your letter or notice should say how and by when to appeal. Use that date; don't assume a number you read elsewhere. For example, many job-based and Marketplace health plans give 180 days for an internal appeal, while Original Medicare's deadline is printed on your Medicare Summary Notice. If a health plan still says no after an appeal, you can usually ask for an independent external review.` },
+        { title: 'If waiting could harm your health, say so now', body: `Call your insurer and your doctor right away and ask for an expedited (urgent) appeal. For most health plans, in urgent cases you can ask for an external review at the same time.` },
         { title: 'Draft, then fill in the facts yourself', body: `AI can write a clear appeal letter. You add the real details: dates, the treatment, and a letter from your doctor if the denial says the care wasn't medically necessary.` },
         { title: 'Send it the way the letter says', body: `Use the address or portal in the letter, keep a copy, and note the date you sent it.` },
       ],
@@ -333,6 +339,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       },
       sources: [
         { label: 'HealthCare.gov: Internal appeals', url: 'https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/' },
+        { label: 'Medicare.gov: Appeals in Original Medicare', url: 'https://www.medicare.gov/providers-services/claims-appeals-complaints/appeals/original-medicare' },
       ],
       checkWork: [
         'Make it quote the letter for every fact. If it can’t, the fact isn’t there.',

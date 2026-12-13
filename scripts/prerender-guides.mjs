@@ -101,7 +101,7 @@ async function main() {
     const body = [
       `<h1>Practical AI for the stuff you deal with every day</h1>`,
       `<p>${esc(description)}</p>`,
-      `<p>${link('/guides/first-5-minutes', 'New to AI? Your first 5 minutes with AI')}</p>`,
+      `<p>${link('/guides/first-5-minutes', 'New to AI? Your first session with AI')}</p>`,
       ...GUIDE_TRACKS.map((t) => `<h2>${link(`/guides/${t.slug}`, t.title)}</h2><p>${esc(t.description)}</p>${list(t.lessons.map((l) => `${link(`/guides/${t.slug}/${l.slug}`, l.title)} (${l.minutes} min): ${esc(l.win)}`))}`),
     ].join('\n');
     writeRoute('/guides', renderPage(template, {
@@ -115,13 +115,13 @@ async function main() {
     count++;
   }
 
-  // First 5 minutes
+  // First session (URL stays /guides/first-5-minutes)
   {
     const path = '/guides/first-5-minutes';
-    const title = 'Your first 5 minutes with AI | AI Systems DNA';
-    const description = 'Never really used ChatGPT, Claude, Gemini or Copilot? Pick one, ask it something useful, try a photo and your voice, in about five minutes. No sign-up here needed.';
+    const title = 'Your first session with AI | AI Systems DNA';
+    const description = 'Never really used ChatGPT, Claude, Gemini or Copilot? Pick one, ask it something useful, try a photo and your voice. Most people take 10 to 15 minutes, including signing up. Nothing to sign up for on this site.';
     const body = [
-      `<h1>Your first 5 minutes with AI</h1>`,
+      `<h1>Your first session with AI</h1>`,
       `<p>${esc(description)}</p>`,
       `<ol><li>One rule before you start: don't share passwords, account numbers or anything private.</li><li>Pick an assistant: ChatGPT, Claude, Gemini or Copilot.</li><li>Open it on the web or in its official app.</li><li>Ask it something useful.</li><li>Show it a picture.</li><li>Talk to it out loud.</li></ol>`,
       `<p>Next: ${link('/guides/organize-your-life/pick-your-assistant', 'Set up your assistant')}, ${link('/guides/organize-your-life/how-to-ask', 'How to ask')}, ${link('/guides/organize-your-life/what-not-to-share', 'What not to share')}.</p>`,
@@ -129,8 +129,8 @@ async function main() {
     writeRoute(path, renderPage(template, {
       path, title, description, type: 'article',
       jsonLd: [
-        { '@context': 'https://schema.org', '@type': 'Article', headline: 'Your first 5 minutes with AI', description, url: `${SITE_ORIGIN}${path}`, image: OG_IMAGE, publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN }, inLanguage: 'en-US' },
-        breadcrumb([['Home', '/'], ['Practical guides', '/guides'], ['Your first 5 minutes with AI', path]]),
+        { '@context': 'https://schema.org', '@type': 'Article', headline: 'Your first session with AI', description, url: `${SITE_ORIGIN}${path}`, image: OG_IMAGE, publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN }, inLanguage: 'en-US' },
+        breadcrumb([['Home', '/'], ['Practical guides', '/guides'], ['Your first session with AI', path]]),
       ],
       body,
     }));
@@ -190,7 +190,7 @@ async function main() {
       `<h1>Printable family safety card</h1>`,
       `<p>${esc(description)}</p>`,
       `<ol><li>Any call, text or message asking for money urgently gets checked, even if the voice sounds exactly right.</li><li>Ask for the family safe word, then hang up and call back on a number you already have, even if they knew the word.</li><li>No one in the family will ask for gift cards, wire transfers, crypto or a cash pickup.</li><li>"Don't tell anyone" is a warning sign.</li><li>If someone may be in immediate danger, call 911.</li></ol>`,
-      `<p>Never write the safe word on the card. Report scams at reportfraud.ftc.gov.</p>`,
+      `<p>Never write the safe word on the card. If money was sent, contact the bank, card, gift card, wire, payment app or crypto company used right away, then report it at reportfraud.ftc.gov.</p>`,
     ].join('\n');
     writeRoute(path, renderPage(template, {
       path, title, description,

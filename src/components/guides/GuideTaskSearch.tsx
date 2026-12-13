@@ -129,7 +129,7 @@ export default function GuideTaskSearch() {
             className="mt-3 flex items-center gap-2 p-3 rounded-xl border border-emerald-400/25 bg-emerald-500/[0.06] text-sm text-emerald-100 hover:bg-emerald-500/[0.1] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
           >
             <Sparkles className="w-4 h-4" aria-hidden="true" />
-            New to AI? Try <span className="font-semibold">Your first 5 minutes with AI</span>
+            New to AI? Try <span className="font-semibold">Your first session with AI</span>
             <ArrowRight className="w-4 h-4 ml-auto" aria-hidden="true" />
           </Link>
         )}

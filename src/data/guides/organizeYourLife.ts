@@ -16,7 +16,7 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
   tagline: 'Photos, email, documents and to-dos, in better order.',
   checked: 'December 2026',
   description:
-    `Ten short lessons that use the AI you already have, on your phone and in your email, to get your everyday stuff in order. No technical background needed. Each lesson includes a worked example that shows what to check, including where AI gets it wrong. If you've never really used AI, start with lessons 1 to 3.`,
+    `Eleven short lessons that use the AI you already have, on your phone and in your email, to get your everyday stuff in order. No technical background needed. Each lesson includes a worked example that shows what to check, including where AI gets it wrong. If you've never really used AI, start with lessons 1 to 3.`,
   lessons: [
     // ── 1 ────────────────────────────────────────────────────────────
     {
@@ -234,11 +234,11 @@ Estimated total: about $104 at a typical US supermarket.`,
         {
           title: 'Share with care',
           body:
-            `Medical results, legal documents and financial statements can be very useful to have explained. Before you upload them, cover names, account numbers and addresses, or paste only the part you need help with. Covering your name reduces risk but doesn't make a document anonymous: dates, places and other details can still point to you.`,
+            `Medical results, legal documents and financial statements can be very useful to have explained. The safest way is not to upload the document at all: type or paste only the part you need help with, and write [removed] in place of names, account numbers and addresses. Drawing over a photo or PDF may not actually remove the text underneath. Removing your name reduces risk but doesn't make a document anonymous: dates, places and other details can still point to you. The next lesson shows how, step by step.`,
         },
         {
           title: 'Know what a temporary or incognito chat does, and doesn\'t do',
-          body: `ChatGPT and Gemini call it Temporary Chat; Claude calls it incognito. These chats stay out of your chat history and memory and aren't used for training. They aren't deleted right away, though: OpenAI may keep temporary chats for up to 30 days, Anthropic keeps incognito chats for 30 days by default, and Google keeps Gemini temporary chats for about two months. So a temporary chat is more private, not secret. It's still no place for passwords or ID numbers.`,
+          body: `ChatGPT and Gemini call it Temporary Chat; Claude calls it incognito. These chats stay out of your chat history, don't create new memories, and aren't used for training. Two catches. In ChatGPT, a "Personalized" temporary chat can still use the memories and instructions you've already saved; pick "Unpersonalized" if you don't want that. And if you save a temporary chat, it becomes a regular chat with your normal settings. They also aren't deleted right away: OpenAI may keep temporary chats for up to 30 days, Anthropic keeps incognito chats for 30 days by default, and Google keeps Gemini temporary chats for about two months. So a temporary chat is more private, not secret. It's still no place for passwords or ID numbers.\n\nTo start one: in ChatGPT, open a new chat, select Temporary, then choose Personalized or Unpersonalized. In Gemini on the web, click Temporary chat next to New chat (personal Google accounts only, not work or school accounts). In Claude, start a new chat and choose incognito.`,
         },
         {
           title: 'Decide about training on your chats',
@@ -253,7 +253,7 @@ Estimated total: about $104 at a typical US supermarket.`,
             chatgpt: [
               'Open Settings, then Data controls.',
               'Turn off "Improve the model for everyone."',
-              `Your chat history stays; new chats won't be used for training.`,
+              `Your chat history stays, and new chats won't be used for training, with one exception: if you rate an answer with thumbs up or down, OpenAI says that whole conversation may be used for training. Skip the ratings on anything private.`,
             ],
             claude: [
               'Open Settings, then Privacy.',
@@ -321,6 +321,56 @@ Estimated total: about $104 at a typical US supermarket.`,
       ],
       tryIt: 'Decide about training in your assistant, and find where its temporary or incognito chat starts, so it\'s there when you need it.',
       goDeeper: { href: '/concepts/security', label: 'How AI systems are kept safe: security' },
+    },
+
+    // ── 3b ───────────────────────────────────────────────────────────
+    {
+      slug: 'prepare-a-document',
+      title: 'Get a letter or bill ready to ask AI about',
+      win: `You'll be able to get help with a confusing letter or bill while sharing only what the question needs.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'A letter or bill (or the practice files below)'],
+      why:
+        `Most paperwork questions ("what does this mean?", "what do I owe?", "what's the deadline?") don't need your name or account number. The safest habit is to give AI only the words and numbers it needs, typed or pasted into a fresh message, rather than uploading the whole document.`,
+      steps: [
+        { title: 'Ask yourself: is this a question for AI?', body: `If the answer depends on your account (why was I charged this, is my payment received, can you waive this fee), call the company on the number printed on the letter. AI can't see your account. Use AI for "what does this mean" and "what should I ask."` },
+        { title: 'Copy only the part you need', body: `Usually that's one or two paragraphs, or the lines with the amounts and dates. Type them into a new message, or copy and paste the text if the letter came by email or as a PDF.` },
+        { title: 'Swap out what identifies you', body: `Replace your name, address, date of birth, and any account, policy, member or claim number with [removed]. If you need to tell several dates or people apart, use labels like "Visit A" and "Visit B."` },
+        { title: 'Don’t rely on drawing over it', body: `Scribbling over a photo, or drawing a black box on a PDF, may hide the text from your eyes but leave it in the file. That's why typing the parts you need is safer than uploading the original. If you must share a photo, crop it to just the paragraph you need.` },
+        { title: 'Read your message before you send it', body: `Look for names, numbers longer than a few digits, addresses, barcodes or QR codes, and signatures. If you find one, replace it. Then send.` },
+      ],
+      prompts: [
+        {
+          label: 'Explain this part',
+          text: `I've copied part of a letter and removed my personal details. Explain in plain English what it says, what I'm being asked to do, and any deadline it mentions. If something important seems to be missing from what I pasted, tell me what to look for in the full letter.\n\n[paste the paragraph]`,
+        },
+        {
+          label: 'What should I ask them?',
+          text: `Based on this part of a letter (personal details removed), what questions should I ask the company when I call? Keep it to 5 short questions.\n\n[paste the paragraph]`,
+        },
+      ],
+      example: {
+        setup: `Lee got a confusing water bill. The utility, names and numbers are made up.`,
+        evidence: [
+          { label: 'The bill (fictional: Cedar Valley Water)', text: `Lee Morgan, 214 Birch Lane. Account 0048-221-907. Service period Oct 1–31. Previous balance $62.10. Payment received Oct 20: −$62.10. Water use 9,400 gal: $71.35. Late fee: $15.00. Amount due by Nov 25: $86.35.` },
+        ],
+        input: `This is part of my water bill, personal details removed:\n"Previous balance $62.10. Payment received Oct 20: −$62.10. Water use 9,400 gal: $71.35. Late fee: $15.00. Amount due by Nov 25: $86.35."\nWhy is there a late fee if I paid?`,
+        output: `Your $62.10 payment was received on October 20 and fully covers the previous balance, so the bill itself doesn't show a reason for the $15 late fee. Possibly the payment arrived after that bill's due date, which isn't in what you pasted. Check the due date on last month's bill. If you paid on time, call the utility and ask them to remove the fee.`,
+        verdict: 'good',
+        review: [
+          `Lee left out his name, address and account number, and the answer didn't need any of them.`,
+          `It said what it couldn't know (last month's due date) instead of guessing. That's the sign of a good answer to a partial document.`,
+          `Whether the fee can be removed is an account question, so the right next step is a call to the utility, which is what it suggested.`,
+        ],
+      },
+      checkWork: [
+        'Before sending, read your message for names, addresses, long numbers, barcodes and signatures.',
+        'Check any amount or date in the answer against the original document.',
+        'For anything about your specific account, call the company on the number printed on the letter.',
+      ],
+      privacy: `What's left after you remove names and numbers can still be personal, especially health or money details. Share only what the question needs. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
+      tryIt: `Take a letter or bill you didn't fully understand, copy just the confusing part, swap out what identifies you, and ask what it means.`,
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
 
     // ── 4 ────────────────────────────────────────────────────────────
@@ -422,7 +472,7 @@ Estimated total: about $104 at a typical US supermarket.`,
     // ── 5 ────────────────────────────────────────────────────────────
     {
       slug: 'find-any-photo',
-      title: 'Find any photo on your phone',
+      title: 'Find photos faster on your phone',
       win: `You'll find photos by describing them, name the people and pets in them, and free up space more safely.`,
       minutes: 12,
       youNeed: ['Your phone with its photo library'],
@@ -466,7 +516,8 @@ Estimated total: about $104 at a typical US supermarket.`,
               'Open Google Photos (it also works on iPhone). Tap Search, or Ask at the bottom if you have it, and describe what you want.',
               `Ask Photos lets you ask full questions like "where did we camp last time we went to Yosemite?" Regular Search still understands descriptions if you don't have Ask.`,
               'Name faces under People & pets in Collections so you can search by name.',
-              'Short on space? Tap your profile picture, then "Free up space on this device." It only removes phone copies that are already backed up.',
+              'Short on space? Tap your profile picture, then "Free up space on this device." It only removes phone copies of photos already backed up to Google Photos.',
+              'On an iPhone that also uses iCloud Photos, don’t use Google’s Free up space: it deletes the photos from your iPhone, and with iCloud Photos on that deletes them from iCloud and your other Apple devices too. Use Optimize Storage in iPhone Settings instead.',
               'To remove one photo from your phone but keep it in Google Photos, select it, tap More, then "Delete from device." The regular trash-can Delete removes it from Google Photos too.',
             ],
           },
@@ -679,7 +730,7 @@ Estimated total: about $104 at a typical US supermarket.`,
         'For legal or tax documents, use the explanation to understand them, then confirm anything important with the sender or a professional.',
       ],
       privacy:
-        `Keep IDs, tax returns and statements in your own storage. If you upload them to an AI assistant, cover account and ID numbers first. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
+        `Keep IDs, tax returns and statements in your own storage. If you want one explained, type or paste only the part you need and replace account and ID numbers with [removed] rather than uploading the whole document. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
       tryIt: 'Scan three papers from your counter, name them date-first, and ask your assistant to explain the most confusing one. Check its dates against the paper.',
       goDeeper: { href: '/concepts/rag', label: 'How AI answers from your own documents: RAG' },
     },

@@ -5,6 +5,21 @@ import type { PracticeExercise } from './practice';
  * company and number is made up, and each question has exactly one right answer.
  */
 export const PRACTICE_MORE: Record<string, PracticeExercise> = {
+  'organize-your-life/prepare-a-document': {
+    title: 'What did they miss?',
+    intro: 'Dana wants help with a letter and prepared this message. All details are made up.',
+    context: [{ kind: 'you', label: 'Dana’s message, ready to send', text: '"[removed] — Your claim CLM-2026-448812 for the visit on [removed] was partly denied. You may appeal within 60 days of this notice." What does this mean and what should I do?' }],
+    questions: [{
+      id: 'q1', prompt: 'What should Dana change before sending?',
+      choices: [
+        { id: 'a', correct: true, text: 'Replace the claim number with [removed].', feedback: 'Right. Claim, policy and account numbers tie the message to you, and the question doesn’t need it.' },
+        { id: 'b', text: 'Nothing. The name and date are already removed.', feedback: 'Look again: the long claim number is still there.' },
+        { id: 'c', text: 'Remove "60 days" too.', feedback: 'Keep that. The deadline is exactly what she needs explained, and it doesn’t identify her.' },
+      ],
+    }],
+    wrapUp: 'Before sending, scan for names, addresses, long numbers, barcodes and signatures. Keep the parts the question is actually about.',
+  },
+
   'organize-your-life/brain-dump-to-weekly-plan': {
     title: 'Is this plan realistic?',
     intro: 'You dumped 12 to-dos into your assistant and asked for a weekly plan.',
@@ -161,14 +176,15 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
         ],
       },
       {
-        id: 'q2', prompt: 'Where should you keep a note of it?',
+        id: 'q2', prompt: 'Grandpa sometimes forgets things. What keeps the plan working if someone can’t remember the word?',
         choices: [
-          { id: 'a', text: 'In a group text so everyone has it', feedback: 'Texts can be seen, forwarded or hacked. Keep it out of writing.' },
-          { id: 'b', correct: true, text: 'Nowhere. Remember it, and say it out loud to new family members in person.', feedback: 'Right. Your printable safety card deliberately leaves it off.' },
+          { id: 'a', text: 'Text the word to everyone so they can look it up.', feedback: 'Texts can be seen, forwarded or hacked, and a scammer could ask him to read it out.' },
+          { id: 'b', text: 'Tape the word next to the phone.', feedback: 'Visitors can see it, and a caller could talk him into reading it. Keep the word out of writing.' },
+          { id: 'c', correct: true, text: 'The call-back rule: hang up and call the person on a number he already has. That works even without the word.', feedback: 'Right. The word is a helpful extra; calling back on a known number is the rule everyone can always follow. Practice it together, including "what if I forget the word?"' },
         ],
       },
     ],
-    wrapUp: 'Pick something unguessable, agree on it in person, and never write it down or type it anywhere.',
+    wrapUp: 'Pick something unguessable and agree on it in person. If anyone forgets it, the call-back rule still protects them.',
   },
 
   'stay-safe/fake-images-and-video': {

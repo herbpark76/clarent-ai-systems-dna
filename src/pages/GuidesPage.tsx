@@ -65,7 +65,7 @@ export default function GuidesPage() {
           >
             <div className="flex-1">
               <div className="text-xs font-semibold text-emerald-300 mb-1">Never really used AI?</div>
-              <div className="text-lg font-bold text-white">Your first 5 minutes with AI</div>
+              <div className="text-lg font-bold text-white">Your first session with AI</div>
               <p className="text-sm text-white/60">Pick an assistant, ask it something useful, try a photo and your voice. No sign-up here needed.</p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-200">Start <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" /></span>
@@ -106,7 +106,7 @@ export default function GuidesPage() {
                 <p className="text-sm text-white/60 leading-relaxed mb-4">{track.description}</p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/60 mb-5">
                   <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {track.lessons.length} lessons, about {totalMinutes} min</span>
-                  {track.checked && <span>Steps checked {track.checked}</span>}
+                  {track.checked && <span>Content reviewed {track.checked}</span>}
                   {done > 0 && <span className="text-emerald-300">{done} of {track.lessons.length} done</span>}
                 </div>
                 <div className="flex flex-wrap gap-3">
@@ -123,7 +123,7 @@ export default function GuidesPage() {
                 </div>
               </div>
               <div className="lg:w-3/5">
-              <p className="mb-3 text-xs text-cyan-200/80"><span className="font-semibold text-cyan-200">New to AI?</span> Do <Link to="/guides/first-5-minutes" className="underline underline-offset-2 hover:text-white">your first 5 minutes</Link>, then lessons 1 to 3. They cover picking an assistant, asking well, and what not to share.</p>
+              <p className="mb-3 text-xs text-cyan-200/80"><span className="font-semibold text-cyan-200">New to AI?</span> Do <Link to="/guides/first-5-minutes" className="underline underline-offset-2 hover:text-white">your first session with AI</Link>, then lessons 1 to 3. They cover picking an assistant, asking well, and what not to share.</p>
               <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1 content-start">
                 {track.lessons.map((l, i) => {
                   const isDone = !!progress[lessonKey(track.slug, l.slug)];

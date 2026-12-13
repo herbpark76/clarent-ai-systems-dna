@@ -136,8 +136,10 @@ export function detectSensitive(text: string): SensitiveHit[] {
   return hits;
 }
 
+/** The reader's local date as YYYY-MM-DD (not UTC, so evening exports don't show tomorrow). */
 function slugTime(d = new Date()) {
-  return d.toISOString().slice(0, 10);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
 export function toMarkdown(items: PlaybookItem[], now = new Date()): string {
@@ -157,6 +159,6 @@ export function toJson(items: PlaybookItem[], now = new Date()): string {
   return JSON.stringify({ app: 'AI Systems DNA playbook', version: 1, exportedAt: now.toISOString(), items }, null, 2);
 }
 
-export function exportFileName(ext: 'md' | 'json', now = new Date()) {
+export function exportFileName(ext: 'txt' | 'md' | 'json', now = new Date()) {
   return `ai-playbook-${slugTime(now)}.${ext}`;
 }
