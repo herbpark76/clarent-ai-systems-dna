@@ -53,6 +53,7 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
       checkWork: [
         `If an assistant offers a diagnosis or tells you to start, stop or change any medicine, don't act on it. Ask your doctor or pharmacist.`,
         'Check your medication list against the bottles, not against the AI version.',
+        'After a visit, check every action and date in an AI to-do list against the visit summary or your own notes. If anything is missing or doesn’t match, ask your care team.',
       ],
       privacy: `Health information is sensitive. Leave out your name, date of birth and insurance numbers. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers. Check your assistant's settings on training.`,
       tryIt: `Before your next appointment, turn your notes into a one-minute summary and five questions.`,

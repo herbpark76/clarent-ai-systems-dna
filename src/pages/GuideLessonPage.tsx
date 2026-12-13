@@ -240,7 +240,7 @@ export default function GuideLessonPage() {
                 {lesson.steps.map((s) => (
                   <div key={s.title}>
                     <h3 className="text-sm font-semibold text-white mb-1">{s.title}</h3>
-                    <p className="text-sm text-white/60 leading-relaxed">{s.body}</p>
+                    <p className="text-sm text-white/75 leading-relaxed whitespace-pre-line">{s.body}</p>
                   </div>
                 ))}
               </div>

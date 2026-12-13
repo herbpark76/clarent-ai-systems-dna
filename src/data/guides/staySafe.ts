@@ -29,7 +29,7 @@ export const STAY_SAFE: GuideTrack = {
       prompts: [
         {
           label: 'Explain it to your parents',
-          text: `Help me explain AI voice-cloning scams to my parents in under 150 words, in a calm, non-scary way. Include why we need a family safe word and what to do if they get an urgent call.`,
+          text: `Help me explain AI voice-cloning scams to a family member in under 150 words, in a calm, non-scary way. Include why we need a family safe word and what to do if they get an urgent call.`,
         },
         {
           label: 'Practice script',
@@ -52,7 +52,7 @@ export const STAY_SAFE: GuideTrack = {
         `If someone may be in immediate danger, call 911. For anything involving money, verify independently first, whatever the caller says about time pressure.`,
       ],
       privacy: `Keep the safe word offline. Never type it into an AI chat, text, email or social media post, and never into a website. This site will never ask for it.`,
-      tryIt: `Choose a family safe word this week, in person or on a call, and agree on the call-back rule.`,
+      tryIt: `Choose a family safe word this week, in person or on a call you start yourself using a number you trust, and agree on the call-back rule.`,
       sources: [
         { label: 'FTC: Family emergency scams', url: 'https://consumer.ftc.gov/scams/family-emergency-scams' },
         { label: 'FTC: Scammers use AI to enhance family emergency schemes', url: 'https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes' },

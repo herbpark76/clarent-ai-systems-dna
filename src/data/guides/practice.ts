@@ -181,11 +181,11 @@ const PRACTICE_PILOT: Record<string, PracticeExercise> = {
         prompt: 'Is that right?',
         choices: [
           { id: 'a', text: 'Yes, deleting only affects the phone.', feedback: 'Not quite. In a synced app, deleting usually removes it from your account too. The app’s "free up space" option is the one that removes only the phone copy.' },
-          { id: 'b', correct: true, text: 'No. With backup on, a normal delete removes it everywhere; use the app’s free-up-space option instead.', feedback: 'Right. This is exactly why you check AI advice against the app’s own help page.' },
+          { id: 'b', correct: true, text: 'No. With backup on, a normal delete removes it everywhere. Use the space-saving option that fits your setup: Optimize Storage for iCloud Photos, or Google’s Free up space if you don’t use iCloud Photos.', feedback: 'Right. This is exactly why you check AI advice against the app’s own help page.' },
         ],
       },
     ],
-    wrapUp: 'Confirm the backup, use the app’s own free-up-space option, and leave the trash alone until you’re sure.',
+    wrapUp: 'Confirm the backup, know which service syncs your photos, use the space-saving option that fits it, and leave the trash alone until you’re sure.',
   },
 
   'organize-your-life/documents-in-order': {

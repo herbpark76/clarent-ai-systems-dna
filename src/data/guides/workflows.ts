@@ -37,17 +37,19 @@ export const STARTER_WORKFLOWS: Workflow[] = [
     when: 'When you get lab results or a visit summary you don’t fully understand.',
     category: 'Health',
     steps: [
-      'Remove your name, date of birth, medical record and insurance numbers before pasting anything.',
+      'Copy only the result or term you want explained (with its units and normal range), not the whole report.',
+      'Leave out your name, date of birth, medical record and insurance numbers, and any unrelated history. What’s left is still health information, so share only what you need.',
       'Ask for plain-English explanations of the terms, not a diagnosis.',
       'Ask what questions to bring to your care team.',
       'Check anything that worries you with your doctor or nurse line. For sudden or severe symptoms, call 911.',
     ],
     prompts: [
-      { label: 'Explain my results', text: 'Explain these test results in plain English. For each item, say what it measures and what "high" or "low" usually means in general. Don’t diagnose me. Then list 3 questions I should ask my doctor.\n\nResults (personal details removed): [paste results]' },
-      { label: 'Visit summary to-do list', text: 'Here is my visit summary with personal details removed: [paste]. Turn it into: what the doctor said, what I need to do and by when, and anything I should call about. Don’t add medical advice of your own.' },
+      { label: 'Explain my results', text: 'Explain this test result in plain English: what it measures and what "high" or "low" usually means in general. Don’t diagnose me. Then list 3 questions I should ask my doctor.\n\nResult (name and numbers removed): [test name, my value, units, normal range]' },
+      { label: 'Visit summary to-do list', text: 'Here are the instructions from my visit summary, with my name, dates of birth and ID numbers removed: [paste only the instructions section]. Turn them into: what I need to do and by when, and anything I should call about. Don’t add medical advice of your own. I’ll check your list against the summary.' },
     ],
     caution: 'Your playbook saves only these prompt templates. Never save the report itself here or anywhere you don’t control.',
     lessons: [
+      { href: '/guides/organize-your-life/prepare-a-document', label: 'Get a letter or bill ready to ask AI about' },
       { href: '/guides/health-and-fitness/understand-medical-paperwork', label: 'Understand test results and medical paperwork' },
       { href: '/guides/health-and-fitness/prepare-for-appointments', label: 'Prepare for a doctor visit' },
     ],
@@ -69,6 +71,7 @@ export const STARTER_WORKFLOWS: Workflow[] = [
     ],
     caution: 'Totals and line items must come from the quotes, not from AI. Never pay a large deposit because of urgency.',
     lessons: [
+      { href: '/guides/home-and-family/hire-a-contractor', label: 'Compare contractor estimates and avoid scams' },
       { href: '/guides/organize-your-life/household-admin', label: 'Spend less time on household admin' },
       { href: '/guides/money-and-shopping/compare-products', label: 'Compare products before you buy' },
     ],

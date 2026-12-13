@@ -176,11 +176,11 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
         ],
       },
       {
-        id: 'q2', prompt: 'Grandpa sometimes forgets things. What keeps the plan working if someone can’t remember the word?',
+        id: 'q2', prompt: 'Someone in the family forgets the word. What keeps the plan working?',
         choices: [
-          { id: 'a', text: 'Text the word to everyone so they can look it up.', feedback: 'Texts can be seen, forwarded or hacked, and a scammer could ask him to read it out.' },
-          { id: 'b', text: 'Tape the word next to the phone.', feedback: 'Visitors can see it, and a caller could talk him into reading it. Keep the word out of writing.' },
-          { id: 'c', correct: true, text: 'The call-back rule: hang up and call the person on a number he already has. That works even without the word.', feedback: 'Right. The word is a helpful extra; calling back on a known number is the rule everyone can always follow. Practice it together, including "what if I forget the word?"' },
+          { id: 'a', text: 'Text the word to everyone so they can look it up.', feedback: 'Texts can be seen, forwarded or hacked, and a scammer could ask someone to read it out.' },
+          { id: 'b', text: 'Tape the word next to the phone.', feedback: 'Visitors can see it, and a caller could talk someone into reading it. Keep the word out of writing.' },
+          { id: 'c', correct: true, text: 'The call-back rule: hang up and call the person on a number you already have. That works even without the word.', feedback: 'Right. The word is a helpful extra; calling back on a known number is the rule everyone can always follow. Practice it together, including "what if I forget the word?"' },
         ],
       },
     ],
@@ -277,7 +277,7 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       id: 'q1', prompt: 'What should you do?',
       choices: [
         { id: 'a', text: 'Pay the insurer $85 right away.', feedback: 'An EOB isn’t a bill, and you don’t pay the insurer for it. Payment goes to the provider when they bill you.' },
-        { id: 'b', correct: true, text: 'Keep it, and when the provider’s bill arrives, check that it matches the $85.', feedback: 'Right. The EOB is what you check the bill against.' },
+        { id: 'b', correct: true, text: 'Keep it. When the provider’s bill arrives, compare it with the $85, minus any copay or deposit you already paid.', feedback: 'Right. The EOB is what you check the bill against, and it may not subtract what you paid at the visit, so count that yourself.' },
         { id: 'c', text: 'Throw it away; it’s not a bill.', feedback: 'Keep it. It’s your best evidence if the provider bills you more than the EOB says.' },
       ],
     }],

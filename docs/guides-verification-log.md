@@ -104,6 +104,17 @@ An outside review (ChatGPT, Dec 12) flagged deadline, privacy and clarity issues
 | Cooling-Off Rule: Saturday counts; midnight of the third business day; exclusions; cancel in writing, postmarked, certified mail | https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help | Confirmed. Added as its own step. |
 | After paying a scammer: contact the gift card issuer, wire service, payment app or crypto exchange used | https://consumer.ftc.gov/articles/what-do-if-you-were-scammed | Confirmed. Family safety card updated. |
 
+## December 12, 2026 (night): re-review follow-up
+
+A second ChatGPT review confirmed 8 of last round's 11 fixes and found 3 partly fixed; the gaps were in quizzes and reusable prompts that hadn't been updated. Re-checked:
+
+| Finding | Source | Result |
+|---|---|---|
+| Cooling-Off Rule excludes repair or maintenance visits you requested (extra work sold beyond the request is covered); Monday→Thursday holds only in a week with no federal holiday | https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help | Confirmed. The contractor lesson now says "check whether you can cancel" and lists the exclusions. |
+| Contact a company using a number or website you know is real, not one in the message | https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages | Confirmed. The prepare-a-document lesson no longer says to call the number printed on the letter. |
+| iCloud exception applies to Delete from device too | https://support.apple.com/en-us/108782 | Confirmed. The photo lesson intro, steps, practice and try-it now carry the exception. |
+| EOB may not subtract direct payments: the quiz answer must subtract them | CMS EOB guide (above) | Quiz answer updated. |
+
 ## Not yet checked (do next)
 
 - ChatGPT custom instructions/memory path (L1). The help page couldn't be read.

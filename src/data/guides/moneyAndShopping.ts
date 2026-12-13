@@ -307,7 +307,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
         { title: 'Use the deadline in your notice', body: `Your letter or notice should say how and by when to appeal. Use that date; don't assume a number you read elsewhere. For example, many job-based and Marketplace health plans give 180 days for an internal appeal, while Original Medicare's deadline is printed on your Medicare Summary Notice. If a health plan still says no after an appeal, you can usually ask for an independent external review.` },
         { title: 'If waiting could harm your health, say so now', body: `Call your insurer and your doctor right away and ask for an expedited (urgent) appeal. For most health plans, in urgent cases you can ask for an external review at the same time.` },
         { title: 'Draft, then fill in the facts yourself', body: `AI can write a clear appeal letter. You add the real details: dates, the treatment, and a letter from your doctor if the denial says the care wasn't medically necessary.` },
-        { title: 'Send it the way the letter says', body: `Use the address or portal in the letter, keep a copy, and note the date you sent it.` },
+        { title: 'Send it the way the letter says', body: `Use the address or portal in the letter, keep a copy, and note the date you sent it. If you're not sure the letter is really from your insurer, check by calling the number on your insurance card first.` },
       ],
       prompts: [
         {
