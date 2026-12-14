@@ -18,35 +18,43 @@ export const LEARN_ANYTHING: GuideTrack = {
       minutes: 10,
       youNeed: ['Your AI assistant', 'Something you want to understand'],
       why:
-        `If AI just gives you the answer, you'll forget it by tomorrow. Learning sticks when you have to explain, recall and get things wrong. All four assistants can act as a tutor that asks you questions, and three have a built-in study mode for it.`,
+        `If AI just gives you the answer, you'll forget it by tomorrow. Learning sticks when you have to explain, recall and get things wrong. All four assistants can act as a tutor that asks you questions, and ChatGPT and Gemini have a built-in study mode anyone can turn on.`,
       toolSections: [
         {
           kind: 'assistant',
           title: 'Turn on tutor mode',
           steps: {
             chatgpt: [
-              'Start a new chat, tap or click the + next to the message box, and choose Study and learn.',
+              'Start a new chat, type @study at the start of your message, and select Study from the suggestions. You can also tap or click + and search for Study.',
               'Tell it what you want to learn, why, and what you already know.',
               'It will ask you questions instead of giving full answers. If it starts lecturing, say "quiz me instead."',
             ],
             claude: [
-              'Claude offers a learning mode that guides with questions; where available, choose it from the options in the message box.',
-              'If you don\'t see it, start your chat with the tutor prompt on this page. It works the same way.',
+              'Claude\'s learning mode is part of Claude for Education, which universities provide to their students. If your school gives you a Claude account, use it there.',
+              'On a personal account, start your chat with the tutor prompt on this page. It works the same way.',
             ],
             gemini: [
-              'In the message box, open Tools and choose Guided Learning.',
-              'Tell it what you want to learn. It breaks topics into steps and can make quizzes and flashcards.',
+              'On a computer, click Add files in the message box, then More tools, then Guided Learning. In the phone app, tap Add files, then Guided Learning (on iPhone it may sit under More).',
+              'Tell it what you want to learn. It works through the topic with you step by step instead of handing over the answer.',
             ],
             copilot: [
               'Start your chat with the tutor prompt on this page.',
               'Ask for one question at a time, and for feedback after each answer.',
             ],
           },
-          notFound: {
-            chatgpt: 'You can also type @study in a new chat, or open chatgpt.com/studymode.',
-            gemini: 'If Tools doesn\'t show Guided Learning, use the tutor prompt instead.',
-            claude: 'Learning features have been offered mainly through Claude for Education; the tutor prompt gives you the same style anywhere.',
+          requires: {
+            gemini: 'You must be signed in. Google is still releasing this in the phone app; if it is missing there, use gemini.google.com.',
           },
+          help: {
+            chatgpt: { label: 'OpenAI: Using study mode in ChatGPT', url: 'https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt' },
+            gemini: { label: 'Google: Use learning tools in Gemini Apps', url: 'https://support.google.com/gemini/answer/16448384' },
+          },
+          notFound: {
+            chatgpt: 'On the web you can also open chatgpt.com/studymode. Study mode works in regular and temporary chats, not in projects or custom GPTs.',
+            gemini: 'If you don\'t see Guided Learning, use the tutor prompt instead.',
+            claude: 'Learning mode has been offered through Claude for Education; the tutor prompt gives you the same style anywhere.',
+          },
+          checked: { chatgpt: 'December 14, 2026', gemini: 'December 5, 2026' },
         },
       ],
       prompts: [
@@ -77,8 +85,9 @@ export const LEARN_ANYTHING: GuideTrack = {
       privacy: `Learning topics are low-risk. If you upload class or work materials, check you're allowed to share them.`,
       tryIt: `Pick one thing you've always meant to understand and do 10 minutes in tutor mode.`,
       sources: [
-        { label: 'Lifehacker via Yahoo: testing study modes', url: 'https://tech.yahoo.com/ai/articles/put-chatgpt-gemini-study-modes-123000726.html' },
-        { label: 'TechCrunch: Gemini Guided Learning', url: 'https://techcrunch.com/2025/08/06/google-takes-on-chatgpts-study-mode-with-new-guided-learning-tool-in-gemini/' },
+        { label: 'OpenAI: Using study mode in ChatGPT', url: 'https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt' },
+        { label: 'Google: Use learning tools in Gemini Apps', url: 'https://support.google.com/gemini/answer/16448384' },
+        { label: 'Anthropic: Introducing Claude for Education (learning mode)', url: 'https://www.anthropic.com/news/introducing-claude-for-education' },
       ],
       goDeeper: { href: '/concepts/prompt-engineering', label: 'How instructions change AI behavior: prompt engineering' },
     },
@@ -91,7 +100,7 @@ export const LEARN_ANYTHING: GuideTrack = {
       why:
         `Apps teach vocabulary, but speaking is what most learners avoid. Voice mode gives you a patient partner who never gets bored. It's great for practice; for pronunciation details and grammar rules, a teacher or course is still the better guide.`,
       steps: [
-        { title: 'Open voice mode', body: `All four assistants have a voice mode in their phone apps. Look for the sound-wave or microphone button next to the message box.` },
+        { title: 'Open voice mode', body: `All four assistants have a voice mode in their phone apps. In ChatGPT, Claude and Copilot, tap the Voice (sound-wave) button in the message box; a plain microphone next to it is usually dictation, which only types what you say. In Gemini, tap Live at the bottom of the screen. Copilot's voice can depend on your plan and region.` },
         { title: 'Set the level and the scene', body: `"I'm a beginner. Let's role-play ordering at a café in Spanish. Speak slowly and use simple words."` },
         { title: 'Ask for corrections at the end', body: `Constant corrections kill the flow. Ask for the top three mistakes after the conversation.` },
       ],
@@ -120,8 +129,14 @@ export const LEARN_ANYTHING: GuideTrack = {
         `Look up any correction that surprises you in a trusted dictionary.`,
         `AI voices can sound natural but don't always match how a region really speaks. Mix in real audio, like podcasts or shows.`,
       ],
-      privacy: `Voice chats may be stored like text chats. Check your assistant's settings for voice recordings.`,
+      privacy: `Voice chats are generally kept as a written transcript in your chat history, like typed chats. Whether the audio itself is kept differs by assistant, so check your assistant's settings for voice recordings.`,
       tryIt: `Do one 5-minute role-play in a language you're learning, and write down the three corrections.`,
+      sources: [
+        { label: 'OpenAI: ChatGPT Voice', url: 'https://help.openai.com/en/articles/20001274-chatgpt-voice' },
+        { label: 'Claude: Use voice mode', url: 'https://support.claude.com/en/articles/11101966-use-voice-mode' },
+        { label: 'Google: Talk naturally with Gemini Live', url: 'https://support.google.com/gemini/answer/15274899' },
+        { label: 'Microsoft: Using Copilot Voice', url: 'https://support.microsoft.com/en-gb/topic/using-copilot-voice-with-microsoft-copilot-efad42fc-d593-49c6-98bf-5ed94c881c32' },
+      ],
       goDeeper: { href: '/concepts/tokens', label: 'How AI handles different languages: tokens' },
     },
     {
