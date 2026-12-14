@@ -11,7 +11,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
   tagline: 'Budget, compare and understand, with you checking the math.',
   checked: 'December 2026',
   description:
-    `Five lessons on using AI to organize your spending, compare products, find forgotten subscriptions and understand financial paperwork. AI is a helpful calculator and explainer, but it isn't a financial advisor and it makes arithmetic mistakes. Every lesson shows you how to check its numbers.`,
+    `Short lessons on using AI to organize your spending, compare products, find forgotten subscriptions, and understand bills, estimates, contracts and other paperwork before you pay or sign. AI is a helpful calculator and explainer, but it isn't a financial advisor or a lawyer, and it makes arithmetic mistakes. Every lesson shows you how to check its numbers.`,
   lessons: [
     {
       slug: 'simple-budget',
@@ -103,6 +103,9 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       ],
       privacy: `Shopping questions are low-risk. Don't share card details, and never let an AI tool complete a purchase you haven't reviewed.`,
       tryIt: `For the next thing you plan to buy, ask "what matters for my situation" before looking at any products.`,
+      related: [
+        { href: '/guides/money-and-shopping/plan-a-major-purchase', label: 'Think through a major purchase' },
+      ],
       goDeeper: { href: '/concepts/search', label: 'How AI finds current information: search' },
     },
     {
@@ -197,6 +200,9 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       ],
       privacy: `Never paste full account, loan or Social Security numbers. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
       tryIt: `Pick one financial document you've only skimmed, get it explained, and write down the questions it suggests.`,
+      related: [
+        { href: '/guides/money-and-shopping/before-you-sign-a-contract', label: 'Understand a contract before you sign' },
+      ],
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds caveats: guardrails' },
     },
     {
@@ -349,6 +355,216 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       privacy: `Remove your name, member ID, claim number and date of birth before pasting. Add them back only when you send the final letter to the insurer.`,
       tryIt: `Take an insurance letter you've only skimmed and get the three key facts out of it: what happened, why, and the deadline.`,
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
+      slug: 'check-a-car-repair-estimate',
+      title: 'Check a car repair estimate before you approve it',
+      win: `You'll understand each line of a repair estimate, know what to ask the shop, and decide whether a second opinion is worth it.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'The written estimate', 'Your car’s year, make, model and mileage'],
+      why:
+        `A repair estimate mixes parts, labor hours, shop fees and "recommended" extras, and it's hard to tell what's needed now. AI is good at explaining each line in plain English and drafting questions for the shop. It can't see or hear your car, and its idea of a fair price is a guess, so prices get checked with a second shop, not with the assistant.`,
+      steps: [
+        { title: 'If the car may not be safe to drive, deal with that first', body: `Problems with brakes or steering, an overheating engine, smoke, a fuel smell, or a warning light your owner's manual says to stop for mean don't drive it. Call the shop or a tow. Don't ask AI whether it's safe to keep going.` },
+        { title: 'Get the estimate in writing', body: `Ask for a written estimate that names the problem, the parts needed and the expected labor charge, and get a signed copy. It should say the shop will contact you for approval before doing work beyond a set amount of time or money. State law may require this; your state attorney general or consumer protection office can tell you the rules where you live.` },
+        { title: 'Type in the lines, not your details', body: `Copy the line items and prices, plus the car's year, make, model and mileage and the reason you brought it in. Leave out your name, address, phone number, license plate and VIN.` },
+        { title: 'Ask what each line is for', body: `Ask AI to explain each part and labor line and what problem it addresses. Then ask the shop the question that matters: "Which of these fix the problem I came in with, and what happens if I wait on the others?"` },
+        { title: 'Check maintenance against your owner’s manual', body: `Some shops recommend services more often than the manufacturer does. The maintenance schedule in your owner's manual is the reference. If the estimate differs, ask the shop to explain why.` },
+        { title: 'Look for a recall and check your warranty', body: `Look up your car at NHTSA.gov/recalls with your license plate or 17-character VIN. If there's an open safety recall, a dealer for your car's make fixes the recalled part for free. If the car is still under warranty, ask whether this repair is covered. You don't have to use the dealer for repairs or maintenance you pay for to keep the warranty in effect, but keep your receipts.` },
+        { title: 'For a big or surprising repair, get a second opinion', body: `Take the written estimate to another shop, and ask first whether they charge for diagnosis. AI can't tell you whether a price is fair where you live. A second written estimate can.` },
+        { title: 'Before you pay', body: `Ask for the replaced parts. Get a completed repair order listing each repair, each part and its cost, the labor charge and the odometer reading. There's no standard warranty on repairs, so ask what's covered and get it in writing.` },
+      ],
+      prompts: [
+        {
+          label: 'Explain my estimate',
+          text: `Here's a repair estimate for my [year, make, model] with [mileage] miles. I brought it in because [what you noticed]. For each line, explain in plain English what the part or service is and what problem it addresses. Then sort the lines into three groups: fixes the problem I came in with, routine maintenance, and unclear. Don't tell me whether the prices are fair and don't guess what's wrong with the car. Finish with the questions I should ask the shop.\n\n[type the line items and prices, without your name, address, plate or VIN]`,
+        },
+        {
+          label: 'Check the math',
+          text: `Add up the parts, labor, fees and tax on this estimate and show each step so I can check it with a calculator. Tell me if the total printed on the estimate doesn't match your sum.\n\n[line items and the printed total]`,
+        },
+        {
+          label: 'Second-opinion call script',
+          text: `Write a short, polite script for calling a second repair shop. I have a written estimate for [repair] on a [year, make, model] with [mileage] miles. Ask whether they charge for diagnosis, whether they'd inspect the car themselves before quoting, what kind of parts they'd use (new, remanufactured or used), and what warranty they give on parts and labor.`,
+        },
+      ],
+      example: {
+        setup: `Maya's 2017 sedan has 82,000 miles and grinds when she brakes. The shop and prices are made up.`,
+        evidence: [
+          { label: 'Estimate (fictional: Lakeside Auto Care)', text: `Front brake pads and rotors: parts $265.00, labor 1.8 hrs at $140 = $252.00\nBrake fluid flush: $129.00\nEngine air filter: $48.00\nFuel system cleaning service: $179.00\nShop supplies: $24.00\nTotal before tax: $897.00` },
+        ],
+        input: `Here's my estimate for a 2017 sedan with 82,000 miles. I came in for a grinding noise when I brake. Explain each line and tell me what to ask.`,
+        output:
+          `Front brake pads and rotors ($517 with labor): the pads press on the rotors, the metal discs behind the wheels, to stop the car. Grinding often means the pads are worn down. This is the line that matches why you came in.\nBrake fluid flush ($129): replaces old brake fluid. It's maintenance, not a fix for grinding.\nEngine air filter ($48): maintenance, unrelated to the brakes.\nFuel system cleaning ($179): unrelated to the brakes.\nShop supplies ($24): a charge for cleaners, rags and similar items.\n\nThe $897 total looks reasonable for this work, so you should be fine to approve it.\n\nAsk the shop: which lines fix the grinding, how worn the pads and rotors are, and whether the other items are due now.`,
+        verdict: 'check',
+        review: [
+          `The line-by-line explanation is the useful part. It separates the brake repair ($265 + $252 = $517) from $356 of other services and $24 of supplies. Add them yourself: $517 + $356 + $24 = $897, which matches the estimate.`,
+          `"Looks reasonable, approve it" is a guess. The assistant doesn't know local labor rates, which parts this shop uses, or the condition of the car. Ignore it. A fair price comes from a second written estimate.`,
+          `"Grinding often means worn pads" is general knowledge, not a diagnosis. The shop's inspection is the evidence, so ask them to show you the worn parts or the measurements.`,
+        ],
+        outsideCheck: `Maya asked the shop which lines fixed the grinding: only the pads and rotors. Her owner's manual didn't list a fuel system cleaning at all, and the air filter and brake fluid weren't due yet. She got a written quote for the brake job from a second shop, approved only the brakes, and asked for the old pads back.`,
+      },
+      sources: [
+        { label: 'FTC: Auto repair basics', url: 'https://consumer.ftc.gov/articles/auto-repair-basics' },
+        { label: 'FTC: Auto warranties and auto service contracts', url: 'https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts' },
+        { label: 'NHTSA: Check for recalls', url: 'https://www.nhtsa.gov/recalls' },
+      ],
+      checkWork: [
+        'Check every price and the total against the paper estimate. AI can misread a line or add wrong.',
+        `Ignore any "fair price" or "typical cost" from AI. Compare with a second written estimate from a shop near you.`,
+        `AI can't diagnose a noise, a smell or a warning light. If it names a cause, treat that as a question for the mechanic.`,
+      ],
+      privacy: `Leave out your name, address, phone number, license plate and VIN. The year, make, model, mileage and line items are enough. Enter your plate or VIN only on NHTSA's own recall lookup.`,
+      tryIt: `Find your last repair invoice, or wait for your next estimate, and ask what each line is for. Then look up your car on NHTSA's recall page.`,
+      related: [
+        { href: '/guides/money-and-shopping/plan-a-major-purchase', label: 'Think through a major purchase' },
+        { href: '/guides/home-and-family/hire-a-contractor', label: 'Compare contractor estimates and avoid scams' },
+        { href: '/guides/organize-your-life/prepare-a-document', label: 'Get a letter or bill ready to ask AI about' },
+      ],
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
+      slug: 'before-you-sign-a-contract',
+      title: 'Understand a contract before you sign',
+      win: `You'll know what a contract commits you to: what it costs in total, how long it lasts, how to get out, and which clauses to ask about before you sign.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'The contract or terms, with personal details removed'],
+      why:
+        `Leases, gym memberships, phone plans and service agreements are long, and the parts that cost you money are easy to miss: automatic renewal, cancellation fees, price increases. AI can pull those out and quote where it found them. It isn't a lawyer, it doesn't know your state's law, and it can misread a clause. Use it to prepare your questions, not to tell you a contract is safe to sign.`,
+      steps: [
+        { title: 'Get the whole thing, and time to read it', body: `Ask for the full agreement, including anything it points to: a fee schedule, house rules, "terms on our website." Take it away to read if you can. Spoken promises are hard to enforce, so if something matters to you, ask for it in writing in the contract.` },
+        { title: 'Remove what identifies you', body: `Before pasting, replace names, addresses, signatures, and account, Social Security and driver's license numbers with [removed]. Keep the dates, the amounts and the clauses. With a long document, ask the assistant whether it read to the last page.` },
+        { title: 'Ask for the six things that cost money', body: `How long it lasts. The total cost over the full term, with every fee. Whether it renews automatically, and how to stop that. How and when you can cancel, and what cancelling costs. What happens if you pay late or break a rule. What the other side is allowed to change, such as the price. Ask for the section number and a quote for each.` },
+        { title: 'Ask what’s missing or one-sided', body: `Try "What would a contract like this normally cover that I can't find here?" and "Which clauses favor the other side most?" Treat the answers as questions to raise, not conclusions.` },
+        { title: 'Don’t count on a few days to change your mind', body: `The FTC's Cooling-Off Rule gives you three business days to cancel only certain sales made at your home, workplace or dormitory, or at a seller's temporary location. It doesn't cover sales made entirely online, by mail or by phone, deals made at the seller's regular place of business, or real estate, insurance and securities. Federal law also doesn't give you three days to return a car to a dealer. Your state may add rights and the contract may have its own cancellation period, so find out before you sign.` },
+        { title: 'Check free trials and automatic renewals', body: `Before you give a card number, find how and when to cancel, and uncheck any boxes you didn't choose. Put the cancellation deadline on your calendar and watch your statements. If you're charged after cancelling and the company won't refund you, dispute the charge with your card company.` },
+        { title: 'Know when to bring in a person', body: `For a lease, a job contract, a loan, anything about a home, a business or a family matter, or anything you'd struggle to afford if it went wrong, ask a lawyer to read it. If cost is the worry, USA.gov lists free and low-cost legal help, including LawHelp.org and the Legal Services Corporation's finder for people with low incomes. Bring the questions AI helped you write.` },
+      ],
+      prompts: [
+        {
+          label: 'What am I agreeing to?',
+          text: `Here's a contract with personal details removed. Don't tell me whether to sign. In a table, tell me: how long it lasts; the total I'd pay over the full term including every fee, with the math; whether it renews automatically and how to stop that; how I can cancel and what it costs; what happens if I pay late or break a rule; and what the other side is allowed to change. For each answer, quote the sentence it comes from and give the section number. If the contract doesn't say, write "not in the contract."\n\n[paste the contract or the sections you need]`,
+        },
+        {
+          label: 'What should I ask before signing?',
+          text: `Based only on this contract, list the 5 clauses I should ask about before signing, in plain English, with the section number for each. Then list anything a [type of contract, e.g. apartment lease] normally covers that you can't find here. Don't cite any law.`,
+        },
+        {
+          label: 'Ask for a change in writing',
+          text: `Write a short, polite email asking [the landlord / the company] to change or explain this clause before I sign: "[quote the clause]". What I'd like instead: [what you want]. Ask them to put any change in the contract itself, not just in an email.`,
+        },
+      ],
+      example: {
+        setup: `Andre is about to join a gym and pastes the key sections of the agreement. The gym and terms are made up.`,
+        evidence: [
+          { label: 'Membership agreement (fictional: Northgate Fitness)', text: `1. Term. 12 months from the start date, at $39 per month, plus an annual facility fee of $49.\n2. Renewal. This agreement renews automatically for successive 12-month terms unless the member gives written notice at least 30 days before the end of the current term.\n3. Early cancellation. A member who cancels before the end of a term pays an early cancellation fee of $150.\n4. Rate changes. The club may change the monthly rate at renewal with 30 days' notice by email.` },
+        ],
+        input: `What am I agreeing to? Give me the first-year cost, what happens after a year, and how I get out.`,
+        output:
+          `Term: 12 months at $39 a month, so $468 for the first year.\nAfter a year: it continues month to month, and you can cancel any time with 30 days' notice.\nCancelling early: a $150 fee if you leave during the first 12 months.\nPrice: the club can raise the monthly rate at renewal, with 30 days' notice by email.`,
+        verdict: 'fix',
+        review: [
+          `Check the total. $39 × 12 is $468, but section 1 also has a $49 annual facility fee, so the first year is $517. AI often leaves out a fee that's mentioned in passing.`,
+          `The renewal answer is wrong in a way that costs money. Section 2 says the agreement renews for another 12-month term unless Andre gives written notice at least 30 days before the term ends. "Month to month, cancel any time" isn't in the agreement.`,
+          `It didn't quote anything, which is why the mistake was easy to miss. Ask for the sentence and section number every time.`,
+        ],
+        followUp: {
+          input: `Quote the exact sentences about renewal and cancelling, with section numbers, and redo the first-year total including every fee.`,
+          output: `Section 2: "This agreement renews automatically for successive 12-month terms unless the member gives written notice at least 30 days before the end of the current term." So it renews for a full year, not month to month. To stop it, give written notice at least 30 days before your 12 months end.\nSection 3: "A member who cancels before the end of a term pays an early cancellation fee of $150." That applies in any term, including a renewed one.\nFirst-year total: $39 × 12 = $468, plus the $49 annual facility fee = $517.\nNot in the contract: where to send written notice. Ask the gym, and get the answer in writing.`,
+        },
+      },
+      sources: [
+        { label: 'FTC: The Cooling-Off Rule', url: 'https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help' },
+        { label: 'FTC: Free trials, auto-renewals and negative option subscriptions', url: 'https://consumer.ftc.gov/getting-out-free-trials-auto-renewals-negative-option-subscriptions' },
+        { label: 'FTC: Buying a used car from a dealer (no federal three-day return)', url: 'https://consumer.ftc.gov/buying-used-car-dealer' },
+        { label: 'USA.gov: Find a lawyer for affordable legal aid', url: 'https://www.usa.gov/legal-aid' },
+      ],
+      checkWork: [
+        'Make it quote the sentence and section for every answer, then find that sentence in your own copy.',
+        'Redo any total with a calculator, and look for fees mentioned away from the main price.',
+        `AI doesn't know your state's law and can invent a rule or a "standard" term. Don't rely on any law or right it mentions until an official source or a lawyer confirms it.`,
+        `"This looks standard" isn't a reason to sign. Ask what the contract would cost you if things went wrong.`,
+      ],
+      privacy: `Replace names, addresses, signatures, and account, Social Security and driver's license numbers with [removed], and paste only the sections you need. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers. Don't paste a contract you've agreed to keep confidential.`,
+      tryIt: `Pick a contract you've already signed, like a phone plan, a gym or a lease, and find three things: when it renews, how to cancel, and what cancelling costs.`,
+      related: [
+        { href: '/guides/money-and-shopping/understand-financial-paperwork', label: 'Understand financial paperwork' },
+        { href: '/guides/email-and-work/read-long-documents', label: 'Get through long documents' },
+        { href: '/guides/money-and-shopping/find-subscriptions', label: 'Find and cut forgotten subscriptions' },
+        { href: '/guides/home-and-family/hire-a-contractor', label: 'Compare contractor estimates and avoid scams' },
+      ],
+      goDeeper: { href: '/concepts/context-windows', label: 'Why AI can miss part of a long document: context windows' },
+    },
+    {
+      slug: 'plan-a-major-purchase',
+      title: 'Think through a major purchase',
+      win: `You'll work out what a big purchase really costs over the years you'll own it, and know which add-ons, financing terms and return rules to check before you pay.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'What you want to buy and your total budget', 'Any quotes or offers you already have'],
+      why:
+        `With a car, a large appliance, a mattress or a laptop, the sticker price is only part of the cost. Delivery, installation, financing, add-ons and running costs can add a lot, and the pressure to decide on the spot is real. AI is good at laying out the full cost and the questions to ask before you go. Prices, interest rates, stock and store policies change constantly, so those come from the seller in writing, not from the assistant.`,
+      steps: [
+        { title: 'Decide your ceiling at home', body: `Write down what it has to do, what would be nice, and the most you'll spend in total, not per month.` },
+        { title: 'List the full cost of owning it', body: `Price, tax, delivery, installation, removal of the old one, accessories you'll need, and running costs such as energy, fuel, insurance or filters. Many appliances carry a yellow EnergyGuide label with an estimated yearly energy cost and how it compares with similar models.` },
+        { title: 'Compare the total, not the monthly payment', body: `If you'll finance, compare offers from the seller, banks and credit unions, and look at the total you'd pay over the whole loan. A lower payment spread over more months can cost more.` },
+        { title: 'Decide on add-ons before the pitch', body: `Extended warranties and service contracts cost extra, and the warranty that comes with the product may already cover the same repairs for the same period. Before saying yes, read what's covered, who backs it, the deductible and how claims work. With cars, add-ons like gap insurance or VIN etching can cost thousands, and you can usually buy the car without them. Ask for each price in writing.` },
+        { title: 'Read the warranty and the return policy first', body: `Check how long the warranty lasts, what it covers and who you contact. Ask about returns, restocking fees and delivery damage, and get the answers in writing. Don't assume you can change your mind later. Federal law doesn't give you three days to return a car to a dealer.` },
+        { title: 'Check for recalls', body: `Look up a car at NHTSA.gov/recalls and other products at CPSC.gov/Recalls. This matters most when you buy used, because a recalled item may never have been fixed.` },
+        { title: 'Buying a used car? Read the Buyers Guide and get an inspection', body: `Dealers must display a Buyers Guide on every used car. It tells you whether the car comes with a warranty or is sold "as is," which means the dealer won't pay for problems after the sale. Pay an independent mechanic to inspect the car before you buy, even if it's sold as "certified."` },
+        { title: 'Take it home before you decide', body: `Bring your questions, take the answers home in writing, and decide away from the showroom. If the price is only good "today," treat that as pressure, not as a reason.` },
+      ],
+      prompts: [
+        {
+          label: 'Full cost of owning it',
+          text: `I'm planning to buy a [item] and keep it about [number] years. My total budget is [amount]. List every cost I should expect beyond the price: tax, delivery, installation, removal of the old one, accessories, running costs and likely maintenance. Make a table with a blank column for the real numbers I'll get from the seller. Don't estimate prices. Tell me where to find each number.`,
+        },
+        {
+          label: 'Questions before I buy',
+          text: `I'm about to buy a [item] from [type of seller]. Write the questions I should ask before paying, covering: the warranty (length, what's covered, who handles claims), the return policy and restocking fees, delivery and damage, any add-ons they'll offer, and financing terms. Keep it to one page I can bring with me.`,
+        },
+        {
+          label: 'Compare two offers',
+          text: `Compare these two offers using only the numbers I give you. For each, work out the total I'd pay, including fees and interest, step by step so I can check it with a calculator. Flag anything missing that I need to ask for. Don't recommend one.\n\nOffer A: [price, fees, down payment, rate, months]\nOffer B: [price, fees, down payment, rate, months]`,
+        },
+      ],
+      example: {
+        setup: `Priya is replacing her refrigerator and has two offers. The stores, models and prices are made up.`,
+        evidence: [
+          { label: 'Offer A (fictional: Harlan’s Appliance)', text: `French-door refrigerator, model A: $1,899. Delivery, installation and haul-away of the old unit included. EnergyGuide estimated yearly energy cost: $62. Manufacturer warranty: 1 year, parts and labor.` },
+          { label: 'Offer B (fictional: BigBox Home)', text: `Similar refrigerator, model B: $1,699. Delivery $99. Installation $149. Haul-away $50. EnergyGuide estimated yearly energy cost: $78. Manufacturer warranty: 1 year, parts and labor. Offered at checkout: 5-year protection plan, $249.` },
+        ],
+        input: `Compare these two offers using only these numbers. Show the math. What should I ask? Don't recommend one.`,
+        output:
+          `Cost to get it installed\nA: $1,899, with delivery, installation and haul-away included.\nB: $1,699 + $99 + $149 + $50 = $1,997.\nB with the protection plan: $1,997 + $249 = $2,246.\nSo B's lower sticker price ends up $98 more than A before the plan.\n\nEnergy, from the EnergyGuide labels\nA: $62 a year. B: $78 a year. That's $16 a year, or about $160 over 10 years. These are estimates; your electricity rate and how you use it will change them.\n\nAsk both stores: Will you hold this price in writing for a few days? What's the return policy if it arrives damaged or doesn't fit?\nAsk B: What does the protection plan cover that the 1-year warranty doesn't, who backs it, and is there a deductible?`,
+        verdict: 'good',
+        review: [
+          `Redo the sums: $1,699 + $99 + $149 + $50 is $1,997, which is $98 more than A's $1,899. The fridge with the lower sticker price costs more once the fees are in.`,
+          `It used only the numbers it was given and called the energy figures estimates. That's what "use only my numbers" gets you.`,
+          `It didn't say whether the protection plan is worth it, and it can't know. Read what the plan covers and compare it with the warranty you already get.`,
+          `It can't confirm either price is still available. Get the final price in writing from the store before you decide.`,
+        ],
+      },
+      sources: [
+        { label: 'FTC: Buying a used car from a dealer', url: 'https://consumer.ftc.gov/buying-used-car-dealer' },
+        { label: 'FTC: Warranties', url: 'https://consumer.ftc.gov/articles/warranties' },
+        { label: 'FTC: Extended warranties and service contracts', url: 'https://consumer.ftc.gov/node/77440' },
+        { label: 'NHTSA: Check for recalls', url: 'https://www.nhtsa.gov/recalls' },
+        { label: 'CPSC: Recalls and product safety warnings', url: 'https://www.cpsc.gov/Recalls' },
+      ],
+      checkWork: [
+        'Redo every total with a calculator, especially loan totals.',
+        `Take prices, interest rates, stock and policies from the seller in writing. AI's figures can be out of date or made up.`,
+        `If AI says a warranty, a return right or a cancellation period "usually" applies, read the actual document. It varies by seller and by state.`,
+      ],
+      privacy: `You don't need to share your name, address, income or credit score for this. If a quote has your details on it, type in the numbers instead of uploading it. Never let an AI tool fill in a credit application or complete a purchase you haven't reviewed.`,
+      tryIt: `For the next big thing you plan to buy, fill in the full-cost table with real numbers from two sellers before you visit either one.`,
+      related: [
+        { href: '/guides/money-and-shopping/compare-products', label: 'Compare products before you buy' },
+        { href: '/guides/money-and-shopping/understand-financial-paperwork', label: 'Understand financial paperwork (including "no interest" offers)' },
+        { href: '/guides/money-and-shopping/before-you-sign-a-contract', label: 'Understand a contract before you sign' },
+        { href: '/guides/money-and-shopping/check-a-car-repair-estimate', label: 'Check a car repair estimate before you approve it' },
+      ],
+      goDeeper: { href: '/concepts/tool-calling', label: 'Why AI uses calculators: tool calling' },
     },
   ],
 };

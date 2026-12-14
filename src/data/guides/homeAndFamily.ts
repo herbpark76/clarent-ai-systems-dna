@@ -295,6 +295,10 @@ export const HOME_AND_FAMILY: GuideTrack = {
       ],
       privacy: `Remove your address and phone number from estimates before pasting. The job details and prices are what matter.`,
       tryIt: `Next time you need work done, collect three written estimates and get them into one table before you decide.`,
+      related: [
+        { href: '/guides/money-and-shopping/before-you-sign-a-contract', label: 'Understand a contract before you sign' },
+        { href: '/guides/money-and-shopping/check-a-car-repair-estimate', label: 'Check a car repair estimate before you approve it' },
+      ],
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
     {
