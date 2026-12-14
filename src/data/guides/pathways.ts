@@ -53,6 +53,7 @@ export const ADULTS_60_PLUS: Pathway = {
         { href: '/guides/health-and-fitness/understand-medical-paperwork', title: 'Understand test results and medical paperwork', why: 'Get plain-English explanations, and know what to ask your care team.' },
         { href: '/guides/money-and-shopping/check-a-medical-bill', title: 'Check a medical bill before you pay it', why: 'Compare the bill with your insurer’s statement and catch errors.' },
         { href: '/guides/money-and-shopping/insurance-letters', title: 'Understand an insurance letter or denial', why: 'Find the deadline and what to do next, including appeals.' },
+        { href: '/guides/money-and-shopping/get-organized-for-tax-season', title: 'Get organized for tax season', why: 'A checklist of the documents to expect, and where to find free tax help, including for people 60 and older.' },
       ],
     },
     {
