@@ -461,6 +461,22 @@ export default function GuideLessonPage() {
             </Link>
           )}
 
+          {/* Related lessons */}
+          {lesson.related && lesson.related.length > 0 && (
+            <nav className="mb-8" aria-labelledby="related-heading">
+              <h2 id="related-heading" className="text-sm font-semibold text-white mb-2">Related lessons</h2>
+              <ul className="space-y-1.5">
+                {lesson.related.map((r) => (
+                  <li key={r.href}>
+                    <Link to={r.href} className="inline-flex items-center gap-1.5 text-sm text-cyan-300 hover:text-cyan-200 underline underline-offset-2 decoration-cyan-300/30">
+                      {r.label} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
           {lesson.sources && lesson.sources.length > 0 && (
             <div className="mb-8 text-xs text-white/60">
               <div className="font-semibold text-white/60 mb-1.5">Official sources for this lesson</div>
