@@ -51,6 +51,7 @@ const SYNONYMS: Record<string, string[]> = {
   privacy: ['privacy', 'private', 'share', 'sharing', 'safe', 'safety', 'secure', 'personal', 'data'],
   start: ['start', 'started', 'beginner', 'beginners', 'begin', 'basics', 'newbie'],
   family: ['family', 'grandson', 'granddaughter', 'grandkids', 'parents', 'mom', 'dad', 'relative'],
+  care: ['caregiver', 'caregivers', 'caregiving', 'caring', 'aging', 'elderly', 'eldercare', 'senior', 'seniors'],
   business: ['business', 'shop', 'etsy', 'listing', 'customers', 'customer', 'hustle', 'side'],
   social: ['social', 'post', 'posts', 'instagram', 'facebook'],
   fact: ['fact', 'facts', 'true', 'verify', 'check', 'source', 'sources', 'misinformation', 'rumor'],
