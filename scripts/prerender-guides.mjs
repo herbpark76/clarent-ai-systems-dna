@@ -246,6 +246,7 @@ async function main() {
       }
       if (lesson.checkWork?.length) parts.push(`<h2>Check the answer</h2>`, list(lesson.checkWork.map(esc)));
       parts.push(`<h2>Privacy</h2><p>${esc(lesson.privacy)}</p>`, `<h2>Try it</h2><p>${esc(lesson.tryIt)}</p>`);
+      if (lesson.related?.length) parts.push(`<h2>Related lessons</h2>`, list(lesson.related.map((r) => link(r.href, r.label))));
 
       writeRoute(path, renderPage(template, {
         path, title, description: lesson.win, type: 'article',

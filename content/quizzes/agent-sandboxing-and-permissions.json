@@ -1,0 +1,60 @@
+{
+  "slug": "agent-sandboxing-and-permissions",
+  "questions": [
+    {
+      "question": "What is the difference between a permission model and a sandbox?",
+      "options": [
+        "A permission model decides whether an action may run; a sandbox limits what it can reach while it runs",
+        "A permission model is for cloud agents and a sandbox is for local ones",
+        "They are two names for the same control",
+        "A sandbox asks the user for approval; a permission model never does"
+      ],
+      "answer": 0,
+      "explanation": "Permissions are allow, ask and deny decisions. The sandbox is a technical boundary on files, network and processes that holds whatever the model intended."
+    },
+    {
+      "question": "Why limit both files and network access?",
+      "options": [
+        "Because operating systems require both settings to be the same",
+        "Because network limits make file access faster",
+        "Because file limits only matter on Windows",
+        "Because with open network access an agent can send out whatever it can read, and without file limits it can damage what is on the machine"
+      ],
+      "answer": 3,
+      "explanation": "Each limit closes a different path. Leaving either one open gives a manipulated agent a way to leak data or change things it shouldn't."
+    },
+    {
+      "question": "When is a command sandbox on your own machine not enough?",
+      "options": [
+        "When the agent only edits code your team wrote",
+        "When the agent reads untrusted input such as web pages or third-party repositories, which calls for a container, VM or fresh cloud environment",
+        "When the project uses more than one programming language",
+        "When tests take longer than a minute"
+      ],
+      "answer": 1,
+      "explanation": "A command sandbox is good at catching mistakes. Claude Code's docs say theirs isn't a security boundary, so hostile input needs the whole agent isolated."
+    },
+    {
+      "question": "Which of these may sit outside a shell-command sandbox?",
+      "options": [
+        "Programs started by the sandboxed command",
+        "The test runner",
+        "Built-in file tools, hooks and local MCP servers",
+        "Nothing: a sandbox covers every action the agent takes"
+      ],
+      "answer": 2,
+      "explanation": "A sandbox covers only what runs inside it. List every route the agent can act through and check which control applies to each."
+    },
+    {
+      "question": "In the worked example, why does the injected instruction to upload secrets fail?",
+      "options": [
+        "The model recognized the hidden text and refused",
+        "The web page was removed before the agent read it",
+        "A deny rule blocks reading the secrets file and the sandbox has network access off, so no layer relies on the model spotting the trick",
+        "The agent ran out of tokens"
+      ],
+      "answer": 2,
+      "explanation": "The design assumes the model can be fooled. Rules and the sandbox stop the action anyway, which is the point of limiting what the agent can touch."
+    }
+  ]
+}

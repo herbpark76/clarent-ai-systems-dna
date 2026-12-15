@@ -46,6 +46,7 @@ All three were cropped to the message box only: no sidebar, chat history, names 
 | 13 | Copilot in new Outlook | Outlook | desktop |
 | 14 | Subscriptions list | iPhone Settings, Google Play | both |
 | 15 | Scam Detection setting | Google Phone app | Android |
+| 16 | Identifying something from a photo: the starred Info button and a Visual Look Up result; Google Lens in the Google app (this would also confirm the Android steps, which are unverified) | iPhone Photos, Google app | both |
 
 ## Where they go in the UI
 

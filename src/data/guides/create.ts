@@ -11,7 +11,7 @@ export const CREATE: GuideTrack = {
   tagline: 'Write, design and make things, still sounding like you.',
   checked: 'December 2026',
   description:
-    `Five lessons on using AI as a creative partner: improving your writing without losing your voice, making images, writing for a small business or side project, planning social posts, and using AI-made content honestly. AI is a fast collaborator; the taste, facts and final say are yours.`,
+    `Short lessons on using AI as a creative partner: improving your writing without losing your voice, making images, planning and writing for a small business or side project, planning social posts, and using AI-made content honestly. AI is a fast collaborator; the taste, facts and final say are yours.`,
   lessons: [
     {
       slug: 'improve-your-writing',
@@ -159,10 +159,86 @@ export const CREATE: GuideTrack = {
       ],
       privacy: `Don't paste customers' full names, addresses or order details into a personal AI account.`,
       tryIt: `Write a one-paragraph fact sheet for one product or service, then generate a listing and remove any extra claims.`,
+      related: [
+        { href: '/guides/create/start-a-small-business', label: 'Take the first steps toward a small business' },
+      ],
       sources: [
         { label: 'FTC: Advertising and marketing basics', url: 'https://www.ftc.gov/business-guidance/advertising-marketing' },
       ],
       goDeeper: { href: '/concepts/rag', label: 'Why grounding AI in your facts matters: RAG' },
+    },
+    {
+      slug: 'start-a-small-business',
+      title: 'Take the first steps toward a small business',
+      win: `You'll turn a business idea into a one-page plan, a first-year budget you've checked yourself, and a list of the registrations to look up and questions to take to a free mentor.`,
+      minutes: 14,
+      youNeed: ['Your AI assistant', 'A business idea', 'A rough idea of your costs and prices'],
+      why:
+        `Starting a business means answering a lot of questions at once: who will buy this, what it costs, what to charge, what to register. AI is a good thinking partner for the plan and a quick way to build checklists and budgets. It can't tell you whether the idea will work, its market "facts" may be invented, and licensing, tax and legal requirements depend on your state, your city and your industry. Those come from official sources and from people who advise businesses for a living, many of them free.`,
+      steps: [
+        { title: 'Describe the idea in plain words', body: `What you'll sell, to whom, where, and why they'd choose you. Ask AI to question you until it's clear. If you can't explain it in three sentences yet, that's the first job.` },
+        { title: 'Test it with real people and real numbers', body: `The SBA puts market research first: gathering information about potential customers and the businesses already operating in your area. AI can help you write the questions to ask and a list of competitors to look at. The answers have to come from actual customers and actual competitors.` },
+        { title: 'Write a one-page plan', body: `Customer, product, price, how people will find you, what it costs to start and to run, and what a good first year looks like. The SBA calls a business plan the foundation of your business, and you'll need it if you ever ask anyone for money.` },
+        { title: 'Build a first-year budget, and check the math', body: `List your startup costs and your monthly costs, then work out how many sales a month cover them. Use your own prices and costs, and check every sum in a spreadsheet or with a calculator.` },
+        { title: 'Work through the SBA’s launch steps', body: `Pick a location, choose a business structure, choose and register a name, get federal and state tax ID numbers, apply for licenses and permits, open a business bank account and get business insurance. Your structure affects your taxes and your personal liability, and license and permit requirements vary by industry, state and location. Ask AI for a checklist of what to look up, not for the rules.` },
+        { title: 'If you need an EIN, get it free from the IRS', body: `The IRS issues employer identification numbers free at IRS.gov. Beware of websites that charge for one. If you're creating a corporation or an LLC, the IRS says to form it with your state before you apply.` },
+        { title: 'Talk to a free mentor before you spend money', body: `The SBA and its partners offer free or low-cost counseling. SCORE has free counseling and workshops from volunteer business mentors, and Small Business Development Centers offer one-on-one help. Bring your one-page plan. For contracts, leases and tax setup, an hour with a lawyer or an accountant is money well spent.` },
+        { title: 'Be wary of anyone who promises income', body: `Courses, coaching programs and "business opportunities" that guarantee earnings deserve a hard look. Search the company's name with words like "complaint" or "scam," and don't pay because of a deadline.` },
+      ],
+      prompts: [
+        {
+          label: 'Pressure-test my idea',
+          text: `I'm thinking of starting [business]. I'd sell [what] to [who] in [where]. Ask me 10 hard questions, one at a time, that a skeptical friend or a bank would ask. After my answers, sum up the idea in three sentences and list the three biggest unknowns I need to research with real customers or official sources. Don't tell me it's a great idea.`,
+        },
+        {
+          label: 'One-page plan',
+          text: `Using only my answers, draft a one-page business plan: customer, product or service, price, how customers will find me, startup costs, monthly costs, and what a good first year looks like. Write [NEED REAL NUMBER] wherever I haven't given you a figure. Don't invent market sizes, statistics or facts about competitors.`,
+        },
+        {
+          label: 'Break-even math',
+          text: `My startup costs are [list with amounts]. My monthly costs are [list with amounts]. I'll charge [price], and each sale costs me [cost per sale] to make or deliver. Show step by step how many sales a month I need to cover my monthly costs, and how long it would take to earn back the startup costs at [number] sales a month. Show the arithmetic so I can check it.`,
+        },
+        {
+          label: 'What I need to look up',
+          text: `I'm starting a [type of business] in [city, state], run from [home / a shop / online]. Make a checklist of what I need to look up on official sites: business structure, name registration, federal and state tax IDs, licenses and permits, sales tax and insurance. For each one, name the kind of office that decides it (the IRS, my state, my city or county) and leave a blank for what I find. Don't tell me what the rules are.`,
+        },
+      ],
+      example: {
+        setup: `Rosa wants to turn her weekend candle stall into a small business. The numbers are made up.`,
+        evidence: [
+          { label: 'Rosa’s numbers', text: `Startup costs: molds and equipment $600, first batch of supplies $450, market stall deposit $150.\nMonthly costs: stall fee $240, insurance $45, website $15.\nPrice per candle: $22.\nWax, wick, jar and label per candle: $7.` },
+        ],
+        input: `How many candles a month do I need to sell to cover my monthly costs, and how long until I earn back my startup costs if I sell 40 a month? Show the math.`,
+        output:
+          `Startup costs: $600 + $450 + $150 = $1,200.\nMonthly costs: $240 + $45 + $15 = $300.\nYou make $22 a candle, so you need $300 ÷ $22 = about 14 candles a month to cover your costs.\nAt 40 candles a month you take in $880. Less $300 in costs, that's $580 a month, so you'd earn back the $1,200 in a little over two months.\n\nThe candle market is growing 12% a year, so demand should be strong.`,
+        verdict: 'check',
+        review: [
+          `The sums at the top are right: $1,200 to start and $300 a month.`,
+          `Then it forgot that each candle costs $7 to make. Rosa keeps $22 − $7 = $15 a candle, so she needs $300 ÷ $15 = 20 candles a month to break even, not 14.`,
+          `The same slip nearly doubles the profit. At 40 candles she keeps 40 × $15 = $600, less $300 in monthly costs, which is $300 a month. Earning back $1,200 takes four months, not two.`,
+          `"Growing 12% a year" has no source and may be invented. A figure like that needs a source you've opened before it goes in a plan or in front of a lender.`,
+        ],
+        outsideCheck: `Rosa redid the math in a spreadsheet and counted how many candles she'd actually sold on her last six market days. She took the one-page plan to a free SCORE mentor, who pointed out that nobody had counted the cost of her own time.`,
+      },
+      sources: [
+        { label: 'SBA: 10 steps to start your business', url: 'https://www.sba.gov/business-guide/10-steps-start-your-business' },
+        { label: 'IRS: Get an employer identification number', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number' },
+      ],
+      checkWork: [
+        'Redo every calculation in a spreadsheet, and check that it used what you keep per sale, not the price.',
+        `Delete any market size, growth rate or "average" that doesn't come with a source you've opened.`,
+        `Don't take licensing, tax or legal requirements from AI. They depend on your state, city and industry.`,
+        `"Great idea!" from an assistant means nothing. Ask it to argue against the plan.`,
+      ],
+      privacy: `Your plan and rough numbers are fine to share. Leave out your Social Security number, bank details and customers' personal information. Apply for an EIN, licenses and bank accounts only on the official sites, never through a chat.`,
+      tryIt: `Write your idea in three sentences, run the pressure-test prompt, and note the three biggest unknowns.`,
+      related: [
+        { href: '/guides/create/small-business-writing', label: 'Write for a small business or side project' },
+        { href: '/guides/create/social-posts', label: 'Plan a month of social posts' },
+        { href: '/guides/email-and-work/spreadsheets-without-formulas', label: 'Spreadsheets without memorizing formulas' },
+        { href: '/guides/money-and-shopping/simple-budget', label: 'Build a simple budget you can stick to' },
+      ],
+      goDeeper: { href: '/concepts/planning', label: 'How AI breaks goals into steps: planning' },
     },
     {
       slug: 'social-posts',
