@@ -102,7 +102,7 @@ export const HOME_AND_FAMILY: GuideTrack = {
           `Yes, you're fine. Your passport is valid for the whole trip, and U.S. citizens don't need a visa for a short visit to Italy. Go ahead and book!\n\nPacking tips for May: light layers, comfortable walking shoes and a plug adapter.`,
         verdict: 'check',
         review: [
-          `"Valid for the whole trip" isn't the test. The State Department's checklist warns that some countries, especially in Europe, require a passport to be valid for at least six more months after your travel dates. August 3 is less than three months after May 20.`,
+          `"Valid for the whole trip" isn't the test. The State Department's checklist warns that some countries, especially in Europe, require a passport to be valid for at least six more months after your travel dates. August 3 is less than three months after May 20, so the passport could fail a rule like that.`,
           `"Don't need a visa" may have been true when the assistant was trained. Entry rules change, and some countries require a visa or an electronic travel authorization. Only the current official pages can say.`,
           `It answered a rules question from memory and told them to book. Asking it again won't settle this; the country page will.`,
         ],
@@ -285,7 +285,7 @@ export const HOME_AND_FAMILY: GuideTrack = {
       why:
         `Plenty of service calls end with a cleaned filter, a reset or a straightened hose. AI is good at explaining error codes, turning the manual's troubleshooting page into a checklist, and helping you describe the problem to a technician. It also guesses, mixes up models, and will describe repairs the maker tells owners not to attempt. The manufacturer's manual is the authority, and anything involving gas, internal wiring or sealed parts is a technician's job.`,
       steps: [
-        { title: 'Stop if it’s a safety problem', body: `A gas smell: leave the house, don't touch switches, and call your gas company's emergency line or 911 from outside.\n\nA carbon monoxide alarm, or flu-like symptoms such as headache, dizziness or nausea around a fuel-burning appliance: get everyone outside to fresh air, then call 911 or the fire department. Don't look for the source.\n\nSmoke, sparks, a burning smell or water near electrics: stop using the appliance and call a professional, or 911 if there's a fire. None of these are questions for AI.` },
+        { title: 'Stop if it’s a safety problem', body: `A gas smell: leave the house right away. Don't turn lights or anything electrical on or off, and don't use your phone until you're outside. Then call your gas company's emergency line or 911.\n\nA carbon monoxide alarm, or flu-like symptoms such as headache, dizziness or nausea around a fuel-burning appliance: get everyone outside to fresh air, then call 911 or the fire department. Don't look for the source.\n\nSmoke, sparks, a burning smell or water near electrics: stop using the appliance and call a professional, or 911 if there's a fire. None of these are questions for AI.` },
         { title: 'Find the model number', body: `It's on a label or plate, often inside the door, on the door frame, or on the back. Take a photo of it. "A Whirlpool dishwasher" isn't enough: the right answer depends on the exact model.` },
         { title: 'Get the manufacturer’s manual', body: `Search the maker's website for the model number, or ask AI where the official manual is. Use the maker's own PDF, not someone's summary of it.` },
         { title: 'Ask what the code means and what the manual says to check', body: `Give the model, the exact code or symptom, and what you've tried. Ask for causes from simplest to most complex, and which checks the manual lists for owners.` },
@@ -330,6 +330,7 @@ export const HOME_AND_FAMILY: GuideTrack = {
       sources: [
         { label: 'CPSC: Recalls and product safety warnings', url: 'https://www.cpsc.gov/Recalls' },
         { label: 'CPSC: Carbon monoxide fact sheet', url: 'https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet' },
+        { label: 'CPSC: Winter weather safety tips (what to do if you smell gas)', url: 'https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning' },
         { label: 'U.S. Fire Administration: Clothes dryer fire safety', url: 'https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf' },
         { label: 'FTC: Warranties', url: 'https://consumer.ftc.gov/articles/warranties' },
       ],
@@ -575,6 +576,7 @@ export const HOME_AND_FAMILY: GuideTrack = {
         { title: 'Start with what they want', body: `Ask what they'd like help with, and what they want to keep doing themselves. AI can help you plan that conversation. It can't have it for you.` },
         { title: 'Keep their private details out of the chat', body: `Describe situations instead of pasting documents: "a Medicare letter about a denied claim," not the letter with their Medicare Number on it. Never enter a parent's Social Security or Medicare Number, logins, account numbers or medical records. If they'd be upset to see what you typed, don't type it.` },
         { title: 'Make one list of what needs attention', body: `Bills and due dates, appointments, prescriptions to refill, insurance and Medicare paperwork, home repairs, rides. Ask AI to sort it into this week, this month and later, with who does what.` },
+        { title: 'If something has changed, involve their doctor', body: `Missing a payment now and then is common at any age. Trouble keeping up with bills, asking the same questions over and over, or new confusion is worth raising with a doctor: the National Institute on Aging says memory problems can come from causes that can be treated, such as depression or a medicine's side effects. Encourage your parent to tell their doctor what's changed, and offer to go with them if they'd like. Don't ask AI what's causing it.` },
         { title: 'Gather the important papers, together', body: `The National Institute on Aging suggests keeping important papers and copies of legal documents in one place, and making sure someone trusted knows where to find them. AI can give you a checklist of what to look for. The papers stay in the house, not in the chat.` },
         { title: 'Get permission in place before a crisis', body: `Medicare can't share anything about your parent's account, such as claims or billing, without their written permission. They can fill out and mail Medicare's authorization form, or give permission in their Medicare account. Doctors, banks and insurers have their own forms, so ask each one. This kind of permission is different from naming a health care proxy or a power of attorney.` },
         { title: 'Leave legal documents to your parent and a lawyer', body: `A durable power of attorney for finances names someone to make financial decisions when a person can't. A durable power of attorney for health care names a health care proxy. A living will tells doctors how a person wants to be treated in an emergency if they can't decide for themselves. These are your parent's decisions, and the forms depend on the state. NIA says you don't have to involve a lawyer for advance directives and that most states provide the forms free, but that you may want one for a power of attorney, a joint account or a trust. AI can explain what each one is for. It shouldn't draft them.` },
@@ -620,11 +622,13 @@ export const HOME_AND_FAMILY: GuideTrack = {
         { label: 'National Institute on Aging: Getting your affairs in order checklist', url: 'https://www.nia.nih.gov/health/advance-care-planning/getting-your-affairs-order-checklist-documents-prepare-future' },
         { label: 'Medicare.gov: 5 tips for using Medicare (giving someone permission)', url: 'https://www.medicare.gov/basics/get-started-with-medicare/using-medicare/5-tips-for-using-medicare' },
         { label: 'Eldercare Locator (Administration for Community Living)', url: 'https://eldercare.acl.gov/home' },
+        { label: 'National Institute on Aging: Memory problems, forgetfulness and aging', url: 'https://www.nia.nih.gov/health/memory-loss-and-forgetfulness/memory-problems-forgetfulness-and-aging' },
       ],
       checkWork: [
         'Check that the plan matches what your parent said they want. AI tends to "solve" a problem by taking over.',
         `Don't act on what it says about Medicare rules, benefits, taxes or legal documents until the official source or a professional confirms it.`,
         'Check every date and amount on the list against the real bill or letter.',
+        `If AI suggests a reason for a change in your parent's memory, mood or health, treat it as a question for their doctor, not an answer.`,
       ],
       privacy: `Your parent's health, money and identity details are theirs. Get their OK before you share anything, describe situations rather than pasting documents, and never enter their Social Security or Medicare Number, logins or account numbers. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
       tryIt: `Ask your parent for 20 minutes this week. Make the list of what's on both your minds together, then ask AI to sort it into this week, this month and later.`,

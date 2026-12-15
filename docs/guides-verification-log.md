@@ -305,6 +305,29 @@ Three new lessons in Money and shopping. Each source below was opened on Decembe
 | Search product recalls; report unsafe products at SaferProducts.gov | https://www.cpsc.gov/Recalls | Verified | |
 | Yellow EnergyGuide label shows estimated annual energy cost and a comparison range for similar models | https://www.ftc.gov/system/files/ftc_gov/pdf/R611004EnergyLabelingANPR.pdf | Verified | This is an FTC rulemaking notice, not a consumer page, so the lesson doesn't link to it. A consumer-facing FTC or ENERGY STAR page would be a better source. |
 
+## December 15, 2026: editorial review of the 11 backlog lessons (brief section 3.4)
+
+The 11 lessons added December 14 were read in full against section 3.4 of the brief (safety, verification, professional help, no guarantees) and against the existing lessons' structure: why, steps, prompts, a worked example with review and outside check, sources, check-your-work, privacy, try it, related. All 11 already had every part, including a flawed AI answer that the review corrects. Where a lesson already met the brief, it's listed as reviewed with no change. New sources were opened December 15 with the fetch tool, or read in search results where noted.
+
+| Lesson | Finding | Change | Source |
+|---|---|---|---|
+| Troubleshoot an appliance before you call for repair | The gas-leak advice ("don't touch switches", call from outside) had no source in the lesson or the log. | Wording now follows CPSC: leave right away, don't operate lights, electrics or your phone before you're outside, then call the gas company or 911. CPSC source added. | https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning (read in search results; the same advice is in CPSC's 2025 releases) |
+| Help an aging parent stay on top of things | The worked example starts with missed bills, but the lesson never said that a change in memory or bill-paying is worth a doctor's visit (brief: health escalation without diagnosis). | New step: missing one payment is common, but trouble keeping up with bills, repeated questions or new confusion are worth raising with a doctor, since some causes can be treated. Don't ask AI the cause. A matching check-your-work line was added. | https://www.nia.nih.gov/health/memory-loss-and-forgetfulness/memory-problems-forgetfulness-and-aging (stored copy, Nov 16): talk with a doctor about noticeable memory changes; medication side effects and depression are among the causes; "Missing a monthly payment" is listed under normal aging and "Problems taking care of monthly bills" under dementia. |
+| Take the first steps toward a small business | "Be wary of anyone who promises income" had no source, and "an hour with a lawyer or an accountant is money well spent" read as a guarantee. | The warning now quotes the FTC's test (guaranteed income, large returns, a "proven system"), with the FTC page added. "Money well spent" is now "often worth paying for". | https://consumer.ftc.gov/articles/when-business-offer-or-coaching-program-scam (read in search results) |
+| Think through a major purchase | The EnergyGuide claim rested on an FTC rulemaking PDF that the lesson couldn't link (noted in the December 14 log). | Added ENERGY STAR's consumer page as the linked source. The lesson text is unchanged. | https://www.energystar.gov/products/ask-the-experts/whats-difference-between-energy-guide-and-energy-star (read in search results): the yellow EnergyGuide label, managed by the FTC, estimates annual energy use and operating cost. |
+| Get ready for an international trip | The review mentioned six-month rules, then said August 3 is "less than three months" after May 20, without connecting the two. | One clause added: "so the passport could fail a rule like that." | None needed |
+| Check a car repair estimate before you approve it | Meets 3.4: safety first, a second written estimate instead of an AI price, no DIY. | None | |
+| Understand a contract before you sign | Meets 3.4: no "safe to sign" verdicts, a lawyer for higher-stakes contracts with free legal aid named, and the privacy line says temporary chats aren't zero retention. | None | |
+| Get organized for tax season | Meets 3.4: no tax forms or numbers in chat, IRS.gov or a preparer for rules, dated VITA figure, scam signs from the IRS. | None | |
+| Sell things you no longer need | Meets 3.4: recall check, price from sold listings, FTC scam signs, tax note from IRS. | None | |
+| Find out what something is from a photo | Meets 3.4: never eat or take something on a photo match, Poison Help number, no identifying people. | None | |
+| Prepare for a difficult conversation | Meets 3.4: safety check first with the DV hotline, 988 and 911, and "it isn't a therapist". | None | |
+
+Still open from the December 14 backlog sections (not editorial; unchanged here):
+
+- The SBA step descriptions come from SBA's legacy copy of its 10-steps page.
+- Eldercare Locator and Poison Help hours weren't on the pages read, so the lessons give none.
+
 ## December 14, 2026: backlog lessons (tax season, selling unwanted items)
 
 Two new lessons in Money and shopping. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy fetched December 13–14. People, items and messages in the worked examples and practice questions are made up.
