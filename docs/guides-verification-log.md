@@ -134,62 +134,7 @@ Help link updated to the page's current address; "OpenAI: Memory in ChatGPT" add
 
 Still unverified here: nothing for ChatGPT. The page warns that memory controls differ by account, so a reader may see fewer switches than the lesson names.
 
-## Not yet checked (do next)
-
-- ChatGPT custom instructions/memory path (L1): done December 14, 2026 (see that section).
-- Lessons outside Organize your life that name a specific menu path: re-checked December 14, 2026 in PRs #29 to #35, one section per track once each merges. Each section ends with its own "Still unverified" list; those lists are the open items.
-- OpenAI's help center refuses the fetch tool. Its pages have to be opened in a browser (Claude in Chrome was used on December 14).
-- Organize your life, other lessons: not part of the December 14 pass. The "Take notes for me" source in the meetings lesson is still a Google blog post, not a help page.
-- Editorial sources (TechCrunch, Yahoo Tech, Google blog) in the other seven tracks are swapped for official pages in PRs #29 and #30. Apple's Newsroom post remains in Stay safe as context for one on-device claim.
-## December 14, 2026 (tool-path re-check): Health and fitness
-
-All five lessons were read in full for tool-specific menu paths and settings instructions: Prepare for a doctor visit, Understand test results and medical paperwork, Plan meals, Build a workout habit, Track how you feel. None names a menu, button or setting in a specific app, and the track has no per-tool step sections, so there was nothing to confirm against a vendor page and no `checked` date to set.
-
-| Item | Source | Status | Notes |
-|---|---|---|---|
-| "Check your assistant's settings on training" (doctor-visit privacy note) | The per-assistant training settings are in Organize your life, lesson 3 | Not re-read today | Checked December 11 (see above). The health lesson only points to the setting and names no path. |
-| Shared temporary-chat line ("keeps it out of your history and memory, but the company may still keep a copy for weeks") | OpenAI, Claude and Gemini pages listed under December 11 and 12 | Not re-read today | Wording unchanged. |
-| 911 and 988 | Standard US emergency numbers | Not re-read today | Unchanged from December 11. |
-
-No lesson text changed in this track.
-
-Still unverified in this track: nothing tool-specific. The two privacy lines above rest on the December 11 and 12 checks.
-## December 14, 2026 (tool-path re-check): Create with AI
-
-How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so that page was opened in Chrome). This track has no per-tool step sections and names no menu paths, so no `checked` dates are shown on the site; the vendor claims in the image lesson are recorded here.
-
-| Claim in lesson | Official page | Page copy | Status | Notes |
-|---|---|---|---|---|
-| ChatGPT makes images from a description | https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq | Live | Verified | "Create images in ChatGPT" is listed for the Free tier, with separate limits. |
-| Gemini makes images from a description | https://support.google.com/gemini/answer/14286560 | Nov 25 | Verified | Enter a prompt, or open the sidebar and choose Images. Age limits on the page: 13 to generate, 18 to generate and edit. Added to the lesson. |
-| Copilot makes images from a description | https://support.microsoft.com/en-us/microsoft-copilot/using-image-generation-in-microsoft-copilot | Dec 14 | Verified | "Type a prompt that describes what you want." The page doesn't state plan, sign-in or age requirements. |
-| "Claude doesn't make images" | https://support.claude.com/en/articles/9002504-can-claude-produce-images | Live | **Corrected** | The page says Claude "doesn't generate photos or illustrations the way image-generation tools do" but can build diagrams, charts and interactive visuals. Lesson reworded. |
-| "How well they handle words in an image varies by tool and version" | Gemini page above | Nov 25 | Partial | Google describes its current models as having accurate or reliable text rendering. No equivalent statement was read for ChatGPT or Copilot, so the lesson's model-dependent wording (brief 3.4) stays, along with "check every letter". |
-
-Read and found no tool-specific instruction: Improve your writing, Small-business writing (FTC link checked December 11), Social posts, Use AI-made content honestly.
-
-Still unverified in this track:
-
-- Text rendering quality in ChatGPT and Copilot images (no official statement read; the lesson makes no claim either way).
-- Copilot image generation limits on the free plan (not on Microsoft's page).
 ## December 14, 2026 (tool-path re-check): Email and work
-## December 14, 2026 (tool-path re-check): Money and shopping
-
-How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
-
-| Instruction in lesson | Official page | Page copy | Status | Notes |
-|---|---|---|---|---|
-| Subscriptions lesson: "On iPhone: Settings, your name, Subscriptions" | https://support.apple.com/en-us/118428 | Dec 14 | Verified | Matches Apple's steps 1 and 2. Page published September 29, 2026. |
-| Subscriptions lesson: "On Android: Google Play Store, your profile picture, Payments & subscriptions" | https://support.google.com/googleplay/answer/7018481 | Dec 13 | **Corrected** | The page no longer gives that path. Every Android step starts with "go to subscriptions in Google Play", a link to play.google.com/store/account/subscriptions. The lesson now leads with that address and keeps the Play Store app path only as a hedged fallback ("usually"), because it isn't on the page. |
-| Same page: Settings > Google > Manage your Google Account > Payments & subscriptions | same page | Dec 13, Dec 7 | Unverified | One copy of the page showed a "Find a subscription" section with this path; two other copies (US and UK English) had no such section. Not added to the lesson. |
-
-Read and found no tool-specific menu path: Build a simple budget, Compare products, Understand financial paperwork, Plan a savings goal, Check a medical bill, Insurance letters. "If your assistant has web search turned on" (Compare products) names no menu. The shared temporary-chat privacy line in these lessons was verified on December 11 and 12 and wasn't re-read today.
-
-Still unverified in this track:
-
-- The Play Store app path to subscriptions (profile picture > Payments & subscriptions): not on Google's help page today.
-- "Most bank apps can export a month of transactions as a spreadsheet (CSV)": general, varies by bank, no single official page.
-## December 14, 2026 (tool-path re-check): Home and family
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so those pages were opened in Chrome). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
 
@@ -212,6 +157,30 @@ Still unverified in this track:
 
 - Whether the free Copilot accepts document uploads (Microsoft's page doesn't cover it).
 - Which Claude plans can upload files (the page doesn't say).
+
+## December 14, 2026 (tool-path re-check): Money and shopping
+
+How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
+
+| Instruction in lesson | Official page | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Subscriptions lesson: "On iPhone: Settings, your name, Subscriptions" | https://support.apple.com/en-us/118428 | Dec 14 | Verified | Matches Apple's steps 1 and 2. Page published September 29, 2026. |
+| Subscriptions lesson: "On Android: Google Play Store, your profile picture, Payments & subscriptions" | https://support.google.com/googleplay/answer/7018481 | Dec 13 | **Corrected** | The page no longer gives that path. Every Android step starts with "go to subscriptions in Google Play", a link to play.google.com/store/account/subscriptions. The lesson now leads with that address and keeps the Play Store app path only as a hedged fallback ("usually"), because it isn't on the page. |
+| Same page: Settings > Google > Manage your Google Account > Payments & subscriptions | same page | Dec 13, Dec 7 | Unverified | One copy of the page showed a "Find a subscription" section with this path; two other copies (US and UK English) had no such section. Not added to the lesson. |
+
+Read and found no tool-specific menu path: Build a simple budget, Compare products, Understand financial paperwork, Plan a savings goal, Check a medical bill, Insurance letters. "If your assistant has web search turned on" (Compare products) names no menu. The shared temporary-chat privacy line in these lessons was verified on December 11 and 12 and wasn't re-read today.
+
+Still unverified in this track:
+
+- The Play Store app path to subscriptions (profile picture > Payments & subscriptions): not on Google's help page today.
+- "Most bank apps can export a month of transactions as a spreadsheet (CSV)": general, varies by bank, no single official page.
+
+## December 14, 2026 (tool-path re-check): Home and family
+
+How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so those pages were opened in Chrome). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
+
+| Instruction in lesson | Official page | Page copy | Status | Notes |
+|---|---|---|---|---|
 | Homework lesson: "ChatGPT has Study mode (the + menu, then Study and learn)" | https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt | Live | **Corrected** | The page says: type @study and select Study, or select + and search for Study; chatgpt.com/studymode on the web. Step rewritten. |
 | Homework lesson: "Gemini has Guided Learning (under Tools in the message box)" | https://support.google.com/gemini/answer/16448384 (Computer and Android versions) | Dec 5, Dec 6 | **Corrected** | Add files > Guided Learning; on a computer, Add files > More tools > Guided Learning. |
 | Homework lesson: "Claude offers a learning mode" | https://www.anthropic.com/news/introducing-claude-for-education | Dec 14 | **Corrected** | Anthropic describes learning mode as part of Claude for Education. No help page describes one for personal accounts. The step now says so and points to the tutor prompt. |
@@ -229,6 +198,7 @@ Still unverified in this track:
 
 - Copilot's age rule for the new app (the only Microsoft article covers the older app).
 - "A photo of the fridge works with most assistants" is general, with no menu path; image upload was checked for the First 5 minutes page on December 11, not again today.
+
 ## December 14, 2026 (tool-path re-check): Learn anything
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). A lesson's `checked` date is the oldest page copy behind that tool's steps, not the day the check was run. "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so those pages were opened in Chrome).
@@ -254,6 +224,7 @@ Still unverified in this track:
 - Claude: no official help page for a learning mode on personal accounts.
 - Gemini Guided Learning on iPhone: no recent copy of the iPhone help page.
 - Copilot voice on the free plan: Microsoft's page says it depends on subscription and region without listing which.
+
 ## December 14, 2026 (tool-path re-check): Stay safe
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). A lesson's `checked` date is the oldest page copy behind that tool's steps, not the day the check was run, so the site never claims a page was current on a day nobody saw it. "Live" means the page was opened directly on December 14.
@@ -283,51 +254,40 @@ Still unverified in this track:
 
 - Whether call screening needs Apple Intelligence, and which iPhone models get it. No Apple support page read today says.
 - The "Hang up or don't reply" warning step on Android is general advice, not taken from a help page.
-## December 14, 2026: backlog lessons (aging parents, difficult conversations, starting a small business)
 
-Two new lessons in Home and family and one in Create with AI. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy, one of them (NIA) fetched November 19. People and numbers in the worked examples and practice questions are made up.
+## December 14, 2026 (tool-path re-check): Health and fitness
 
-| Claim in lesson | Source | Status | Notes |
+All five lessons were read in full for tool-specific menu paths and settings instructions: Prepare for a doctor visit, Understand test results and medical paperwork, Plan meals, Build a workout habit, Track how you feel. None names a menu, button or setting in a specific app, and the track has no per-tool step sections, so there was nothing to confirm against a vendor page and no `checked` date to set.
+
+| Item | Source | Status | Notes |
 |---|---|---|---|
-| Keep important papers and copies of legal documents in one place and make sure a trusted person knows where; a caregiver needs advance permission (often a signed form) to talk with doctors, insurers, banks or a lawyer, which is different from naming a health care proxy; what a durable power of attorney for finances, a durable power of attorney for health care and a living will each do; no lawyer needed for advance directives and most states provide forms free; you may want a lawyer for a power of attorney, joint account or trust; the local bar association can point to free legal aid; review plans at least once a year and after major life events | https://www.nia.nih.gov/health/advance-care-planning/getting-your-affairs-order-checklist-documents-prepare-future | Verified | New lesson: Help an aging parent stay on top of things. NIA content reviewed February 1, 2023. |
-| Medicare can't share account information such as claims or billing without written permission; give it by mailing an authorization form or in the Medicare account; the person can be a spouse, family member or caregiver | https://www.medicare.gov/basics/get-started-with-medicare/using-medicare/5-tips-for-using-medicare | Verified | The form is "Authorization to Disclose Personal Health Information (CMS-10106)" according to Medicare.gov's forms page text in search results; the lesson just says "Medicare's authorization form". |
-| Eldercare Locator: a public service of the Administration for Community Living connecting older adults and families to services; 1-800-677-1116, call or text | https://eldercare.acl.gov/home | Verified | Hours weren't on the page read, so the lesson gives none. |
-| National Domestic Violence Hotline: 1-800-799-7233, text START to 88788, free and confidential support 24/7; call 911 in immediate danger | https://www.thehotline.org/get-help/ | Verified | New lesson: Prepare for a difficult conversation. |
-| 988: text, call or chat, 24/7, free and confidential support for people in suicidal crisis or emotional distress | https://www.samhsa.gov/mental-health/988 | Verified | |
-| SBA launch steps: location, business structure, name, registration, federal and state tax IDs, licenses and permits, business bank account, business insurance; SBA and partners offer free or low-cost counseling; SCORE: free counseling and workshops from volunteer mentors; SBDCs: one-on-one and low-cost training | https://www.sba.gov/business-guide/10-steps-start-your-business | Verified | New lesson: Take the first steps toward a small business. Page last modified November 23, 2026. |
-| Market research comes first; the business plan is "the foundation of your business"; structure affects taxes and personal liability; licenses and permits "vary by industry, state, location, and other factors" | https://legacy.sba.gov/business-guide/10-steps-start-your-business | Partial | The descriptions of each step came from SBA's legacy copy of the page; the current page as read showed only the step names. The lesson links to the current page. |
-| An EIN is free from the IRS ("Beware of websites that charge for an EIN"); form a corporation or LLC with the state before applying | https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number | Verified | Page last updated October 16, 2026. The page doesn't say whether a sole proprietor needs an EIN, so the lesson says "if you need an EIN". |
-## December 14, 2026: backlog lessons (international travel, appliance troubleshooting, identifying things from photos)
+| "Check your assistant's settings on training" (doctor-visit privacy note) | The per-assistant training settings are in Organize your life, lesson 3 | Not re-read today | Checked December 11 (see above). The health lesson only points to the setting and names no path. |
+| Shared temporary-chat line ("keeps it out of your history and memory, but the company may still keep a copy for weeks") | OpenAI, Claude and Gemini pages listed under December 11 and 12 | Not re-read today | Wording unchanged. |
+| 911 and 988 | Standard US emergency numbers | Not re-read today | Unchanged from December 11. |
 
-Two new lessons in Home and family and one in Learn anything. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy fetched December 12–14. The appliance brand, manual and error codes in the examples are made up.
+No lesson text changed in this track.
 
-| Claim in lesson | Source | Status | Notes |
-|---|---|---|---|
-| Some countries, especially in Europe, require a passport valid for at least 6 more months after your travel dates; passports for children under 16 last 5 years; country pages list the Travel Advisory level, entry, exit and visa requirements, passport validity, local laws, vaccine and health information and embassy contacts; some countries require a visa or electronic travel authorization; STEP emails embassy alerts and helps the embassy reach you; make copies of documents; some U.S.-legal medicines aren't legal abroad, bring labeled bottles and copies of prescriptions; children traveling without both parents may need a notarized letter; International Driving Permit; the U.S. government doesn't pay costs abroad; U.S. health insurance including Medicare and Medicaid usually doesn't cover care abroad; consider travel medical insurance with evacuation | https://travel.state.gov/en/international-travel/planning/checklist.html | Verified | New lesson: Get ready for an international trip. Page last updated August 11, 2025. |
-| Consult a physician 6 to 8 weeks before the trip; keep medicines in original labeled containers | https://travel.state.gov/en/international-travel/planning/personal-needs/age-65.html | Verified | This page says Medicare and Medicaid "do not cover" costs abroad; the lesson uses the checklist's "usually". Page last updated August 11, 2025. |
-| Carbon monoxide: early symptoms are flu-like (headache, fatigue, shortness of breath, nausea, dizziness); when the alarm sounds, move outside to fresh air and call emergency services, the fire department or 911; don't try to find the source; don't re-enter until responders allow it; don't operate the appliance until it's serviced by trained personnel | https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet | Verified | New lesson: Troubleshoot an appliance. |
-| Clean the dryer lint filter before and after each cycle; check that the vent isn't damaged, crushed or restricted; uncleaned lint filters and vents raise the fire risk | https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf | Verified | |
-| Search product recalls | https://www.cpsc.gov/Recalls | Verified | |
-| Federal law bars a manufacturer from requiring specific parts or services to keep warranty coverage unless they're provided free (or the FTC grants a waiver); check a warranty's length, coverage and contact | https://consumer.ftc.gov/articles/warranties | Verified | The lesson says "generally" and tells readers to ask the manufacturer if unsure. |
-| iPhone Visual Look Up: select a photo, tap the Info button, tap the icon on or below the photo (dog icon for animals, leaf icon for plants and flowers); iOS 15 or later; no star on the Info button means it isn't available for that photo | https://support.apple.com/en-us/104962 | Verified | New lesson: Find out what something is from a photo. Apple page published September 15, 2025. The iPhone steps carry a checked date. "Not available in every region or language" is from Apple's iPhone User Guide page text in search results. |
-| Google "Search with an image" on a computer: google.com, the "Search by image" icon, upload a file | https://support.google.com/websearch/answer/1325808 | Partial | The page as read gave computer steps only. The Android steps in the lesson (Google app, camera icon) were **not** confirmed, so they carry no checked date and the page shows the "not re-checked yet" line. |
-| Poison Help line 1-800-222-1222 (toll-free); don't wait for signs of poisoning before calling; call 911 if the person is not breathing | https://poisonhelp.hrsa.gov/what-can-you-do/index.html | Verified | Hours and confidentiality weren't on the page read, so the lesson doesn't state them. |
-## December 14, 2026: backlog lessons (tax season, selling unwanted items)
+Still unverified in this track: nothing tool-specific. The two privacy lines above rest on the December 11 and 12 checks.
 
-Two new lessons in Money and shopping. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy fetched December 13–14. People, items and messages in the worked examples and practice questions are made up.
+## December 14, 2026 (tool-path re-check): Create with AI
 
-| Claim in lesson | Source | Status | Notes |
-|---|---|---|---|
-| Documents to gather (W-2s, 1099s for unemployment, dividends, retirement, gig work and interest, Form 1095-A); the IRS online account shows W-2s, certain 1099s, past-return details such as AGI, and payments; "almost everyone can file electronically for free" with IRS Free File, only through IRS.gov; for 2026, a 1099-K is sent for over $20,000 in more than 200 transactions; income must be reported with or without a form | https://www.irs.gov/individuals/get-ready-to-file-your-taxes | Verified | New lesson: Get organized for tax season. Page last updated November 10, 2026. |
-| VITA: people who generally make about $70,244 or less, people with disabilities, limited English speakers; TCE particularly for people 60 and older; site locator and 800-906-9887 | https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers | Verified | Page last updated October 19, 2026. The dollar figure changes each year, so the lesson dates it ("the IRS's figure in December 2026"). The page also says the IRS sets no program-wide limit and sites may set their own. |
-| Keep supporting records 3 years in most cases, longer in listed situations; keep copies of filed returns; check whether an insurer or creditor needs records longer | https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records | Verified | Page last updated June 30, 2026. |
-| The IRS normally makes first contact by mail; emails and texts only when you opt in; a social media direct message is never from the IRS; warning signs (unexpected, rushes, threatens, asks for personal or financial information, demands payment now) | https://www.irs.gov/help/how-to-know-its-the-irs | Verified | Page last updated October 22, 2026. The page says the IRS or private collection agencies may phone about account matters, so the lesson doesn't say "the IRS never calls". |
-| A paid preparer must have a PTIN | https://www.irs.gov/tax-professionals/choosing-a-tax-professional | Verified | The page doesn't list preparer warning signs, so the lesson doesn't either. |
-| A loss on a personal item can't be deducted and creates no tax liability; a profit is taxable; a 1099-K for personal items sold at a loss still has to be reported so it's zeroed out | https://www.irs.gov/businesses/what-to-do-with-form-1099-k | Verified | Used in both lessons. Page last updated November 23, 2026. |
-| Seller scams: fake payment notices and refund requests, check overpayment, verification codes; many sites recommend a local buyer and cash; don't accept a mobile payment from someone you don't know; never deposit a check for more than the selling price; report at ReportFraud.ftc.gov | https://consumer.ftc.gov/consumer-alerts/2022/07/selling-stuff-online-heres-how-avoid-scam | Verified | New lesson: Sell things you no longer need. FTC alert published July 27, 2022. |
-| Banks must make deposited funds available quickly; a fake check can take weeks to discover and you repay the bank | https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams | Verified | Page last modified August 13, 2026. |
-| "Selling recalled products is unlawful"; allowed once the remedy has been applied, and the listing should say so; many platforms prohibit recalled products | https://www.cpsc.gov/About-CPSC/Division-of-Field-Operations/FAQs-For-Buying-and-Selling-Products-Online | Verified | The FAQ doesn't separately address individuals selling used items; the lesson repeats the general statement. |
-| Search recalls at CPSC.gov/Recalls | https://www.cpsc.gov/Recalls | Verified | |
+How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so that page was opened in Chrome). This track has no per-tool step sections and names no menu paths, so no `checked` dates are shown on the site; the vendor claims in the image lesson are recorded here.
+
+| Claim in lesson | Official page | Page copy | Status | Notes |
+|---|---|---|---|---|
+| ChatGPT makes images from a description | https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq | Live | Verified | "Create images in ChatGPT" is listed for the Free tier, with separate limits. |
+| Gemini makes images from a description | https://support.google.com/gemini/answer/14286560 | Nov 25 | Verified | Enter a prompt, or open the sidebar and choose Images. Age limits on the page: 13 to generate, 18 to generate and edit. Added to the lesson. |
+| Copilot makes images from a description | https://support.microsoft.com/en-us/microsoft-copilot/using-image-generation-in-microsoft-copilot | Dec 14 | Verified | "Type a prompt that describes what you want." The page doesn't state plan, sign-in or age requirements. |
+| "Claude doesn't make images" | https://support.claude.com/en/articles/9002504-can-claude-produce-images | Live | **Corrected** | The page says Claude "doesn't generate photos or illustrations the way image-generation tools do" but can build diagrams, charts and interactive visuals. Lesson reworded. |
+| "How well they handle words in an image varies by tool and version" | Gemini page above | Nov 25 | Partial | Google describes its current models as having accurate or reliable text rendering. No equivalent statement was read for ChatGPT or Copilot, so the lesson's model-dependent wording (brief 3.4) stays, along with "check every letter". |
+
+Read and found no tool-specific instruction: Improve your writing, Small-business writing (FTC link checked December 11), Social posts, Use AI-made content honestly.
+
+Still unverified in this track:
+
+- Text rendering quality in ChatGPT and Copilot images (no official statement read; the lesson makes no claim either way).
+- Copilot image generation limits on the free plan (not on Microsoft's page).
+
 ## December 14, 2026: backlog lessons (car repair estimate, contracts, major purchases)
 
 Three new lessons in Money and shopping. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy fetched December 13–14. Company names, prices and contract terms in the worked examples and practice questions are made up and labeled that way.
@@ -345,12 +305,58 @@ Three new lessons in Money and shopping. Each source below was opened on Decembe
 | Search product recalls; report unsafe products at SaferProducts.gov | https://www.cpsc.gov/Recalls | Verified | |
 | Yellow EnergyGuide label shows estimated annual energy cost and a comparison range for similar models | https://www.ftc.gov/system/files/ftc_gov/pdf/R611004EnergyLabelingANPR.pdf | Verified | This is an FTC rulemaking notice, not a consumer page, so the lesson doesn't link to it. A consumer-facing FTC or ENERGY STAR page would be a better source. |
 
+## December 14, 2026: backlog lessons (tax season, selling unwanted items)
+
+Two new lessons in Money and shopping. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy fetched December 13–14. People, items and messages in the worked examples and practice questions are made up.
+
+| Claim in lesson | Source | Status | Notes |
+|---|---|---|---|
+| Documents to gather (W-2s, 1099s for unemployment, dividends, retirement, gig work and interest, Form 1095-A); the IRS online account shows W-2s, certain 1099s, past-return details such as AGI, and payments; "almost everyone can file electronically for free" with IRS Free File, only through IRS.gov; for 2026, a 1099-K is sent for over $20,000 in more than 200 transactions; income must be reported with or without a form | https://www.irs.gov/individuals/get-ready-to-file-your-taxes | Verified | New lesson: Get organized for tax season. Page last updated November 10, 2026. |
+| VITA: people who generally make about $70,244 or less, people with disabilities, limited English speakers; TCE particularly for people 60 and older; site locator and 800-906-9887 | https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers | Verified | Page last updated October 19, 2026. The dollar figure changes each year, so the lesson dates it ("the IRS's figure in December 2026"). The page also says the IRS sets no program-wide limit and sites may set their own. |
+| Keep supporting records 3 years in most cases, longer in listed situations; keep copies of filed returns; check whether an insurer or creditor needs records longer | https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records | Verified | Page last updated June 30, 2026. |
+| The IRS normally makes first contact by mail; emails and texts only when you opt in; a social media direct message is never from the IRS; warning signs (unexpected, rushes, threatens, asks for personal or financial information, demands payment now) | https://www.irs.gov/help/how-to-know-its-the-irs | Verified | Page last updated October 22, 2026. The page says the IRS or private collection agencies may phone about account matters, so the lesson doesn't say "the IRS never calls". |
+| A paid preparer must have a PTIN | https://www.irs.gov/tax-professionals/choosing-a-tax-professional | Verified | The page doesn't list preparer warning signs, so the lesson doesn't either. |
+| A loss on a personal item can't be deducted and creates no tax liability; a profit is taxable; a 1099-K for personal items sold at a loss still has to be reported so it's zeroed out | https://www.irs.gov/businesses/what-to-do-with-form-1099-k | Verified | Used in both lessons. Page last updated November 23, 2026. |
+| Seller scams: fake payment notices and refund requests, check overpayment, verification codes; many sites recommend a local buyer and cash; don't accept a mobile payment from someone you don't know; never deposit a check for more than the selling price; report at ReportFraud.ftc.gov | https://consumer.ftc.gov/consumer-alerts/2022/07/selling-stuff-online-heres-how-avoid-scam | Verified | New lesson: Sell things you no longer need. FTC alert published July 27, 2022. |
+| Banks must make deposited funds available quickly; a fake check can take weeks to discover and you repay the bank | https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams | Verified | Page last modified August 13, 2026. |
+| "Selling recalled products is unlawful"; allowed once the remedy has been applied, and the listing should say so; many platforms prohibit recalled products | https://www.cpsc.gov/About-CPSC/Division-of-Field-Operations/FAQs-For-Buying-and-Selling-Products-Online | Verified | The FAQ doesn't separately address individuals selling used items; the lesson repeats the general statement. |
+| Search recalls at CPSC.gov/Recalls | https://www.cpsc.gov/Recalls | Verified | |
+
+## December 14, 2026: backlog lessons (international travel, appliance troubleshooting, identifying things from photos)
+
+Two new lessons in Home and family and one in Learn anything. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy fetched December 12–14. The appliance brand, manual and error codes in the examples are made up.
+
+| Claim in lesson | Source | Status | Notes |
+|---|---|---|---|
+| Some countries, especially in Europe, require a passport valid for at least 6 more months after your travel dates; passports for children under 16 last 5 years; country pages list the Travel Advisory level, entry, exit and visa requirements, passport validity, local laws, vaccine and health information and embassy contacts; some countries require a visa or electronic travel authorization; STEP emails embassy alerts and helps the embassy reach you; make copies of documents; some U.S.-legal medicines aren't legal abroad, bring labeled bottles and copies of prescriptions; children traveling without both parents may need a notarized letter; International Driving Permit; the U.S. government doesn't pay costs abroad; U.S. health insurance including Medicare and Medicaid usually doesn't cover care abroad; consider travel medical insurance with evacuation | https://travel.state.gov/en/international-travel/planning/checklist.html | Verified | New lesson: Get ready for an international trip. Page last updated August 11, 2025. |
+| Consult a physician 6 to 8 weeks before the trip; keep medicines in original labeled containers | https://travel.state.gov/en/international-travel/planning/personal-needs/age-65.html | Verified | This page says Medicare and Medicaid "do not cover" costs abroad; the lesson uses the checklist's "usually". Page last updated August 11, 2025. |
+| Carbon monoxide: early symptoms are flu-like (headache, fatigue, shortness of breath, nausea, dizziness); when the alarm sounds, move outside to fresh air and call emergency services, the fire department or 911; don't try to find the source; don't re-enter until responders allow it; don't operate the appliance until it's serviced by trained personnel | https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet | Verified | New lesson: Troubleshoot an appliance. |
+| Clean the dryer lint filter before and after each cycle; check that the vent isn't damaged, crushed or restricted; uncleaned lint filters and vents raise the fire risk | https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf | Verified | |
+| Search product recalls | https://www.cpsc.gov/Recalls | Verified | |
+| Federal law bars a manufacturer from requiring specific parts or services to keep warranty coverage unless they're provided free (or the FTC grants a waiver); check a warranty's length, coverage and contact | https://consumer.ftc.gov/articles/warranties | Verified | The lesson says "generally" and tells readers to ask the manufacturer if unsure. |
+| iPhone Visual Look Up: select a photo, tap the Info button, tap the icon on or below the photo (dog icon for animals, leaf icon for plants and flowers); iOS 15 or later; no star on the Info button means it isn't available for that photo | https://support.apple.com/en-us/104962 | Verified | New lesson: Find out what something is from a photo. Apple page published September 15, 2025. The iPhone steps carry a checked date. "Not available in every region or language" is from Apple's iPhone User Guide page text in search results. |
+| Google "Search with an image" on a computer: google.com, the "Search by image" icon, upload a file | https://support.google.com/websearch/answer/1325808 | Partial | The page as read gave computer steps only. The Android steps in the lesson (Google app, camera icon) were **not** confirmed, so they carry no checked date and the page shows the "not re-checked yet" line. |
+| Poison Help line 1-800-222-1222 (toll-free); don't wait for signs of poisoning before calling; call 911 if the person is not breathing | https://poisonhelp.hrsa.gov/what-can-you-do/index.html | Verified | Hours and confidentiality weren't on the page read, so the lesson doesn't state them. |
+
+## December 14, 2026: backlog lessons (aging parents, difficult conversations, starting a small business)
+
+Two new lessons in Home and family and one in Create with AI. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy, one of them (NIA) fetched November 19. People and numbers in the worked examples and practice questions are made up.
+
+| Claim in lesson | Source | Status | Notes |
+|---|---|---|---|
+| Keep important papers and copies of legal documents in one place and make sure a trusted person knows where; a caregiver needs advance permission (often a signed form) to talk with doctors, insurers, banks or a lawyer, which is different from naming a health care proxy; what a durable power of attorney for finances, a durable power of attorney for health care and a living will each do; no lawyer needed for advance directives and most states provide forms free; you may want a lawyer for a power of attorney, joint account or trust; the local bar association can point to free legal aid; review plans at least once a year and after major life events | https://www.nia.nih.gov/health/advance-care-planning/getting-your-affairs-order-checklist-documents-prepare-future | Verified | New lesson: Help an aging parent stay on top of things. NIA content reviewed February 1, 2023. |
+| Medicare can't share account information such as claims or billing without written permission; give it by mailing an authorization form or in the Medicare account; the person can be a spouse, family member or caregiver | https://www.medicare.gov/basics/get-started-with-medicare/using-medicare/5-tips-for-using-medicare | Verified | The form is "Authorization to Disclose Personal Health Information (CMS-10106)" according to Medicare.gov's forms page text in search results; the lesson just says "Medicare's authorization form". |
+| Eldercare Locator: a public service of the Administration for Community Living connecting older adults and families to services; 1-800-677-1116, call or text | https://eldercare.acl.gov/home | Verified | Hours weren't on the page read, so the lesson gives none. |
+| National Domestic Violence Hotline: 1-800-799-7233, text START to 88788, free and confidential support 24/7; call 911 in immediate danger | https://www.thehotline.org/get-help/ | Verified | New lesson: Prepare for a difficult conversation. |
+| 988: text, call or chat, 24/7, free and confidential support for people in suicidal crisis or emotional distress | https://www.samhsa.gov/mental-health/988 | Verified | |
+| SBA launch steps: location, business structure, name, registration, federal and state tax IDs, licenses and permits, business bank account, business insurance; SBA and partners offer free or low-cost counseling; SCORE: free counseling and workshops from volunteer mentors; SBDCs: one-on-one and low-cost training | https://www.sba.gov/business-guide/10-steps-start-your-business | Verified | New lesson: Take the first steps toward a small business. Page last modified November 23, 2026. |
+| Market research comes first; the business plan is "the foundation of your business"; structure affects taxes and personal liability; licenses and permits "vary by industry, state, location, and other factors" | https://legacy.sba.gov/business-guide/10-steps-start-your-business | Partial | The descriptions of each step came from SBA's legacy copy of the page; the current page as read showed only the step names. The lesson links to the current page. |
+| An EIN is free from the IRS ("Beware of websites that charge for an EIN"); form a corporation or LLC with the state before applying | https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number | Verified | Page last updated October 16, 2026. The page doesn't say whether a sole proprietor needs an EIN, so the lesson says "if you need an EIN". |
+
 ## Not yet checked (do next)
 
-- Aging parent, difficult conversation and small business lessons (Dec 14): no state's power of attorney or advance directive rules were checked, and no state or city licensing rule; the lessons send readers to a lawyer and to official state and local sites. "Doctors, banks and insurers have their own forms" rests on NIA's general statement, not on any provider's policy. The warning about courses and business opportunities that promise income is general caution; the FTC's page on business offer scams wasn't opened. The conversation techniques (one request, start with "I", rehearse) are editorial advice, not sourced claims.
-- ChatGPT custom instructions/memory path (L1). The help page couldn't be read.
-- Car repair, contract and major purchase lessons (Dec 14): no state law was checked. Rules on written repair estimates, return rights and cancellation periods vary by state, so the lessons send readers to their state attorney general or consumer protection office. The list of "don't drive it" signs in the car repair lesson (brakes, steering, overheating, smoke, fuel smell) is general caution that defers to the owner's manual; no official page was opened for it.
-- Every lesson outside Organize your life that names a specific menu path. These show the "not re-checked yet" line until someone checks them.
-- Tax season and selling lessons (Dec 14): no IRS page stating the 2027 filing deadline was opened, so the lesson gives no date and says to check IRS.gov. The Free File page itself wasn't opened, so no income limit for guided software is given. The VITA income figure ($70,244) changes every year: re-check it each fall. "Meet in a busy public place" and "erase a device before selling it" are general caution; no official page was opened for them. State sales tax and resale rules weren't checked.
-- Older editorial sources (TechCrunch, Yahoo Tech, Google blog) are context only, not step sources. Swap them for official pages where possible.
-- Travel, appliance and photo lessons (Dec 14): the Android steps for Google Lens are unverified. No country's entry rule was checked: the worked example about Italy states no Italian rule on purpose and sends the reader to the country page. Passport processing times aren't stated. "Where to find the model label", "unplug it first" and "don't remove panels or open a microwave" are general caution with no official page behind them, and the gas-smell steps repeat the existing home-repair lesson. No official source was opened on how accurate plant or mushroom identification apps are; "never eat something because of a photo match" is caution, not a cited finding.
+- ChatGPT custom instructions/memory path (L1): done December 14, 2026 (see that section).
+- Lessons outside Organize your life that name a specific menu path: re-checked December 14, 2026 in PRs #29 to #35, one section per track once each merges. Each section ends with its own "Still unverified" list; those lists are the open items.
+- OpenAI's help center refuses the fetch tool. Its pages have to be opened in a browser (Claude in Chrome was used on December 14).
+- Organize your life, other lessons: not part of the December 14 pass. The "Take notes for me" source in the meetings lesson is still a Google blog post, not a help page.
+- Editorial sources (TechCrunch, Yahoo Tech, Google blog) in the other seven tracks are swapped for official pages in PRs #29 and #30. Apple's Newsroom post remains in Stay safe as context for one on-device claim.
