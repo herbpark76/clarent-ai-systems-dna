@@ -56,6 +56,10 @@ describe('searchLessons', () => {
     ['explain my blood test results', ['health-and-fitness/understand-medical-paperwork']],
     ['compare two contractor quotes', ['organize-your-life/household-admin']],
     ['I lost money to a scammer', ['stay-safe/if-you-get-scammed']],
+    ['we are moving to a new apartment next month', ['home-and-family/plan-a-move']],
+    ['is this moving company legit', ['home-and-family/plan-a-move']],
+    ['planning a graduation party for 40 people', ['home-and-family/plan-a-party-or-event']],
+    ['how much food for a birthday party', ['home-and-family/plan-a-party-or-event']],
     ['where do I start with AI', ['organize-your-life/pick-your-assistant']],
   ];
   it.each(cases)('"%s" finds the right lesson near the top', (query, expected) => {

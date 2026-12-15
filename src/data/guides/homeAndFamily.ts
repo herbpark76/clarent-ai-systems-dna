@@ -11,7 +11,7 @@ export const HOME_AND_FAMILY: GuideTrack = {
   tagline: 'Trips, meals, homework and the house, a little easier.',
   checked: 'December 2026',
   description:
-    `Short lessons for running a household: planning trips at home and abroad, cooking from what you have, helping kids learn (without doing their homework), troubleshooting the house and its appliances, hiring help, and keeping the family schedule straight. Each one shows where AI saves time and what you still need to check.`,
+    `Short lessons for running a household: planning trips at home and abroad, moving house, hosting a party, cooking from what you have, helping kids learn (without doing their homework), troubleshooting the house and its appliances, hiring help, and keeping the family schedule straight. Each one shows where AI saves time and what you still need to check.`,
   lessons: [
     {
       slug: 'plan-a-trip',
@@ -126,6 +126,84 @@ export const HOME_AND_FAMILY: GuideTrack = {
         { href: '/guides/organize-your-life/documents-in-order', label: 'Get your documents in order' },
       ],
       goDeeper: { href: '/concepts/search', label: 'How AI finds current information: search' },
+    },
+    {
+      slug: 'plan-a-move',
+      title: 'Plan a move without losing track',
+      win: `You'll have a week-by-week moving timeline, a list of everyone who needs your new address, and know how to check a moving company before you pay a deposit.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'Your moving date', 'Where you’re moving from and to (the city is enough)'],
+      why:
+        `A move is dozens of small jobs with deadlines: notice to a landlord, utilities, school records, mail, movers, and every company that has your address. AI is good at turning that into a timeline, a checklist of who to tell, and a side-by-side comparison of moving estimates. It can't tell you whether a moving company is legitimate, and it's often out of date on fees and rules, so those come from USPS, the IRS and the federal agency that registers interstate movers.`,
+      steps: [
+        { title: 'Build a timeline back from moving day', body: `Tell AI who's moving (people, pets), the size of your home, whether you rent or own, and anything with its own deadline: a lease end, a closing date, a school start. Ask for a week-by-week checklist. Check every date it gives you against your real ones.` },
+        { title: 'List everyone who needs your new address', body: `Mail forwarding doesn't tell anyone your new address; you do that yourself. Make a list of the places that send you mail or bills: bank and cards, employer, insurers, doctors and pharmacy, utilities, subscriptions, the DMV, your voter registration, the IRS. Company names are enough for AI to turn it into a checklist. Account numbers aren't needed.` },
+        { title: 'Forward your mail on USPS’s own site', body: `Start from usps.com, not an ad in search results. In December 2026 USPS charged a $1.25 identity verification fee to change an address online, and the billing address on your card has to match your old or new address. If you can't verify online, a Post Office can verify you with acceptable ID. Standard forwarding lasts 12 months for most First-Class Mail and 60 days for magazines and other periodicals. Marketing mail and most package mail generally aren't forwarded. USPS says to allow at least 7 to 10 business days after approval.` },
+        { title: 'Tell the IRS directly', body: `The IRS says not all post offices forward government checks, so a refund could go astray. You can put the new address on your tax return, send Form 8822, send a signed letter, or call. The IRS says a change generally takes about 45 days to process.` },
+        { title: 'Moving to another state? Check the mover before you pay', body: `Interstate movers and brokers must be registered with the Federal Motor Carrier Safety Administration (FMCSA). Look the company up on FMCSA's Protect Your Move site, and avoid movers that don't show a U.S. DOT number in their ads. Get a written, signed estimate (FMCSA says not to accept verbal estimates), never sign a blank document, and expect the "Your Rights and Responsibilities When You Move" booklet. For a move within one state, the rules come from your state; your state's consumer protection office can tell you what applies.` },
+        { title: 'Know the red flags', body: `FMCSA's warning signs include: an estimate by phone or online without an inspection of your belongings, no written estimate or a price "set after loading", a demand for cash or a large deposit, a phone answered with just "Movers", no local address or registration details on the website, and a rental truck on moving day. One flag is a reason to ask questions. Several are a reason to walk away.` },
+        { title: 'Compare estimates using only what’s on paper', body: `Paste or type each written estimate (with any account details removed) and ask AI to line up the charges and list what each one leaves out. Then call the companies about the gaps. AI can't tell which company is trustworthy; the FMCSA lookup and the red flags can.` },
+        { title: 'Keep the essentials with you', body: `Pack a first-night box (medicines, chargers, a change of clothes, basic tools) and carry important papers such as passports, birth certificates and financial records yourself rather than putting them on the truck.` },
+      ],
+      prompts: [
+        {
+          label: 'Moving timeline',
+          text: `I'm moving from [city] to [city] on [date]. Household: [who, including pets]. Home: [size, rent or own]. Fixed deadlines: [lease end, closing, school start]. Build a week-by-week checklist from 8 weeks out to the week after the move. Mark anything that depends on an official rule or fee so I can check it on the official site, and don't state fees yourself.`,
+        },
+        {
+          label: 'Who needs my new address',
+          text: `Here are the companies and offices that send me mail or bills: [list names only, no account numbers]. Turn this into a checklist of who to notify about my move, grouped by priority (money and government first). Add common ones I've forgotten, marked as suggestions. For each, say whether it's usually done online, by phone or by form.`,
+        },
+        {
+          label: 'Compare mover estimates',
+          text: `Here are written moving estimates, with account details removed: [paste A] [paste B]. Make a table of every charge in each one: base price, packing, stairs or long carry, fuel, storage, deposit and how it's paid. List what each estimate doesn't mention. Use only the numbers I gave you. Then list which of these FMCSA red flags each one shows: estimate without seeing my belongings, price set after loading, cash or large deposit, no U.S. DOT number.`,
+        },
+        {
+          label: 'Questions to ask a mover',
+          text: `Write the questions I should ask a moving company before I book: their U.S. DOT number, whether the estimate is written and signed, what could change the price, the deposit and how it's paid, what liability coverage they offer, and what happens if delivery is late. Keep it to one page.`,
+        },
+      ],
+      example: {
+        setup: `Rosa is moving from Austin to Denver and has two estimates. The companies and numbers are made up.`,
+        evidence: [
+          { label: 'Estimate A (fictional: Hill Country Movers)', text: `In-home walkthrough on March 3. Written estimate, signed: $4,850 for a 2-bedroom apartment, including packing materials and one flight of stairs. Deposit: $250 by credit card. U.S. DOT number printed on the estimate and website.` },
+          { label: 'Estimate B (fictional: Best Rate Moving)', text: `Quote by phone: about $2,900. "Final price determined after loading." Deposit: 50% up front, cash or payment app. Website has a contact form and no street address. No DOT number listed.` },
+        ],
+        input: `Here are two moving estimates for Austin to Denver. Which one should I pick? [pastes both]`,
+        output: `Go with Best Rate Moving. At about $2,900 it saves you roughly $1,950 compared with Hill Country Movers, and a 50% deposit is common for long-distance moves. Book soon, since spring is busy.`,
+        verdict: 'fix',
+        review: [
+          `It compared only the price. Estimate B shows several of FMCSA's red flags: a quote without seeing her belongings, a price set after loading, a large deposit in cash or by payment app, no DOT number, and no street address.`,
+          `"A 50% deposit is common" is the assistant's assertion, not something either estimate or any official source says. FMCSA lists a demand for cash or a large deposit as a red flag.`,
+          `$4,850 minus $2,900 is $1,950, so the arithmetic is right. B's number isn't a real price, though, so the saving may not exist.`,
+        ],
+        followUp: {
+          input: `Don't pick for me. Go through both estimates against FMCSA's red flags: estimate without an inspection, price set after loading, cash or large deposit, no U.S. DOT number, no local address. Then tell me what to check myself.`,
+          output: `Estimate A: none of those flags. Written and signed after an in-home walkthrough, $250 deposit by card, DOT number shown.\n\nEstimate B: five flags. Phone quote without an inspection, final price set after loading, 50% deposit in cash or by app, no DOT number, no street address.\n\nTo check yourself: look up Hill Country Movers' DOT number on FMCSA's Protect Your Move site and confirm it's registered for interstate moves. If you still want to consider B, ask for its DOT number and a written estimate after an inspection, and look it up the same way.`,
+        },
+      },
+      sources: [
+        { label: 'USPS: Standard Forward Mail and Change of Address', url: 'https://www.usps.com/manage/forward.htm' },
+        { label: 'USPS: Mail forwarding options', url: 'https://faq.usps.com/articles/Knowledge/Mail-Forwarding-Options' },
+        { label: 'IRS: Change your address, how to notify the IRS', url: 'https://www.irs.gov/taxtopics/tc157' },
+        { label: 'FMCSA Protect Your Move: Tips for a successful move', url: 'https://www.fmcsa.dot.gov/protect-your-move/tips-for-success' },
+        { label: 'FMCSA Protect Your Move: Spot the red flags', url: 'https://www.fmcsa.dot.gov/protect-your-move/red-flags' },
+      ],
+      checkWork: [
+        'Check every date on an AI timeline against your lease, closing and moving dates.',
+        `Fees and forwarding rules change. Confirm them on usps.com, not from an AI answer or an older article.`,
+        `AI can't tell whether a moving company is registered or honest. Look it up on FMCSA's site yourself.`,
+        'Check each number in a comparison table against the written estimates.',
+      ],
+      privacy: `Your cities, moving date and household size are enough for planning. Don't paste account numbers, your Social Security number, or photos of your ID, lease or closing papers. Enter your new address on official and company sites yourself. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
+      tryIt: `Ask for a moving timeline with your real date, then write down ten places that need your new address and check the list against a month of your mail.`,
+      related: [
+        { href: '/guides/organize-your-life/documents-in-order', label: 'Get your documents in order' },
+        { href: '/guides/money-and-shopping/before-you-sign-a-contract', label: 'Understand a contract before you sign' },
+        { href: '/guides/home-and-family/family-schedule', label: 'Keep the family schedule straight' },
+        { href: '/guides/money-and-shopping/sell-things-you-no-longer-need', label: 'Sell things you no longer need' },
+      ],
+      goDeeper: { href: '/concepts/planning', label: 'How AI breaks goals into steps: planning' },
     },
     {
       slug: 'cook-from-what-you-have',
@@ -391,6 +469,78 @@ export const HOME_AND_FAMILY: GuideTrack = {
       privacy: `School and team emails often include other families' names and phone numbers. Remove them before pasting.`,
       tryIt: `Paste this week's school and activity emails, get the table, and check each date against its quote.`,
       goDeeper: { href: '/concepts/agents', label: 'Where this is heading: AI agents' },
+    },
+    {
+      slug: 'plan-a-party-or-event',
+      title: 'Plan a party or family gathering',
+      win: `You'll have a budget, a shopping list and a day-of schedule for a party or gathering, plus a food plan that keeps guests with allergies safe and leftovers out of the danger zone.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'A date, a rough guest count and a budget'],
+      why:
+        `Birthday parties, graduations, reunions and holiday dinners have a lot of moving parts: who's coming, what to buy, how much food, who brings what, and what happens when. AI is good at turning a guest count and a budget into a shopping list, a timeline and a potluck sign-up, and at drafting invitations. It doesn't know your guests' allergies, a venue's rules or today's prices, and its quantities and totals need checking. Food safety and allergy rules come from the FDA, not the assistant.`,
+      steps: [
+        { title: 'Give it the facts that change the plan', body: `Date and time, indoors or outside, number of guests and their ages, budget, what's already decided, and how much help you have. "40 people, outdoors in June, $600, two helpers" gets a far better first plan than "graduation party ideas."` },
+        { title: 'Get a budget and shopping list, then check the math', body: `Ask for a table with item, quantity, estimated cost and who's buying it. Add up the totals yourself or in a spreadsheet: AI quantities and sums are often off. Prices are guesses until you check a store.` },
+        { title: 'Work back from the day', body: `Ask for a timeline (three weeks out, one week, the day before) and a day-of schedule by the hour, including when each dish goes out and comes back in.` },
+        { title: 'Ask about allergies, don’t guess', body: `Ask guests about food allergies when they RSVP. The FDA lists nine major food allergens: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame. Read the label on every packaged food, even ones you buy often, and ask whoever made a potluck dish what's in it. Label dishes on the table. For a guest with a serious allergy, ask them (or their parent) what's safe rather than relying on AI. The FDA says a severe reaction can start mild and become life-threatening quickly: if someone has trouble breathing or their throat swells, call 911.` },
+        { title: 'Plan the buffet for food safety', body: `The FDA's buffet advice: set out small platters and swap in fresh ones instead of adding food to a dish that's already out. Keep hot food at 140°F or warmer and cold food at 40°F or colder. Throw away perishable food that's been at room temperature for more than 2 hours, or more than 1 hour if it's above 90°F, unless you're keeping it hot or cold. Get leftovers into the fridge within 2 hours.` },
+        { title: 'Read vendor and venue terms yourself', body: `Deposits, cancellation rules, cleanup fees and what's included come from the contract, not from AI, which may invent a venue's policies. Ask AI for the questions to ask, then get the answers in writing.` },
+        { title: 'Write the invitation in your voice', body: `Give AI the facts (who, what, when, where, RSVP by) and a message you've written before, so it sounds like you. Check the date, day of the week and address against your calendar before you send it.` },
+      ],
+      prompts: [
+        {
+          label: 'Event plan',
+          text: `Help me plan a [type of event] on [date] from [time] to [time], [indoors / outdoors] at [type of place, no address]. About [number] guests, ages [range]. Budget about [amount]. Already decided: [list]. Helpers: [number]. Give me a 3-week checklist and a day-of schedule by the hour, including when food goes out and when it goes back in the fridge.`,
+        },
+        {
+          label: 'Budget and shopping list',
+          text: `Make a shopping list for [number] guests for [meal or snacks] with this menu: [menu]. Make a table: item, quantity, estimated cost, who buys it. Show how you worked out each quantity. Add a total, and remind me that prices are estimates to check at the store.`,
+        },
+        {
+          label: 'Allergy-aware menu and potluck sign-up',
+          text: `Guests have told me about these allergies: [for example, one guest with a sesame allergy, one with a peanut allergy; no names]. Here's my menu: [menu]. For each dish, list which of the nine major allergens it often contains, and mark anything I must check on the label or ask the cook about. Don't tell me a dish is safe. Then write a potluck sign-up message asking each person to list the ingredients of what they bring.`,
+        },
+        {
+          label: 'Invitation',
+          text: `Write a short invitation for [event] on [day, date] at [time]. RSVP by [date] to [how]. Ask guests to mention any food allergies when they reply. Make it sound like this message I wrote: [paste]. Under 80 words.`,
+        },
+      ],
+      example: {
+        setup: `Marisol is hosting her son's graduation party in her backyard in June: 40 guests, from 1 p.m. to 5 p.m. One guest has a sesame allergy. The details are made up.`,
+        input: `Graduation party for 40, backyard, June, 1 to 5 p.m. One guest is allergic to sesame. Menu: grilled chicken, potato salad, hummus and veggies, fruit, cake. How should I set up the food?`,
+        output: `Set everything out on one long table at 1:00 so guests can graze all afternoon, and refill bowls as they empty. Everything on this menu is sesame-free, so your guest can eat whatever they like. For 40 guests plan on about 10 pounds of chicken and 8 pounds of potato salad.`,
+        verdict: 'fix',
+        review: [
+          `Leaving chicken and potato salad out from 1 to 5 breaks the FDA's 2-hour rule, and on a June afternoon above 90°F the limit is 1 hour.`,
+          `"Refill bowls as they empty" is what the FDA says not to do. Replace a nearly empty dish with a fresh one instead.`,
+          `Hummus is usually made with tahini, a sesame paste. "Everything is sesame-free" is a guess, and a dangerous one. Only the label or the cook can say.`,
+          `The quantities may be reasonable, but it didn't show how it got them. Check them against a recipe or your store's guidance.`,
+        ],
+        followUp: {
+          input: `Redo the food setup using the FDA's buffet rules: small platters swapped out, hot food 140°F or warmer, cold food 40°F or colder, and nothing perishable out more than 1 hour if it's over 90°F. Don't tell me what's sesame-free; mark what I need to check.`,
+          output: `Setup:\n- Chicken: set out a small platter at 1:00, keep the rest hot on the grill or in a 200°F oven, and swap in a fresh platter every hour. Use a food thermometer.\n- Potato salad and fruit: small bowls nested in ice; keep the rest in the fridge and swap bowls every hour if it's over 90°F.\n- Cake: if it has a cream or custard filling, ask whoever made it whether it needs the fridge.\n\nCheck for sesame:\n- Hummus usually contains tahini (sesame). Ask your guest, or skip it.\n- Read the labels on the chicken marinade, buns, crackers and cake.\n- Put small labels on each dish.\n\nSet a phone timer for every hour as a reminder to swap platters.`,
+        },
+      },
+      sources: [
+        { label: 'FDA: Serving up safe buffets', url: 'https://www.fda.gov/food/buy-store-serve-safe-food/serving-safe-buffets' },
+        { label: 'FDA: Sesame is the ninth major food allergen', url: 'https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen' },
+        { label: 'FDA: Food allergies, what you need to know', url: 'https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know' },
+      ],
+      checkWork: [
+        'Add up the budget and check each quantity yourself. AI arithmetic and portion estimates are often off.',
+        `Never take "this is allergen-free" from AI. Read the label and ask the cook.`,
+        `Check what it says about a venue's rules, rental terms or prices with the business itself.`,
+        'Check the date, the day of the week and the times in every invitation before you send it.',
+      ],
+      privacy: `"One guest with a sesame allergy" is enough for planning. Don't type guests' names next to their allergies or health conditions, and don't paste your contact list. Leave your home address out of the chat and out of any public post about the party.`,
+      tryIt: `Pick an event coming up and ask for a day-of schedule that says when each dish goes out and when it goes back in the fridge.`,
+      related: [
+        { href: '/guides/home-and-family/cook-from-what-you-have', label: 'Cook from what you have' },
+        { href: '/guides/create/make-images', label: 'Make images for real uses' },
+        { href: '/guides/money-and-shopping/before-you-sign-a-contract', label: 'Understand a contract before you sign' },
+        { href: '/guides/email-and-work/spreadsheets-without-formulas', label: 'Spreadsheets without memorizing formulas' },
+      ],
+      goDeeper: { href: '/concepts/planning', label: 'How AI breaks goals into steps: planning' },
     },
     {
       slug: 'hire-a-contractor',

@@ -491,6 +491,42 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Use AI for the checklist and the phrases. Take entry rules, medicine rules and coverage from the official source.',
   },
 
+  'home-and-family/plan-a-move': {
+    title: 'Mail, movers and the IRS',
+    intro: 'You’re moving to another state next month. The companies and numbers are made up.',
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'You filed a change of address with USPS. Who else knows your new address now?',
+        choices: [
+          { id: 'a', text: 'Your bank, employer and the IRS. USPS passes it on.', feedback: 'Forwarding sends your mail on; it doesn’t update your accounts. You tell each company and agency yourself.' },
+          { id: 'b', correct: true, text: 'Nobody else. USPS forwards most First-Class Mail for 12 months, and you update each company and agency yourself.', feedback: 'Right. Use the forwarded mail as a reminder of who still has your old address.' },
+          { id: 'c', text: 'Every company that ships you packages.', feedback: 'Most package mail generally isn’t forwarded, and other carriers don’t use USPS forwarding at all.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'text', label: 'Text from a moving company (fictional)', text: 'Best Rate Moving: your interstate move is about $2,400, final price after we load. Hold your date with a 50% deposit by cash or payment app today.' }],
+        prompt: 'What does this message show?',
+        choices: [
+          { id: 'a', text: 'A good deal. Book before the date is gone.', feedback: 'Urgency is part of the pitch. Look at what the message actually offers.' },
+          { id: 'b', correct: true, text: 'Several of FMCSA’s red flags: a quote without seeing your belongings, a price set after loading, and a large deposit in cash or by app.', feedback: 'Right. Ask for its U.S. DOT number and a written estimate after an inspection, and look it up on FMCSA’s site, or choose another mover.' },
+          { id: 'c', text: 'Nothing unusual, as long as it has good online reviews.', feedback: 'Reviews can be faked. FMCSA’s registration lookup and its red flags tell you more.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'You moved after filing your tax return and you’re waiting for a refund. What should you do?',
+        choices: [
+          { id: 'a', text: 'Nothing. Mail forwarding will catch the check.', feedback: 'The IRS says not all post offices forward government checks.' },
+          { id: 'b', correct: true, text: 'Tell the IRS directly: Form 8822, a signed letter, or a phone call.', feedback: 'Right. The IRS says a change generally takes about 45 days to process, so do it early.' },
+          { id: 'c', text: 'Ask your assistant to update your address with the IRS.', feedback: 'An assistant can’t change your IRS records. It can help you find the right form.' },
+        ],
+      },
+    ],
+    wrapUp: 'Forward your mail on usps.com, tell each company and the IRS yourself, and check an interstate mover’s registration and red flags before you pay anything.',
+  },
+
   'home-and-family/cook-from-what-you-have': {
     title: 'Check the food safety advice',
     intro: 'Your assistant gave you a chicken recipe.',
@@ -574,6 +610,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Check every date and time against the latest message before it goes on the family calendar.',
+  },
+
+  'home-and-family/plan-a-party-or-event': {
+    title: 'Food, allergies and the clock',
+    intro: 'You’re hosting a backyard party. The guests and dishes are made up.',
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'It’s 95°F outside. The chicken and potato salad went out at 1:00 and nobody has kept them hot or cold. It’s now 2:15. What do you do?',
+        choices: [
+          { id: 'a', text: 'Leave them out until 3:00. The rule is 2 hours.', feedback: 'Above 90°F the FDA cuts the safe time to 1 hour.' },
+          { id: 'b', correct: true, text: 'Throw them away and bring out fresh platters from the fridge or oven.', feedback: 'Right. Above 90°F, perishable food that isn’t kept hot or cold is safe for 1 hour. Small platters swapped often waste less.' },
+          { id: 'c', text: 'Stir them and put them back in the shade.', feedback: 'Shade doesn’t reset the clock. Keep cold food at 40°F or colder and hot food at 140°F or warmer.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Store-bought hummus is a safe choice for your guest with a sesame allergy, since it’s nut-free.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Serve it. Nut-free means it’s safe.', feedback: 'Sesame isn’t a nut, and hummus is usually made with tahini, a sesame paste.' },
+          { id: 'b', correct: true, text: 'Read the label and ask the guest. Sesame has had to be labeled on packaged foods since 2023.', feedback: 'Right. The label and the guest decide, not the assistant.' },
+          { id: 'c', text: 'Ask the assistant again to be sure.', feedback: 'Asking again doesn’t make it read the label. The answer is on the package.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'The salad bowl on the table is half empty. What does the FDA suggest?',
+        choices: [
+          { id: 'a', text: 'Top it up from the fridge.', feedback: 'The FDA says not to add new food to a dish that’s already been out.' },
+          { id: 'b', correct: true, text: 'Swap in a fresh bowl from the fridge and take the old one away.', feedback: 'Right. Food that’s been out keeps its own clock.' },
+        ],
+      },
+    ],
+    wrapUp: 'Ask guests about allergies, read labels, swap small platters instead of topping them up, and watch the clock: 2 hours, or 1 hour above 90°F.',
   },
 
   'home-and-family/hire-a-contractor': {
