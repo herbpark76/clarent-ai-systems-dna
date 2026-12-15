@@ -53,7 +53,7 @@ function parseYaml(fmLines: string[]): ArticleMeta {
     const colonIdx = line.indexOf(':');
     if (colonIdx === -1) continue;
     const key = line.slice(0, colonIdx).trim();
-    const value = line.slice(colonIdx + 1).trim();
+    const value = unquote(line.slice(colonIdx + 1).trim());
 
     switch (key) {
       case 'slug':
@@ -88,13 +88,28 @@ function parseYaml(fmLines: string[]): ArticleMeta {
   return meta;
 }
 
+// YAML lets a value be wrapped in quotes, which authors use when a title
+// contains a colon. Strip one matching pair so the quotes are not displayed.
+function unquote(value: string): string {
+  if (value.length < 2) return value;
+  const first = value[0];
+  const last = value[value.length - 1];
+  if (first === '"' && last === '"') {
+    return value.slice(1, -1).replace(/\\(["\\])/g, '$1');
+  }
+  if (first === "'" && last === "'") {
+    return value.slice(1, -1).replace(/''/g, "'");
+  }
+  return value;
+}
+
 function parseListValue(value: string): string[] {
   if (!value) return [];
   if (value.startsWith('[') && value.endsWith(']')) {
     return value
       .slice(1, -1)
       .split(',')
-      .map((s) => s.trim())
+      .map((s) => unquote(s.trim()))
       .filter(Boolean);
   }
   return [];
