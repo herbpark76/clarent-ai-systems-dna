@@ -115,6 +115,31 @@ A second ChatGPT review confirmed 8 of last round's 11 fixes and found 3 partly 
 | iCloud exception applies to Delete from device too | https://support.apple.com/en-us/108782 | Confirmed. The photo lesson intro, steps, practice and try-it now carry the exception. |
 | EOB may not subtract direct payments: the quiz answer must subtract them | CMS EOB guide (above) | Quiz answer updated. |
 
+## December 14, 2026 (tool-path re-check): Learn anything
+
+How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). A lesson's `checked` date is the oldest page copy behind that tool's steps, not the day the check was run. "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so those pages were opened in Chrome).
+
+| Instruction in lesson | Official page | Page copy | Status | Notes |
+|---|---|---|---|---|
+| ChatGPT tutor mode: "+ next to the message box, then Study and learn" | https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt | Live | **Corrected** | The page says: type @study at the start of your message and select Study, or select + and search for Study. "Study and learn" isn't on the page. Steps rewritten. |
+| ChatGPT: chatgpt.com/studymode; @study | same page | Live | Verified | chatgpt.com/studymode is given for the web. Added from the page: study mode isn't available in projects or custom GPTs. |
+| Gemini: "In the message box, open Tools and choose Guided Learning" | https://support.google.com/gemini/answer/16448384 (Computer and Android versions) | Dec 5, Dec 6 | **Corrected** | Computer: Add files > More tools > Guided Learning. Android: Add files > Guided Learning. Sign-in required; gradual release in the mobile app. Steps and a "You'll need" line rewritten to match. |
+| Gemini on iPhone: where Guided Learning sits | same article, iPhone version | Sep 16 | Partial | The only iPhone copy the tool returned is from September and matches Android; a search excerpt of the same page shows it under More. The step hedges ("may sit under More"). |
+| Gemini: "can make quizzes and flashcards" | same article | Dec 5 | Removed | Not confirmed in the part of the page read. Replaced with a description the page supports. |
+| Claude: "offers a learning mode ... choose it from the options in the message box" | https://www.anthropic.com/news/introducing-claude-for-education; https://support.anthropic.com/en/articles/10181068 | Dec 14; unknown | **Corrected, not dated** | Anthropic describes learning mode as part of Claude for Education. The styles help page lists Normal, Concise, Formal and Explanatory, with no learning style. No help page describes a learning mode on personal accounts, so the step no longer points at the message box. No `checked` date: the only source is an announcement, and the styles page copy had no date. |
+| Copilot: tutor prompt only | n/a | n/a | Not dated | No menu path to check. Microsoft's Study and Learn agent is for Microsoft 365 Education accounts (seen in search excerpts of support.microsoft.com, not opened), so it isn't added. |
+| Voice mode: "sound-wave or microphone button next to the message box" in all four phone apps | https://help.openai.com/en/articles/20001274-chatgpt-voice; https://support.claude.com/en/articles/11101966-use-voice-mode; https://support.google.com/gemini/answer/15274899; https://support.microsoft.com/en-gb/topic/using-copilot-voice-with-microsoft-copilot-efad42fc-d593-49c6-98bf-5ed94c881c32 | Live; Live; Dec 6; Nov 24 | **Corrected** | ChatGPT, Claude and Copilot: a Voice button in the message box (the microphone beside it is dictation in ChatGPT and Claude). Gemini: tap Live at the bottom; not in the web app. Microsoft's page says Copilot Voice depends on subscription and region. |
+| Privacy: "Voice chats may be stored like text chats" | Claude, Gemini and Copilot pages above | Live; Dec 6; Nov 24 | Verified for three | Claude saves the transcript in chat history and doesn't keep audio by default; Gemini gives a transcript when a Live chat ends; Copilot keeps a transcript with your history. Not confirmed for ChatGPT in the part of the page read. |
+
+Dates set in `learnAnything.ts`: ChatGPT December 14, 2026; Gemini December 5, 2026. Claude and Copilot keep the "not re-checked yet" line.
+
+Sources swapped: the Yahoo/Lifehacker and TechCrunch articles are replaced by OpenAI's and Google's help pages and Anthropic's Claude for Education announcement. Four official voice pages added to the language-practice lesson.
+
+Still unverified in this track:
+
+- Claude: no official help page for a learning mode on personal accounts.
+- Gemini Guided Learning on iPhone: no recent copy of the iPhone help page.
+- Copilot voice on the free plan: Microsoft's page says it depends on subscription and region without listing which.
 ## December 14, 2026 (tool-path re-check): Stay safe
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). A lesson's `checked` date is the oldest page copy behind that tool's steps, not the day the check was run, so the site never claims a page was current on a day nobody saw it. "Live" means the page was opened directly on December 14.
