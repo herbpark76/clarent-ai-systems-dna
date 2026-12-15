@@ -739,6 +739,9 @@ Estimated total: about $104 at a typical US supermarket.`,
       privacy:
         `Keep IDs, tax returns and statements in your own storage. If you want one explained, type or paste only the part you need and replace account and ID numbers with [removed] rather than uploading the whole document. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
       tryIt: 'Scan three papers from your counter, name them date-first, and ask your assistant to explain the most confusing one. Check its dates against the paper.',
+      related: [
+        { href: '/guides/money-and-shopping/get-organized-for-tax-season', label: 'Get organized for tax season' },
+      ],
       goDeeper: { href: '/concepts/rag', label: 'How AI answers from your own documents: RAG' },
     },
 

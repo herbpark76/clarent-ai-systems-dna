@@ -96,6 +96,11 @@ export interface GuideLesson {
   privacy: string;
   tryIt: string;
   goDeeper?: { href: string; label: string };
+  /**
+   * Other lessons that help with the same job. Each href must be a real
+   * lesson (`/guides/<track>/<lesson>`) or guide page; a test checks this.
+   */
+  related?: { href: string; label: string }[];
 }
 
 export interface GuideTrack {

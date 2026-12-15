@@ -1,0 +1,60 @@
+{
+  "slug": "cost-and-latency-budgets-for-agents",
+  "questions": [
+    {
+      "question": "Why does the input cost of an agent run grow faster than the number of steps?",
+      "options": [
+        "Providers raise the price per token after ten requests",
+        "Each step re-sends the conversation so far, so every step is larger than the one before",
+        "Tool calls are billed twice",
+        "The system prompt gets longer at every step"
+      ],
+      "answer": 1,
+      "explanation": "History accumulates. If each step adds 2,000 tokens, step 30 alone sends about 60,000 tokens of input, and the whole run has sent about 930,000."
+    },
+    {
+      "question": "Which figure does the article say matters most when judging an agent's cost?",
+      "options": [
+        "Cost per model call",
+        "Cost per million output tokens",
+        "The monthly invoice total",
+        "Cost per successful task: the average cost of an attempt divided by the success rate"
+      ],
+      "answer": 3,
+      "explanation": "A cheap run that often fails is expensive per result. Dividing by the success rate ties spending to what the agent actually delivers."
+    },
+    {
+      "question": "What should a per-task budget include besides the limits themselves?",
+      "options": [
+        "A decision about what happens when a limit is reached, such as stopping, summarizing and escalating",
+        "A list of every token the model is allowed to produce",
+        "The name of the developer who wrote the prompt",
+        "A guarantee that the limit will never be hit"
+      ],
+      "answer": 0,
+      "explanation": "A cap with no plan just produces a failed run. Decide in advance whether the agent stops, hands over to a person or falls back to a fixed path."
+    },
+    {
+      "question": "In the worked example, where does most of the saving come from?",
+      "options": [
+        "Shortening the model's replies",
+        "Switching to a larger model",
+        "Not re-sending old tool results at every step, then caching the stable prefix",
+        "Running the steps in parallel"
+      ],
+      "answer": 2,
+      "explanation": "Output was about 7 cents in every version. Trimming history cut input from 270,000 to 162,000 tokens, and caching the prefix lowered the price of what remained."
+    },
+    {
+      "question": "What does running independent tool calls in parallel improve?",
+      "options": [
+        "Cost, because parallel calls are discounted",
+        "Accuracy, because the model sees fewer results",
+        "Neither cost nor latency",
+        "Latency, because the calls no longer wait for each other; the cost is about the same"
+      ],
+      "answer": 3,
+      "explanation": "Parallelism shortens the wait without reducing the tokens processed. To cut cost you need fewer steps, smaller context or cheaper models."
+    }
+  ]
+}

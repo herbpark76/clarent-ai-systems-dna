@@ -74,7 +74,7 @@ export const EMAIL_AND_WORK: GuideTrack = {
       why:
         `Reports, policies and contracts are long, and the part that matters to you may be on page 14. AI can map a document quickly and point you to the right section. It can also miss or blur details, so use it to decide what to read, not to replace reading.`,
       steps: [
-        { title: 'Upload or paste the document', body: `All four assistants accept PDFs and documents. Very long files may be cut off, so ask: "Did you read the whole document? What's on the last page?"` },
+        { title: 'Upload or paste the document', body: `ChatGPT, Claude, Gemini and Copilot all let you attach documents to a chat. File types and size limits differ by assistant and plan, and Microsoft's file page for Copilot covers its Microsoft 365 plans. In ChatGPT, select + in the message box, then Add photos & files; in Gemini, Add files, then Upload files. If yours won't take the file, paste the text instead. Very long files may be cut off, so ask: "Did you read the whole document? What's on the last page?"` },
         { title: 'Ask questions with page numbers', body: `Ask for page or section numbers with every answer, so you can jump to the original.` },
         { title: 'Ask what it would want to double-check', body: `End with "What parts of this did you find ambiguous?" That's often where the real issues are.` },
       ],
@@ -110,6 +110,12 @@ export const EMAIL_AND_WORK: GuideTrack = {
       ],
       privacy: `Internal documents may be confidential. Use the AI tool your employer approves for work files, not a personal account.`,
       tryIt: `Take one long document you've been putting off, map it with the first prompt, then read the three sections it points to.`,
+      sources: [
+        { label: 'OpenAI: Uploading files to ChatGPT', url: 'https://help.openai.com/en/articles/8555545-file-uploads-faq' },
+        { label: 'Claude: Upload files to Claude', url: 'https://support.claude.com/en/articles/8241126-upload-files-to-claude' },
+        { label: 'Google: Attach and analyze files in Gemini Apps', url: 'https://support.google.com/gemini/answer/14903178' },
+        { label: 'Microsoft: File formats supported by Microsoft Copilot', url: 'https://support.microsoft.com/en-us/microsoft-365-copilot/file-upload-in-microsoft-copilot' },
+      ],
       goDeeper: { href: '/concepts/context-windows', label: 'How much AI can read at once: context windows' },
     },
     {
@@ -121,7 +127,7 @@ export const EMAIL_AND_WORK: GuideTrack = {
       why:
         `Most people know what they want from a spreadsheet but not the formula. AI is good at writing and explaining formulas. Spreadsheet mistakes spread quietly, though, so every AI formula gets tested on a few rows you can check by hand.`,
       steps: [
-        { title: 'Use AI inside the spreadsheet, if you have it', body: `Copilot in Excel needs Microsoft 365 Premium, or a Personal or Family plan with AI credits. Gemini in Google Sheets comes with Google's paid AI plans and many work accounts. Look for the Copilot or Gemini button in the toolbar.` },
+        { title: 'Use AI inside the spreadsheet, if you have it', body: `Copilot in Excel needs Microsoft 365 Premium, a Personal or Family plan with AI credits, or a work account with Copilot. Its button now sits in a corner of the workbook; right-click it and choose Move to ribbon if you prefer it there. Gemini in Google Sheets needs an eligible Google AI plan or Google Workspace account: click Ask Gemini at the top right.` },
         { title: 'Or describe your columns to any assistant', body: `Tell it the column letters and what's in them, with two example rows. Ask for the formula and a plain-English explanation.` },
         { title: 'Test on three rows', body: `Pick three rows, work out the answer by hand or with a calculator, and compare. Do this before you trust the formula on 3,000 rows.` },
         { title: 'Ask it to explain a sheet you inherited', body: `Paste a formula you don't understand and ask what it does, step by step.` },
@@ -163,6 +169,8 @@ export const EMAIL_AND_WORK: GuideTrack = {
       tryIt: `Pick one spreadsheet task you do by hand, get a formula for it, and test it on three rows.`,
       sources: [
         { label: 'Microsoft: Copilot in Excel FAQ', url: 'https://support.microsoft.com/excel/copilot/frequently-asked-questions-about-copilot-in-excel' },
+        { label: 'Microsoft: The Copilot button in Word, Excel and PowerPoint', url: 'https://support.microsoft.com/en-us/office/foundations-experiences/copilot-dab/the-copilot-dynamic-action-button-in-word-excel-and-powerpoint' },
+        { label: 'Google: Collaborate with Gemini in Google Sheets', url: 'https://support.google.com/docs/answer/14356410' },
       ],
       goDeeper: { href: '/concepts/tool-calling', label: 'How AI uses tools like spreadsheets: tool calling' },
     },

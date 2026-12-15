@@ -2,7 +2,7 @@ import type { GuideTrack } from './types';
 
 /**
  * Track: Stay safe. Checked December 2026.
- * Facts from FTC consumer alerts and Apple/Google help and announcements.
+ * Facts from FTC consumer alerts and Apple/Google help pages.
  */
 export const STAY_SAFE: GuideTrack = {
   slug: 'stay-safe',
@@ -73,28 +73,31 @@ export const STAY_SAFE: GuideTrack = {
           title: 'Turn on call and message screening',
           steps: {
             iphone: [
-              'Open Settings, then Apps, then Phone.',
-              'Under Screen Unknown Callers, choose Ask Reason for Calling. Your iPhone answers unknown numbers silently and asks the caller to say who they are and why they\'re calling, then shows you the answer.',
-              'In Messages, texts from unknown senders and likely spam are sorted into their own lists, so they don\'t mix with your real messages.',
+              'Calls: open Settings, then Apps, then Phone.',
+              'Under Screen Unknown Callers, choose Ask Reason for Calling. Your iPhone answers calls from numbers that aren\'t in your contacts without ringing, asks the caller for their name and why they\'re calling, then rings and shows you the answer so you can decide.',
+              'Texts: open Messages, tap the Filter button, then Manage Filtering, and turn on Screen Unknown Senders. It is off by default. Messages from people you don\'t know then go to their own Unknown Senders list.',
+              'In the same place, check that Filter Spam is on. It is on by default and moves likely junk to a Spam folder without notifying you.',
             ],
             android: [
-              'Calls: open the Phone app (Phone by Google), tap More, then Settings, then Scam Detection, and turn it on. It\'s off by default, and it beeps at the start of calls so the other person knows it\'s on.',
-              'Texts: in Google Messages, tap your profile picture, then Messages settings, then Protection & Safety (or Spam protection), and make sure protection is on. It is usually on by default.',
-              'On Pixel phones you can also open Settings, Security & privacy, More security & privacy, Scam Detection to warn you about scam messages in other chat apps.',
+              'Calls (Pixel phones): open the Phone app (Phone by Google), tap More, then Settings, then Scam Detection, and turn it on. It\'s off by default, and it beeps at the start of calls and every few minutes so the other person knows it\'s on.',
+              'Texts: in Google Messages, tap your profile picture, then Messages settings, then Protection & Safety, then Spam and scam protection. Standard protection is on by default; you can switch to Enhanced protection here.',
+              'On Pixel phones, also open Settings, Security & privacy, More security & privacy, Scam Detection, and check that Message scams is on. It is on by default and warns you about suspicious messages in supported chat apps.',
               'When a call or message is flagged, you\'ll see a warning on screen. Hang up or don\'t reply.',
             ],
           },
           requires: {
-            iphone: 'Call Screening: iOS 26 or later (iPhone 11 and newer). No Apple Intelligence needed.',
-            android: 'Scam Detection for calls: Pixel phones in supported countries, expanding to some Samsung phones. Message protection: Google Messages in 20+ countries.',
+            iphone: 'iOS 26 or later. Call screening is offered only in some languages and regions; US English is one of them.',
+            android: 'Scam Detection for calls: Google Pixel only. Pixel 6 and later in the US; Pixel 9 and later in Australia, Canada, France, Germany, India, Ireland, Italy, Japan, Mexico, Singapore, Spain and the UK. Text protection: the Google Messages app, where your phone offers it.',
           },
           help: {
+            iphone: { label: 'Apple: Manage unknown callers on iPhone', url: 'https://support.apple.com/en-us/111106' },
             android: { label: 'Google: Use Scam Detection (Phone app)', url: 'https://support.google.com/phoneapp/answer/15654065' },
           },
           notFound: {
-            iphone: 'On iOS 18 or earlier, use Silence Unknown Callers in the same place. It sends unknown numbers to voicemail.',
-            android: 'Samsung and other phones may have their own spam settings in their Phone app. Look for "Caller ID and spam protection."',
+            iphone: 'If you don\'t see Ask Reason for Calling, choose Silence instead: calls from numbers you haven\'t saved are silenced and sent to voicemail. On iOS 18, the setting in the same place is called Silence Unknown Callers.',
+            android: 'Scam Detection for calls is only on Pixel phones. On other Android phones, look in your Phone app\'s settings for a spam or caller ID option; the name varies by phone maker. If Google Messages doesn\'t show Spam and scam protection, it isn\'t available on your device yet.',
           },
+          checked: { iphone: 'December 11, 2026', android: 'December 6, 2026' },
         },
       ],
       prompts: [
@@ -118,11 +121,17 @@ export const STAY_SAFE: GuideTrack = {
         `No screening tool catches everything. Treat unexpected requests for money, codes or passwords as scams until proven otherwise.`,
         `Never click links in messages to "check" them. Go to the company's site yourself.`,
       ],
-      privacy: `Call screening on iPhone runs on the device. Google says call Scam Detection on Android also runs on the device and isn't stored or shared.`,
+      privacy: `Apple says call screening and spam filtering on iPhone work on the device. Google says Scam Detection for calls on Pixel is processed on the device, and that call audio and transcripts aren't stored or sent to Google. Google Messages checks texts on your phone in Standard protection, but it does send links from messages to Google to check whether they're safe.`,
       tryIt: `Turn on call screening and message protection on your phone today, and help one family member do the same.`,
       sources: [
-        { label: 'Apple: scam and fraud protections (iOS 26)', url: 'https://www.apple.com/sg/newsroom/2025/10/apple-helps-safeguard-users-from-scams-and-fraud-while-protecting-personal-data/' },
-        { label: 'Google: Android scam protection', url: 'https://blog.google/security/new-android-scam-protections/' },
+        { label: 'Apple: Manage unknown callers on iPhone', url: 'https://support.apple.com/en-us/111106' },
+        { label: 'Apple: View conversations from unknown senders in Messages', url: 'https://support.apple.com/en-us/125068' },
+        { label: 'Apple: View and recover spam messages on iPhone', url: 'https://support.apple.com/en-us/124159' },
+        { label: 'Apple: iOS feature availability (Call Screening languages)', url: 'https://www.apple.com/ios/feature-availability/' },
+        { label: 'Google: Use Scam Detection (Phone app)', url: 'https://support.google.com/phoneapp/answer/15654065' },
+        { label: 'Google: Spam and scam protection in Google Messages', url: 'https://support.google.com/messages/answer/9327903' },
+        { label: 'Google: Spam and scam detection on Pixel phones', url: 'https://support.google.com/pixelphone/answer/16704479' },
+        { label: 'Apple Newsroom: scam and fraud protections (announcement, context only)', url: 'https://www.apple.com/sg/newsroom/2025/10/apple-helps-safeguard-users-from-scams-and-fraud-while-protecting-personal-data/' },
       ],
       goDeeper: { href: '/concepts/guardrails', label: 'How AI filters and protects: guardrails' },
     },
@@ -176,7 +185,7 @@ export const STAY_SAFE: GuideTrack = {
       steps: [
         { title: 'Pause on strong emotions', body: `Fakes are designed to make you angry, scared or excited. That feeling is the cue to check before sharing.` },
         { title: 'Find the source', body: `Who first posted it? Is a reputable news organization reporting it? Search the claim plus "fact check."` },
-        { title: 'Do a reverse image search', body: `Use Google Lens or another reverse image search to see where an image first appeared and whether it's been debunked.` },
+        { title: 'Do a reverse image search', body: `Use Google Lens or another reverse image search to see which websites carry the same or a similar image, and whether it's been debunked.` },
         { title: 'Look for content labels', body: `Some platforms and AI tools label AI-made content. A label helps, but no label doesn't mean it's real.` },
       ],
       prompts: [

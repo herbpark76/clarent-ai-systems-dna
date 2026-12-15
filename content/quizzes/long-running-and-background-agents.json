@@ -1,0 +1,60 @@
+{
+  "slug": "long-running-and-background-agents",
+  "questions": [
+    {
+      "question": "What is the basic shape of a background run?",
+      "options": [
+        "Keep one HTTP request open until the agent finishes",
+        "Submit the work, get an identifier, then poll or receive a webhook for the result",
+        "Send the task by email and wait for a reply",
+        "Run the agent only while a user has the page open"
+      ],
+      "answer": 1,
+      "explanation": "Long work can't sit on an open connection. You start the run, keep its ID, and check status or get notified, with a way to cancel."
+    },
+    {
+      "question": "Why must steps in a checkpointed agent be safe to repeat?",
+      "options": [
+        "Because models always produce the same output twice",
+        "Because checkpoints are deleted after one hour",
+        "Because resuming replays from the last checkpoint, so code after it can run again",
+        "Because the model needs two attempts to call a tool correctly"
+      ],
+      "answer": 2,
+      "explanation": "A resume starts from the last saved point. Anything after it may execute a second time, so writes need idempotency keys or recorded results."
+    },
+    {
+      "question": "In LangGraph's durability modes, what does \"sync\" trade for its higher durability?",
+      "options": [
+        "Some performance, because every checkpoint is written before the next step starts",
+        "The ability to pause for a human",
+        "Support for database-backed checkpointers",
+        "Nothing: it is faster than the other modes"
+      ],
+      "answer": 0,
+      "explanation": "\"sync\" persists before continuing, which is the safest and adds overhead per step. \"async\" saves in the background, and \"exit\" saves only when the run ends."
+    },
+    {
+      "question": "In the multi-session approach described here, what does every session after the first do?",
+      "options": [
+        "Rebuild the whole application from the original prompt",
+        "Delete the progress notes so the context stays small",
+        "Work on as many features as possible before the context fills",
+        "Read the notes and history, work on one feature, test it, commit and update the notes"
+      ],
+      "answer": 3,
+      "explanation": "Each session starts with no memory, so state lives in files and version control. One feature per session avoids half-built work and premature \"done\"."
+    },
+    {
+      "question": "What should a pending human approval in a long run always have?",
+      "options": [
+        "A summary written by the agent instead of the real details",
+        "An expiry and a default for what happens if nobody answers",
+        "Automatic approval after five minutes",
+        "A copy of the full conversation history"
+      ],
+      "answer": 1,
+      "explanation": "A run that waits forever is stuck. Show the exact action, set an expiry, and default to doing nothing and escalating."
+    }
+  ]
+}

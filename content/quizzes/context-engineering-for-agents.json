@@ -1,0 +1,60 @@
+{
+  "slug": "context-engineering-for-agents",
+  "questions": [
+    {
+      "question": "How does context engineering differ from prompt engineering?",
+      "options": [
+        "It only applies to models with very large context windows",
+        "It covers everything the model sees on each call, including tools, retrieved data and history, as well as the instructions",
+        "It replaces the system prompt with retrieved documents",
+        "It is another name for fine-tuning a model on your own data"
+      ],
+      "answer": 1,
+      "explanation": "Prompt engineering is about wording the instructions. Context engineering decides what the whole window holds on each step, much of which you never wrote yourself."
+    },
+    {
+      "question": "What did Chroma's 2025 \"Context Rot\" report find across the 18 models it tested?",
+      "options": [
+        "Performance fell as the input grew longer, even on simple tasks",
+        "Performance improved steadily until the context window was full",
+        "Only small open-source models were affected by long inputs",
+        "Distractor passages had no measurable effect"
+      ],
+      "answer": 0,
+      "explanation": "The report found results became less reliable as input length grew, and that even one distractor passage lowered accuracy. More context is not automatically better."
+    },
+    {
+      "question": "What is just-in-time retrieval?",
+      "options": [
+        "Running a vector search before every call and pasting in the top results",
+        "Caching the system prompt so it loads faster",
+        "Summarizing the conversation when the window is nearly full",
+        "Keeping lightweight identifiers such as file paths in context and loading the content with tools only when it is needed"
+      ],
+      "answer": 3,
+      "explanation": "The agent holds pointers and fetches the detail on demand. It keeps the window small, at the cost of slower exploration that depends on good tools."
+    },
+    {
+      "question": "Why should rules that must always hold not live only in the conversation history?",
+      "options": [
+        "The model ignores anything a user says after the first message",
+        "Conversation messages are never sent back to the model",
+        "Compaction can drop or blur them, so they belong in the system prompt or instruction file",
+        "History is billed at a higher rate than the system prompt"
+      ],
+      "answer": 2,
+      "explanation": "Compaction is lossy. Instructions given early in a long session can be lost in the summary, so keep lasting rules somewhere your code or harness always reloads."
+    },
+    {
+      "question": "In the worked example, what happens to older tool results when the context is over budget?",
+      "options": [
+        "They are sent to a second model for fact-checking",
+        "They are folded into the agent's notes and replaced by short stubs that say how to fetch them again",
+        "They are moved to the top of the prompt so they are cached",
+        "They are deleted along with the agent's notes"
+      ],
+      "answer": 1,
+      "explanation": "The sketch keeps the last three results in full, summarizes older findings into notes the code owns, and leaves stubs so the agent can re-run a tool if it needs the detail."
+    }
+  ]
+}
