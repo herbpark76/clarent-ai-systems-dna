@@ -115,6 +115,20 @@ A second ChatGPT review confirmed 8 of last round's 11 fixes and found 3 partly 
 | iCloud exception applies to Delete from device too | https://support.apple.com/en-us/108782 | Confirmed. The photo lesson intro, steps, practice and try-it now carry the exception. |
 | EOB may not subtract direct payments: the quiz answer must subtract them | CMS EOB guide (above) | Quiz answer updated. |
 
+## December 14, 2026 (tool-path re-check): Health and fitness
+
+All five lessons were read in full for tool-specific menu paths and settings instructions: Prepare for a doctor visit, Understand test results and medical paperwork, Plan meals, Build a workout habit, Track how you feel. None names a menu, button or setting in a specific app, and the track has no per-tool step sections, so there was nothing to confirm against a vendor page and no `checked` date to set.
+
+| Item | Source | Status | Notes |
+|---|---|---|---|
+| "Check your assistant's settings on training" (doctor-visit privacy note) | The per-assistant training settings are in Organize your life, lesson 3 | Not re-read today | Checked December 11 (see above). The health lesson only points to the setting and names no path. |
+| Shared temporary-chat line ("keeps it out of your history and memory, but the company may still keep a copy for weeks") | OpenAI, Claude and Gemini pages listed under December 11 and 12 | Not re-read today | Wording unchanged. |
+| 911 and 988 | Standard US emergency numbers | Not re-read today | Unchanged from December 11. |
+
+No lesson text changed in this track.
+
+Still unverified in this track: nothing tool-specific. The two privacy lines above rest on the December 11 and 12 checks.
+
 ## Not yet checked (do next)
 
 - ChatGPT custom instructions/memory path (L1). The help page couldn't be read.
