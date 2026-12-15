@@ -3,7 +3,7 @@ slug: caching-batching-and-rate-limits
 title: "Caching, Batching and Rate Limits: Running LLM Apps in Production"
 category: Integration
 description: How prompt caching, batch APIs, retries with backoff and streaming cut the cost and latency of LLM apps and keep them inside provider limits.
-concepts: [deployment, apis, tokens, context-windows, monitoring]
+concepts: [deployment, apis, tokens, context-windows, monitoring, cost-and-latency]
 updated: 2026-12-11
 ---
 

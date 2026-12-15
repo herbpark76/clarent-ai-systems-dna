@@ -42,6 +42,7 @@ const SYNONYMS: Record<string, string[]> = {
   write: ['write', 'writing', 'draft', 'drafting', 'wording', 'edit', 'editing', 'rewrite'],
   kids: ['kids', 'kid', 'child', 'children', 'homework', 'son', 'daughter', 'teen', 'teenager', 'school'],
   trip: ['trip', 'travel', 'vacation', 'holiday', 'itinerary', 'packing'],
+  abroad: ['abroad', 'overseas', 'international', 'foreign', 'passport', 'passports', 'visa', 'visas', 'embassy', 'customs'],
   cook: ['cook', 'cooking', 'recipe', 'recipes', 'dinner', 'dinners', 'meal', 'meals', 'food', 'fridge', 'groceries', 'grocery'],
   exercise: ['exercise', 'workout', 'workouts', 'fitness', 'gym', 'running', 'walking'],
   job: ['job', 'jobs', 'resume', 'cv', 'interview', 'interviews', 'career', 'cover'],

@@ -11,7 +11,7 @@ export const HOME_AND_FAMILY: GuideTrack = {
   tagline: 'Trips, meals, homework and the house, a little easier.',
   checked: 'December 2026',
   description:
-    `Five lessons for running a household: planning trips, cooking from what you have, helping kids learn (without doing their homework), troubleshooting things around the house, and keeping the family schedule straight. Each one shows where AI saves time and what you still need to check.`,
+    `Short lessons for running a household: planning trips at home and abroad, cooking from what you have, helping kids learn (without doing their homework), troubleshooting the house and its appliances, hiring help, and keeping the family schedule straight. Each one shows where AI saves time and what you still need to check.`,
   lessons: [
     {
       slug: 'plan-a-trip',
@@ -54,6 +54,77 @@ export const HOME_AND_FAMILY: GuideTrack = {
       ],
       privacy: `Kids' ages help with planning. Names, school details and exact travel dates you'd rather not share aren't needed.`,
       tryIt: `Ask for a draft itinerary for your next trip and confirm the hours of the top two stops.`,
+      related: [
+        { href: '/guides/home-and-family/get-ready-for-an-international-trip', label: 'Get ready for an international trip' },
+      ],
+      goDeeper: { href: '/concepts/search', label: 'How AI finds current information: search' },
+    },
+    {
+      slug: 'get-ready-for-an-international-trip',
+      title: 'Get ready for an international trip',
+      win: `You'll have a pre-trip checklist for documents, health, money and phones, and know which passport, visa and entry rules to confirm on official sites before you book.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'Where and when you’re going', 'Your passport’s expiration date'],
+      why:
+        `Traveling abroad adds things a trip at home doesn't have: passport validity rules, visas, medicines that are legal here and not there, and health coverage that stops at the border. AI is good at building a checklist and timeline for your trip, translating, and explaining unfamiliar terms. Entry rules and safety conditions change, and AI is often out of date about them, so those come from the State Department and the destination country's own embassy.`,
+      steps: [
+        { title: 'Check your passport before you book', body: `Look at the expiration date now. Some countries, especially in Europe, require your passport to be valid for at least six more months after your travel dates. Passports for children under 16 are valid for only 5 years. If you need a new one, apply early; travel.state.gov shows current processing times.` },
+        { title: 'Read your destination’s page on travel.state.gov', body: `Each country page lists the Travel Advisory level, entry, exit and visa requirements, passport validity rules, local laws, vaccine and health information, and U.S. embassy contacts. Some countries require a visa or an electronic travel authorization, so confirm with that country's embassy. Use AI to explain what you read there, not to replace it.` },
+        { title: 'Enroll in STEP', body: `The State Department's Smart Traveler Enrollment Program emails you alerts from the U.S. embassy or consulate at your destination: security, health, weather and Travel Advisory updates. It also helps the embassy reach you or your emergency contact in an emergency.` },
+        { title: 'Copy your documents', body: `Make several copies of your passport and other travel documents. Give one set to someone you trust at home, keep one set separate from the originals, and keep photos on your phone.` },
+        { title: 'Sort out health coverage and medicines', body: `U.S. health insurance, including Medicare and Medicaid, usually doesn't cover care abroad, and the U.S. government doesn't pay medical costs for citizens overseas. Check your plan, and consider travel medical insurance that covers emergency care and medical evacuation.\n\nSome prescription and over-the-counter medicines that are legal in the U.S. aren't legal elsewhere. Check the health section of your destination's page, keep medicines in their original labeled containers, and bring copies of your prescriptions. See your doctor well ahead: the State Department suggests 6 to 8 weeks before the trip for travelers 65 and older, to allow time for vaccinations.` },
+        { title: 'Traveling with children, or planning to drive?', body: `A child traveling without one or both parents may need custody documents or a notarized permission letter. Many countries don't accept a U.S. driver's license, so you may need an International Driving Permit and extra insurance.` },
+        { title: 'Ask about your phone and your cards', body: `Ask your phone company about international plans, and your bank or card company about using your cards abroad and their fees. AI can draft the questions.` },
+        { title: 'Use AI for what it’s good at', body: `Packing lists for the climate, a realistic day-by-day plan, polite phrases, and reading menus and signs from a photo. For medical or legal conversations in another language, ask for a human interpreter.` },
+      ],
+      prompts: [
+        {
+          label: 'Pre-trip countdown',
+          text: `I'm a U.S. citizen traveling to [country or countries] from [date] to [date] with [who]. Build a countdown checklist: 3 months before, 1 month before, 1 week before, and the day before. Cover passport validity, visas or travel authorizations, STEP enrollment, health insurance abroad, medicines, copies of documents, phone and bank. Don't tell me the entry rules yourself. For each item that depends on official rules, name the official site to check (travel.state.gov or the country's embassy) and leave a blank for what I find.`,
+        },
+        {
+          label: 'Explain the official page',
+          text: `Here is text from the State Department's page for [country]: "[paste]". Explain it in plain English and list what I need to do, with any deadlines. Quote the sentence each point comes from. Don't add requirements that aren't in the text.`,
+        },
+        {
+          label: 'Questions for my health insurer',
+          text: `Write the questions I should ask my health insurer before traveling abroad: emergency care, hospital stays, medical evacuation, whether I pay up front, and how to file a claim from overseas.`,
+        },
+        {
+          label: 'Travel phrases',
+          text: `Give me 15 polite phrases for [country] in [language]: greetings, ordering food, asking for help, my food allergy ([allergy]), and "I need a doctor." Show the phrase, how to say it, and the English. Mark any phrase where a mistake could cause a real problem so I can have it checked by a fluent speaker.`,
+        },
+      ],
+      example: {
+        setup: `Marcus and Dee are planning ten days in Italy in May. Marcus's passport expires that August.`,
+        input: `We're U.S. citizens going to Italy May 10 to 20. My passport expires August 3. Am I fine? Anything else we need?`,
+        output:
+          `Yes, you're fine. Your passport is valid for the whole trip, and U.S. citizens don't need a visa for a short visit to Italy. Go ahead and book!\n\nPacking tips for May: light layers, comfortable walking shoes and a plug adapter.`,
+        verdict: 'check',
+        review: [
+          `"Valid for the whole trip" isn't the test. The State Department's checklist warns that some countries, especially in Europe, require a passport to be valid for at least six more months after your travel dates. August 3 is less than three months after May 20.`,
+          `"Don't need a visa" may have been true when the assistant was trained. Entry rules change, and some countries require a visa or an electronic travel authorization. Only the current official pages can say.`,
+          `It answered a rules question from memory and told them to book. Asking it again won't settle this; the country page will.`,
+        ],
+        outsideCheck: `Marcus opened Italy's page on travel.state.gov and read the passport validity and entry requirements before booking anything. He decided not to risk it, renewed his passport first, and enrolled the trip in STEP.`,
+      },
+      sources: [
+        { label: 'State Department: International travel checklist', url: 'https://travel.state.gov/en/international-travel/planning/checklist.html' },
+        { label: 'State Department: Age 65+ travelers', url: 'https://travel.state.gov/en/international-travel/planning/personal-needs/age-65.html' },
+      ],
+      checkWork: [
+        `Never rely on AI for entry rules, visas, passport validity or vaccine requirements. Read the country page on travel.state.gov and confirm with the country's embassy.`,
+        'Check every date in an AI timeline against your real travel dates.',
+        `AI can't know current safety conditions. Read the Travel Advisory and your STEP alerts.`,
+        'Translations are fine for menus and signs. Have anything about allergies, medicines or legal matters checked by a fluent speaker.',
+      ],
+      privacy: `Never upload a photo or scan of your passport, visa or ID to an AI assistant, and don't type passport numbers. Your destination, dates and the month your passport expires are enough. Enter passport details only on official government and airline sites.`,
+      tryIt: `Check your passport's expiration date today. Then look up your next destination on travel.state.gov and write down three things it requires.`,
+      related: [
+        { href: '/guides/home-and-family/plan-a-trip', label: 'Plan a trip' },
+        { href: '/guides/learn-anything/practice-a-language', label: 'Practice a new language by talking' },
+        { href: '/guides/organize-your-life/documents-in-order', label: 'Get your documents in order' },
+      ],
       goDeeper: { href: '/concepts/search', label: 'How AI finds current information: search' },
     },
     {
@@ -195,6 +266,81 @@ export const HOME_AND_FAMILY: GuideTrack = {
       ],
       privacy: `Photos of your home can show your address or valuables. Crop to just the problem.`,
       tryIt: `Pick one small nagging problem at home, get the likely causes, and check the simplest one.`,
+      related: [
+        { href: '/guides/home-and-family/troubleshoot-an-appliance', label: 'Troubleshoot an appliance before you call for repair' },
+      ],
+      goDeeper: { href: '/concepts/guardrails', label: 'Why AI refuses some things: guardrails' },
+    },
+    {
+      slug: 'troubleshoot-an-appliance',
+      title: 'Troubleshoot an appliance before you call for repair',
+      win: `You'll find your appliance's model number and manual, understand what an error code means, check for a recall and warranty, and know whether to try a simple check or call a technician.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'The appliance’s model number', 'The error code, or a description of what it’s doing'],
+      why:
+        `Plenty of service calls end with a cleaned filter, a reset or a straightened hose. AI is good at explaining error codes, turning the manual's troubleshooting page into a checklist, and helping you describe the problem to a technician. It also guesses, mixes up models, and will describe repairs the maker tells owners not to attempt. The manufacturer's manual is the authority, and anything involving gas, internal wiring or sealed parts is a technician's job.`,
+      steps: [
+        { title: 'Stop if it’s a safety problem', body: `A gas smell: leave the house, don't touch switches, and call your gas company's emergency line or 911 from outside.\n\nA carbon monoxide alarm, or flu-like symptoms such as headache, dizziness or nausea around a fuel-burning appliance: get everyone outside to fresh air, then call 911 or the fire department. Don't look for the source.\n\nSmoke, sparks, a burning smell or water near electrics: stop using the appliance and call a professional, or 911 if there's a fire. None of these are questions for AI.` },
+        { title: 'Find the model number', body: `It's on a label or plate, often inside the door, on the door frame, or on the back. Take a photo of it. "A Whirlpool dishwasher" isn't enough: the right answer depends on the exact model.` },
+        { title: 'Get the manufacturer’s manual', body: `Search the maker's website for the model number, or ask AI where the official manual is. Use the maker's own PDF, not someone's summary of it.` },
+        { title: 'Ask what the code means and what the manual says to check', body: `Give the model, the exact code or symptom, and what you've tried. Ask for causes from simplest to most complex, and which checks the manual lists for owners.` },
+        { title: 'Stay on the owner’s side of the line', body: `Owner checks are things like cleaning a filter, straightening a kinked hose, checking it's level and plugged in, checking the breaker, and running a reset or cleaning cycle from the manual. Unplug the appliance before anything more than pressing buttons.\n\nDon't remove panels or covers. Leave gas connections, internal wiring, the inside of a microwave and sealed cooling systems to a qualified technician.\n\nFor dryers, clean the lint filter before and after each load and check that the vent hose isn't crushed or blocked. Lint build-up is a fire risk.` },
+        { title: 'Check for a recall', body: `Search the brand and model at CPSC.gov/Recalls. If it's been recalled, follow the instructions in the recall notice.` },
+        { title: 'Check the warranty before you pay anyone', body: `Read how long the warranty lasts, what it covers and who to contact, and check whether you bought an extended plan. Federal law generally stops a manufacturer from requiring you to use its own parts or service to keep warranty coverage, unless it provides them free. If you're unsure whether a repair affects your warranty, ask the manufacturer before the work is done.` },
+        { title: 'Decide: fix, call or replace', body: `Ask AI to list the questions: the appliance's age, the repair cost against the price of a new one, whether parts are available, and the service-call fee. The numbers come from the repair company and the store, not from AI. When you call a technician, give them the model, the code and what you've already checked.` },
+      ],
+      prompts: [
+        {
+          label: 'What does this error mean?',
+          text: `My [brand] [type of appliance], model [model number], shows [exact error code, or what it's doing]. It started [when]. I've already tried [what]. Explain what this usually means and list likely causes from simplest to most complex. For each one, say whether it's a check the owner's manual lets an owner do, or a job for a technician. Don't tell me to remove panels or to work on gas, wiring or sealed parts. Tell me which section of the official manual to check.`,
+        },
+        {
+          label: 'Turn the manual into a checklist',
+          text: `Here's the troubleshooting section from my manual for this problem: "[paste]". Turn it into a numbered checklist in plain English, in the manual's order, without adding steps of your own. Mark where the manual says to stop and call for service.`,
+        },
+        {
+          label: 'What to tell the repair company',
+          text: `Write 4 sentences I can read to a repair company: the brand, model and age of the appliance, the error code or symptom, when it happens, and what I've already checked. Then list what to ask them: the service-call fee, whether that fee counts toward the repair, whether parts are available, and what warranty they give on the repair.`,
+        },
+      ],
+      example: {
+        setup: `Ana's electric dryer tumbles, but the clothes come out damp. The brand, model and manual are made up.`,
+        evidence: [
+          { label: 'From the manual (fictional: Corvale dryer, model CD-4420)', text: `Clothes not drying:\n1. Clean the lint filter.\n2. Check that the exhaust vent hose is not kinked or crushed and that the outside vent flap opens.\n3. Do not overload the drum.\n4. If the problem continues, contact an authorized service technician.\nWARNING: To reduce the risk of electric shock, do not remove any panels.` },
+        ],
+        input: `My Corvale CD-4420 electric dryer tumbles but clothes are still damp after a full cycle. What should I do?`,
+        output:
+          `This is usually a failed heating element or thermal fuse. Unplug the dryer, remove the back panel, and test the heating element and the thermal fuse with a multimeter. Replacement parts cost about $20 online and take 30 minutes to fit.`,
+        verdict: 'fix',
+        review: [
+          `It jumped to the hardest cause first. The manual starts with the lint filter and the vent, which are the common, safe checks.`,
+          `"Remove the back panel" goes against the manual's warning. An assistant will describe a repair the maker tells owners not to attempt.`,
+          `"About $20" and "30 minutes" are guesses. It hasn't seen a parts list for this model.`,
+        ],
+        followUp: {
+          input: `Use only the checks my manual lists for owners, in its order. Here's the section: [pasted]. Mark where it says to call for service.`,
+          output: `1. Clean the lint filter.\n2. Check the exhaust vent hose behind the dryer. It shouldn't be kinked or crushed. Check that the flap on the outside vent opens when the dryer runs.\n3. Try a smaller load to rule out overloading.\n4. If clothes are still damp, stop there and contact an authorized service technician. The manual says not to remove any panels.\n\nWhen you call, tell them: Corvale CD-4420, tumbles but doesn't dry, lint filter and vent already checked.`,
+        },
+      },
+      sources: [
+        { label: 'CPSC: Recalls and product safety warnings', url: 'https://www.cpsc.gov/Recalls' },
+        { label: 'CPSC: Carbon monoxide fact sheet', url: 'https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet' },
+        { label: 'U.S. Fire Administration: Clothes dryer fire safety', url: 'https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf' },
+        { label: 'FTC: Warranties', url: 'https://consumer.ftc.gov/articles/warranties' },
+      ],
+      checkWork: [
+        `Check every step against the manufacturer's manual for your exact model. If AI and the manual disagree, the manual wins.`,
+        `Be suspicious of repair costs, part numbers and "it's usually the…" answers. AI mixes up models.`,
+        'If a suggestion involves removing a panel, gas, wiring or refrigerant, stop and call a technician, whatever the assistant says.',
+      ],
+      privacy: `A photo of the model label is fine. Crop out anything else in the frame, like mail on the counter. You don't need to share your address, and the serial number is only needed by the manufacturer or for a recall check.`,
+      tryIt: `Find the model label on one appliance, download its official manual, and save both in a folder so they're ready when something goes wrong.`,
+      related: [
+        { href: '/guides/home-and-family/fix-things-around-the-house', label: 'Troubleshoot things around the house' },
+        { href: '/guides/learn-anything/identify-things-from-a-photo', label: 'Find out what something is from a photo' },
+        { href: '/guides/organize-your-life/documents-in-order', label: 'Get your documents in order (warranties and manuals)' },
+        { href: '/guides/home-and-family/hire-a-contractor', label: 'Compare contractor estimates and avoid scams' },
+      ],
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI refuses some things: guardrails' },
     },
     {
@@ -295,6 +441,10 @@ export const HOME_AND_FAMILY: GuideTrack = {
       ],
       privacy: `Remove your address and phone number from estimates before pasting. The job details and prices are what matter.`,
       tryIt: `Next time you need work done, collect three written estimates and get them into one table before you decide.`,
+      related: [
+        { href: '/guides/money-and-shopping/before-you-sign-a-contract', label: 'Understand a contract before you sign' },
+        { href: '/guides/money-and-shopping/check-a-car-repair-estimate', label: 'Check a car repair estimate before you approve it' },
+      ],
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
     {

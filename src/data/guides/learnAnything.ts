@@ -9,7 +9,7 @@ export const LEARN_ANYTHING: GuideTrack = {
   tagline: 'A patient tutor for any subject, if you use it right.',
   checked: 'December 2026',
   description:
-    `Five lessons on using AI to actually learn: as a tutor that quizzes you, a conversation partner for a new language, a planner for a new skill, a guide through hard reading, and a fact-checking habit. The trick is making AI make you think, instead of thinking for you.`,
+    `Short lessons on using AI to actually learn: as a tutor that quizzes you, a conversation partner for a new language, a planner for a new skill, a guide through hard reading, a fact-checking habit, and a way to find out what something is from a photo. The trick is making AI make you think, instead of thinking for you.`,
   lessons: [
     {
       slug: 'ai-as-a-tutor',
@@ -249,6 +249,103 @@ export const LEARN_ANYTHING: GuideTrack = {
       privacy: `Low risk. Be careful pasting forwarded messages that include other people's names or numbers.`,
       tryIt: `Take one fact an AI told you this week and find it on an original source.`,
       goDeeper: { href: '/concepts/search', label: 'How AI finds and cites information: search' },
+    },
+    {
+      slug: 'identify-things-from-a-photo',
+      title: 'Find out what something is from a photo',
+      win: `You'll use your phone or your assistant to put a name to plants, objects, landmarks and mystery parts, and know which identifications should never be trusted from a photo alone.`,
+      minutes: 8,
+      youNeed: ['Your phone', 'Your AI assistant (optional)', 'Something you’re curious about'],
+      why:
+        `"What is this?" used to need an expert. Now a photo often gets you a name in seconds: a wildflower, a tool from the garage, a symbol on a dashboard. It's a great way to learn, and it's still a guess, because lookalikes fool photo tools all the time. That's fine when the worst outcome is calling a flower by the wrong name. It's dangerous when the question is "can I eat this?", "which pill is this?" or "is this bite harmless?"`,
+      toolSections: [
+        {
+          kind: 'phone',
+          title: 'Look something up from a photo',
+          steps: {
+            iphone: [
+              'Open the photo in the Photos app.',
+              'Tap the Info button (the letter i in a circle). If it shows a small star, Visual Look Up has found something.',
+              'Tap the icon that appears on or below the photo, such as a leaf for plants and flowers or a dog for animals.',
+              'Tap a result to learn more.',
+            ],
+            android: [
+              'Open the Google app and tap the camera icon (Google Lens) in the search bar.',
+              'Point the camera at the object and take the picture, or choose a photo you already have.',
+              'Read the results. Add a few words, such as "what plant is this," to narrow them.',
+            ],
+          },
+          requires: {
+            iphone: 'iOS 15 or later. Visual Look Up isn’t available in every region or language.',
+            android: 'The Google app. Button names can differ by phone maker and app version.',
+          },
+          help: {
+            iphone: { label: 'Apple: Look up what’s in a photo', url: 'https://support.apple.com/en-us/104962' },
+            android: { label: 'Google: Search with an image', url: 'https://support.google.com/websearch/answer/1325808' },
+          },
+          notFound: {
+            iphone: 'If the Info button has no star, Visual Look Up has nothing for that photo. Try a closer, sharper photo of one thing, or attach the photo to your assistant instead.',
+            android: 'On a computer, go to google.com, click the "Search by image" icon and upload the photo.',
+          },
+          checked: { iphone: 'December 14, 2026' },
+        },
+      ],
+      stepsAfterTools: true,
+      stepsTitle: 'Get a better answer, and know its limits',
+      steps: [
+        { title: 'Take a photo that can be identified', body: `One subject, in focus, in good light, with something for scale. For a plant, photograph the leaves, the flower and the whole plant. For an object, include any labels, numbers or markings.` },
+        { title: 'Or ask your assistant', body: `Attach the photo, say where you found it and what you want to know. An assistant can explain as well as name: what a dashboard symbol means, what a tool is for, or what a part is called so you can search for a replacement.` },
+        { title: 'Ask how sure it is, and what else it could be', body: `"What looks similar, and how would I tell them apart?" is the most useful follow-up you can ask.` },
+        { title: 'Confirm anything you’ll act on', body: `Use a second source: a field guide or your state's extension service for plants, the maker's parts diagram or a store for a part, a qualified appraiser for anything you think is valuable.` },
+        { title: 'Know what a photo can’t settle', body: `Never eat a wild mushroom, berry or plant because an app or an assistant named it. Don't take or give a pill based on a photo; ask a pharmacist. Don't use a photo to decide that a bite, rash or mole is harmless; that's a question for a doctor or nurse.\n\nIf someone may have swallowed or touched something poisonous, call the toll-free Poison Help line at 1-800-222-1222 right away. Don't wait for signs of poisoning. Call 911 if the person isn't breathing.` },
+        { title: 'Don’t use it to identify people', body: `Don't use a photo to work out who a stranger is. It's a privacy risk for them, and a wrong match can do real harm.` },
+      ],
+      prompts: [
+        {
+          label: 'What is this?',
+          text: `[Attach a photo] What is this? I found it [where, e.g. growing in my yard in Ohio / in my father's toolbox]. Give your best identification, how confident you are, and the two closest lookalikes with how to tell them apart. If getting it wrong could be unsafe, say so.`,
+        },
+        {
+          label: 'What’s this part called?',
+          text: `[Attach a photo that shows any numbers or markings] This came off my [item, with brand and model]. What is this part called, what does it do, and what should I search for or ask for at a hardware store to find a replacement? Tell me which markings on it matter.`,
+        },
+        {
+          label: 'What does this symbol mean?',
+          text: `[Attach a photo] What does this symbol or warning light usually mean on a [car make and model / appliance brand and model]? Tell me where in the owner's manual to confirm it.`,
+        },
+      ],
+      example: {
+        setup: `Jo photographs a flower that came up in her new garden and wonders if she could make tea from it.`,
+        input: `[Photo of a pink-purple flower with a raised center] What is this? Could I make tea from it?`,
+        output:
+          `Best guess: a purple coneflower (echinacea). The pink-purple petals that droop around a raised, spiky center are typical. I'm fairly confident, but several daisy-family flowers look similar in photos.\n\nAbout the tea: I wouldn't eat or drink anything on the strength of a photo. A lookalike, a garden chemical or a health condition could make it unsafe. If you want to use a plant that way, have it identified in person and ask your pharmacist or doctor first.`,
+        verdict: 'check',
+        review: [
+          `For putting a name to a flower, this is useful: a best guess, the features it went on, and honest uncertainty.`,
+          `It wouldn't treat a photo as proof that the plant is safe to consume. That's the right line, and one to hold yourself when an assistant doesn't.`,
+          `"Fairly confident" still isn't confirmed. A second source settles the name; the photo doesn't.`,
+        ],
+        outsideCheck: `Jo compared the plant with the photos and description on her state extension service's website, and it matched. She labeled it in the garden and left the tea idea for a conversation with her pharmacist.`,
+      },
+      sources: [
+        { label: 'Apple: Look up what’s in a photo with your iPhone or iPad', url: 'https://support.apple.com/en-us/104962' },
+        { label: 'Google: Search with an image (Google Lens)', url: 'https://support.google.com/websearch/answer/1325808' },
+        { label: 'HRSA Poison Help: What you can do', url: 'https://poisonhelp.hrsa.gov/what-can-you-do/index.html' },
+      ],
+      checkWork: [
+        'Treat every photo identification as a guess until a second source agrees.',
+        'Never eat, take or handle something risky because of a photo match. Lookalikes are common, and some are dangerous.',
+        'Check that the answer fits where you are. A plant or animal that doesn’t live in your region is probably a wrong match.',
+        'Values for antiques and collectibles from AI are guesses. Ask a qualified appraiser.',
+      ],
+      privacy: `Look at what else is in the frame: faces, house numbers, mail, screens, license plates. Photos can also carry the location where they were taken. Don't upload photos of other people to find out who they are, and don't photograph a prescription label with your name on it.`,
+      tryIt: `Photograph one plant, tool or object you've wondered about and identify it. Then ask for the two closest lookalikes and how to tell them apart.`,
+      related: [
+        { href: '/guides/organize-your-life/find-any-photo', label: 'Find photos faster on your phone' },
+        { href: '/guides/stay-safe/fake-images-and-video', label: 'Spot fake images, video and news' },
+        { href: '/guides/home-and-family/troubleshoot-an-appliance', label: 'Troubleshoot an appliance before you call for repair' },
+      ],
+      goDeeper: { href: '/concepts/embeddings', label: 'How AI matches things that look alike: embeddings' },
     },
   ],
 };

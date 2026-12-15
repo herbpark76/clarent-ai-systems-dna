@@ -3,7 +3,7 @@ slug: prompt-injection-explained
 title: Prompt Injection: How It Works and How to Defend Against It
 category: Integration
 description: What prompt injection is, why models are open to it, and the layered defences that limit damage once your system has tools.
-concepts: [security, guardrails, tool-calling, agents, mcp, llms]
+concepts: [security, guardrails, tool-calling, agents, mcp, llms, agent-sandboxing, computer-use]
 updated: 2026-12-11
 ---
 
