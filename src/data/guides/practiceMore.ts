@@ -242,6 +242,42 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Look for the same company twice, then check the account itself before cancelling.',
   },
 
+  'money-and-shopping/sell-things-you-no-longer-need': {
+    title: 'Real buyer, or a scam?',
+    intro: 'You listed a bike for $150. These messages are made up, but each copies a common scam aimed at sellers.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'text', label: 'Buyer A', text: 'I’ll take it! I’m mailing a cashier’s check for $600 to cover my mover too. Just send the extra $450 back once it arrives.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Deposit the check, wait until the money shows in your account, then send back $450.', feedback: 'Money can show in your account before the bank finds out the check is fake, which can take weeks. Then you owe the bank $600 and your $450 is gone.' },
+          { id: 'b', correct: true, text: 'Say no. Never deposit a check for more than the selling price.', feedback: 'Right. A payment for more than the price with a request to send back the difference is the classic overpayment scam.' },
+          { id: 'c', text: 'Ask your assistant whether the buyer sounds genuine.', feedback: 'It can’t know who is writing. The overpayment itself is the warning sign, however friendly the message.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'text', label: 'Buyer B', text: 'Before I drive over I need to know you’re a real person. I’m texting you a 6-digit code. Read it back to me.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Read back the code. It’s only six digits.', feedback: 'That code lets the scammer set up a phone number or account tied to your number. Don’t share it.' },
+          { id: 'b', correct: true, text: 'Don’t share the code, and stop replying.', feedback: 'Right. Never share a verification code with someone you don’t know. A real buyer has no use for it.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'Assistant’s draft listing', text: 'Adult mountain bike in excellent condition. No issues. Ready to ride!' }],
+        prompt: 'You know the rear brake squeaks and one tire is worn. What do you post?',
+        choices: [
+          { id: 'a', text: 'The draft as written. Buyers expect a little exaggeration.', feedback: 'A buyer who finds the worn tire will want their money back, and "no issues" is simply untrue.' },
+          { id: 'b', correct: true, text: 'A version that says the rear brake squeaks and one tire is worn.', feedback: 'Right. Give the assistant your real facts and tell it to use only those.' },
+        ],
+      },
+    ],
+    wrapUp: 'Describe the item honestly, never accept an overpayment, and never share a verification code.',
+  },
+
   'money-and-shopping/understand-financial-paperwork': {
     title: 'Read the fine print',
     intro: 'A store card offers "No interest if paid in full in 12 months" on a $1,200 TV.',
@@ -253,6 +289,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Ask AI to explain the terms, then check the exact wording in the offer before you sign.',
+  },
+
+  'money-and-shopping/get-organized-for-tax-season': {
+    title: 'Safe to share, and safe to trust?',
+    intro: 'You’re getting ready to file. The messages below are made up.',
+    questions: [
+      {
+        id: 'q1', prompt: 'Which request is the right one to send your assistant?',
+        choices: [
+          { id: 'a', text: 'A photo of your W-2, so it can read the boxes for you.', feedback: 'A W-2 shows your Social Security number, employer and pay. Don’t upload tax forms, even in a temporary chat.' },
+          { id: 'b', correct: true, text: 'A description of your year (one job, some interest, sold crafts online) and a request for a document checklist, with no numbers.', feedback: 'Right. Form names and a description are all it needs to help you get organized.' },
+          { id: 'c', text: 'Your Social Security number, so it can look up your IRS records.', feedback: 'It can’t look up IRS records, and an ID number should never go in a chat. Your IRS online account at IRS.gov is the place for that.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'text', label: 'Text from an unknown number', text: 'IRS: Your refund of $1,286 is on hold. Confirm your bank details within 24 hours: irs-refund-verify.com' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Tap the link. You don’t want to lose the refund.', feedback: 'It’s unexpected, it rushes you and it asks for financial information: three of the IRS’s own warning signs.' },
+          { id: 'b', correct: true, text: 'Don’t tap. Check your refund by going to IRS.gov yourself.', feedback: 'Right. The IRS normally makes first contact by mail and texts only if you opted in. Go to IRS.gov by typing the address yourself.' },
+          { id: 'c', text: 'Reply and ask if it’s really the IRS.', feedback: 'You’d be asking the scammer. Go to IRS.gov yourself instead.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Once your refund arrives, you can throw away your tax papers.' }],
+        prompt: 'Is that right?',
+        choices: [
+          { id: 'a', text: 'Yes. A refund means the IRS accepted everything.', feedback: 'A refund isn’t the end of the story. The IRS can ask questions about a return later.' },
+          { id: 'b', correct: true, text: 'No. Keep a copy of the return, and keep supporting records for 3 years in most cases.', feedback: 'Right. That’s the IRS’s own guidance, and some situations need longer. Check before you throw anything out.' },
+        ],
+      },
+    ],
+    wrapUp: 'Share descriptions, not documents; check rules and deadlines on IRS.gov; and keep what you filed.',
   },
 
   'money-and-shopping/plan-a-savings-goal': {
@@ -298,6 +369,82 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Make the assistant quote your letter, and delete any rule or law you can’t find yourself.',
   },
 
+  'money-and-shopping/check-a-car-repair-estimate': {
+    title: 'What can AI tell you about this estimate?',
+    intro: 'Your car squeals when it starts. The shop’s written estimate lists a drive belt replacement ($185), a coolant flush ($149) and a cabin air filter ($55). You type the lines into your assistant. Everything here is made up.',
+    context: [{ kind: 'ai', label: 'Assistant’s answer (illustrative)', text: 'The belt replacement will fix the squeal. $185 is a fair price in your area, so go ahead. The coolant flush is overdue on every car at your mileage.' }],
+    questions: [
+      {
+        id: 'q1', prompt: 'How should you use this answer?',
+        choices: [
+          { id: 'a', text: 'Approve everything. It sounds specific and confident.', feedback: 'Confident isn’t the same as checked. It hasn’t seen the car, the shop’s rates or your maintenance schedule.' },
+          { id: 'b', correct: true, text: 'As questions, not facts: ask the shop which line fixes the squeal, check the coolant interval in your owner’s manual, and compare the price with a second written estimate.', feedback: 'Right. AI can explain what a belt or a flush is. The diagnosis comes from the shop, the schedule from your manual, and the price from a second estimate.' },
+          { id: 'c', text: 'Trust the price check, since AI knows typical prices.', feedback: 'It doesn’t know local labor rates or which parts this shop uses. A second written estimate is the real price check.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'The shop calls: they found another problem and want to add $400 of work. What protects you here?',
+        choices: [
+          { id: 'a', correct: true, text: 'A written estimate that says the shop must get your approval before doing work beyond a set amount.', feedback: 'Right. The FTC recommends getting that in writing, and state law may require it. Ask for the new work as a written estimate too.' },
+          { id: 'b', text: 'Nothing. Once the car is in the shop, they decide.', feedback: 'You decide what work is done. That’s why the written estimate and the approval limit matter.' },
+          { id: 'c', text: 'Asking AI whether $400 is reasonable.', feedback: 'It can explain what the extra work is, but it can’t tell you whether the price is fair or the work is needed.' },
+        ],
+      },
+    ],
+    wrapUp: 'Let AI explain the lines, let the shop show you the problem, check maintenance in your owner’s manual, and compare prices with a second written estimate.',
+  },
+
+  'money-and-shopping/before-you-sign-a-contract': {
+    title: 'Find the renewal date that matters',
+    intro: 'You signed a one-year home alarm monitoring contract on June 1. The company and terms are made up.',
+    context: [{ kind: 'doc', label: 'Contract, section 7 (Fictional: SafeNest Alarm)', text: 'This agreement renews automatically for one-year terms unless the customer cancels in writing at least 60 days before the anniversary date.' }],
+    questions: [
+      {
+        id: 'q1', prompt: 'You want to leave after the first year. When does your written notice need to arrive?',
+        choices: [
+          { id: 'a', text: 'Any time before June 1 next year.', feedback: 'That misses the "at least 60 days before" part. Notice sent in May would be too late, and the contract would renew for another year.' },
+          { id: 'b', correct: true, text: 'By April 2 next year, which is 60 days before June 1. Send it earlier and keep proof.', feedback: 'Right. The date that matters is the notice deadline, not the renewal date. Put it on your calendar the day you sign.' },
+          { id: 'c', text: 'Within 60 days after June 1 next year.', feedback: 'By then it has already renewed. The notice has to arrive at least 60 days before the anniversary.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Don’t worry. By law you always have three days to cancel any contract.' }],
+        prompt: 'Is that right?',
+        choices: [
+          { id: 'a', text: 'Yes. Every contract has a three-day cancellation period.', feedback: 'There’s no such general rule. Assistants repeat this myth with confidence.' },
+          { id: 'b', correct: true, text: 'No. The FTC’s three-day rule covers only certain sales at your home or a seller’s temporary location, with many exceptions. Check the contract and your state’s rules before you sign.', feedback: 'Right. It doesn’t cover sales made entirely online, by mail or by phone, for example. Find the cancellation terms before signing, not after.' },
+        ],
+      },
+    ],
+    wrapUp: 'Find the notice deadline, not just the renewal date, and don’t count on a cooling-off period unless you’ve confirmed one applies.',
+  },
+
+  'money-and-shopping/plan-a-major-purchase': {
+    title: 'Monthly payment or total cost?',
+    intro: 'A dealer offers two ways to pay for the same car. The numbers are made up.',
+    context: [{ kind: 'doc', label: 'Two offers (Fictional)', text: 'Offer A: $450 a month for 60 months.\nOffer B: $399 a month for 72 months.' }],
+    questions: [
+      {
+        id: 'q1', prompt: 'Which offer costs more in total?',
+        choices: [
+          { id: 'a', text: 'Offer A, because the monthly payment is higher.', feedback: 'Multiply it out: $450 × 60 = $27,000. Offer B is $399 × 72 = $28,728.' },
+          { id: 'b', correct: true, text: 'Offer B: $399 × 72 = $28,728, against $450 × 60 = $27,000.', feedback: 'Right. The lower payment costs $1,728 more because it runs a year longer. Compare the total, not the monthly payment.' },
+          { id: 'c', text: 'They cost the same. It’s the same car.', feedback: 'Same car, different loans. Multiply payment by months for each one.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'At checkout you’re offered a 3-year protection plan on a washer that comes with a 1-year manufacturer warranty. What do you check first?',
+        choices: [
+          { id: 'a', text: 'Nothing. A protection plan is always worth having.', feedback: 'Not always. It costs extra and may cover what the warranty already covers.' },
+          { id: 'b', correct: true, text: 'What it covers that the warranty doesn’t, who backs it, any deductible, and how claims work.', feedback: 'Right. Those are the questions the FTC suggests asking before you buy one.' },
+          { id: 'c', text: 'Ask your assistant whether protection plans are worth it.', feedback: 'It can explain how these plans work in general, but the answer is in this plan’s terms, which it hasn’t seen.' },
+        ],
+      },
+    ],
+    wrapUp: 'Multiply out the total, read what an add-on really covers, and decide at home rather than at the counter.',
+  },
+
   'home-and-family/plan-a-trip': {
     title: 'Check the details that change',
     intro: 'Your AI itinerary says the art museum is open Monday 10–5 and costs $15.',
@@ -309,6 +456,39 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Confirm opening hours, prices and bookings on official sites before you go.',
+  },
+
+  'home-and-family/get-ready-for-an-international-trip': {
+    title: 'Before you book',
+    intro: 'You’re planning your first trip abroad in years. Decide what to check, and where.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Good news: U.S. citizens don’t need a visa for your destination, and any valid passport will do.' }],
+        prompt: 'What do you do before booking flights?',
+        choices: [
+          { id: 'a', text: 'Book. It answered clearly.', feedback: 'Entry rules change, and AI answers from memory. A clear answer isn’t a current one.' },
+          { id: 'b', correct: true, text: 'Read the country’s page on travel.state.gov for entry and passport validity rules, and confirm with the country’s embassy.', feedback: 'Right. Some countries need your passport to be valid for six more months after your travel dates, and some require a visa or an electronic travel authorization.' },
+          { id: 'c', text: 'Ask the assistant if it’s sure.', feedback: 'It will often just say yes. The official page is what settles it.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'You take a prescription medicine every day. What’s the right preparation?',
+        choices: [
+          { id: 'a', text: 'Tip the pills into a weekly organizer to save space.', feedback: 'Keep medicines in their original labeled containers, so customs and doctors abroad can see what they are.' },
+          { id: 'b', correct: true, text: 'Check the health section of the destination’s page to confirm it’s legal there, keep it in the original labeled container, and bring a copy of the prescription.', feedback: 'Right. Some medicines that are legal in the U.S. aren’t legal elsewhere.' },
+          { id: 'c', text: 'Ask your assistant whether it’s legal there.', feedback: 'It may be out of date or wrong, and this is a rule with real consequences. Use the official page.' },
+        ],
+      },
+      {
+        id: 'q3', prompt: 'You’re 67 and on Medicare. What should you assume about a hospital visit abroad?',
+        choices: [
+          { id: 'a', text: 'Medicare covers emergencies anywhere.', feedback: 'The State Department says U.S. health insurance, including Medicare and Medicaid, usually doesn’t cover care abroad.' },
+          { id: 'b', correct: true, text: 'It probably isn’t covered. Check your plan, and consider travel medical insurance that includes emergency care and medical evacuation.', feedback: 'Right. Ask your insurer before you go, and read what a travel policy covers before buying it.' },
+        ],
+      },
+    ],
+    wrapUp: 'Use AI for the checklist and the phrases. Take entry rules, medicine rules and coverage from the official source.',
   },
 
   'home-and-family/cook-from-what-you-have': {
@@ -353,6 +533,32 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Use AI to understand problems, but gas, electrical and structural hazards mean stop and call a professional.',
   },
 
+  'home-and-family/troubleshoot-an-appliance': {
+    title: 'Owner’s job, or a technician’s?',
+    intro: 'Your washer stops mid-cycle and shows an error code. The brand and code are made up.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'ai', label: 'An assistant says (illustrative)', text: 'Error E-41 on that model means the door switch has failed. Take off the top panel and connect the two switch wires together to bypass it.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Follow the steps. It named the exact part.', feedback: 'Naming a part isn’t the same as being right, and bypassing a safety switch or removing panels isn’t an owner’s job.' },
+          { id: 'b', correct: true, text: 'Look up the code in the manufacturer’s manual, do only the checks it lists for owners, and call a technician if those don’t fix it.', feedback: 'Right. The manual for your exact model is the authority, and it tells you where to stop.' },
+          { id: 'c', text: 'Ask the assistant for a video of the repair.', feedback: 'A video doesn’t make it safe. Check the manual first.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'While the gas furnace is running, your carbon monoxide alarm goes off. What do you do?',
+        choices: [
+          { id: 'a', text: 'Ask your assistant what could set off a CO alarm.', feedback: 'Don’t stop to ask. Carbon monoxide can’t be seen or smelled.' },
+          { id: 'b', text: 'Open a window and look for the source.', feedback: 'CPSC says not to try to find the source. Get out first.' },
+          { id: 'c', correct: true, text: 'Get everyone outside to fresh air, then call 911 or the fire department.', feedback: 'Right. Don’t go back in until responders say it’s safe, and don’t use the appliance until a trained technician has serviced it.' },
+        ],
+      },
+    ],
+    wrapUp: 'Model number, official manual, owner checks only. Gas, carbon monoxide, wiring and sealed parts mean stop and call.',
+  },
+
   'home-and-family/family-schedule': {
     title: 'Find the missing change',
     intro: 'You pasted this week’s school and sports emails and got a schedule table.',
@@ -395,6 +601,73 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Use AI to prepare for routine visits. Possible poisoning or sudden serious symptoms mean call a vet now.',
+  },
+
+  'home-and-family/prepare-for-a-difficult-conversation': {
+    title: 'Prepare, don’t outsource',
+    intro: 'You’re getting ready for a conversation you’ve been putting off. The situations are made up.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'You’re completely right. Your neighbor is being unreasonable and inconsiderate about the fence.' }],
+        prompt: 'You described a dispute with your neighbor. What should you make of this?',
+        choices: [
+          { id: 'a', text: 'It confirms you’re in the right.', feedback: 'It has heard one side: yours. Assistants tend to agree with whoever is typing.' },
+          { id: 'b', correct: true, text: 'It’s only heard your side. Ask it to argue your neighbor’s view before you plan what to say.', feedback: 'Right. You’ll walk in better prepared if you’ve already heard the strongest version of the other side.' },
+          { id: 'c', text: 'Show the neighbor the answer as proof.', feedback: 'That would make things worse, and it isn’t proof of anything.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'Which opening is most likely to get a yes?',
+        choices: [
+          { id: 'a', text: '"You always leave me to do everything."', feedback: '"Always" starts an argument about whether that’s true, and there’s nothing in it to say yes to.' },
+          { id: 'b', correct: true, text: '"I need help with Dad’s Tuesday appointments. Could you take the first Tuesday of each month?"', feedback: 'Right. It starts with "I," asks for one specific thing, and can be answered.' },
+          { id: 'c', text: '"We need to talk about your attitude."', feedback: 'That puts the other person on the defensive before you’ve asked for anything.' },
+        ],
+      },
+      {
+        id: 'q3', prompt: 'You need to raise something with a partner who has threatened you before, and you feel afraid. What’s the right first step?',
+        choices: [
+          { id: 'a', text: 'Rehearse it more times with your assistant.', feedback: 'Rehearsing doesn’t make an unsafe situation safe. Talk to a person first.' },
+          { id: 'b', text: 'Ask your assistant whether you’re overreacting.', feedback: 'It can’t judge your safety. Trust the fear and talk to someone trained to help.' },
+          { id: 'c', correct: true, text: 'Talk to a person first: the National Domestic Violence Hotline at 1-800-799-7233, or 911 if you’re in immediate danger.', feedback: 'Right. The hotline is free and confidential, 24/7, and you can also text START to 88788.' },
+        ],
+      },
+    ],
+    wrapUp: 'Use AI to find your one request and practice it. It hears only your side, and it’s no substitute for a person when safety is involved.',
+  },
+
+  'home-and-family/help-an-aging-parent': {
+    title: 'Helping without taking over',
+    intro: 'Your mother has asked you to help with her paperwork. The situations are made up.',
+    questions: [
+      {
+        id: 'q1', prompt: 'A Medicare notice confuses you both. What’s the best way to get an assistant’s help?',
+        choices: [
+          { id: 'a', text: 'Photograph the whole notice and upload it.', feedback: 'The notice shows her name and Medicare Number. Those don’t belong in a chat.' },
+          { id: 'b', correct: true, text: 'With her OK, type in the paragraph you need explained, leaving out her name and Medicare Number.', feedback: 'Right. The explanation doesn’t depend on who she is, and it stays her decision to share it.' },
+          { id: 'c', text: 'Sign in to her Medicare account with her password and paste what you see.', feedback: 'Don’t use her login. If she wants you to have access, Medicare has a way for her to give permission.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'You call Medicare about your father’s claim and they won’t discuss it with you. What fixes that?',
+        choices: [
+          { id: 'a', text: 'Explain that you’re his daughter and insist.', feedback: 'Being family isn’t enough. Medicare can’t share his information without his written permission.' },
+          { id: 'b', correct: true, text: 'He gives written permission: he can mail Medicare’s authorization form or grant it in his Medicare account.', feedback: 'Right. Set this up before you need it, and ask his doctor’s office and bank what they require too.' },
+          { id: 'c', text: 'Ask your assistant to write a letter saying you have authority.', feedback: 'A letter you wrote gives you no authority. The permission has to come from him.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'I’ve drafted a power of attorney for your father. Have him sign it and you can manage his accounts.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Print it and bring it to him to sign.', feedback: 'Power of attorney forms and rules depend on the state, and this is his decision to make, not a form to hand him.' },
+          { id: 'b', correct: true, text: 'Don’t use it. If he wants a power of attorney, that’s a conversation for him and a lawyer.', feedback: 'Right. AI can explain what the document is for and help you both write questions for the lawyer.' },
+        ],
+      },
+    ],
+    wrapUp: 'Work with your parent, keep their private details out of the chat, get permission in writing where it’s needed, and leave legal documents to them and a lawyer.',
   },
 
   'health-and-fitness/understand-medical-paperwork': {
@@ -526,6 +799,39 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Check important claims with the source that would publish them: government sites, the company, or established news.',
   },
 
+  'learn-anything/identify-things-from-a-photo': {
+    title: 'When a photo match isn’t enough',
+    intro: 'Photo identification is a good guess. Decide when a guess is good enough.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'ai', label: 'A plant app says (illustrative)', text: 'Match found: meadow mushroom. Edible.' }],
+        prompt: 'You photographed mushrooms growing in your lawn. What do you do?',
+        choices: [
+          { id: 'a', text: 'Cook them. The app says they’re edible.', feedback: 'Poisonous mushrooms can look like edible ones in a photo. An app match is not a safe identification.' },
+          { id: 'b', correct: true, text: 'Don’t eat them. A photo match is never enough for something you’ll eat.', feedback: 'Right. Enjoy knowing the likely name, and leave them on the lawn.' },
+          { id: 'c', text: 'Ask a second app, and eat them if both agree.', feedback: 'Two guesses from photos are still guesses.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'You find a loose white pill on the bathroom floor. Your assistant says from the photo that it’s probably your blood pressure tablet.',
+        choices: [
+          { id: 'a', text: 'Take it, since it’s probably yours.', feedback: 'Many pills look alike. "Probably" isn’t good enough for medicine.' },
+          { id: 'b', correct: true, text: 'Don’t take it. Ask your pharmacist to identify it.', feedback: 'Right. A pharmacist can check it properly and tell you how to dispose of it if it isn’t yours.' },
+        ],
+      },
+      {
+        id: 'q3', prompt: 'Your toddler may have eaten a berry from a shrub you can’t identify. She seems fine.',
+        choices: [
+          { id: 'a', text: 'Photograph the shrub and ask your assistant whether the berries are poisonous.', feedback: 'That costs time and gives you a guess. Call first.' },
+          { id: 'b', correct: true, text: 'Call Poison Help at 1-800-222-1222 now.', feedback: 'Right. Don’t wait for signs of poisoning. If she isn’t breathing, call 911.' },
+          { id: 'c', text: 'Watch her and call if she gets sick.', feedback: 'Poison Help says not to wait for signs of poisoning before calling.' },
+        ],
+      },
+    ],
+    wrapUp: 'A photo match is fine for curiosity. For anything you’d eat, take or treat, get a person to confirm it, and call Poison Help if someone may have been poisoned.',
+  },
+
   'create/make-images': {
     title: 'Check before you print',
     intro: 'An image tool made a lovely birthday invitation. The text on it reads "Happy Birthdya, Grandma Rose! Saturday June 14, 2 p.m."',
@@ -551,6 +857,38 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Delete any claim you can’t prove, especially health claims.',
+  },
+
+  'create/start-a-small-business': {
+    title: 'Check the plan before you spend',
+    intro: 'You’re planning a small business. The numbers and claims below are made up.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'ai', label: 'From an AI-drafted plan', text: 'There are 4.2 million home bakers in your state, and the market is growing 18% a year.' }],
+        prompt: 'You’re writing a plan for a home bakery to show a lender. What do you do with this sentence?',
+        choices: [
+          { id: 'a', text: 'Keep it. Specific numbers make a plan convincing.', feedback: 'Specific isn’t the same as true. If a lender asks where it came from, you need an answer.' },
+          { id: 'b', correct: true, text: 'Take it out unless you can find and open a real source for it.', feedback: 'Right. AI can invent statistics that sound right. Use numbers you can trace, including your own sales.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'You’ll charge $25 a dog walk. Each walk costs you $5 in gas and supplies, and your monthly costs (insurance, phone, app) are $200. How many walks a month cover the monthly costs?',
+        choices: [
+          { id: 'a', text: '8', feedback: 'That’s $200 ÷ $25, which forgets the $5 each walk costs you.' },
+          { id: 'b', correct: true, text: '10', feedback: 'Right. You keep $25 − $5 = $20 a walk, and $200 ÷ $20 = 10. Always divide by what you keep, not by the price.' },
+          { id: 'c', text: '40', feedback: 'That’s $200 ÷ $5. Divide by what you keep per walk: $20.' },
+        ],
+      },
+      {
+        id: 'q3', prompt: 'A website offers to "file your EIN with the IRS" for $79. What do you do?',
+        choices: [
+          { id: 'a', text: 'Pay it. Tax paperwork is best left to a service.', feedback: 'You’d be paying for something the IRS does free, usually in minutes.' },
+          { id: 'b', correct: true, text: 'Skip it. The IRS issues EINs free at IRS.gov.', feedback: 'Right. The IRS itself warns about websites that charge for an EIN.' },
+        ],
+      },
+    ],
+    wrapUp: 'Trace every number to a source or to your own records, divide by what you keep per sale, and use the official sites for anything official.',
   },
 
   'create/social-posts': {

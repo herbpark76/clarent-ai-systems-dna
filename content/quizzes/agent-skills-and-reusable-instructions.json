@@ -1,0 +1,60 @@
+{
+  "slug": "agent-skills-and-reusable-instructions",
+  "questions": [
+    {
+      "question": "What is the one file every agent skill must contain?",
+      "options": [
+        "A SKILL.md file with name and description in its frontmatter",
+        "An AGENTS.md file at the repository root",
+        "A scripts/ folder with at least one executable",
+        "A JSON schema listing the tools the skill may call"
+      ],
+      "answer": 0,
+      "explanation": "A skill is a folder with a required SKILL.md. The scripts/, references/ and assets/ folders are optional."
+    },
+    {
+      "question": "What does progressive disclosure mean for skills?",
+      "options": [
+        "The agent asks the user for permission before each step",
+        "Skills are revealed to users one at a time as they gain experience",
+        "The full text of every skill is loaded at startup and trimmed later",
+        "Only the name and description load at startup; the body and bundled files load when a task needs them"
+      ],
+      "answer": 3,
+      "explanation": "The spec describes three stages: about 100 tokens of metadata per skill at startup, the SKILL.md body on activation, and other files only as needed."
+    },
+    {
+      "question": "Why does the description field matter so much?",
+      "options": [
+        "It sets which model the skill runs on",
+        "It is the only part the user ever sees",
+        "It is all the agent sees at first, so it decides whether the skill is used at all",
+        "It is used as the commit message when the skill runs"
+      ],
+      "answer": 2,
+      "explanation": "The agent chooses a skill by matching the task to its description. A vague one means the skill never triggers, or triggers when it shouldn't."
+    },
+    {
+      "question": "When is an always-on file such as AGENTS.md a better home for an instruction than a skill?",
+      "options": [
+        "When the instruction is a long procedure used a few times a year",
+        "When every task needs it, such as the commands to build and test the project",
+        "When the instruction includes a script",
+        "When the instruction comes from a third party"
+      ],
+      "answer": 1,
+      "explanation": "Always-on files cost context on every task, so keep them to facts every task needs. Procedures needed only sometimes belong in skills."
+    },
+    {
+      "question": "How should you treat a skill from a source you don't know?",
+      "options": [
+        "Install it, because skills can only contain text",
+        "Rely on the allowed-tools field to keep it safe",
+        "Run it once in production to see what it does",
+        "Like installed software: read every file, including scripts, before letting your agent use it"
+      ],
+      "answer": 3,
+      "explanation": "A skill can direct an agent to run code and call tools. Anthropic's docs say to use trusted sources and audit all bundled files, and allowed-tools is still experimental."
+    }
+  ]
+}
