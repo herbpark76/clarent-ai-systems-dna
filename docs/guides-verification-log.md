@@ -115,6 +115,22 @@ A second ChatGPT review confirmed 8 of last round's 11 fixes and found 3 partly 
 | iCloud exception applies to Delete from device too | https://support.apple.com/en-us/108782 | Confirmed. The photo lesson intro, steps, practice and try-it now carry the exception. |
 | EOB may not subtract direct payments: the quiz answer must subtract them | CMS EOB guide (above) | Quiz answer updated. |
 
+## December 14, 2026 (tool-path re-check): Money and shopping
+
+How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
+
+| Instruction in lesson | Official page | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Subscriptions lesson: "On iPhone: Settings, your name, Subscriptions" | https://support.apple.com/en-us/118428 | Dec 14 | Verified | Matches Apple's steps 1 and 2. Page published September 29, 2026. |
+| Subscriptions lesson: "On Android: Google Play Store, your profile picture, Payments & subscriptions" | https://support.google.com/googleplay/answer/7018481 | Dec 13 | **Corrected** | The page no longer gives that path. Every Android step starts with "go to subscriptions in Google Play", a link to play.google.com/store/account/subscriptions. The lesson now leads with that address and keeps the Play Store app path only as a hedged fallback ("usually"), because it isn't on the page. |
+| Same page: Settings > Google > Manage your Google Account > Payments & subscriptions | same page | Dec 13, Dec 7 | Unverified | One copy of the page showed a "Find a subscription" section with this path; two other copies (US and UK English) had no such section. Not added to the lesson. |
+
+Read and found no tool-specific menu path: Build a simple budget, Compare products, Understand financial paperwork, Plan a savings goal, Check a medical bill, Insurance letters. "If your assistant has web search turned on" (Compare products) names no menu. The shared temporary-chat privacy line in these lessons was verified on December 11 and 12 and wasn't re-read today.
+
+Still unverified in this track:
+
+- The Play Store app path to subscriptions (profile picture > Payments & subscriptions): not on Google's help page today.
+- "Most bank apps can export a month of transactions as a spreadsheet (CSV)": general, varies by bank, no single official page.
 ## December 14, 2026 (tool-path re-check): Home and family
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so those pages were opened in Chrome). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
