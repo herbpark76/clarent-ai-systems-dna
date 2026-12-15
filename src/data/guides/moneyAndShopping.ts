@@ -157,6 +157,79 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
     {
+      slug: 'sell-things-you-no-longer-need',
+      title: 'Sell things you no longer need',
+      win: `You'll write an honest listing that answers buyers' questions, set a price from real sold listings, and recognize the common scams aimed at sellers.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'The item and a few photos of it', 'The marketplace you plan to use'],
+      why:
+        `Clearing out a closet or garage goes faster when the listing is easy to write. AI is good at turning your notes into a clear description and a list of what buyers will ask. It's unreliable on what things actually sell for, it adds flattering details that aren't true, and it can't tell a real buyer from a scammer. You check the facts and the price, and you handle the money carefully.`,
+      steps: [
+        { title: 'Check for a recall first', body: `Search for the item at CPSC.gov/Recalls. Selling a recalled product is unlawful unless the recall remedy has been applied, and many marketplaces prohibit it. If the fix has been done, say so in the listing.` },
+        { title: 'Give AI the facts, flaws included', body: `Brand, model, size, age, condition, what's included and every flaw. Ask it to use only your facts. A buyer who finds a scratch you didn't mention will want their money back.` },
+        { title: 'Price from sold listings, not from AI', body: `On the site you'll use, search for the same item and look at what it actually sold for, where the site shows that. An AI price is a guess and is often out of date.` },
+        { title: 'Check your photos', body: `Look for your address, mail, license plates, faces, screens and reflections before you post. If you're selling a phone, tablet or computer, back it up, sign out of your accounts and erase it first, following the maker's instructions.` },
+        { title: 'Decide how you’ll be paid before you list', body: `Many sites recommend selling to a local buyer you can meet in person and taking cash. If you'll ship, read what seller protection the site offers. The FTC's advice is not to accept a mobile payment from someone you don't know: scammers send fake "payment sent" notices, or claim they paid twice and ask for a refund.` },
+        { title: 'Know the scams aimed at sellers', body: `Overpayment: the buyer sends a check for more than the price and asks you to send back the difference. Never deposit a check for more than the selling price. Money can show up in your account and the check can still turn out to be fake weeks later, leaving you to repay the bank.\n\nVerification codes: a "buyer" texts you a code and asks you to read it back to prove you're real. Never share a verification code with anyone. Report scams at ReportFraud.ftc.gov.` },
+        { title: 'Meet with care', body: `Meet in a busy public place in daylight, tell someone where you're going, and bring a friend for anything valuable.` },
+        { title: 'Keep a simple record', body: `Note what you sold and for how much. A loss on your own used things can't be deducted, and you don't owe tax on it. If you sell something for more than you paid, the profit is taxable. If a marketplace or payment app sends you a Form 1099-K, don't ignore it: the IRS explains how to show a personal item sold at a loss on your return. If you start buying or making things to sell, that's a business; ask a tax preparer.` },
+      ],
+      prompts: [
+        {
+          label: 'Honest listing',
+          text: `Write a listing for [marketplace] using only these facts. Don't add features, condition claims or a price I didn't give you. Put the flaws in the description, not at the end. Give me a title under 60 characters and a description under 120 words, then list any question a buyer would ask that my facts don't answer.\n\nFacts: [brand, model, size, age, condition, what's included, every flaw, pickup or shipping]`,
+        },
+        {
+          label: 'What can you see in this photo?',
+          text: `[Attach a photo with nothing personal in the background] Describe what you can see of this item's condition: scratches, wear, missing parts. Describe only what's visible, and tell me which details I should check by hand because a photo can't show them.`,
+        },
+        {
+          label: 'Is this buyer message a scam?',
+          text: `A buyer sent me this message about something I'm selling: "[paste the message, without names or phone numbers]". Which parts match common scams aimed at sellers, such as overpayment, fake payment notices, refund requests or verification codes? Suggest a safe reply. I'll decide what to do.`,
+        },
+      ],
+      example: {
+        setup: `Tom is selling a stand mixer he's had for six years. The details are made up.`,
+        evidence: [
+          { label: 'Tom’s notes', text: `5-quart stand mixer, red, bought in 2020. Works fine. Small chip in the paint on the base. Missing the whisk attachment; has the bowl, flat beater and dough hook. Pickup only.` },
+        ],
+        input: `Write a marketplace listing from these notes.`,
+        output:
+          `Title: Like-New 5-Quart Stand Mixer, Red, Barely Used!\n\nThis beautiful stand mixer is in excellent condition and works perfectly. Comes with all original attachments. Retails for $450, yours for only $200. A steal! Pickup only.`,
+        verdict: 'fix',
+        review: [
+          `Compare it with the notes. "Like new," "barely used" and "excellent condition" aren't there. The mixer is six years old with a chipped base.`,
+          `"All original attachments" is false: the whisk is missing. That's the line that gets a sale reversed.`,
+          `Tom never gave a price. "$450 retail" and "$200" are invented. He should look up what the same model has actually sold for before choosing one.`,
+        ],
+        followUp: {
+          input: `Use only my notes. No price, no "like new." Put the chip and the missing whisk in the description, not at the end.`,
+          output: `Title: 5-Quart Stand Mixer, Red, Works Well (No Whisk)\n\n5-quart stand mixer in red, bought in 2020 and working fine. Includes the bowl, flat beater and dough hook. The whisk attachment is missing, and there's a small paint chip on the base (see photo). Pickup only.\n\nBuyers may ask: the exact model number, and whether they can see it running at pickup.`,
+        },
+      },
+      sources: [
+        { label: 'FTC: Selling stuff online? Here’s how to avoid a scam', url: 'https://consumer.ftc.gov/consumer-alerts/2022/07/selling-stuff-online-heres-how-avoid-scam' },
+        { label: 'FTC: How to spot, avoid and report fake check scams', url: 'https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams' },
+        { label: 'CPSC: Buying and selling products online', url: 'https://www.cpsc.gov/About-CPSC/Division-of-Field-Operations/FAQs-For-Buying-and-Selling-Products-Online' },
+        { label: 'CPSC: Recalls and product safety warnings', url: 'https://www.cpsc.gov/Recalls' },
+        { label: 'IRS: What to do with Form 1099-K', url: 'https://www.irs.gov/businesses/what-to-do-with-form-1099-k' },
+      ],
+      checkWork: [
+        `Read the listing against your notes. Delete anything you didn't say, especially condition words and "includes everything."`,
+        `Don't use a price from AI. Check what the same item actually sold for on the site you're using.`,
+        `If AI says a buyer's message looks fine, that isn't clearance. An overpayment, a refund request or a verification code is a scam however polite the buyer is.`,
+      ],
+      privacy: `Check photos for your address, mail, license plates, faces and reflections before you share them with an assistant or a marketplace. Don't paste buyers' names, phone numbers or addresses into AI. Never share a verification code with anyone, including a chatbot.`,
+      tryIt: `Pick one thing you've been meaning to sell, write five honest facts about it, flaws included, and get a listing drafted.`,
+      related: [
+        { href: '/guides/create/small-business-writing', label: 'Write for a small business or side project' },
+        { href: '/guides/stay-safe/screen-calls-and-texts', label: 'Let your phone screen scam calls and texts' },
+        { href: '/guides/stay-safe/if-you-get-scammed', label: 'What to do if you think you’ve been scammed' },
+        { href: '/guides/money-and-shopping/get-organized-for-tax-season', label: 'Get organized for tax season' },
+      ],
+      goDeeper: { href: '/concepts/rag', label: 'Why grounding AI in your facts matters: RAG' },
+    },
+    {
       slug: 'understand-financial-paperwork',
       title: 'Understand financial paperwork',
       win: `You'll get plain-English explanations of statements, loan terms and tax forms, plus the right questions to ask a professional.`,
@@ -204,6 +277,75 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
         { href: '/guides/money-and-shopping/before-you-sign-a-contract', label: 'Understand a contract before you sign' },
       ],
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds caveats: guardrails' },
+    },
+    {
+      slug: 'get-organized-for-tax-season',
+      title: 'Get organized for tax season',
+      win: `You'll have a checklist of the tax documents to expect, a way to spot what's missing, and a list of questions for your preparer or tax software.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'Last year’s return, if you have it', 'A list of what changed this year: jobs, home, family, side income'],
+      why:
+        `Most tax-time stress comes from hunting for documents. AI is good at turning "what happened in my year" into a checklist and a tidy set of questions. It isn't a tax preparer: the rules change every year, AI answers are often out of date, and you're the one who signs the return. So AI organizes, and IRS.gov, your tax software or a preparer answers the tax questions.`,
+      steps: [
+        { title: 'Keep the numbers that identify you out of the chat', body: `No Social Security numbers, bank account or routing numbers, IRS PINs, and no photos or scans of a W-2, 1099 or tax return. For this lesson you only need the names of forms and a description of your year.` },
+        { title: 'Describe your year and ask for a checklist', body: `Jobs, gig or self-employed work, unemployment, retirement income, interest and dividends, a home bought or sold, marriage, a new child, tuition, Marketplace health coverage. Ask which documents usually go with each, who sends them, and add a "got it" column. Typical ones are W-2s from employers, 1099s for unemployment, dividends, retirement payments, gig work and interest, and Form 1095-A for Marketplace coverage.` },
+        { title: 'Compare with last year', body: `Anything on last year's return should show up again this year, or you should know why it didn't. Ask AI what might be missing, using form names only.` },
+        { title: 'Check your IRS online account', body: `At IRS.gov/account you can view W-2s and certain 1099s, details from past returns such as your adjusted gross income, and your payments. Use it as the reference, not an AI summary.` },
+        { title: 'Remember income that comes without a form', body: `Income from goods or services has to be reported whether or not a form arrives. For 2026, payment apps and online marketplaces send a Form 1099-K only if you received over $20,000 in more than 200 transactions, so keep your own records of side income.` },
+        { title: 'Ask AI for questions, not answers', body: `"What should I ask a preparer about working from home?" is a good use. "Can I deduct my home office?" can get a confident, wrong answer. Take tax questions to IRS.gov, your tax software or a preparer.` },
+        { title: 'Know the free help', body: `The IRS says almost everyone can file electronically for free through IRS Free File, which is only on IRS.gov. VITA sites prepare basic returns free for people who generally make about $70,244 or less (the IRS's figure in December 2026), people with disabilities and limited English speakers. TCE focuses on people 60 and older. Find a site with the IRS locator or call 800-906-9887. A paid preparer must have an IRS Preparer Tax Identification Number (PTIN).` },
+        { title: 'Keep what you filed, and expect scams', body: `Keep a copy of your return. The IRS says to keep supporting records for 3 years in most cases and longer in some, and to check whether an insurer or lender needs them longer before you throw anything out.\n\nThe IRS normally makes first contact by mail. It emails and texts only if you opted in, and a social media direct message is never from the IRS. A call, email or text that is unexpected, rushes or threatens you, or demands payment now is not the IRS.` },
+      ],
+      prompts: [
+        {
+          label: 'My document checklist',
+          text: `Help me get organized to file my [year] U.S. taxes. Don't give tax advice and don't ask me for any numbers. Here's what happened in my year: [jobs, side work, retirement income, home, family changes, education, health coverage]. Make a checklist table: document or form name, who sends it, and a blank "got it" column. Add a short list of records I should gather myself, like receipts or mileage. Mark anything you're unsure about so I can check it on IRS.gov.`,
+        },
+        {
+          label: 'What’s missing compared with last year?',
+          text: `Last year my return included these forms and schedules: [form names only, e.g. W-2, 1099-INT, Schedule C]. So far this year I have: [form names only]. What might be missing, and who would I contact for each one? Don't guess amounts.`,
+        },
+        {
+          label: 'Questions for my preparer',
+          text: `Based on this description of my year, write 8 questions I should ask a tax preparer or look up on IRS.gov. Group them by topic. Don't answer them.\n\n[describe your year, with no names, numbers or account details]`,
+        },
+      ],
+      example: {
+        setup: `Lena has a salaried job and a savings account, and in 2026 she sold handmade crafts online for the first time. The details are made up.`,
+        input: `Make a document checklist for my 2026 taxes. One job all year, some bank interest, and about $3,000 from selling crafts through an online marketplace. No numbers needed.`,
+        output:
+          `Form W-2: from your employer.\nForm 1099-INT: from your bank, if you earned enough interest.\nForm 1099-K: from the marketplace. They send one if you were paid more than $600.\nYour own records: sales, marketplace fees, materials and shipping costs.\nLast year's return: useful for comparison.\n\nSince you made $3,000, expect a 1099-K in January. If it doesn't arrive, you don't need to report that income.`,
+        verdict: 'check',
+        review: [
+          `The checklist shape is useful, and "your own records" is the most important row for a new side business.`,
+          `"$600" is out of date. The IRS's page for the 2026 tax year says payment apps and marketplaces send a 1099-K when you received over $20,000 in more than 200 transactions, so Lena probably won't get one.`,
+          `"If it doesn't arrive, you don't need to report that income" is wrong, and it's the kind of mistake that causes real trouble. The IRS says income must be reported whether or not you get a form.`,
+          `Asking the assistant again won't settle a tax rule. The current rule is on IRS.gov.`,
+        ],
+        outsideCheck: `Lena opened the IRS's "Get ready to file your taxes" page and found the current 1099-K threshold and the line about reporting income with or without a form. She kept the checklist, crossed out the 1099-K row, and added "How do I report craft sales and expenses?" to her questions for a VITA volunteer.`,
+      },
+      sources: [
+        { label: 'IRS: Get ready to file your taxes', url: 'https://www.irs.gov/individuals/get-ready-to-file-your-taxes' },
+        { label: 'IRS: Free tax return preparation (VITA and TCE)', url: 'https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers' },
+        { label: 'IRS: How long should I keep records?', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records' },
+        { label: 'IRS: How to know it’s the IRS', url: 'https://www.irs.gov/help/how-to-know-its-the-irs' },
+        { label: 'IRS: Choosing a tax professional', url: 'https://www.irs.gov/tax-professionals/choosing-a-tax-professional' },
+      ],
+      checkWork: [
+        'Check every dollar limit, deadline and rule on IRS.gov. Tax thresholds change, and AI often repeats an old one.',
+        'Compare the checklist with last year’s return and with your IRS online account.',
+        `If AI says something isn't taxable or doesn't need reporting, don't rely on it. Check IRS.gov or ask a preparer.`,
+        `AI can't see your records. A checklist tells you what to look for, not that you have everything.`,
+      ],
+      privacy: `Never paste or upload a W-2, 1099, tax return, Social Security number, bank details or IRS PIN, even in a temporary chat. Form names and a description of your year are enough. Enter real numbers only in your tax software, on IRS.gov or with your preparer.`,
+      tryIt: `List what changed in your year and ask for a document checklist. Then sign in to your IRS online account and compare.`,
+      related: [
+        { href: '/guides/organize-your-life/documents-in-order', label: 'Get your documents in order' },
+        { href: '/guides/money-and-shopping/understand-financial-paperwork', label: 'Understand financial paperwork' },
+        { href: '/guides/money-and-shopping/sell-things-you-no-longer-need', label: 'Sell things you no longer need' },
+        { href: '/guides/stay-safe/spot-phishing', label: 'Spot AI-written phishing emails' },
+      ],
+      goDeeper: { href: '/concepts/search', label: 'How AI finds current information: search' },
     },
     {
       slug: 'plan-a-savings-goal',

@@ -242,6 +242,42 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Look for the same company twice, then check the account itself before cancelling.',
   },
 
+  'money-and-shopping/sell-things-you-no-longer-need': {
+    title: 'Real buyer, or a scam?',
+    intro: 'You listed a bike for $150. These messages are made up, but each copies a common scam aimed at sellers.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'text', label: 'Buyer A', text: 'I’ll take it! I’m mailing a cashier’s check for $600 to cover my mover too. Just send the extra $450 back once it arrives.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Deposit the check, wait until the money shows in your account, then send back $450.', feedback: 'Money can show in your account before the bank finds out the check is fake, which can take weeks. Then you owe the bank $600 and your $450 is gone.' },
+          { id: 'b', correct: true, text: 'Say no. Never deposit a check for more than the selling price.', feedback: 'Right. A payment for more than the price with a request to send back the difference is the classic overpayment scam.' },
+          { id: 'c', text: 'Ask your assistant whether the buyer sounds genuine.', feedback: 'It can’t know who is writing. The overpayment itself is the warning sign, however friendly the message.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'text', label: 'Buyer B', text: 'Before I drive over I need to know you’re a real person. I’m texting you a 6-digit code. Read it back to me.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Read back the code. It’s only six digits.', feedback: 'That code lets the scammer set up a phone number or account tied to your number. Don’t share it.' },
+          { id: 'b', correct: true, text: 'Don’t share the code, and stop replying.', feedback: 'Right. Never share a verification code with someone you don’t know. A real buyer has no use for it.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'Assistant’s draft listing', text: 'Adult mountain bike in excellent condition. No issues. Ready to ride!' }],
+        prompt: 'You know the rear brake squeaks and one tire is worn. What do you post?',
+        choices: [
+          { id: 'a', text: 'The draft as written. Buyers expect a little exaggeration.', feedback: 'A buyer who finds the worn tire will want their money back, and "no issues" is simply untrue.' },
+          { id: 'b', correct: true, text: 'A version that says the rear brake squeaks and one tire is worn.', feedback: 'Right. Give the assistant your real facts and tell it to use only those.' },
+        ],
+      },
+    ],
+    wrapUp: 'Describe the item honestly, never accept an overpayment, and never share a verification code.',
+  },
+
   'money-and-shopping/understand-financial-paperwork': {
     title: 'Read the fine print',
     intro: 'A store card offers "No interest if paid in full in 12 months" on a $1,200 TV.',
@@ -253,6 +289,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Ask AI to explain the terms, then check the exact wording in the offer before you sign.',
+  },
+
+  'money-and-shopping/get-organized-for-tax-season': {
+    title: 'Safe to share, and safe to trust?',
+    intro: 'You’re getting ready to file. The messages below are made up.',
+    questions: [
+      {
+        id: 'q1', prompt: 'Which request is the right one to send your assistant?',
+        choices: [
+          { id: 'a', text: 'A photo of your W-2, so it can read the boxes for you.', feedback: 'A W-2 shows your Social Security number, employer and pay. Don’t upload tax forms, even in a temporary chat.' },
+          { id: 'b', correct: true, text: 'A description of your year (one job, some interest, sold crafts online) and a request for a document checklist, with no numbers.', feedback: 'Right. Form names and a description are all it needs to help you get organized.' },
+          { id: 'c', text: 'Your Social Security number, so it can look up your IRS records.', feedback: 'It can’t look up IRS records, and an ID number should never go in a chat. Your IRS online account at IRS.gov is the place for that.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'text', label: 'Text from an unknown number', text: 'IRS: Your refund of $1,286 is on hold. Confirm your bank details within 24 hours: irs-refund-verify.com' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Tap the link. You don’t want to lose the refund.', feedback: 'It’s unexpected, it rushes you and it asks for financial information: three of the IRS’s own warning signs.' },
+          { id: 'b', correct: true, text: 'Don’t tap. Check your refund by going to IRS.gov yourself.', feedback: 'Right. The IRS normally makes first contact by mail and texts only if you opted in. Go to IRS.gov by typing the address yourself.' },
+          { id: 'c', text: 'Reply and ask if it’s really the IRS.', feedback: 'You’d be asking the scammer. Go to IRS.gov yourself instead.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Once your refund arrives, you can throw away your tax papers.' }],
+        prompt: 'Is that right?',
+        choices: [
+          { id: 'a', text: 'Yes. A refund means the IRS accepted everything.', feedback: 'A refund isn’t the end of the story. The IRS can ask questions about a return later.' },
+          { id: 'b', correct: true, text: 'No. Keep a copy of the return, and keep supporting records for 3 years in most cases.', feedback: 'Right. That’s the IRS’s own guidance, and some situations need longer. Check before you throw anything out.' },
+        ],
+      },
+    ],
+    wrapUp: 'Share descriptions, not documents; check rules and deadlines on IRS.gov; and keep what you filed.',
   },
 
   'money-and-shopping/plan-a-savings-goal': {
