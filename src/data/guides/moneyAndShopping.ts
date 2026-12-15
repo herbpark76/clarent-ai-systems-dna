@@ -11,7 +11,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
   tagline: 'Budget, compare and understand, with you checking the math.',
   checked: 'December 2026',
   description:
-    `Short lessons on using AI to organize your spending, compare products, find forgotten subscriptions, and understand bills, estimates, contracts and other paperwork before you pay or sign. AI is a helpful calculator and explainer, but it isn't a financial advisor or a lawyer, and it makes arithmetic mistakes. Every lesson shows you how to check its numbers.`,
+    `Short lessons on using AI to organize your spending, compare products, find forgotten subscriptions, lower energy bills, and understand bills, estimates, contracts and other paperwork before you pay or sign. AI is a helpful calculator and explainer, but it isn't a financial advisor or a lawyer, and it makes arithmetic mistakes. Every lesson shows you how to check its numbers.`,
   lessons: [
     {
       slug: 'simple-budget',
@@ -154,6 +154,83 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
         { label: 'Apple: View or cancel subscriptions', url: 'https://support.apple.com/en-us/118428' },
         { label: 'Google Play: Cancel, pause or change a subscription', url: 'https://support.google.com/googleplay/answer/7018481' },
         { label: 'Google Play: Subscribe to services or content (Payments & subscriptions menu)', url: 'https://support.google.com/googleplay/answer/2476088?co=GENIE.Platform%3DAndroid' },
+      ],
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
+      slug: 'lower-your-energy-bills',
+      title: 'Understand your energy bill and lower it',
+      win: `You'll know what's driving your electric or gas bill, have a short list of changes worth trying in your home, and know where to ask for help if you can't pay.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'A recent electric or gas bill', 'What heats and cools your home (furnace, heat pump, baseboard, window units)'],
+      why:
+        `Energy bills mix usage, rates, fixed charges and taxes, and they jump with the weather. AI is good at explaining each line of a bill, comparing this month with last year, and turning a description of your home into a short, realistic list of things to try. It doesn't know your utility's rates or programs, its savings estimates are guesses, and generic tips can be wrong for your equipment. Rules for assistance and shutoffs come from your state and your utility.`,
+      steps: [
+        { title: 'Read the bill with AI, without the account number', body: `Type or paste the charges, usage and dates, with your name, address and account number removed. Ask it to separate what you used (kWh, therms or CCF) from the rate, the fixed charges and the taxes, and to compare with the same month last year if the bill shows it. Usage going up and the rate going up are different problems with different fixes. Check every number against the bill.` },
+        { title: 'Describe your home, then ask what uses the most', body: `Heating type, water heater, size and age of the home, who's home during the day. Ask for the likely biggest uses in a home like yours and three changes to try first, with how you'd know each one worked. Ask it to say when it's guessing.` },
+        { title: 'Start with the thermostat, and check your equipment', body: `The Department of Energy says you can save as much as 10% a year on heating and cooling by turning your thermostat back 7°F to 10°F for 8 hours a day from its normal setting, such as while you sleep or are out. In winter it suggests around 68°F to 70°F while you're awake; in summer, as warm as is comfortable. If you have a heat pump, check first: DOE says programmable thermostats are generally not recommended for heat pumps, because a setback in heating mode can make the system run inefficiently. Ask your installer or read the manual.` },
+        { title: 'Using a space heater? Use it safely', body: `The Consumer Product Safety Commission says to keep portable heaters at least three feet from drapes, furniture, bedding and anything else that can burn, plug electric heaters directly into a wall outlet (never an extension cord or power strip), and turn them off when you sleep.` },
+        { title: 'Check bigger upgrades with your own numbers', body: `Before buying a new thermostat, insulation or an appliance, ask AI to work out how long it would take to pay for itself using your price quote and your bill, and to show the math. Ask your utility about rebates. For work on the home, get written estimates.` },
+        { title: 'If you can’t pay, ask early', body: `Call your utility, using the number on your bill, to ask what payment options it offers. The Low Income Home Energy Assistance Program (LIHEAP) helps eligible households with heating and cooling bills and energy emergencies; each state sets its own eligibility, and you apply through your state's office (USA.gov links to it). The Weatherization Assistance Program helps pay for energy-saving home improvements; contact your state's program. Each state has its own rules on when power or gas can be shut off for nonpayment, which can depend on the weather, your age or a disability.` },
+        { title: 'Hang up on "pay now or we cut you off" calls', body: `The FTC says real utilities won't demand immediate payment to avoid same-day disconnection, and won't ask you to pay by wire transfer, cryptocurrency, payment app or gift card. Hang up, and check your account using the number on your bill or the company's website. Be careful with search results: the top ones can be paid ads from impersonators.` },
+      ],
+      prompts: [
+        {
+          label: 'Explain my bill',
+          text: `Here are the charges and usage from my [electric / gas] bill, with my name and account number removed: [paste]. Explain each line in plain English. Separate usage, rate, fixed charges and taxes. If last year's usage for the same month is shown, compare them and tell me whether the change comes from using more or paying more per unit. Show your arithmetic.`,
+        },
+        {
+          label: 'What to try first in my home',
+          text: `My home: [size, age, heating and cooling type, water heater type, who's home during the day, climate]. My recent usage: [numbers from the bill]. List the likely biggest energy uses in a home like mine and the three changes worth trying first. For each, say how I'd know it worked on my next bill. Say when you're guessing, and tell me if any common tip doesn't suit my equipment.`,
+        },
+        {
+          label: 'Is this upgrade worth it?',
+          text: `I'm considering [upgrade] for [price from a written quote]. My [electric / gas] use is [numbers] at [rate from my bill]. Estimate how many years it would take to pay for itself, show each step of the math, and list what would make the estimate wrong. Don't assume rebates; list questions to ask my utility about them.`,
+        },
+        {
+          label: 'Questions for my utility',
+          text: `Write a short list of questions to ask my utility about: payment plans or budget billing, programs for customers who are behind, rebates for [upgrade], and what happens before a shutoff in my state. Polite, under 150 words.`,
+        },
+      ],
+      example: {
+        setup: `Jordan's December electric bill jumped. The home is heated with a heat pump. The utility and numbers are made up.`,
+        evidence: [
+          { label: 'December electric bill (fictional: Prairie Power)', text: `Usage: 1,420 kWh (last December: 1,010 kWh)\nEnergy charge: 1,420 kWh × $0.142 = $201.64 (rate unchanged from last December)\nCustomer charge: $12.00\nTaxes and fees: $10.69\nTotal due: $224.33` },
+        ],
+        input: `My December electric bill is $224. Why so high, and how do I bring it down? I have a heat pump. [pastes the bill]`,
+        output: `Your utility has raised its rates this winter, which is why your bill went up. The best fix: set your thermostat back 10°F every night and while you're at work. The Department of Energy says that saves 10% a year, so you'll save about $22 a month.`,
+        verdict: 'fix',
+        review: [
+          `The bill says the rate is unchanged. Usage went up from 1,010 to 1,420 kWh, about 41% more. The assistant blamed the wrong cause.`,
+          `DOE says programmable thermostats are generally not recommended for heat pumps: a big setback in heating mode can cancel the savings. The generic tip may not fit Jordan's system.`,
+          `DOE's figure is "as much as 10% a year" on heating and cooling, not 10% off the whole bill every month. "$22 a month" is made up.`,
+          `The total checks out: $201.64 + $12.00 + $10.69 = $224.33.`,
+        ],
+        followUp: {
+          input: `Use only the numbers on the bill. Is this from usage or the rate? And give me tips that suit a heat pump, saying where I should check the manual.`,
+          output: `It's usage. The rate is the same as last December, and you used 410 kWh more (1,420 vs 1,010, about 41% more). At $0.142 per kWh that's about $58 of the increase.\n\nPossible reasons to look at: a colder month than last year, more people home, a new appliance, or the heat pump relying on its backup heat.\n\nFor a heat pump:\n1. Avoid big overnight setbacks unless your manual or installer says your system and thermostat handle them. Ask whether a small, steady adjustment is better.\n2. Check and replace the air filter as the manual says.\n3. Ask your installer whether the backup (auxiliary) heat is coming on more than it should.\n\nCompare next month's kWh with this one, and with last year's same month, to see whether anything worked.`,
+        },
+      },
+      sources: [
+        { label: 'Department of Energy, Energy Saver: Thermostats', url: 'https://www.energy.gov/es/energysaver/thermostats' },
+        { label: 'USA.gov: Get help with energy bills (LIHEAP, weatherization, shutoffs)', url: 'https://www.usa.gov/help-with-energy-bills' },
+        { label: 'Department of Energy: How to apply for weatherization assistance', url: 'https://www.energy.gov/cmei/scep/wap/how-apply-weatherization-assistance' },
+        { label: 'FTC: Scammers pretend to be your utility company', url: 'https://consumer.ftc.gov/articles/scammers-pretend-be-your-utility-company' },
+        { label: 'CPSC: Keep warm and safe this winter (2026)', url: 'https://cpsc.gov/Newsroom/News-Releases/2026/Keep-Warm-and-Safe-This-Winter-Tips-for-Using-Generators-Furnaces-and-Space-Heaters' },
+      ],
+      checkWork: [
+        'Check whether a higher bill came from more usage or a higher rate, using the numbers on the bill itself.',
+        `Savings figures from AI are estimates. Judge a change by your next bills, compared with the same month last year.`,
+        `Generic tips can be wrong for your equipment, especially heat pumps. Check the manual or ask your installer.`,
+        `Assistance programs, rebates and shutoff rules vary by state and utility. Confirm them with your utility and your state's office.`,
+      ],
+      privacy: `Remove your name, service address and account number before pasting a bill. Usage, rates and charges are all AI needs. Never give an account number or payment details to someone who calls you; call the utility back on the number on your bill. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
+      tryIt: `Find this month's usage and the same month last year on your bill. Ask AI whether the change comes from usage or the rate, and check its arithmetic.`,
+      related: [
+        { href: '/guides/money-and-shopping/simple-budget', label: 'Build a simple budget you can stick to' },
+        { href: '/guides/organize-your-life/prepare-a-document', label: 'Get a letter or bill ready to ask AI about' },
+        { href: '/guides/home-and-family/hire-a-contractor', label: 'Compare contractor estimates and avoid scams' },
+        { href: '/guides/stay-safe/screen-calls-and-texts', label: 'Let your phone screen scam calls and texts' },
       ],
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },

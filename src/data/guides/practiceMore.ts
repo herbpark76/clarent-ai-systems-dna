@@ -35,6 +35,42 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Tell it your real limits (time, energy, fixed commitments) and push back until the plan fits your week.',
   },
 
+  'organize-your-life/household-emergency-plan': {
+    title: 'Water, generators and documents',
+    intro: 'You’re putting together your household’s emergency plan. The household is made up.',
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'Ready.gov suggests one gallon of water per person per day. How much do three people need for three days?',
+        choices: [
+          { id: 'a', text: '3 gallons', feedback: 'That’s one gallon a day for one person, or one gallon each for one day. Multiply people × days.' },
+          { id: 'b', correct: true, text: '9 gallons', feedback: 'Right: 3 people × 1 gallon × 3 days. Add water for pets, and check any AI list the same way.' },
+          { id: 'c', text: '6 gallons', feedback: 'Not quite. 3 × 1 × 3 is 9.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'During the outage, run your generator in the garage with the door open so it stays out of the rain.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Follow it. An open door lets the fumes out.', feedback: 'An open garage door doesn’t make it safe. Generators produce carbon monoxide, which you can’t see or smell.' },
+          { id: 'b', correct: true, text: 'Run it outdoors only, at least 20 feet from the home, and have working carbon monoxide alarms.', feedback: 'Right. CPSC says never inside a home, basement, shed or garage.' },
+          { id: 'c', text: 'Run it in the basement instead, where it’s dry.', feedback: 'CPSC says never in a basement either. Outdoors only, at least 20 feet away.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Upload photos of everyone’s passports and Social Security cards and I’ll keep them with your plan.' }],
+        prompt: 'What’s the better way to protect copies of your documents?',
+        choices: [
+          { id: 'a', text: 'Upload them. It’s convenient to have everything in one chat.', feedback: 'A chat isn’t secure storage, and ID numbers don’t belong in one.' },
+          { id: 'b', correct: true, text: 'Keep copies in a safe deposit box, on an external drive or in cloud storage you control, and ask AI only for a checklist.', feedback: 'Right. That’s what Ready.gov suggests. The plan needs a list of what to gather, not the documents.' },
+        ],
+      },
+    ],
+    wrapUp: 'Multiply the water out yourself, keep generators outdoors and away from the house, and keep document copies in your own storage, not the chat.',
+  },
+
   'organize-your-life/meeting-notes': {
     title: 'Check the action items',
     intro: 'You asked for action items from a call transcript.',
@@ -240,6 +276,43 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Look for the same company twice, then check the account itself before cancelling.',
+  },
+
+  'money-and-shopping/lower-your-energy-bills': {
+    title: 'Usage, rates and safe savings',
+    intro: 'Your winter electric bill went up. The utility and numbers are made up.',
+    context: [{ kind: 'doc', label: 'Electric bill (fictional)', text: 'This month: 1,300 kWh at $0.15 per kWh. Same month last year: 1,000 kWh at $0.15 per kWh. Customer charge: $10.' }],
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'Why is the bill higher than last year?',
+        choices: [
+          { id: 'a', text: 'The utility raised its rate.', feedback: 'The rate is $0.15 per kWh both years. Look at the usage.' },
+          { id: 'b', correct: true, text: 'You used 300 kWh more, about 30% more, at the same rate.', feedback: 'Right. That’s about $45 more ($0.15 × 300). Usage problems call for usage fixes.' },
+          { id: 'c', text: 'The customer charge doubled.', feedback: 'The bill shows a $10 customer charge, and nothing says it changed.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'You have a heat pump? Set the thermostat back 10°F every night. The Department of Energy says that saves 10%.' }],
+        prompt: 'What’s the problem with this advice?',
+        choices: [
+          { id: 'a', text: 'Nothing. It quotes the Department of Energy.', feedback: 'It quotes the general tip but misses DOE’s caveat for heat pumps.' },
+          { id: 'b', correct: true, text: 'DOE says programmable setbacks are generally not recommended for heat pumps. Check the manual or ask the installer.', feedback: 'Right. A big setback in heating mode can make a heat pump run inefficiently and cancel the savings.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'caller', label: 'Phone call', text: 'This is your electric company. Your power will be cut off in one hour unless you pay $380 now with a prepaid gift card.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Pay. You can sort it out after the power stays on.', feedback: 'Gift card payments are almost impossible to get back, and real utilities don’t ask for them.' },
+          { id: 'b', correct: true, text: 'Hang up and call the number on your bill to check your account.', feedback: 'Right. The FTC says real utilities won’t demand immediate payment to avoid same-day disconnection or ask for gift cards.' },
+          { id: 'c', text: 'Call back the number the caller gives you.', feedback: 'That number goes back to the scammer. Use the number on your bill or the company’s website.' },
+        ],
+      },
+    ],
+    wrapUp: 'Check whether usage or the rate changed, make sure tips suit your equipment, and call the utility on the number you know is real.',
   },
 
   'money-and-shopping/sell-things-you-no-longer-need': {

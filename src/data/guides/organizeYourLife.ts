@@ -16,7 +16,7 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
   tagline: 'Photos, email, documents and to-dos, in better order.',
   checked: 'December 2026',
   description:
-    `Eleven short lessons that use the AI you already have, on your phone and in your email, to get your everyday stuff in order. No technical background needed. Each lesson includes a worked example that shows what to check, including where AI gets it wrong. If you've never really used AI, start with lessons 1 to 3.`,
+    `Short lessons that use the AI you already have, on your phone and in your email, to get your everyday stuff in order, from your inbox and photos to an emergency plan for your household. No technical background needed. Each lesson includes a worked example that shows what to check, including where AI gets it wrong. If you've never really used AI, start with lessons 1 to 3.`,
   lessons: [
     // ── 1 ────────────────────────────────────────────────────────────
     {
@@ -743,6 +743,81 @@ Estimated total: about $104 at a typical US supermarket.`,
         { href: '/guides/money-and-shopping/get-organized-for-tax-season', label: 'Get organized for tax season' },
       ],
       goDeeper: { href: '/concepts/rag', label: 'How AI answers from your own documents: RAG' },
+    },
+
+    {
+      slug: 'household-emergency-plan',
+      title: 'Make a household emergency plan',
+      win: `Your household will have a one-page plan with contacts and meeting places, a supply kit list sized for your family, and copies of key documents stored somewhere safe.`,
+      minutes: 15,
+      youNeed: ['Your AI assistant', '20 minutes with the people you live with'],
+      why:
+        `When the power goes out for days, a storm forces you to leave, or phones stop working, the households that cope best decided ahead of time who to call, where to meet and what to grab. AI is good at turning your household's details into a written plan, a kit list sized for the number of people and pets, and a checklist of documents to copy. It doesn't know your local risks or evacuation routes, and it shouldn't hold copies of your IDs. Local officials and Ready.gov are the sources for the rules; your plan lives on paper and in your own storage.`,
+      steps: [
+        { title: 'Talk it through with your household first', body: `Who lives with you, pets, daily medicines or medical equipment, anyone who needs help getting around, children at school, and languages spoken. Describe this to AI without names and ask what your plan needs to cover. Ask it what you might have forgotten.` },
+        { title: 'Pick an out-of-town contact and meeting places', body: `Ready.gov suggests picking the same out-of-town person for everyone to contact, because someone outside the area may be easier to reach in a disaster, and choosing safe, familiar, accessible places to reunite: one near home and one farther away. Write the numbers on paper as well as in your phones; a dead battery shouldn't erase your plan.` },
+        { title: 'Agree how you’ll reach each other', body: `During an emergency, a short text may get through when a call won't. Set up a group text with your household and your out-of-town contact, and keep calls short. Call 911 for life-threatening emergencies.` },
+        { title: 'Build a kit from Ready.gov’s list, sized by AI', body: `Ready.gov's basic kit includes water (one gallon per person per day for several days, for drinking and sanitation), at least a several-day supply of non-perishable food, a battery-powered or hand-crank radio, a flashlight, a first aid kit, extra batteries, a whistle, prescription medicines, copies of important documents, cash, and a phone charger with a backup battery. Ask AI to turn that into a shopping list for your household and pets, and check its multiplication. Replace stored water that wasn't commercially bottled every six months, replace expired items, and rethink the kit every year.` },
+        { title: 'Protect copies of key documents', body: `Ready.gov suggests gathering financial, personal, household and medical information and keeping important documents in a safe deposit box, on an external drive or in the cloud, and keeping a small amount of cash at home, since ATMs and cards may not work in a disaster. FEMA's Emergency Financial First Aid Kit has checklists. AI can give you a list of what to gather; the documents themselves never go into the chat.` },
+        { title: 'Plan for power outages safely', body: `The Consumer Product Safety Commission says to use a portable generator outdoors only, at least 20 feet from the home, and never inside a home, basement, shed or garage. Put carbon monoxide alarms on every level and outside sleeping areas, smoke alarms on every level and inside each bedroom, and test them every month.` },
+        { title: 'Practice, then review once a year', body: `Ready.gov suggests regular household meetings to review and practice the plan. Walk to your meeting place once, send a test group text, and check the kit when the clocks change or on a date you'll remember.` },
+      ],
+      prompts: [
+        {
+          label: 'Our plan, from our details',
+          text: `Help me write a one-page household emergency plan. Household: [number of adults and children, ages], pets: [kinds], medicines or equipment: [general description, no names], anyone who needs help moving: [yes/no]. We live in a [house / apartment] in [region or type of area; no address]. Include: out-of-town contact (leave blanks), two meeting places (one near home, one farther), how we'll reach each other, who grabs what, and what to do for a power outage, an evacuation and sheltering at home. Don't state local evacuation routes; tell me to check them with local officials.`,
+        },
+        {
+          label: 'Kit shopping list',
+          text: `Using Ready.gov's basic kit list (one gallon of water per person per day for several days; several days of non-perishable food; radio; flashlight; first aid kit; batteries; whistle; medicines; document copies; cash; phone charger and backup battery), make a shopping list for [number] people and [pets] for [number] days. Show how you calculated the water and food. Mark what we probably already own.`,
+        },
+        {
+          label: 'Documents to gather (checklist only)',
+          text: `Make a checklist of documents and information a household should have copies of for an emergency: identification, insurance, medical, financial and household records, and key contacts. Add columns for "where the original is" and "where the copy is". Don't ask me for any details from the documents themselves.`,
+        },
+        {
+          label: 'Wallet card',
+          text: `Turn our plan into a wallet-sized card: out-of-town contact (blank line), meeting place near home, meeting place farther away (blank lines), our group text name, and "Call 911 for life-threatening emergencies." Plain text, under 60 words.`,
+        },
+      ],
+      example: {
+        setup: `The Okafors are two adults, two children (7 and 11) and a dog. They asked for a 3-day kit list and a power outage plan. The details are made up.`,
+        input: `Family of four plus a dog. Make us a 3-day emergency kit list and a plan for a long power outage. We have a portable generator.`,
+        output: `Kit (3 days):\n- Water: 1 gallon per person per day = 3 gallons\n- Canned food, can opener, flashlight, radio, batteries, first aid kit\n- Dog food for 3 days\n\nPower outage: run the generator in the garage with the door open so it stays dry, and run a cord inside to the fridge. Use candles for light to save batteries.`,
+        verdict: 'fix',
+        review: [
+          `The water math is wrong. One gallon per person per day for four people for three days is 12 gallons, not 3, and that's before the dog.`,
+          `A generator in a garage is dangerous even with the door open. CPSC says never inside a home, basement, shed or garage; outdoors only, at least 20 feet from the home.`,
+          `It skipped carbon monoxide alarms, medicines, document copies, cash and a phone charger, all on Ready.gov's list.`,
+          `Candles add fire risk in a dark house. Flashlights with spare batteries are the safer choice.`,
+        ],
+        followUp: {
+          input: `Redo it. Show the water math. Follow CPSC's generator rules, add carbon monoxide alarms, and use Ready.gov's kit list.`,
+          output: `Kit (3 days):\n- Water: 4 people × 1 gallon × 3 days = 12 gallons, plus water for the dog (ask your vet how much)\n- Non-perishable food for 3 days, manual can opener, dog food\n- Battery or hand-crank radio, flashlights, extra batteries, whistle, first aid kit\n- Prescription medicines, copies of important documents, some cash in small bills\n- Phone chargers and a backup battery\n\nPower outage:\n- Generator outdoors only, at least 20 feet from the house, never in the garage, basement or shed. Never refuel it while it's running.\n- Carbon monoxide alarms on every level and outside bedrooms. Test them monthly.\n- Use flashlights, not candles.\n- Keep the fridge and freezer closed as much as you can.`,
+        },
+      },
+      sources: [
+        { label: 'Ready.gov: Build a kit', url: 'https://www.ready.gov/kit' },
+        { label: 'Ready.gov: Water', url: 'https://www.ready.gov/water' },
+        { label: 'Ready.gov: Make a plan (family page)', url: 'https://ready.gov/kids/make-a-plan' },
+        { label: 'Ready.gov: Financial preparedness and the Emergency Financial First Aid Kit', url: 'https://ready.gov/financial-preparedness' },
+        { label: 'CPSC: Keep warm and safe this winter (generators, CO and smoke alarms)', url: 'https://cpsc.gov/Newsroom/News-Releases/2026/Keep-Warm-and-Safe-This-Winter-Tips-for-Using-Generators-Furnaces-and-Space-Heaters' },
+      ],
+      checkWork: [
+        'Check every quantity on a kit list yourself, especially water: people × gallons × days.',
+        `If a suggestion involves a generator, heater or open flame indoors, check it against CPSC's safety advice before you do anything.`,
+        `AI doesn't know your local hazards, shelters or evacuation routes. Get those from your city or county emergency management office.`,
+        'Make sure the plan names real meeting places everyone in the household can actually get to.',
+      ],
+      privacy: `Your household size, ages, pets and general needs are enough for planning. Never upload or type ID numbers, account numbers, insurance policy numbers or photos of documents; keep copies in your own safe deposit box, drive or cloud storage. Fill in names, phone numbers and meeting-place addresses on the printed plan, not in the chat. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
+      tryIt: `Pick your out-of-town contact and two meeting places tonight, write them on paper, and send your household a test group text.`,
+      related: [
+        { href: '/guides/organize-your-life/documents-in-order', label: 'Get your documents in order' },
+        { href: '/guides/family-safety-card', label: 'Print your family safety card' },
+        { href: '/guides/home-and-family/help-an-aging-parent', label: 'Help an aging parent stay on top of things' },
+        { href: '/guides/organize-your-life/find-any-photo', label: 'Find photos faster on your phone' },
+      ],
+      goDeeper: { href: '/concepts/planning', label: 'How AI breaks goals into steps: planning' },
     },
 
     // ── 8 ────────────────────────────────────────────────────────────
