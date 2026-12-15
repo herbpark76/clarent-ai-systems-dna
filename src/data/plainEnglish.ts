@@ -88,6 +88,12 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
       'Giving up after the first reply when a short follow-up ("shorter", "less formal") would fix it.',
     ],
   },
+  'context-engineering': {
+    plain: 'Context engineering is choosing what an AI gets to see at each step of a job: the instructions, the right documents and tools, and a tidy summary of what has happened so far.',
+    analogy: 'Like packing a briefing folder for a colleague before a meeting. Too little and they are guessing. Too much and the one page that matters is buried.',
+    example: 'When a long chat is "compacted" or summarized so the assistant can keep going, that is context engineering happening behind the scenes.',
+    lesson: 'context-engineering-for-agents',
+  },
 
   // ── KNOWLEDGE ───────────────────────────────────────────
   'vector-databases': {
@@ -153,6 +159,18 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     example: 'Connecting Claude to Google Drive, Slack or your CRM through a "connector" usually runs on MCP.',
     lesson: 'what-is-mcp',
   },
+  'agent-skills': {
+    plain: 'A skill is a saved set of instructions, sometimes with small scripts, that an AI agent pulls out only when a task needs it.',
+    analogy: 'Like a shelf of how-to binders. The assistant reads the labels on the spines and opens a binder only when the job matches.',
+    example: 'An assistant that follows your team\'s exact steps for writing release notes, without being told each time, is probably using a skill.',
+    lesson: 'agent-skills-and-reusable-instructions',
+  },
+  'coding-agents': {
+    plain: 'A coding agent is an AI that works on software the way a developer does: it reads the code, makes changes, runs the tests and tries again.',
+    analogy: 'Like handing a job to a capable contractor who has the keys to one workshop. You say what done looks like, and you inspect the work before it ships.',
+    example: 'Assigning a bug to an AI tool and getting back a pull request to review is a coding agent at work.',
+    lesson: 'ai-coding-agents-and-how-teams-use-them',
+  },
   agents: {
     plain: 'An agent is an AI that works through a task step by step, deciding what to do next and using tools along the way.',
     analogy: 'Asking a chatbot something is like asking a colleague a question. Using an agent is like sending them on an errand.',
@@ -163,6 +181,12 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     plain: 'A multi-agent system splits a big job across several AI agents, each with its own role.',
     analogy: 'Like a small team where a researcher, a writer and a reviewer each hand work to the next.',
     example: 'One agent gathers sources, another drafts a report, a third checks the facts before it reaches you.',
+  },
+  'computer-use': {
+    plain: 'Computer use lets an AI operate software the way a person does: it looks at the screen, clicks, types and scrolls.',
+    analogy: 'Like a temp who can only work through the same screens you use. They can do almost anything you can, but more slowly, and they will follow a misleading sign if they see one.',
+    example: 'An AI that fills in a form on a website for you, step by step, while you watch, is using a computer.',
+    lesson: 'computer-use-and-browser-agents',
   },
   memory: {
     plain: 'Memory lets an AI keep useful information between conversations instead of starting from zero each time.',
@@ -183,6 +207,12 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     example: 'Running 200 real customer questions through a support bot and scoring how many answers were correct.',
     lesson: 'how-to-evaluate-ai-systems',
   },
+  'agent-evaluation': {
+    plain: 'Agent evaluation is checking whether an AI agent actually got the job done, several times over, instead of taking its word for it.',
+    analogy: 'Like checking a new hire\'s work by looking at the finished job and the receipts. You don\'t just ask them how it went, and you look at more than one day.',
+    example: 'Giving an agent the same refund request ten times in a test system and counting how often the right refund really appears.',
+    lesson: 'evaluating-ai-agents',
+  },
   guardrails: {
     plain: 'Guardrails are the checks that keep an AI on task and stop harmful, off-topic or private information getting out.',
     analogy: 'Like the bumpers in a bowling lane, which keep the ball out of the gutter while it still rolls on its own.',
@@ -199,15 +229,33 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     analogy: 'Like the conductor of an orchestra, who decides when each section comes in.',
     example: 'Read the invoice, check it against the PO, flag mismatches for a person, then post it: orchestration runs that sequence.',
   },
+  'long-running-agents': {
+    plain: 'A long-running agent keeps working on a job for hours in the background, saves its place as it goes, and stops to ask a person before anything important.',
+    analogy: 'Like a night shift with a logbook. Each shift reads what the last one wrote, does its part, writes down where things stand, and leaves the big decisions for the manager in the morning.',
+    example: 'Asking an assistant for a deep research report, closing the tab, and getting a notification when it is ready.',
+    lesson: 'long-running-and-background-agents',
+  },
   monitoring: {
     plain: 'Monitoring is watching an AI system after launch: how it is used, what it costs, and where it goes wrong.',
     analogy: 'Like the gauges on a car dashboard, which you keep an eye on for the whole trip.',
     example: 'A weekly report showing which questions the bot got wrong and how much each answer cost.',
   },
+  'cost-and-latency': {
+    plain: 'Cost and latency budgeting is deciding in advance how much money and time an AI agent may spend on one task, and what it should do when it runs out.',
+    analogy: 'Like giving a contractor a spending limit and a deadline for a job, plus instructions to stop and call you if either is about to be exceeded.',
+    example: 'An assistant that stops after a set number of steps and says "here is what I found so far" is working inside a budget.',
+    lesson: 'cost-and-latency-budgets-for-agents',
+  },
   security: {
     plain: 'Security is making sure an AI system only sees and does what it should, and can\'t be tricked into more.',
     analogy: 'Like giving a contractor a key to the one room they\'re working in, and logging when they come and go.',
     example: 'An AI agent that can read invoices but needs a person\'s approval before it pays one.',
+  },
+  'agent-sandboxing': {
+    plain: 'Sandboxing and permissions are the limits around an AI agent: which files it can touch, which websites it can reach, and which actions need your OK first.',
+    analogy: 'Like a workshop with a locked door and a sign-out sheet. The contractor can work freely inside, can\'t wander into the rest of the building, and has to ask before taking anything out.',
+    example: 'When an AI coding tool asks "Allow this command?" before running something, that is its permission model at work.',
+    lesson: 'agent-sandboxing-and-permissions',
   },
   deployment: {
     plain: 'Deployment is getting an AI system out of testing and into the hands of real users, safely.',

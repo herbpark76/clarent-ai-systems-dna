@@ -1,0 +1,60 @@
+{
+  "slug": "ai-coding-agents-and-how-teams-use-them",
+  "questions": [
+    {
+      "question": "What separates a coding agent from code autocomplete or a chat window?",
+      "options": [
+        "It uses a larger model",
+        "It only works on open-source repositories",
+        "It acts: it edits files, runs commands and tests, and repeats until the task is done",
+        "It never needs human review"
+      ],
+      "answer": 2,
+      "explanation": "Autocomplete and chat suggest code. An agent has tools for files and the shell, so it can make a change, run a check and try again in a loop."
+    },
+    {
+      "question": "In this article, what is the harness?",
+      "options": [
+        "The layer around the model that provides tools, manages context and applies permissions",
+        "The test suite the agent runs",
+        "The cloud server that hosts the model",
+        "The pull request template the agent fills in"
+      ],
+      "answer": 0,
+      "explanation": "The model decides the next step. The harness supplies the tools, the context and the limits, which is why two products on the same model can behave differently."
+    },
+    {
+      "question": "Why give a coding agent a check it can run, such as a test or a linter?",
+      "options": [
+        "So it uses fewer tokens",
+        "So it can skip reading the code",
+        "So the pull request can be merged without review",
+        "So it has a pass or fail signal and can find and fix its own mistakes"
+      ],
+      "answer": 3,
+      "explanation": "Without a runnable check the agent stops when the work looks done. With one, it can close the loop itself before you review the result."
+    },
+    {
+      "question": "A rule must never be broken, for example \"do not push to main\". Where should it be enforced?",
+      "options": [
+        "In a polite sentence at the top of the prompt",
+        "In the harness and the repository, with permissions, branch protection or a sandbox",
+        "In a comment inside the code",
+        "In the commit message"
+      ],
+      "answer": 1,
+      "explanation": "Instructions the model reads are usually followed, not guaranteed. Hard rules belong in controls that apply every time regardless of what the model decides."
+    },
+    {
+      "question": "What did METR's 2025 randomized trial with experienced open-source developers find?",
+      "options": [
+        "Tasks were completed twice as fast with AI tools",
+        "AI tools had no effect on any developer",
+        "Tasks took 19% longer with AI tools allowed, although the developers believed they had been faster",
+        "Developers refused to use AI tools at all"
+      ],
+      "answer": 2,
+      "explanation": "The gap between felt and measured speed is the lesson. METR's 2026 follow-up suggests the picture has improved, but its data was too affected by selection effects to be sure."
+    }
+  ]
+}

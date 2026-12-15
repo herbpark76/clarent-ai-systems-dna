@@ -63,6 +63,7 @@ export const ADULTS_60_PLUS: Pathway = {
         { href: '/guides/home-and-family/plan-a-trip', title: 'Plan a trip', why: 'A realistic day-by-day plan, with the details to double-check before you go.' },
         { href: '/guides/create/improve-your-writing', title: 'Improve your writing, keep your voice', why: 'Letters, cards and notes that still sound like you.' },
         { href: '/guides/home-and-family/hire-a-contractor', title: 'Compare contractor estimates and avoid scams', why: 'Line up estimates and spot the pressure tactics home-repair scammers use.' },
+        { href: '/guides/money-and-shopping/before-you-sign-a-contract', title: 'Understand a contract before you sign', why: 'Find the total cost, the renewal date and how to cancel before you commit.' },
       ],
     },
   ],
