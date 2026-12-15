@@ -137,7 +137,7 @@ Still unverified here: nothing for ChatGPT. The page warns that memory controls 
 ## Not yet checked (do next)
 
 - ChatGPT custom instructions/memory path (L1): done December 14, 2026 (see that section).
-- Lessons outside Organize your life that name a specific menu path: re-checked December 14, 2026, one section per track above. Each section ends with its own "Still unverified" list; those lists are the open items.
+- Lessons outside Organize your life that name a specific menu path: re-checked December 14, 2026 in PRs #29 to #35, one section per track once each merges. Each section ends with its own "Still unverified" list; those lists are the open items.
 - OpenAI's help center refuses the fetch tool. Its pages have to be opened in a browser (Claude in Chrome was used on December 14).
 - Organize your life, other lessons: not part of the December 14 pass. The "Take notes for me" source in the meetings lesson is still a Google blog post, not a help page.
-- Editorial sources (TechCrunch, Yahoo Tech, Google blog) in the other seven tracks were swapped for official pages on December 14. Apple's Newsroom post remains in Stay safe as context for one on-device claim.
+- Editorial sources (TechCrunch, Yahoo Tech, Google blog) in the other seven tracks are swapped for official pages in PRs #29 and #30. Apple's Newsroom post remains in Stay safe as context for one on-device claim.
