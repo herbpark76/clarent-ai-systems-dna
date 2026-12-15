@@ -62,6 +62,9 @@ export const LEARNING_PATH_DEFS: LearningPathDef[] = [
       'tool-calling',
       'agents',
       'memory',
+      'context-engineering',
+      'agent-skills',
+      'coding-agents',
     ],
   },
   {

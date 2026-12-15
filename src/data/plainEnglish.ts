@@ -88,6 +88,12 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
       'Giving up after the first reply when a short follow-up ("shorter", "less formal") would fix it.',
     ],
   },
+  'context-engineering': {
+    plain: 'Context engineering is choosing what an AI gets to see at each step of a job: the instructions, the right documents and tools, and a tidy summary of what has happened so far.',
+    analogy: 'Like packing a briefing folder for a colleague before a meeting. Too little and they are guessing. Too much and the one page that matters is buried.',
+    example: 'When a long chat is "compacted" or summarized so the assistant can keep going, that is context engineering happening behind the scenes.',
+    lesson: 'context-engineering-for-agents',
+  },
 
   // ── KNOWLEDGE ───────────────────────────────────────────
   'vector-databases': {
@@ -152,6 +158,18 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     analogy: 'USB for AI. Before USB every device needed its own cable; MCP gives AI tools one common plug.',
     example: 'Connecting Claude to Google Drive, Slack or your CRM through a "connector" usually runs on MCP.',
     lesson: 'what-is-mcp',
+  },
+  'agent-skills': {
+    plain: 'A skill is a saved set of instructions, sometimes with small scripts, that an AI agent pulls out only when a task needs it.',
+    analogy: 'Like a shelf of how-to binders. The assistant reads the labels on the spines and opens a binder only when the job matches.',
+    example: 'An assistant that follows your team\'s exact steps for writing release notes, without being told each time, is probably using a skill.',
+    lesson: 'agent-skills-and-reusable-instructions',
+  },
+  'coding-agents': {
+    plain: 'A coding agent is an AI that works on software the way a developer does: it reads the code, makes changes, runs the tests and tries again.',
+    analogy: 'Like handing a job to a capable contractor who has the keys to one workshop. You say what done looks like, and you inspect the work before it ships.',
+    example: 'Assigning a bug to an AI tool and getting back a pull request to review is a coding agent at work.',
+    lesson: 'ai-coding-agents-and-how-teams-use-them',
   },
   agents: {
     plain: 'An agent is an AI that works through a task step by step, deciding what to do next and using tools along the way.',
