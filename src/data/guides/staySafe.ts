@@ -10,7 +10,7 @@ export const STAY_SAFE: GuideTrack = {
   tagline: 'Spot fakes, protect your accounts, help your family.',
   checked: 'December 2026',
   description:
-    `Five lessons on the scams and fakes that AI has made more convincing: cloned voices, phishing messages, fake images and video, and account takeovers. You'll set up a few simple protections and learn to use AI itself as a second opinion, while remembering that no tool, AI included, can promise something is safe.`,
+    `Short lessons on the scams and fakes that AI has made more convincing: cloned voices, phishing messages, fake job offers, fake images and video, and account takeovers. You'll set up a few simple protections and learn to use AI itself as a second opinion, while remembering that no tool, AI included, can promise something is safe.`,
   lessons: [
     {
       slug: 'family-safe-word',
@@ -173,6 +173,73 @@ export const STAY_SAFE: GuideTrack = {
       privacy: `Pasting a suspicious email into AI is fine, but remove your own account numbers and anything personal in it first.`,
       tryIt: `Turn on two-step verification for your main email account, if it isn't already.`,
       goDeeper: { href: '/concepts/security', label: 'How AI is misused, and defended: security' },
+    },
+    {
+      slug: 'spot-fake-job-offers',
+      title: 'Spot fake job offers and recruiter scams',
+      win: `You'll check a job posting or recruiter message before you share personal details or money, and recognize the fake-check and "task" scams aimed at job seekers.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'A job posting or recruiter message you’re unsure about'],
+      why:
+        `Scammers post fake jobs and send messages pretending to be recruiters from companies you know. Their goal is your money or your personal information, and with AI their messages are as polished as real ones. An assistant is useful for pointing out warning signs in a message and drafting questions to ask, but it can't confirm that a company or recruiter is real. That check happens outside the chat.`,
+      steps: [
+        { title: 'Remember the rule that catches most of them', body: `The FTC's advice is simple: don't pay for the promise of a job. Honest employers don't ask you to pay to get hired, whatever the fee is called.` },
+        { title: 'Never deposit a check and send money back', body: `A common scam sends a new "employee" a check for equipment or supplies and asks them to send part of it on. The FTC says the check will bounce and the bank will want you to repay it. Never bank on a check that seems to have "cleared".` },
+        { title: 'Ignore job offers that arrive out of the blue by text', body: `In a "task" scam, an unexpected text, WhatsApp or Telegram message offers easy online work like "product boosting" or "optimization". You click through tasks in an app that shows growing earnings and may even pay out a few dollars to build trust. Then you're told to deposit your own money, usually in crypto, to unlock more tasks or withdraw your earnings, and that money is gone. The FTC says to never pay to get paid, and not to trust anyone who'll pay you to like or rate things online.` },
+        { title: 'Know the classic fake jobs', body: `The FTC says reshipping goods is never a real job, and that a work-from-home offer promising a lot of money for little work in a short time is almost certainly a scam.` },
+        { title: 'Check the company outside the message', body: `Search the company's or the recruiter's name with the words "scam", "review" or "complaint". Find the company's careers page yourself, not through a link in the message, and see whether the job is listed. If you're unsure, contact the company through its own website. The FTC also suggests talking it over with someone you trust before you go further.` },
+        { title: 'Use AI as a second pair of eyes', body: `Paste the posting or message, with your own details removed, and ask it to list warning signs and the questions to ask before going further. Treat "this looks legitimate" from an assistant as an opinion, not a check: it can't see who sent the message.` },
+        { title: 'Keep your bank and ID numbers to yourself until it’s real', body: `Don't give your bank account or Social Security number to someone you haven't verified. A real employer needs them for payroll and tax forms after you've accepted an offer from a company you've checked, not to "hold your spot".` },
+        { title: 'Report it', body: `Report job scams to the FTC at ReportFraud.ftc.gov, and to your state attorney general. If you've already paid, see the lesson on what to do if you think you've been scammed.` },
+      ],
+      prompts: [
+        {
+          label: 'Check this job message',
+          text: `I got this job posting or recruiter message. My own name and contact details are removed. [paste]\n\nList anything in it that matches common job-scam signs: asking me to pay, a check to deposit and send on, tasks that pay for likes or ratings, reshipping, unexpected contact by text or messaging app, pay that seems too high for the work, vague job duties. Then list what I should check outside this chat. Don't tell me it's safe.`,
+        },
+        {
+          label: 'Questions for a recruiter',
+          text: `Write five polite questions I can ask a recruiter to confirm a job is real: the company's official website and careers page listing, the hiring manager's name, the interview process, how and when I'd be paid, and whether there are any costs to me. Under 100 words.`,
+        },
+        {
+          label: 'Research plan',
+          text: `I'm checking whether [company name] and [recruiter name] are real before I reply. Give me a step-by-step plan I can do myself in 15 minutes using sources outside this message. Don't search for me or tell me what you think the answer is.`,
+        },
+      ],
+      example: {
+        setup: `Tanya, who is looking for remote work, got a text out of the blue. The company name and message are made up.`,
+        evidence: [
+          { label: 'Text message (fictional)', text: `Hi Tanya! I'm Ava from Brightline Retail HR. We found your resume online. Remote "product optimization" role: complete simple rating tasks in our app, earn $200–$500 a day, paid daily. Reply on WhatsApp to start today!` },
+        ],
+        input: `Is this a real job? [pastes the text]`,
+        output: `This looks like a legitimate remote opportunity. Brightline Retail is a well-known company, and many retailers hire remote product testers. Reply to get more details, and ask about the pay schedule.`,
+        verdict: 'check',
+        review: [
+          `The assistant can't see who sent the text or check the company, so "legitimate" is a guess.`,
+          `The message matches the FTC's description of a task scam: an unexpected text, "optimization" tasks rating products in an app, high daily pay, and a move to WhatsApp.`,
+          `Asking the assistant again won't settle it. The answer is outside the chat.`,
+        ],
+        outsideCheck: `Tanya searched "Brightline Retail product optimization scam" and found warnings about the same message. She went to the company's own careers page, typed in herself, and found no such job. She didn't reply, reported the text at ReportFraud.ftc.gov, and deleted it.`,
+      },
+      sources: [
+        { label: 'FTC: Job scams', url: 'https://consumer.ftc.gov/articles/job-scams' },
+        { label: 'FTC: How to spot and avoid task scams', url: 'https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-and-avoid-task-scams' },
+        { label: 'FTC: Report fraud', url: 'https://reportfraud.ftc.gov/' },
+      ],
+      checkWork: [
+        `An assistant saying a job "looks legitimate" isn't a check. Verify the company and the job on the company's own site.`,
+        'If any step involves you paying, depositing a check or sending money on, stop. That alone is enough.',
+        `Polished writing proves nothing. Scammers use AI too.`,
+      ],
+      privacy: `Remove your name, address, phone number and email before pasting a message. Never paste your Social Security number, bank details or a photo of your ID, and don't send them to a recruiter you haven't verified. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
+      tryIt: `Take the last recruiter message or job ad you weren't sure about and check it three ways: the "scam/review/complaint" search, the company's own careers page, and the prompt above.`,
+      related: [
+        { href: '/guides/email-and-work/job-search', label: 'Job search and career help' },
+        { href: '/guides/email-and-work/after-a-job-loss', label: 'Get organized after a job loss' },
+        { href: '/guides/stay-safe/spot-phishing', label: 'Spot AI-written phishing emails' },
+        { href: '/guides/stay-safe/if-you-get-scammed', label: 'What to do if you think you’ve been scammed' },
+      ],
+      goDeeper: { href: '/concepts/guardrails', label: 'How AI is kept on track: guardrails' },
     },
     {
       slug: 'fake-images-and-video',

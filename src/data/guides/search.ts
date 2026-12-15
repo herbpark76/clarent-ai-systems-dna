@@ -22,6 +22,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'email-and-work/spreadsheets-without-formulas': 'spreadsheet excel google sheets formula numbers columns',
   'email-and-work/prepare-for-meetings': 'meeting agenda presentation prepare questions rehearse work',
   'email-and-work/job-search': 'job resume cv interview cover letter career applying',
+  'email-and-work/after-a-job-loss': 'lost my job laid off layoff fired let go job loss unemployed unemployment benefits file for unemployment cobra health insurance after job loss marketplace severance final paycheck budget without income deadline deadlines how long sign up enroll',
   'money-and-shopping/simple-budget': 'budget save money spending expenses track bank statement',
   'money-and-shopping/compare-products': 'buy compare products shopping purchase which one best price',
   'money-and-shopping/lower-your-energy-bills': 'energy bill electric bill electricity gas bill utility bill power bill high bill lower bills save energy heating cooling thermostat heat pump space heater kwh liheap weatherization shut off disconnect behind on bills',
@@ -37,6 +38,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'money-and-shopping/plan-a-major-purchase': 'big purchase major purchase expensive buy a car used car dealer new appliance refrigerator mattress laptop tv financing monthly payment extended warranty protection plan add-ons total cost',
   'health-and-fitness/prepare-for-appointments': 'doctor visit appointment prepare questions symptoms',
   'health-and-fitness/understand-medical-paperwork': 'lab results blood test medical report explain doctor letter medical bill',
+  'health-and-fitness/after-a-hospital-stay': 'hospital discharge leaving the hospital home from hospital after surgery caregiver medication list medicines schedule follow-up appointment observation status medicare appeal discharged too soon home health care',
   'health-and-fitness/meal-planning': 'meal plan dinners food recipes allergy diet grocery',
   'health-and-fitness/build-a-workout-habit': 'exercise workout fitness start running walking routine',
   'health-and-fitness/track-and-spot-patterns': 'sleep mood symptoms log track patterns headaches energy',
@@ -68,6 +70,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'stay-safe/family-safe-word': 'scam call voice clone grandson family emergency money safe word grandparent',
   'stay-safe/screen-calls-and-texts': 'scam call text spam unknown number block screen suspicious message',
   'stay-safe/spot-phishing': 'phishing email scam fake email password link suspicious hacked',
+  'stay-safe/spot-fake-job-offers': 'job scam fake job offer recruiter text whatsapp remote work from home task scam product optimization training fee check deposit reshipping is this job real employment scam',
   'stay-safe/fake-images-and-video': 'fake image video deepfake news real or fake viral',
   'stay-safe/if-you-get-scammed': 'scammed lost money fraud report gift cards what to do',
 };
