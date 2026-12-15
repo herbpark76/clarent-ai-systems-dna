@@ -187,6 +187,40 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Pick something unguessable and agree on it in person. If anyone forgets it, the call-back rule still protects them.',
   },
 
+  'stay-safe/spot-fake-job-offers': {
+    title: 'Real job or scam?',
+    intro: 'You’re looking for work. The companies and messages are made up.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'text', label: 'Text from an unknown number', text: 'Hi! I’m Ava, a recruiter for a top retailer. Remote “product optimization” role rating items in our app, $200–$500 a day. Reply on WhatsApp to start today!' }],
+        prompt: 'What’s the best response?',
+        choices: [
+          { id: 'a', text: 'Reply and ask for more details about the pay.', feedback: 'Replying marks your number as active. The message already matches the FTC’s description of a task scam.' },
+          { id: 'b', correct: true, text: 'Don’t reply. An unexpected job text about rating tasks in an app is a classic task scam. Report it and delete it.', feedback: 'Right. The FTC says real employers don’t recruit that way, and nobody honest pays you to like or rate things online.' },
+          { id: 'c', text: 'Ask your assistant whether the retailer is real, and reply if it says yes.', feedback: 'A real retailer’s name proves nothing; scammers borrow real names. The assistant can’t tell who sent the text.' },
+        ],
+      },
+      {
+        id: 'q2',
+        prompt: 'Your new “employer” mails you a $2,800 check for home-office equipment and asks you to deposit it and send $2,000 to their equipment vendor by payment app. What’s happening?',
+        choices: [
+          { id: 'a', text: 'Normal onboarding. Wait for the check to clear, then send the money.', feedback: 'The FTC says never bank on a “cleared” check. It can bounce later, and the bank will want the money back.' },
+          { id: 'b', correct: true, text: 'A fake check scam. Don’t deposit it, don’t send anything, and report it.', feedback: 'Right. The check will bounce, and you’d owe the bank the full amount while the scammer keeps what you sent.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'A posting says the job requires a $99 training kit, refunded after your first week. What do you do?',
+        choices: [
+          { id: 'a', text: 'Pay. It’s refundable.', feedback: 'A “refundable” fee is still paying for the promise of a job, and the refund rarely comes.' },
+          { id: 'b', correct: true, text: 'Don’t pay. Honest employers don’t charge you to get a job.', feedback: 'Right. That’s the FTC’s main rule for spotting job scams.' },
+        ],
+      },
+    ],
+    wrapUp: 'Never pay to get a job or to get paid, never deposit a check and send money on, and check the company yourself, outside the message.',
+  },
+
   'stay-safe/fake-images-and-video': {
     title: 'A shocking photo is going around',
     intro: 'A friend shares a dramatic photo of a flooded city street with "This is happening right now!"',
@@ -213,6 +247,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Call your bank first, cut off access, change passwords from a clean device, then report it.',
+  },
+
+  'email-and-work/after-a-job-loss': {
+    title: 'Dates, fees and taxes after a layoff',
+    intro: 'You were laid off last week. The dates are made up.',
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'Your job-based health coverage ends March 31. How long do you have to apply for a Marketplace plan at HealthCare.gov?',
+        choices: [
+          { id: 'a', text: '30 days from your last day of work.', feedback: 'HealthCare.gov gives 60 days, counted from losing the coverage, not from your last day of work.' },
+          { id: 'b', correct: true, text: '60 days from losing your job-based coverage, so about the end of May.', feedback: 'Right. Count it yourself on a calendar, and apply early.' },
+          { id: 'c', text: 'You have to wait for the next open enrollment.', feedback: 'Losing job-based coverage, for any reason, lets you enroll outside open enrollment.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'doc', label: 'A website you found in search results', text: 'Fast-track your unemployment claim! Pay a $25 processing fee and we’ll file with your state for you.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Pay. It saves time.', feedback: 'CareerOneStop says no state or federal unemployment program charges a fee to file.' },
+          { id: 'b', correct: true, text: 'Skip it and file free on your state’s official site, found through CareerOneStop’s Unemployment Benefits Finder.', feedback: 'Right. File with the state where you worked.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Good news: unemployment benefits aren’t taxed, so you don’t need to plan for that.' }],
+        prompt: 'What’s right?',
+        choices: [
+          { id: 'a', text: 'The assistant is right.', feedback: 'The IRS says you generally must include unemployment compensation in your income.' },
+          { id: 'b', correct: true, text: 'Benefits are generally taxable. You can ask for federal tax to be withheld with Form W-4V.', feedback: 'Right. You’ll get a Form 1099-G showing what you were paid.' },
+        ],
+      },
+    ],
+    wrapUp: 'Count deadlines from the date the rule names, file for unemployment free on your state’s site, and plan for tax on benefits.',
   },
 
   'money-and-shopping/simple-budget': {
@@ -682,6 +751,44 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Use AI to understand the terms; leave decisions about what a result means for you to your care team.',
+  },
+
+  'health-and-fitness/after-a-hospital-stay': {
+    title: 'Home from the hospital',
+    intro: 'You’re helping a parent who was just discharged. The medicines are lettered and the details are made up.',
+    questions: [
+      {
+        id: 'q1',
+        context: [
+          { kind: 'doc', label: 'Discharge instructions (fictional)', text: 'Medicine A: NEW, 1 tablet twice a day. Medicine B: STOP taking. Medicine C: continue, 1 tablet each morning.' },
+          { kind: 'ai', label: 'Assistant’s checklist', text: 'Morning: Medicine A, Medicine B, Medicine C. Evening: Medicine A.' },
+        ],
+        prompt: 'What’s wrong?',
+        choices: [
+          { id: 'a', correct: true, text: 'The checklist still includes Medicine B, which the papers say to stop.', feedback: 'Right. Fix the checklist from the papers, and ask the pharmacist to go over the list with you.' },
+          { id: 'b', text: 'Nothing. It matches the instructions.', feedback: 'Look again at Medicine B. “STOP” is the most important word on the list.' },
+          { id: 'c', text: 'Medicine C should be in the evening.', feedback: 'The papers say each morning, and the checklist has it in the morning. Only the care team or pharmacist changes timing.' },
+        ],
+      },
+      {
+        id: 'q2',
+        prompt: 'Your father, who has Medicare, spent two nights in a regular hospital bed. Staff mentioned “observation.” What’s true?',
+        choices: [
+          { id: 'a', text: 'Any overnight stay in a hospital bed counts as inpatient.', feedback: 'Medicare says you might be an outpatient even after an overnight stay in a regular bed.' },
+          { id: 'b', correct: true, text: 'He may have been an outpatient. Ask the hospital, because observation time doesn’t count toward the 3-day inpatient stay Medicare needs before covering skilled nursing facility care.', feedback: 'Right. Ask about his status before any plan that depends on skilled nursing coverage.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'Your mother has Medicare and feels she’s being sent home too soon. What can she do?',
+        choices: [
+          { id: 'a', text: 'Nothing. The doctor’s decision is final.', feedback: 'Medicare gives a right to ask for a fast appeal by an independent reviewer.' },
+          { id: 'b', correct: true, text: 'Follow the directions on “An Important Message from Medicare” to ask for a fast appeal, no later than the day she’s scheduled to leave.', feedback: 'Right. If she asks in time, she can stay while the reviewer decides. If she didn’t get the notice, ask for it.' },
+          { id: 'c', text: 'Ask an assistant to write a letter to the hospital.', feedback: 'A letter isn’t the appeal. The notice tells her exactly whom to contact and by when.' },
+        ],
+      },
+    ],
+    wrapUp: 'Copy medicines exactly as written and check them with the pharmacist, ask about hospital status, and know the fast-appeal notice before discharge day.',
   },
 
   'health-and-fitness/meal-planning': {

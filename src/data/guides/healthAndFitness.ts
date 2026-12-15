@@ -12,7 +12,7 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
   tagline: 'Understand, prepare and plan. Your doctor still decides.',
   checked: 'December 2026',
   description:
-    `Five lessons on using AI to prepare for appointments, understand medical paperwork, plan meals and workouts, and keep track of your health. AI can explain and organize, but it can't examine you and it can be confidently wrong. These lessons show where it helps and where to stop and ask a professional. In an emergency, call 911.`,
+    `Short lessons on using AI to prepare for appointments, understand medical paperwork, coordinate care after a hospital stay, plan meals and workouts, and keep track of your health. AI can explain and organize, but it can't examine you and it can be confidently wrong. These lessons show where it helps and where to stop and ask a professional. In an emergency, call 911.`,
   lessons: [
     {
       slug: 'prepare-for-appointments',
@@ -105,6 +105,77 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
       privacy: `Cover your name, date of birth, medical record and insurance numbers. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
       tryIt: `Take one result or term you never fully understood, get it explained, and write down one question for your doctor.`,
       goDeeper: { href: '/concepts/evaluation', label: 'Why AI answers need checking: evaluation' },
+    },
+    {
+      slug: 'after-a-hospital-stay',
+      title: 'Coordinate care after a hospital stay',
+      win: `You'll leave the hospital with a medicine list, the warning signs and who to call, follow-up appointments, and a shared plan for who helps with what in the first weeks at home.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'The discharge instructions (you’ll type only what you need)', 'The patient’s OK, if you’re helping someone else'],
+      why:
+        `The days after a hospital stay are busy and easy to get wrong: new medicines, stopped medicines, appointments, equipment, and several family members trying to help. AI is good at turning discharge instructions into a plain-English summary, a daily checklist and a task list for helpers, and at drafting questions for the care team. It must never change a medicine or a dose, or decide whether a symptom is serious. The discharge instructions, the care team and the pharmacist are the authority.`,
+      steps: [
+        { title: 'If something feels urgent, don’t ask AI', body: `For chest pain, trouble breathing, signs of a stroke or any sudden, severe symptom, call 911. For the warning signs listed in the discharge papers, call the number on the papers. Don't wait to see what an assistant thinks.` },
+        { title: 'Before leaving, work through Medicare’s discharge checklist', body: `Medicare's "Your Discharge Planning Checklist" is written for patients and their caregivers, and its questions are useful whatever your insurance. It covers: which medicines and doses to continue, including changes made during the stay; complications to watch for and what to do; names and numbers to call with questions; follow-up appointments; whether you'll need medical equipment or home health care and who arranges it; and which daily tasks you'll need help with. Caregivers should ask staff to show them any special task, such as changing a bandage, and practice it, and pick up prescriptions before discharge.` },
+        { title: 'Have Medicare? Ask about hospital status', body: `Medicare says that even if you stay overnight in a regular hospital bed, you might be an outpatient, so ask the doctor or hospital. Time under observation as an outpatient doesn't count toward the 3-day inpatient stay Medicare requires before it covers skilled nursing facility care.` },
+        { title: 'Think it’s too soon? Know about a fast appeal', body: `With Medicare, you should get "An Important Message from Medicare about Your Rights" within 2 days of admission. If you think you're being discharged too soon, follow its directions no later than the day you're scheduled to leave. An independent reviewer (a BFCC-QIO) decides, and if you ask in time you can stay while you wait, paying only any coinsurance or deductibles. With other insurance, ask the hospital how to raise a concern about discharge.` },
+        { title: 'Make one medicine list and check it', body: `Medicare's checklist says to write down every prescription, over-the-counter medicine, vitamin and supplement, including changes made in the hospital, review it with staff, and share it with every provider. Ask AI to format the list exactly as written in the papers, then ask the pharmacist to go over it with you. AI doesn't decide what to take, when, or how much.` },
+        { title: 'Turn the instructions into a checklist and a helper plan', body: `Ask AI for a daily checklist that copies times and instructions word for word, with a column to tick off each one, and a list of jobs for helpers: rides to appointments, groceries for any special diet, picking up refills, a daily check-in call. Check every line against the discharge papers and the medicine labels.` },
+        { title: 'Bring the summary to every follow-up', body: `Medicare suggests bringing the discharge instructions, a summary of the patient's health and the medicine list to follow-up visits. Ask AI to turn your notes into questions for that visit.` },
+      ],
+      prompts: [
+        {
+          label: 'Questions before discharge',
+          text: `My [relationship, no names] is being discharged from the hospital after [reason, in general terms]. They have agreed to me helping. Write the questions we should ask the care team before leaving, based on Medicare's discharge planning checklist: medicines and changes, warning signs and who to call, follow-up appointments, equipment, home help, and any tasks a caregiver needs to learn. Don't give medical advice.`,
+        },
+        {
+          label: 'Plain-English summary, copied exactly',
+          text: `Here are the discharge instructions, with the patient's name, birth date and record numbers removed: [paste]. Rewrite them in plain English in four sections: medicines (exactly as written, marking NEW, CHANGED and STOP), warning signs and who to call, appointments and tests, and activity or diet instructions. Don't change any medicine, dose or time. If something is unclear, list it as a question for the pharmacist or care team instead of guessing.`,
+        },
+        {
+          label: 'Helper plan',
+          text: `These are the jobs for the first two weeks at home: [list: rides, refills, meals, check-ins, appointments]. Helpers: [who, and when each is free]. Make a fair schedule and a short message I can send to the family. Leave out any medical details.`,
+        },
+      ],
+      example: {
+        setup: `Grace is helping her father after a 4-day hospital stay. The medicines are given letters instead of names, and all details are made up.`,
+        evidence: [
+          { label: 'Discharge instructions (fictional, simplified)', text: `Medicines:\n- Medicine A: NEW. 1 tablet in the morning and 1 tablet in the evening.\n- Medicine B: STOP taking.\n- Medicine C: continue. 1 tablet each morning.\n\nCall the clinic if: weight goes up more than 3 lb in a day, or leg swelling gets worse.\nCall 911 for chest pain or trouble breathing.\n\nFollow-up: cardiology clinic within 7 days. Blood test in 1 week.` },
+        ],
+        input: `Turn Dad's discharge instructions into a daily checklist. [pastes the instructions]`,
+        output: `Daily checklist:\nMorning: Medicine A, Medicine B\nEvening: Medicine A, Medicine C (moved to the evening so all the pills are spread out)\n\nCall the doctor if you feel unwell.\nNext step: book a check-up sometime this month.`,
+        verdict: 'fix',
+        review: [
+          `It kept Medicine B, which the instructions say to stop.`,
+          `It moved Medicine C from morning to evening on its own. Only the care team or pharmacist can change when a medicine is taken.`,
+          `"Call if you feel unwell" replaces the specific warning signs (weight up more than 3 lb in a day, worse leg swelling) and drops the 911 line.`,
+          `"Sometime this month" loses the 7-day follow-up and the blood test in 1 week.`,
+        ],
+        followUp: {
+          input: `Copy the medicines exactly as written, mark STOP clearly, keep every time as written, and list the warning signs and appointments word for word.`,
+          output: `Medicines\n- Medicine A (NEW): 1 tablet in the morning, 1 tablet in the evening.\n- Medicine B: STOP. Do not take.\n- Medicine C: 1 tablet each morning.\n\nCall the clinic if:\n- Weight goes up more than 3 lb in a day\n- Leg swelling gets worse\nCall 911 for chest pain or trouble breathing.\n\nTo book:\n- Cardiology clinic within 7 days of discharge\n- Blood test in 1 week\n\nQuestion for the pharmacist: can we go over this list together, including what to do with the old Medicine B bottle?`,
+        },
+      },
+      sources: [
+        { label: 'Medicare: Your discharge planning checklist (CMS product 11376)', url: 'https://www.medicare.gov/publications/11376-your-discharge-planning-checklist.pdf' },
+        { label: 'Medicare: Fast appeals', url: 'https://www.medicare.gov/providers-services/claims-appeals-complaints/appeals/fast-appeals' },
+        { label: 'Medicare: Medicare hospital benefits (inpatient or outpatient status)', url: 'https://medicare.gov/media/11101' },
+      ],
+      checkWork: [
+        'Check every medicine, dose and time against the discharge papers and the bottle labels. Any difference means asking the pharmacist, not trusting the summary.',
+        `Make sure nothing marked STOP or CHANGED made it into the checklist as before.`,
+        'Make sure the specific warning signs and the 911 line are copied word for word.',
+        `AI can't tell whether a symptom is serious. Use the numbers on the discharge papers, or 911.`,
+      ],
+      privacy: `Health information is sensitive, and if you're helping someone else it's theirs to share. Get their OK, remove names, birth dates, Medicare numbers and record numbers, and describe the reason for the stay in general terms. Never upload a photo of a hospital wristband or ID. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
+      tryIt: `Print Medicare's discharge planning checklist and keep it with the patient's papers. If a stay is coming up, use the first prompt to prepare your questions now.`,
+      related: [
+        { href: '/guides/health-and-fitness/prepare-for-appointments', label: 'Prepare for a doctor visit' },
+        { href: '/guides/health-and-fitness/understand-medical-paperwork', label: 'Understand test results and medical paperwork' },
+        { href: '/guides/home-and-family/help-an-aging-parent', label: 'Help an aging parent stay on top of things' },
+        { href: '/guides/money-and-shopping/check-a-medical-bill', label: 'Check a medical bill before you pay it' },
+      ],
+      goDeeper: { href: '/concepts/guardrails', label: 'How AI is kept on track: guardrails' },
     },
     {
       slug: 'meal-planning',
