@@ -182,6 +182,12 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     analogy: 'Like a small team where a researcher, a writer and a reviewer each hand work to the next.',
     example: 'One agent gathers sources, another drafts a report, a third checks the facts before it reaches you.',
   },
+  'computer-use': {
+    plain: 'Computer use lets an AI operate software the way a person does: it looks at the screen, clicks, types and scrolls.',
+    analogy: 'Like a temp who can only work through the same screens you use. They can do almost anything you can, but more slowly, and they will follow a misleading sign if they see one.',
+    example: 'An AI that fills in a form on a website for you, step by step, while you watch, is using a computer.',
+    lesson: 'computer-use-and-browser-agents',
+  },
   memory: {
     plain: 'Memory lets an AI keep useful information between conversations instead of starting from zero each time.',
     analogy: 'Like a good assistant\'s notebook, where they jot down what matters from each conversation.',
@@ -217,6 +223,12 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     analogy: 'Like the conductor of an orchestra, who decides when each section comes in.',
     example: 'Read the invoice, check it against the PO, flag mismatches for a person, then post it: orchestration runs that sequence.',
   },
+  'long-running-agents': {
+    plain: 'A long-running agent keeps working on a job for hours in the background, saves its place as it goes, and stops to ask a person before anything important.',
+    analogy: 'Like a night shift with a logbook. Each shift reads what the last one wrote, does its part, writes down where things stand, and leaves the big decisions for the manager in the morning.',
+    example: 'Asking an assistant for a deep research report, closing the tab, and getting a notification when it is ready.',
+    lesson: 'long-running-and-background-agents',
+  },
   monitoring: {
     plain: 'Monitoring is watching an AI system after launch: how it is used, what it costs, and where it goes wrong.',
     analogy: 'Like the gauges on a car dashboard, which you keep an eye on for the whole trip.',
@@ -226,6 +238,12 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     plain: 'Security is making sure an AI system only sees and does what it should, and can\'t be tricked into more.',
     analogy: 'Like giving a contractor a key to the one room they\'re working in, and logging when they come and go.',
     example: 'An AI agent that can read invoices but needs a person\'s approval before it pays one.',
+  },
+  'agent-sandboxing': {
+    plain: 'Sandboxing and permissions are the limits around an AI agent: which files it can touch, which websites it can reach, and which actions need your OK first.',
+    analogy: 'Like a workshop with a locked door and a sign-out sheet. The contractor can work freely inside, can\'t wander into the rest of the building, and has to ask before taking anything out.',
+    example: 'When an AI coding tool asks "Allow this command?" before running something, that is its permission model at work.',
+    lesson: 'agent-sandboxing-and-permissions',
   },
   deployment: {
     plain: 'Deployment is getting an AI system out of testing and into the hands of real users, safely.',
