@@ -74,7 +74,7 @@ export const EMAIL_AND_WORK: GuideTrack = {
       why:
         `Reports, policies and contracts are long, and the part that matters to you may be on page 14. AI can map a document quickly and point you to the right section. It can also miss or blur details, so use it to decide what to read, not to replace reading.`,
       steps: [
-        { title: 'Upload or paste the document', body: `ChatGPT, Claude, Gemini and Copilot all let you attach documents to a chat. File types and size limits differ by assistant and plan, and Microsoft's file page for Copilot covers its Microsoft 365 plans. In ChatGPT, select + in the message box, then Add photos & files; in Gemini, Add files, then Upload files. If yours won't take the file, paste the text instead. Very long files may be cut off, so ask: "Did you read the whole document? What's on the last page?"` },
+        { title: 'Upload or paste the document', body: `ChatGPT, Claude, Gemini and Copilot all let you attach documents to a chat. File types and size limits differ by assistant and plan. Microsoft says the free Copilot app takes uploads too, within limits it doesn't publish. In ChatGPT, select + in the message box, then Add photos & files; in Gemini, Add files, then Upload files. If yours won't take the file, paste the text instead. Very long files may be cut off, so ask: "Did you read the whole document? What's on the last page?"` },
         { title: 'Ask questions with page numbers', body: `Ask for page or section numbers with every answer, so you can jump to the original.` },
         { title: 'Ask what it would want to double-check', body: `End with "What parts of this did you find ambiguous?" That's often where the real issues are.` },
       ],
@@ -115,6 +115,7 @@ export const EMAIL_AND_WORK: GuideTrack = {
         { label: 'Claude: Upload files to Claude', url: 'https://support.claude.com/en/articles/8241126-upload-files-to-claude' },
         { label: 'Google: Attach and analyze files in Gemini Apps', url: 'https://support.google.com/gemini/answer/14903178' },
         { label: 'Microsoft: File formats supported by Microsoft Copilot', url: 'https://support.microsoft.com/en-us/microsoft-365-copilot/file-upload-in-microsoft-copilot' },
+        { label: 'Microsoft: Copilot app updates (free use and limits)', url: 'https://support.microsoft.com/en-gb/microsoft-365-copilot/learning/changes-microsoft-copilot-app' },
       ],
       goDeeper: { href: '/concepts/context-windows', label: 'How much AI can read at once: context windows' },
     },

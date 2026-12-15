@@ -298,7 +298,8 @@ export const HOME_AND_FAMILY: GuideTrack = {
       privacy: `Don't share your child's full name, school or photos. Follow each assistant's age rules rather than working around them.`,
       sources: [
         { label: 'OpenAI: Is ChatGPT safe for all ages?', url: 'https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages' },
-        { label: 'Microsoft: Copilot age limits and parental controls', url: 'https://support.microsoft.com/en-US/microsoft-copilot/microsoft-copilot-age-limits-and-parental-controls' },
+        { label: 'Microsoft: Copilot for young people (updated Copilot app)', url: 'https://support.microsoft.com/en-us/privacy/microsoft-copilot/young-people' },
+        { label: 'Microsoft: Copilot age limits and parental controls (older app)', url: 'https://support.microsoft.com/en-US/microsoft-copilot/microsoft-copilot-age-limits-and-parental-controls' },
         { label: 'Google: What you need to sign in to Gemini Apps (ages)', url: 'https://support.google.com/gemini/answer/13278668' },
         { label: 'Google: Guide your child\'s Gemini Apps experience (Family Link)', url: 'https://support.google.com/families/answer/16109150' },
         { label: 'Claude: Get started with Claude (age requirement)', url: 'https://support.claude.com/en/articles/8114491-get-started-with-claude' },

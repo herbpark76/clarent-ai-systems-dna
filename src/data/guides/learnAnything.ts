@@ -34,7 +34,7 @@ export const LEARN_ANYTHING: GuideTrack = {
               'On a personal account, start your chat with the tutor prompt on this page. It works the same way.',
             ],
             gemini: [
-              'On a computer, click Add files in the message box, then More tools, then Guided Learning. In the phone app, tap Add files, then Guided Learning (on iPhone it may sit under More).',
+              'On a computer, click Add files in the message box, then More tools, then Guided Learning. In the phone app, tap Add files, then Guided Learning at the bottom.',
               'Tell it what you want to learn. It works through the topic with you step by step instead of handing over the answer.',
             ],
             copilot: [
@@ -54,7 +54,7 @@ export const LEARN_ANYTHING: GuideTrack = {
             gemini: 'If you don\'t see Guided Learning, use the tutor prompt instead.',
             claude: 'Learning mode has been offered through Claude for Education; the tutor prompt gives you the same style anywhere.',
           },
-          checked: { chatgpt: 'December 14, 2026', gemini: 'December 5, 2026' },
+          checked: { chatgpt: 'December 14, 2026', gemini: 'December 15, 2026' },
         },
       ],
       prompts: [
@@ -285,24 +285,24 @@ export const LEARN_ANYTHING: GuideTrack = {
               'Tap a result to learn more.',
             ],
             android: [
-              'Open the Google app and tap the camera icon (Google Lens) in the search bar.',
-              'Point the camera at the object and take the picture, or choose a photo you already have.',
-              'Read the results. Add a few words, such as "what plant is this," to narrow them.',
+              'Open the Google app (or the Chrome app) and tap the Google Lens icon in the search bar.',
+              'Point the camera at the object and tap the Search button, or choose a photo you already have.',
+              'Scroll down to the results. To narrow them, tap "Ask about this image" and add a few words, such as "what plant is this."',
             ],
           },
           requires: {
             iphone: 'iOS 15 or later. Visual Look Up isn’t available in every region or language.',
-            android: 'The Google app. Button names can differ by phone maker and app version.',
+            android: 'The latest version of the Google app, or the Chrome app. Button names can differ by phone maker and app version.',
           },
           help: {
             iphone: { label: 'Apple: Look up what’s in a photo', url: 'https://support.apple.com/en-us/104962' },
-            android: { label: 'Google: Search with an image', url: 'https://support.google.com/websearch/answer/1325808' },
+            android: { label: 'Google: Search with an image (Android)', url: 'https://support.google.com/websearch/answer/1325808?co=GENIE.Platform%3DAndroid' },
           },
           notFound: {
             iphone: 'If the Info button has no star, Visual Look Up has nothing for that photo. Try a closer, sharper photo of one thing, or attach the photo to your assistant instead.',
             android: 'On a computer, go to google.com, click the "Search by image" icon and upload the photo.',
           },
-          checked: { iphone: 'December 14, 2026' },
+          checked: { iphone: 'December 14, 2026', android: 'December 15, 2026' },
         },
       ],
       stepsAfterTools: true,
