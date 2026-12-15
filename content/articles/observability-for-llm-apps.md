@@ -3,7 +3,7 @@ slug: observability-for-llm-apps
 title: Observability for LLM Applications: Traces, Metrics and What to Log
 category: Evaluation
 description: How to trace, measure and log LLM and agent applications using OpenTelemetry's GenAI conventions, without leaking prompts or user data.
-concepts: [monitoring, evaluation, tool-calling, agents, deployment, tokens]
+concepts: [monitoring, evaluation, tool-calling, agents, deployment, tokens, cost-and-latency]
 updated: 2026-12-11
 ---
 

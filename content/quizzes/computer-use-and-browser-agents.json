@@ -1,0 +1,60 @@
+{
+  "slug": "computer-use-and-browser-agents",
+  "questions": [
+    {
+      "question": "In a computer-use loop, who actually performs the click or keystroke?",
+      "options": [
+        "The model, by connecting directly to the computer",
+        "The model provider's servers",
+        "Your application, which runs each action the model asks for and returns the result",
+        "The operating system, without any code from you"
+      ],
+      "answer": 2,
+      "explanation": "The model only requests actions. Your harness executes them in an environment you control and sends back the result, usually a new screenshot."
+    },
+    {
+      "question": "What does a browser agent built on structured page snapshots send the model?",
+      "options": [
+        "The page's accessibility tree as text, with a reference for each element",
+        "A video recording of the browser window",
+        "Only the page's URL",
+        "The site's source code repository"
+      ],
+      "answer": 0,
+      "explanation": "Tools such as the Playwright MCP server pass the accessibility tree instead of pixels, so the model can act on element references without a vision step."
+    },
+    {
+      "question": "According to the order described in this article, when should an agent fall back to controlling the screen?",
+      "options": [
+        "Always, because it works on every application",
+        "Whenever the task involves a website",
+        "Before trying an API, to save tokens",
+        "Only when no API, MCP tool, command-line tool or page-structure route can reach the system"
+      ],
+      "answer": 3,
+      "explanation": "Screen control is the broadest and slowest option. Use the most precise tool available and keep the screen for software nothing else can reach."
+    },
+    {
+      "question": "Why is prompt injection a constant concern for computer-use agents?",
+      "options": [
+        "Screenshots cannot be sent over encrypted connections",
+        "Everything on screen, including text inside pages and images, enters the model's context and may contain instructions",
+        "Models cannot read text in images",
+        "Vendors do not allow these agents to run in sandboxes"
+      ],
+      "answer": 1,
+      "explanation": "The agent reads whatever a page shows it. That content is untrusted input, so it must never be allowed to authorize actions."
+    },
+    {
+      "question": "In the worked example, what happens before the agent clicks \"Submit claim\"?",
+      "options": [
+        "Nothing, because the site is on the allow list",
+        "The agent logs in again with the password from its prompt",
+        "A person is shown the real form and must approve the action",
+        "The step counter is reset to zero"
+      ],
+      "answer": 2,
+      "explanation": "The irreversible step waits for a human who sees the actual screen. Afterwards the code checks the claim's status itself instead of trusting the agent's report."
+    }
+  ]
+}

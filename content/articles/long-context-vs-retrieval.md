@@ -3,7 +3,7 @@ slug: long-context-vs-retrieval
 title: Long Context vs Retrieval: When to Stuff the Prompt and When to Search
 category: Retrieval
 description: How to decide between putting whole documents in a model's context window and retrieving relevant chunks, and when to combine both.
-concepts: [context-windows, rag, search]
+concepts: [context-windows, rag, search, context-engineering]
 updated: 2026-12-11
 ---
 
