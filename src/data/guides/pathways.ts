@@ -61,9 +61,21 @@ export const ADULTS_60_PLUS: Pathway = {
       steps: [
         { href: '/guides/organize-your-life/find-any-photo', title: 'Find photos faster on your phone', why: 'Find pictures by describing them, and free up space without losing any.' },
         { href: '/guides/home-and-family/plan-a-trip', title: 'Plan a trip', why: 'A realistic day-by-day plan, with the details to double-check before you go.' },
+        { href: '/guides/home-and-family/get-ready-for-an-international-trip', title: 'Get ready for an international trip', why: 'A countdown checklist for passport, medicines and health coverage abroad, which Medicare usually doesn’t include.' },
+        { href: '/guides/learn-anything/identify-things-from-a-photo', title: 'Find out what something is from a photo', why: 'Put a name to a plant, a part or a symbol, and know which answers never to trust from a photo.' },
         { href: '/guides/create/improve-your-writing', title: 'Improve your writing, keep your voice', why: 'Letters, cards and notes that still sound like you.' },
+        { href: '/guides/home-and-family/prepare-for-a-difficult-conversation', title: 'Prepare for a difficult conversation', why: 'Find the one thing you’re asking for, and rehearse it before you talk with family.' },
+      ],
+    },
+    {
+      title: 'Home, car and big decisions',
+      steps: [
+        { href: '/guides/home-and-family/troubleshoot-an-appliance', title: 'Troubleshoot an appliance before you call for repair', why: 'Find the manual, check for a recall and warranty, and know which checks are safe to do yourself.' },
         { href: '/guides/home-and-family/hire-a-contractor', title: 'Compare contractor estimates and avoid scams', why: 'Line up estimates and spot the pressure tactics home-repair scammers use.' },
+        { href: '/guides/money-and-shopping/check-a-car-repair-estimate', title: 'Check a car repair estimate before you approve it', why: 'Understand each line, and get a second written estimate instead of trusting an AI price.' },
+        { href: '/guides/money-and-shopping/plan-a-major-purchase', title: 'Think through a major purchase', why: 'Add up the full cost, and decide on add-ons and financing before the sales pitch.' },
         { href: '/guides/money-and-shopping/before-you-sign-a-contract', title: 'Understand a contract before you sign', why: 'Find the total cost, the renewal date and how to cancel before you commit.' },
+        { href: '/guides/money-and-shopping/sell-things-you-no-longer-need', title: 'Sell things you no longer need', why: 'Write an honest listing when you downsize, and spot the scams aimed at sellers.' },
       ],
     },
   ],
