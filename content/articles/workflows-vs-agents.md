@@ -3,7 +3,7 @@ slug: workflows-vs-agents
 title: "Workflows vs Agents: Choosing How Much Control to Give the Model"
 category: Agents
 description: How to choose between a single LLM call, a fixed workflow and an agent, and the controls that keep each one in check.
-concepts: [orchestration, agents, planning, tool-calling, evaluation, guardrails]
+concepts: [orchestration, agents, planning, tool-calling, evaluation, guardrails, long-running-agents]
 updated: 2026-12-11
 ---
 

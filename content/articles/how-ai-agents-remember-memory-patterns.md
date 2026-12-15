@@ -3,7 +3,7 @@ slug: how-ai-agents-remember-memory-patterns
 title: How AI Agents Remember: Memory Patterns
 category: Agents
 description: How production AI agents store, retrieve, and use past interactions — from short-term context to long-term vector memory.
-concepts: [memory, agents, rag, context-windows, vector-databases]
+concepts: [memory, agents, rag, context-windows, vector-databases, context-engineering]
 updated: 2026-11-06
 ---
 

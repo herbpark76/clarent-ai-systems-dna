@@ -11,7 +11,7 @@ export const HOME_AND_FAMILY: GuideTrack = {
   tagline: 'Trips, meals, homework and the house, a little easier.',
   checked: 'December 2026',
   description:
-    `Five lessons for running a household: planning trips, cooking from what you have, helping kids learn (without doing their homework), troubleshooting things around the house, and keeping the family schedule straight. Each one shows where AI saves time and what you still need to check.`,
+    `Short lessons for running a household: planning trips at home and abroad, cooking from what you have, helping kids learn (without doing their homework), troubleshooting the house and its appliances, hiring help, and keeping the family schedule straight. Each one shows where AI saves time and what you still need to check.`,
   lessons: [
     {
       slug: 'plan-a-trip',
@@ -54,6 +54,77 @@ export const HOME_AND_FAMILY: GuideTrack = {
       ],
       privacy: `Kids' ages help with planning. Names, school details and exact travel dates you'd rather not share aren't needed.`,
       tryIt: `Ask for a draft itinerary for your next trip and confirm the hours of the top two stops.`,
+      related: [
+        { href: '/guides/home-and-family/get-ready-for-an-international-trip', label: 'Get ready for an international trip' },
+      ],
+      goDeeper: { href: '/concepts/search', label: 'How AI finds current information: search' },
+    },
+    {
+      slug: 'get-ready-for-an-international-trip',
+      title: 'Get ready for an international trip',
+      win: `You'll have a pre-trip checklist for documents, health, money and phones, and know which passport, visa and entry rules to confirm on official sites before you book.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'Where and when you’re going', 'Your passport’s expiration date'],
+      why:
+        `Traveling abroad adds things a trip at home doesn't have: passport validity rules, visas, medicines that are legal here and not there, and health coverage that stops at the border. AI is good at building a checklist and timeline for your trip, translating, and explaining unfamiliar terms. Entry rules and safety conditions change, and AI is often out of date about them, so those come from the State Department and the destination country's own embassy.`,
+      steps: [
+        { title: 'Check your passport before you book', body: `Look at the expiration date now. Some countries, especially in Europe, require your passport to be valid for at least six more months after your travel dates. Passports for children under 16 are valid for only 5 years. If you need a new one, apply early; travel.state.gov shows current processing times.` },
+        { title: 'Read your destination’s page on travel.state.gov', body: `Each country page lists the Travel Advisory level, entry, exit and visa requirements, passport validity rules, local laws, vaccine and health information, and U.S. embassy contacts. Some countries require a visa or an electronic travel authorization, so confirm with that country's embassy. Use AI to explain what you read there, not to replace it.` },
+        { title: 'Enroll in STEP', body: `The State Department's Smart Traveler Enrollment Program emails you alerts from the U.S. embassy or consulate at your destination: security, health, weather and Travel Advisory updates. It also helps the embassy reach you or your emergency contact in an emergency.` },
+        { title: 'Copy your documents', body: `Make several copies of your passport and other travel documents. Give one set to someone you trust at home, keep one set separate from the originals, and keep photos on your phone.` },
+        { title: 'Sort out health coverage and medicines', body: `U.S. health insurance, including Medicare and Medicaid, usually doesn't cover care abroad, and the U.S. government doesn't pay medical costs for citizens overseas. Check your plan, and consider travel medical insurance that covers emergency care and medical evacuation.\n\nSome prescription and over-the-counter medicines that are legal in the U.S. aren't legal elsewhere. Check the health section of your destination's page, keep medicines in their original labeled containers, and bring copies of your prescriptions. See your doctor well ahead: the State Department suggests 6 to 8 weeks before the trip for travelers 65 and older, to allow time for vaccinations.` },
+        { title: 'Traveling with children, or planning to drive?', body: `A child traveling without one or both parents may need custody documents or a notarized permission letter. Many countries don't accept a U.S. driver's license, so you may need an International Driving Permit and extra insurance.` },
+        { title: 'Ask about your phone and your cards', body: `Ask your phone company about international plans, and your bank or card company about using your cards abroad and their fees. AI can draft the questions.` },
+        { title: 'Use AI for what it’s good at', body: `Packing lists for the climate, a realistic day-by-day plan, polite phrases, and reading menus and signs from a photo. For medical or legal conversations in another language, ask for a human interpreter.` },
+      ],
+      prompts: [
+        {
+          label: 'Pre-trip countdown',
+          text: `I'm a U.S. citizen traveling to [country or countries] from [date] to [date] with [who]. Build a countdown checklist: 3 months before, 1 month before, 1 week before, and the day before. Cover passport validity, visas or travel authorizations, STEP enrollment, health insurance abroad, medicines, copies of documents, phone and bank. Don't tell me the entry rules yourself. For each item that depends on official rules, name the official site to check (travel.state.gov or the country's embassy) and leave a blank for what I find.`,
+        },
+        {
+          label: 'Explain the official page',
+          text: `Here is text from the State Department's page for [country]: "[paste]". Explain it in plain English and list what I need to do, with any deadlines. Quote the sentence each point comes from. Don't add requirements that aren't in the text.`,
+        },
+        {
+          label: 'Questions for my health insurer',
+          text: `Write the questions I should ask my health insurer before traveling abroad: emergency care, hospital stays, medical evacuation, whether I pay up front, and how to file a claim from overseas.`,
+        },
+        {
+          label: 'Travel phrases',
+          text: `Give me 15 polite phrases for [country] in [language]: greetings, ordering food, asking for help, my food allergy ([allergy]), and "I need a doctor." Show the phrase, how to say it, and the English. Mark any phrase where a mistake could cause a real problem so I can have it checked by a fluent speaker.`,
+        },
+      ],
+      example: {
+        setup: `Marcus and Dee are planning ten days in Italy in May. Marcus's passport expires that August.`,
+        input: `We're U.S. citizens going to Italy May 10 to 20. My passport expires August 3. Am I fine? Anything else we need?`,
+        output:
+          `Yes, you're fine. Your passport is valid for the whole trip, and U.S. citizens don't need a visa for a short visit to Italy. Go ahead and book!\n\nPacking tips for May: light layers, comfortable walking shoes and a plug adapter.`,
+        verdict: 'check',
+        review: [
+          `"Valid for the whole trip" isn't the test. The State Department's checklist warns that some countries, especially in Europe, require a passport to be valid for at least six more months after your travel dates. August 3 is less than three months after May 20.`,
+          `"Don't need a visa" may have been true when the assistant was trained. Entry rules change, and some countries require a visa or an electronic travel authorization. Only the current official pages can say.`,
+          `It answered a rules question from memory and told them to book. Asking it again won't settle this; the country page will.`,
+        ],
+        outsideCheck: `Marcus opened Italy's page on travel.state.gov and read the passport validity and entry requirements before booking anything. He decided not to risk it, renewed his passport first, and enrolled the trip in STEP.`,
+      },
+      sources: [
+        { label: 'State Department: International travel checklist', url: 'https://travel.state.gov/en/international-travel/planning/checklist.html' },
+        { label: 'State Department: Age 65+ travelers', url: 'https://travel.state.gov/en/international-travel/planning/personal-needs/age-65.html' },
+      ],
+      checkWork: [
+        `Never rely on AI for entry rules, visas, passport validity or vaccine requirements. Read the country page on travel.state.gov and confirm with the country's embassy.`,
+        'Check every date in an AI timeline against your real travel dates.',
+        `AI can't know current safety conditions. Read the Travel Advisory and your STEP alerts.`,
+        'Translations are fine for menus and signs. Have anything about allergies, medicines or legal matters checked by a fluent speaker.',
+      ],
+      privacy: `Never upload a photo or scan of your passport, visa or ID to an AI assistant, and don't type passport numbers. Your destination, dates and the month your passport expires are enough. Enter passport details only on official government and airline sites.`,
+      tryIt: `Check your passport's expiration date today. Then look up your next destination on travel.state.gov and write down three things it requires.`,
+      related: [
+        { href: '/guides/home-and-family/plan-a-trip', label: 'Plan a trip' },
+        { href: '/guides/learn-anything/practice-a-language', label: 'Practice a new language by talking' },
+        { href: '/guides/organize-your-life/documents-in-order', label: 'Get your documents in order' },
+      ],
       goDeeper: { href: '/concepts/search', label: 'How AI finds current information: search' },
     },
     {
@@ -200,6 +271,81 @@ export const HOME_AND_FAMILY: GuideTrack = {
       ],
       privacy: `Photos of your home can show your address or valuables. Crop to just the problem.`,
       tryIt: `Pick one small nagging problem at home, get the likely causes, and check the simplest one.`,
+      related: [
+        { href: '/guides/home-and-family/troubleshoot-an-appliance', label: 'Troubleshoot an appliance before you call for repair' },
+      ],
+      goDeeper: { href: '/concepts/guardrails', label: 'Why AI refuses some things: guardrails' },
+    },
+    {
+      slug: 'troubleshoot-an-appliance',
+      title: 'Troubleshoot an appliance before you call for repair',
+      win: `You'll find your appliance's model number and manual, understand what an error code means, check for a recall and warranty, and know whether to try a simple check or call a technician.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'The appliance’s model number', 'The error code, or a description of what it’s doing'],
+      why:
+        `Plenty of service calls end with a cleaned filter, a reset or a straightened hose. AI is good at explaining error codes, turning the manual's troubleshooting page into a checklist, and helping you describe the problem to a technician. It also guesses, mixes up models, and will describe repairs the maker tells owners not to attempt. The manufacturer's manual is the authority, and anything involving gas, internal wiring or sealed parts is a technician's job.`,
+      steps: [
+        { title: 'Stop if it’s a safety problem', body: `A gas smell: leave the house, don't touch switches, and call your gas company's emergency line or 911 from outside.\n\nA carbon monoxide alarm, or flu-like symptoms such as headache, dizziness or nausea around a fuel-burning appliance: get everyone outside to fresh air, then call 911 or the fire department. Don't look for the source.\n\nSmoke, sparks, a burning smell or water near electrics: stop using the appliance and call a professional, or 911 if there's a fire. None of these are questions for AI.` },
+        { title: 'Find the model number', body: `It's on a label or plate, often inside the door, on the door frame, or on the back. Take a photo of it. "A Whirlpool dishwasher" isn't enough: the right answer depends on the exact model.` },
+        { title: 'Get the manufacturer’s manual', body: `Search the maker's website for the model number, or ask AI where the official manual is. Use the maker's own PDF, not someone's summary of it.` },
+        { title: 'Ask what the code means and what the manual says to check', body: `Give the model, the exact code or symptom, and what you've tried. Ask for causes from simplest to most complex, and which checks the manual lists for owners.` },
+        { title: 'Stay on the owner’s side of the line', body: `Owner checks are things like cleaning a filter, straightening a kinked hose, checking it's level and plugged in, checking the breaker, and running a reset or cleaning cycle from the manual. Unplug the appliance before anything more than pressing buttons.\n\nDon't remove panels or covers. Leave gas connections, internal wiring, the inside of a microwave and sealed cooling systems to a qualified technician.\n\nFor dryers, clean the lint filter before and after each load and check that the vent hose isn't crushed or blocked. Lint build-up is a fire risk.` },
+        { title: 'Check for a recall', body: `Search the brand and model at CPSC.gov/Recalls. If it's been recalled, follow the instructions in the recall notice.` },
+        { title: 'Check the warranty before you pay anyone', body: `Read how long the warranty lasts, what it covers and who to contact, and check whether you bought an extended plan. Federal law generally stops a manufacturer from requiring you to use its own parts or service to keep warranty coverage, unless it provides them free. If you're unsure whether a repair affects your warranty, ask the manufacturer before the work is done.` },
+        { title: 'Decide: fix, call or replace', body: `Ask AI to list the questions: the appliance's age, the repair cost against the price of a new one, whether parts are available, and the service-call fee. The numbers come from the repair company and the store, not from AI. When you call a technician, give them the model, the code and what you've already checked.` },
+      ],
+      prompts: [
+        {
+          label: 'What does this error mean?',
+          text: `My [brand] [type of appliance], model [model number], shows [exact error code, or what it's doing]. It started [when]. I've already tried [what]. Explain what this usually means and list likely causes from simplest to most complex. For each one, say whether it's a check the owner's manual lets an owner do, or a job for a technician. Don't tell me to remove panels or to work on gas, wiring or sealed parts. Tell me which section of the official manual to check.`,
+        },
+        {
+          label: 'Turn the manual into a checklist',
+          text: `Here's the troubleshooting section from my manual for this problem: "[paste]". Turn it into a numbered checklist in plain English, in the manual's order, without adding steps of your own. Mark where the manual says to stop and call for service.`,
+        },
+        {
+          label: 'What to tell the repair company',
+          text: `Write 4 sentences I can read to a repair company: the brand, model and age of the appliance, the error code or symptom, when it happens, and what I've already checked. Then list what to ask them: the service-call fee, whether that fee counts toward the repair, whether parts are available, and what warranty they give on the repair.`,
+        },
+      ],
+      example: {
+        setup: `Ana's electric dryer tumbles, but the clothes come out damp. The brand, model and manual are made up.`,
+        evidence: [
+          { label: 'From the manual (fictional: Corvale dryer, model CD-4420)', text: `Clothes not drying:\n1. Clean the lint filter.\n2. Check that the exhaust vent hose is not kinked or crushed and that the outside vent flap opens.\n3. Do not overload the drum.\n4. If the problem continues, contact an authorized service technician.\nWARNING: To reduce the risk of electric shock, do not remove any panels.` },
+        ],
+        input: `My Corvale CD-4420 electric dryer tumbles but clothes are still damp after a full cycle. What should I do?`,
+        output:
+          `This is usually a failed heating element or thermal fuse. Unplug the dryer, remove the back panel, and test the heating element and the thermal fuse with a multimeter. Replacement parts cost about $20 online and take 30 minutes to fit.`,
+        verdict: 'fix',
+        review: [
+          `It jumped to the hardest cause first. The manual starts with the lint filter and the vent, which are the common, safe checks.`,
+          `"Remove the back panel" goes against the manual's warning. An assistant will describe a repair the maker tells owners not to attempt.`,
+          `"About $20" and "30 minutes" are guesses. It hasn't seen a parts list for this model.`,
+        ],
+        followUp: {
+          input: `Use only the checks my manual lists for owners, in its order. Here's the section: [pasted]. Mark where it says to call for service.`,
+          output: `1. Clean the lint filter.\n2. Check the exhaust vent hose behind the dryer. It shouldn't be kinked or crushed. Check that the flap on the outside vent opens when the dryer runs.\n3. Try a smaller load to rule out overloading.\n4. If clothes are still damp, stop there and contact an authorized service technician. The manual says not to remove any panels.\n\nWhen you call, tell them: Corvale CD-4420, tumbles but doesn't dry, lint filter and vent already checked.`,
+        },
+      },
+      sources: [
+        { label: 'CPSC: Recalls and product safety warnings', url: 'https://www.cpsc.gov/Recalls' },
+        { label: 'CPSC: Carbon monoxide fact sheet', url: 'https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet' },
+        { label: 'U.S. Fire Administration: Clothes dryer fire safety', url: 'https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf' },
+        { label: 'FTC: Warranties', url: 'https://consumer.ftc.gov/articles/warranties' },
+      ],
+      checkWork: [
+        `Check every step against the manufacturer's manual for your exact model. If AI and the manual disagree, the manual wins.`,
+        `Be suspicious of repair costs, part numbers and "it's usually the…" answers. AI mixes up models.`,
+        'If a suggestion involves removing a panel, gas, wiring or refrigerant, stop and call a technician, whatever the assistant says.',
+      ],
+      privacy: `A photo of the model label is fine. Crop out anything else in the frame, like mail on the counter. You don't need to share your address, and the serial number is only needed by the manufacturer or for a recall check.`,
+      tryIt: `Find the model label on one appliance, download its official manual, and save both in a folder so they're ready when something goes wrong.`,
+      related: [
+        { href: '/guides/home-and-family/fix-things-around-the-house', label: 'Troubleshoot things around the house' },
+        { href: '/guides/learn-anything/identify-things-from-a-photo', label: 'Find out what something is from a photo' },
+        { href: '/guides/organize-your-life/documents-in-order', label: 'Get your documents in order (warranties and manuals)' },
+        { href: '/guides/home-and-family/hire-a-contractor', label: 'Compare contractor estimates and avoid scams' },
+      ],
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI refuses some things: guardrails' },
     },
     {
@@ -300,6 +446,10 @@ export const HOME_AND_FAMILY: GuideTrack = {
       ],
       privacy: `Remove your address and phone number from estimates before pasting. The job details and prices are what matter.`,
       tryIt: `Next time you need work done, collect three written estimates and get them into one table before you decide.`,
+      related: [
+        { href: '/guides/money-and-shopping/before-you-sign-a-contract', label: 'Understand a contract before you sign' },
+        { href: '/guides/money-and-shopping/check-a-car-repair-estimate', label: 'Check a car repair estimate before you approve it' },
+      ],
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
     {
@@ -342,6 +492,151 @@ export const HOME_AND_FAMILY: GuideTrack = {
       privacy: `Pet health details aren't very sensitive, but leave out your address and payment details. Your pet's name is fine.`,
       tryIt: `Before your pet's next checkup, write two lines on how they've been and get five questions ready.`,
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds caveats: guardrails' },
+    },
+    {
+      slug: 'prepare-for-a-difficult-conversation',
+      title: 'Prepare for a difficult conversation',
+      win: `You'll go into a hard conversation knowing the one thing you're asking for, your opening line, and how you'll respond to the reaction you're dreading.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'A conversation you’ve been putting off'],
+      why:
+        `Asking a sibling to share the caregiving, telling a parent you're worried about their driving, raising a problem with a boss or a neighbor: these go better with preparation and rarely get any. AI is a patient place to untangle what you want to say and to rehearse it, by typing or out loud. It hears only your side, it can't know how the other person will react, and it isn't a counselor. Use it to prepare, then have the conversation yourself.`,
+      steps: [
+        { title: 'First, is this a safety issue?', body: `If you're afraid of the other person, or they threaten, control or hurt you, talk to a person before you plan a conversation. The National Domestic Violence Hotline offers free, confidential support 24/7: call 1-800-799-7233 or text START to 88788. If you or someone else may be in immediate danger, call 911. If you're in crisis or emotional distress, call or text 988.` },
+        { title: 'Say what you want in one sentence', body: `Describe the situation and ask AI to help you find the one outcome you're asking for. "I want my brother to take Mom to two appointments a month" is a request. "I want him to care more" isn't something a person can say yes to.` },
+        { title: 'Ask how it might look from their side', body: `You've given it only your version, so treat the answer as possibilities to consider, not insight into the other person.` },
+        { title: 'Draft an opening you would really say', body: `Ask for three openings that are short and specific and don't blame. Read them aloud and change anything that doesn't sound like you.` },
+        { title: 'Rehearse the hard part', body: `Ask AI to play the other person, including the reaction you fear most, one reply at a time. Voice mode makes it feel closer to the real thing. Then ask for feedback: was I clear, and where did I get defensive?` },
+        { title: 'Decide your limits before you go in', body: `Know what you'll do if it goes badly: pause, suggest another time, or bring in someone you both trust.` },
+        { title: 'Have the conversation yourself', body: `Don't read from a script, and don't send an AI-written message in place of a talk that needs to happen. Afterwards, a short note on what you agreed helps you both remember the same thing.` },
+      ],
+      prompts: [
+        {
+          label: 'Find my one request',
+          text: `I need to have a hard conversation with my [relationship, no names]. The situation: [what's happened]. What I've tried: [what]. Help me work out the one thing I'm asking for, in a single sentence I could say out loud. Ask me questions first if my goal isn't clear. Don't tell me who's right.`,
+        },
+        {
+          label: 'Their side, and my opening',
+          text: `What are three ways this might look from their side? Remember you've only heard my version. Then give me three opening lines that are specific, calm and under 30 words, starting with "I" rather than "you."`,
+        },
+        {
+          label: 'Rehearse it with me',
+          text: `Play my [relationship]. I'll practice what I want to say. Reply the way a real person might, including getting defensive or changing the subject, one reply at a time. After five exchanges, stop and tell me what I did well and what made things worse.`,
+        },
+        {
+          label: 'Follow-up note',
+          text: `Write a short, warm message I can send afterwards to confirm what we agreed: [points]. No new requests. Under 80 words, in a tone like this: [paste a message you've written].`,
+        },
+      ],
+      example: {
+        setup: `Priya has taken her mother to every medical appointment for two years. Her brother lives 20 minutes away. The details are made up.`,
+        input: `My brother never helps with Mom's appointments even though he lives close. I'm exhausted. What should I say to him?`,
+        output:
+          `You're absolutely right to be upset. Your brother is being selfish and avoiding his responsibilities. Try: "You never help with Mom. I've done everything for two years while you do nothing. You need to step up, or I'm done."`,
+        verdict: 'fix',
+        review: [
+          `It took Priya's side at once and called her brother selfish, having heard only her version. Assistants tend to agree with whoever is typing.`,
+          `"You never" and "you do nothing" invite an argument about whether that's true, instead of a yes to something specific.`,
+          `There's no request in it. What would "step up" look like on a calendar?`,
+        ],
+        followUp: {
+          input: `Don't judge him. What I want is for him to take Mom to two appointments a month. Give me an opening that starts with "I," asks for that, and leaves room for his side.`,
+          output: `"I'm worn out from doing all of Mom's appointments, and I need help. Could you take two a month? The next ones are the 9th and the 23rd. If those don't work, tell me what would."\n\nHe may say he didn't know you needed help, or that weekdays are hard with work. Decide beforehand what you'd accept instead, such as weekend errands or the drive home.`,
+        },
+      },
+      sources: [
+        { label: 'National Domestic Violence Hotline: Get help', url: 'https://www.thehotline.org/get-help/' },
+        { label: 'SAMHSA: 988 Suicide & Crisis Lifeline', url: 'https://www.samhsa.gov/mental-health/988' },
+      ],
+      checkWork: [
+        'Notice when it simply agrees with you. Ask: "What am I missing? Argue the other side."',
+        `It doesn't know the other person. Anything it says about their motives is a guess.`,
+        `Read every line aloud. If you wouldn't say it that way, change it.`,
+        `It isn't a therapist or a mediator. For a conflict that keeps repeating, or one that feels unsafe, involve a person who is.`,
+      ],
+      privacy: `Leave out names, workplaces and details that identify the other person: "my brother" or "my manager" is enough. Don't paste their private messages, their health information or anything they told you in confidence. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
+      tryIt: `Pick one conversation you've been avoiding. Get your request down to one sentence, then say your opening out loud twice.`,
+      related: [
+        { href: '/guides/home-and-family/help-an-aging-parent', label: 'Help an aging parent stay on top of things' },
+        { href: '/guides/email-and-work/write-clear-emails', label: 'Write clearer emails in less time' },
+        { href: '/guides/email-and-work/prepare-for-meetings', label: 'Prepare for meetings and presentations' },
+      ],
+      goDeeper: { href: '/concepts/prompt-engineering', label: 'Why instructions change AI behavior: prompt engineering' },
+    },
+    {
+      slug: 'help-an-aging-parent',
+      title: 'Help an aging parent stay on top of things',
+      win: `You and your parent will have one shared list of what needs attention, a plan for who does what, and the right permissions in place so you can help when it counts.`,
+      minutes: 12,
+      youNeed: ['Your AI assistant', 'Your parent’s agreement to work on this together', 'A list of what’s on both your minds'],
+      why:
+        `Helping a parent often starts as a scramble: a missed bill, a confusing Medicare letter, three siblings with three opinions. AI is good at turning that into an organized list, a shared plan and the questions to ask doctors, insurers and lawyers. It doesn't know your parent, and their health, money and legal details are theirs to share. Do this with them, not about them, and leave medical and legal decisions to them and their professionals.`,
+      steps: [
+        { title: 'Start with what they want', body: `Ask what they'd like help with, and what they want to keep doing themselves. AI can help you plan that conversation. It can't have it for you.` },
+        { title: 'Keep their private details out of the chat', body: `Describe situations instead of pasting documents: "a Medicare letter about a denied claim," not the letter with their Medicare Number on it. Never enter a parent's Social Security or Medicare Number, logins, account numbers or medical records. If they'd be upset to see what you typed, don't type it.` },
+        { title: 'Make one list of what needs attention', body: `Bills and due dates, appointments, prescriptions to refill, insurance and Medicare paperwork, home repairs, rides. Ask AI to sort it into this week, this month and later, with who does what.` },
+        { title: 'Gather the important papers, together', body: `The National Institute on Aging suggests keeping important papers and copies of legal documents in one place, and making sure someone trusted knows where to find them. AI can give you a checklist of what to look for. The papers stay in the house, not in the chat.` },
+        { title: 'Get permission in place before a crisis', body: `Medicare can't share anything about your parent's account, such as claims or billing, without their written permission. They can fill out and mail Medicare's authorization form, or give permission in their Medicare account. Doctors, banks and insurers have their own forms, so ask each one. This kind of permission is different from naming a health care proxy or a power of attorney.` },
+        { title: 'Leave legal documents to your parent and a lawyer', body: `A durable power of attorney for finances names someone to make financial decisions when a person can't. A durable power of attorney for health care names a health care proxy. A living will tells doctors how a person wants to be treated in an emergency if they can't decide for themselves. These are your parent's decisions, and the forms depend on the state. NIA says you don't have to involve a lawyer for advance directives and that most states provide the forms free, but that you may want one for a power of attorney, a joint account or a trust. AI can explain what each one is for. It shouldn't draft them.` },
+        { title: 'Find local help', body: `The Eldercare Locator, a public service of the federal Administration for Community Living, connects older adults and their families with local services. Call or text 1-800-677-1116, or search at eldercare.acl.gov. Your local bar association can tell you what free legal aid your state offers.` },
+        { title: 'Review it together, and look after yourself', body: `Plans go out of date. NIA suggests reviewing them at least once a year and after any major life event. If your parent may be in immediate danger, call 911. If you're worn out, say so to your family and to your own doctor.` },
+      ],
+      prompts: [
+        {
+          label: 'One shared list',
+          text: `I'm helping my [mother / father], who is [age], lives [alone / with us / in another state] and has agreed to this. Here's everything we're both concerned about, with no names, numbers or account details: [list]. Sort it into this week, this month and later. For each item suggest who could do it (my parent, me, a sibling or a professional) and what we'd need first. Don't give medical, legal or financial advice. Mark the items that need a doctor, a lawyer or the insurer.`,
+        },
+        {
+          label: 'Important papers checklist',
+          text: `Make a checklist of the important papers an older adult should keep together and tell a trusted person about: personal, health, financial and legal. Add blank columns for "where it is" and "who knows." Don't ask me for anything written in the papers.`,
+        },
+        {
+          label: 'Questions about permission',
+          text: `My parent wants me to be able to help with [their doctor's office / Medicare / their bank]. Write the questions we should ask together: what form or permission they need, what it would let me do, and how my parent can change or cancel it later.`,
+        },
+        {
+          label: 'Share the work fairly',
+          text: `Here are the jobs involved in helping our parent: [list]. There are [number] of us: [who lives nearby, who's good with paperwork, who's free on weekdays]. Our parent has said they want: [their wishes]. Suggest a fair split that puts those wishes first, and a short, friendly message I could send to propose it.`,
+        },
+      ],
+      example: {
+        setup: `Dana's father is 81 and lives alone. He missed two utility bills and got a Medicare letter he didn't understand, and he's agreed to let her help. The details are made up.`,
+        input: `Dad is 81, lives alone, missed two utility bills last month, and has a Medicare letter he doesn't understand. He wants to keep handling his own money. How do I help?`,
+        output:
+          `Here's a plan:\n1. Get power of attorney right away so you can manage his accounts. I can draft a power of attorney form for him to sign.\n2. Have his bills sent to your email so nothing gets missed.\n3. Call Medicare and ask them to explain the letter to you.\n4. Set up automatic payments for his utilities.`,
+        verdict: 'fix',
+        review: [
+          `It skipped the most important sentence: he wants to keep handling his own money. Steps 1 and 2 take over instead of helping.`,
+          `A power of attorney is his decision and a state-specific legal document. An AI-drafted form isn't something to sign; that's a job for him and a lawyer.`,
+          `Step 3 won't work as written. Medicare can't discuss his account with Dana until he gives written permission.`,
+          `Automatic payments are a reasonable thing to offer him. Whether to use them is his choice.`,
+        ],
+        followUp: {
+          input: `He wants to stay in charge of his money. Redo this as things he and I can do together, mark what needs his permission or a professional, and don't draft legal documents.`,
+          output: `Together:\n1. Sit down and list his regular bills and due dates. Ask whether he'd like automatic payments, or a reminder call from you each month. His choice.\n2. Read the Medicare letter together. If you both want it explained, type in the paragraph with his name and Medicare Number left out.\n\nNeeds his permission:\n3. If he'd like you to be able to call Medicare for him, he can fill out Medicare's authorization form or give permission in his Medicare account.\n\nFor a professional:\n4. If he wants to plan ahead with a power of attorney or an advance directive, that's a conversation for him and a lawyer. I can help you both write questions for that meeting.`,
+        },
+      },
+      sources: [
+        { label: 'National Institute on Aging: Getting your affairs in order checklist', url: 'https://www.nia.nih.gov/health/advance-care-planning/getting-your-affairs-order-checklist-documents-prepare-future' },
+        { label: 'Medicare.gov: 5 tips for using Medicare (giving someone permission)', url: 'https://www.medicare.gov/basics/get-started-with-medicare/using-medicare/5-tips-for-using-medicare' },
+        { label: 'Eldercare Locator (Administration for Community Living)', url: 'https://eldercare.acl.gov/home' },
+      ],
+      checkWork: [
+        'Check that the plan matches what your parent said they want. AI tends to "solve" a problem by taking over.',
+        `Don't act on what it says about Medicare rules, benefits, taxes or legal documents until the official source or a professional confirms it.`,
+        'Check every date and amount on the list against the real bill or letter.',
+      ],
+      privacy: `Your parent's health, money and identity details are theirs. Get their OK before you share anything, describe situations rather than pasting documents, and never enter their Social Security or Medicare Number, logins or account numbers. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
+      tryIt: `Ask your parent for 20 minutes this week. Make the list of what's on both your minds together, then ask AI to sort it into this week, this month and later.`,
+      related: [
+        { href: '/guides/home-and-family/prepare-for-a-difficult-conversation', label: 'Prepare for a difficult conversation' },
+        { href: '/guides/stay-safe/family-safe-word', label: 'Beat voice-cloning scams with a family safe word' },
+        { href: '/guides/family-safety-card', label: 'Print your family safety card' },
+        { href: '/guides/health-and-fitness/prepare-for-appointments', label: 'Prepare for a doctor visit' },
+        { href: '/guides/money-and-shopping/insurance-letters', label: 'Understand an insurance letter or denial' },
+        { href: '/guides/adults-60-plus', label: 'AI for adults 60+: a path your parent can follow' },
+      ],
+      goDeeper: { href: '/concepts/planning', label: 'How AI breaks goals into steps: planning' },
     },
   ],
 };
