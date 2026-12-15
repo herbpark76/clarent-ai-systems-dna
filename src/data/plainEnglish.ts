@@ -207,6 +207,12 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     example: 'Running 200 real customer questions through a support bot and scoring how many answers were correct.',
     lesson: 'how-to-evaluate-ai-systems',
   },
+  'agent-evaluation': {
+    plain: 'Agent evaluation is checking whether an AI agent actually got the job done, several times over, instead of taking its word for it.',
+    analogy: 'Like checking a new hire\'s work by looking at the finished job and the receipts. You don\'t just ask them how it went, and you look at more than one day.',
+    example: 'Giving an agent the same refund request ten times in a test system and counting how often the right refund really appears.',
+    lesson: 'evaluating-ai-agents',
+  },
   guardrails: {
     plain: 'Guardrails are the checks that keep an AI on task and stop harmful, off-topic or private information getting out.',
     analogy: 'Like the bumpers in a bowling lane, which keep the ball out of the gutter while it still rolls on its own.',
@@ -233,6 +239,12 @@ export const PLAIN_ENGLISH: Record<string, PlainEnglish> = {
     plain: 'Monitoring is watching an AI system after launch: how it is used, what it costs, and where it goes wrong.',
     analogy: 'Like the gauges on a car dashboard, which you keep an eye on for the whole trip.',
     example: 'A weekly report showing which questions the bot got wrong and how much each answer cost.',
+  },
+  'cost-and-latency': {
+    plain: 'Cost and latency budgeting is deciding in advance how much money and time an AI agent may spend on one task, and what it should do when it runs out.',
+    analogy: 'Like giving a contractor a spending limit and a deadline for a job, plus instructions to stop and call you if either is about to be exceeded.',
+    example: 'An assistant that stops after a set number of steps and says "here is what I found so far" is working inside a budget.',
+    lesson: 'cost-and-latency-budgets-for-agents',
   },
   security: {
     plain: 'Security is making sure an AI system only sees and does what it should, and can\'t be tricked into more.',

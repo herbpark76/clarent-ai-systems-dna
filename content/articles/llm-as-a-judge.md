@@ -3,7 +3,7 @@ slug: llm-as-a-judge
 title: LLM-as-a-Judge: Using Models to Grade Model Output
 category: Evaluation
 description: How to use one language model to grade another's output, which grading mode to pick, and how to check the judge first.
-concepts: [evaluation, llms, prompt-engineering, monitoring]
+concepts: [evaluation, llms, prompt-engineering, monitoring, agent-evaluation]
 updated: 2026-12-11
 ---
 
