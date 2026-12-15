@@ -115,6 +115,30 @@ A second ChatGPT review confirmed 8 of last round's 11 fixes and found 3 partly 
 | iCloud exception applies to Delete from device too | https://support.apple.com/en-us/108782 | Confirmed. The photo lesson intro, steps, practice and try-it now carry the exception. |
 | EOB may not subtract direct payments: the quiz answer must subtract them | CMS EOB guide (above) | Quiz answer updated. |
 
+## December 14, 2026 (tool-path re-check): Email and work
+
+How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so those pages were opened in Chrome). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
+
+| Instruction in lesson | Official page | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Spreadsheets: "Copilot in Excel needs Microsoft 365 Premium, or a Personal or Family plan with AI credits" | https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel | Dec 14 | Verified | The page also lists commercial Copilot and eligible business subscriptions; "or a work account with Copilot" added. |
+| Spreadsheets: "Look for the Copilot ... button in the toolbar" (Excel) | https://support.microsoft.com/en-us/office/foundations-experiences/copilot-dab/the-copilot-dynamic-action-button-in-word-excel-and-powerpoint | Dec 14 | **Corrected** | Since mid-2026 the Copilot button sits in a corner of the document on Windows, Mac and web; right-click > Move to ribbon puts it back. Step rewritten. |
+| Spreadsheets: "Gemini in Google Sheets comes with Google's paid AI plans and many work accounts" | https://support.google.com/docs/answer/14356410 | Live | Verified | "Requires an eligible Google Workspace or Google AI plan." |
+| Spreadsheets: "Look for the ... Gemini button in the toolbar" (Sheets) | same page | Live | **Corrected** | "At the top right, click Ask Gemini." Step now names the button. |
+| Long documents: "All four assistants accept PDFs and documents" (ChatGPT) | https://help.openai.com/en/articles/8555545-file-uploads-faq | Live | Verified | Document uploads on Free and paid plans; + > Add photos & files; PDF and DOCX listed. |
+| Same claim (Claude) | https://support.claude.com/en/articles/8241126-upload-files-to-claude | Live | Verified | PDF, DOCX, TXT and more; PDFs up to 1,000 pages. The page doesn't say which plans. |
+| Same claim (Gemini) | https://support.google.com/gemini/answer/14903178 | Dec 13 | Verified | Add files > Upload files; documents and spreadsheets; must be signed in. The page says "most file types" without naming PDF. |
+| Same claim (Copilot) | https://support.microsoft.com/en-us/microsoft-365-copilot/file-upload-in-microsoft-copilot | Dec 14 | Partial | PDF and Word formats are listed, but the page covers work or school accounts and Microsoft 365 Personal, Family and Premium. It doesn't cover the free Copilot. The step now says limits differ by plan and tells readers to paste the text if a file is refused. |
+
+Read and found no tool-specific menu path: Write clearer emails ("your assistant's personal instructions" points to the Organize your life lesson, checked separately), Prepare for meetings and Job search ("voice mode", no menu named; the voice buttons are checked in the Learn anything section).
+
+Sources added: four official file-upload pages on the long-documents lesson; Microsoft's Copilot button page and Google's Sheets page on the spreadsheets lesson.
+
+Still unverified in this track:
+
+- Whether the free Copilot accepts document uploads (Microsoft's page doesn't cover it).
+- Which Claude plans can upload files (the page doesn't say).
+
 ## Not yet checked (do next)
 
 - ChatGPT custom instructions/memory path (L1). The help page couldn't be read.
