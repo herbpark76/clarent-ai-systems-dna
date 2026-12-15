@@ -1,0 +1,60 @@
+{
+  "slug": "evaluating-ai-agents",
+  "questions": [
+    {
+      "question": "When you evaluate an agent, what should the main grader check?",
+      "options": [
+        "The agent's own summary of what it did",
+        "The outcome: the final state of the environment, such as whether the record was actually changed",
+        "Whether the tool calls match a fixed sequence exactly",
+        "How long the final message is"
+      ],
+      "answer": 1,
+      "explanation": "An agent can report success it did not achieve, and can reach a correct result by a route you didn't expect. Check the state of the system."
+    },
+    {
+      "question": "What does pass^k measure?",
+      "options": [
+        "The chance that at least one of k attempts succeeds",
+        "The average number of steps over k attempts",
+        "The cost of running k attempts",
+        "The chance that all k attempts succeed"
+      ],
+      "answer": 3,
+      "explanation": "pass^k is about consistency. An agent that passes 80% of single runs passes five in a row only about a third of the time."
+    },
+    {
+      "question": "What is the difference between a capability eval and a regression eval?",
+      "options": [
+        "Capability evals ask what the agent can do and start with low pass rates; regression evals check it still does what it used to and should stay near 100%",
+        "Capability evals use human graders and regression evals use code",
+        "Capability evals run in production and regression evals run in development",
+        "There is no difference; the terms are interchangeable"
+      ],
+      "answer": 0,
+      "explanation": "The two suites answer different questions. When a capability suite saturates, its tasks can move to the regression suite and harder ones replace them."
+    },
+    {
+      "question": "Why should each trial start from a clean, isolated environment?",
+      "options": [
+        "Because models run faster on empty databases",
+        "Because graders cannot read files larger than one megabyte",
+        "Because leftover state can make failures correlate or let the agent pick up the answer from an earlier run",
+        "Because it reduces the number of tokens in the system prompt"
+      ],
+      "answer": 2,
+      "explanation": "Shared state corrupts results in both directions. Reset the environment so every trial is an independent test of the same task."
+    },
+    {
+      "question": "In the worked example, nine of ten trials pass. What should happen next?",
+      "options": [
+        "Ship it, because 90% is a pass",
+        "Delete the failing trial from the report",
+        "Lower the number of trials to five",
+        "Read the failing transcript to see whether the agent or the grader was at fault"
+      ],
+      "answer": 3,
+      "explanation": "A score alone can't tell a real fault from an over-strict grader. Reading transcripts is how you find out which one you have."
+    }
+  ]
+}
