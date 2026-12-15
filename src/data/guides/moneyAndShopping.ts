@@ -116,7 +116,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       steps: [
         { title: 'Use two or three months', body: `One month misses quarterly and yearly charges. Three months catches more.` },
         { title: 'Ask for repeats', body: `Ask it to find charges from the same merchant that repeat, with the amount and how often.` },
-        { title: 'Check your phone\'s subscription list', body: `On iPhone: Settings, your name, Subscriptions. On Android: Google Play Store, your profile picture, Payments & subscriptions. These catch app subscriptions billed through Apple or Google.` },
+        { title: 'Check your phone\'s subscription list', body: `On iPhone: Settings, your name, Subscriptions. On Android: go to play.google.com/store/account/subscriptions while signed in to your Google Account. (In the Play Store app, the same list is usually under your profile picture, then Payments & subscriptions.) These catch app subscriptions billed through Apple or Google.` },
         { title: 'Cancel at the source', body: `Cancel in the app or on the company's website. Ask AI for the steps if you can't find them, then confirm on the company's help page.` },
       ],
       prompts: [
@@ -149,7 +149,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       tryIt: `Find your three most expensive subscriptions by yearly cost and decide whether to keep each one.`,
       sources: [
         { label: 'Apple: View or cancel subscriptions', url: 'https://support.apple.com/en-us/118428' },
-        { label: 'Google Play: Cancel a subscription', url: 'https://support.google.com/googleplay/answer/7018481' },
+        { label: 'Google Play: Cancel, pause or change a subscription', url: 'https://support.google.com/googleplay/answer/7018481' },
       ],
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
