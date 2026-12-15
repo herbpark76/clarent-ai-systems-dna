@@ -115,6 +115,30 @@ A second ChatGPT review confirmed 8 of last round's 11 fixes and found 3 partly 
 | iCloud exception applies to Delete from device too | https://support.apple.com/en-us/108782 | Confirmed. The photo lesson intro, steps, practice and try-it now carry the exception. |
 | EOB may not subtract direct payments: the quiz answer must subtract them | CMS EOB guide (above) | Quiz answer updated. |
 
+## December 14, 2026 (tool-path re-check): Home and family
+
+How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so those pages were opened in Chrome). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
+
+| Instruction in lesson | Official page | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Homework lesson: "ChatGPT has Study mode (the + menu, then Study and learn)" | https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt | Live | **Corrected** | The page says: type @study and select Study, or select + and search for Study; chatgpt.com/studymode on the web. Step rewritten. |
+| Homework lesson: "Gemini has Guided Learning (under Tools in the message box)" | https://support.google.com/gemini/answer/16448384 (Computer and Android versions) | Dec 5, Dec 6 | **Corrected** | Add files > Guided Learning; on a computer, Add files > More tools > Guided Learning. |
+| Homework lesson: "Claude offers a learning mode" | https://www.anthropic.com/news/introducing-claude-for-education | Dec 14 | **Corrected** | Anthropic describes learning mode as part of Claude for Education. No help page describes one for personal accounts. The step now says so and points to the tutor prompt. |
+| Age rule: ChatGPT 13+, parental consent under 18 | https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages | Live | Verified | Also on the page: for children under 13 in education settings, an adult must run the interaction. The lesson already says to operate the account yourself. |
+| Age rule: Gemini 13+ on a teen's own account | https://support.google.com/gemini/answer/13278668 | Dec 9 | Verified | 13 (or the applicable age in your country) for personal and school accounts; 18 for work accounts. |
+| Age rule: Gemini under 13 only if a parent turns it on through Family Link | https://support.google.com/families/answer/16109150 | Dec 1 | Verified | "A parent must enable access" for a supervised account. |
+| Age rule: Copilot 13+ | https://support.microsoft.com/en-US/microsoft-copilot/microsoft-copilot-age-limits-and-parental-controls | Live | Partial | 13, or higher in some countries (added to the lesson). The article says it applies to the older Copilot app; Microsoft has no equivalent article for the new app that the tool could find. |
+| Age rule: Claude 18+ | https://support.claude.com/en/articles/8114491-get-started-with-claude | Live | Verified | "You must be at least 18 years old to use our services." Replaces the December 11 "not re-read today" note. |
+
+Sources added to the homework lesson: Google (two pages), Claude, OpenAI study mode, Gemini learning tools.
+
+Read and found no tool-specific menu path: Plan a trip, Cook from what you have, Troubleshoot things around the house, Family schedule, Hire a contractor, Prepare for a vet visit.
+
+Still unverified in this track:
+
+- Copilot's age rule for the new app (the only Microsoft article covers the older app).
+- "A photo of the fridge works with most assistants" is general, with no menu path; image upload was checked for the First 5 minutes page on December 11, not again today.
+
 ## Not yet checked (do next)
 
 - ChatGPT custom instructions/memory path (L1). The help page couldn't be read.

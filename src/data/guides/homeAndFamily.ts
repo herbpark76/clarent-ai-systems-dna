@@ -109,9 +109,9 @@ export const HOME_AND_FAMILY: GuideTrack = {
       minutes: 12,
       youNeed: ['Your AI assistant', 'A homework problem'],
       why:
-        `Kids are already using AI. Used badly, it does the homework and nothing is learned. Used well, it's a patient tutor that explains things another way. This lesson is for parents. Age rules differ: ChatGPT is 13+, with a parent's permission under 18; Gemini is 13+ on a teen's own account, or younger only if a parent turns it on through Family Link; Microsoft Copilot is 13+; Claude is 18+ only. Don't create an account with a false age. For younger children, use AI together on your own account. Also check your child's school rules on AI.`,
+        `Kids are already using AI. Used badly, it does the homework and nothing is learned. Used well, it's a patient tutor that explains things another way. This lesson is for parents. Age rules differ: ChatGPT is 13+, with a parent's permission under 18; Gemini is 13+ on a teen's own account, or younger only if a parent turns it on through Family Link; Microsoft Copilot is 13+, or older in some countries; Claude is 18+ only. Don't create an account with a false age. For younger children, use AI together on your own account. Also check your child's school rules on AI.`,
       steps: [
-        { title: 'Use a study mode', body: `ChatGPT has Study mode (the + menu, then Study and learn), Gemini has Guided Learning (under Tools in the message box), and Claude offers a learning mode. These guide with questions instead of giving the answer.` },
+        { title: 'Use a study mode', body: `ChatGPT has study mode: type @study at the start of a message and select Study, or open chatgpt.com/studymode on the web. Gemini has Guided Learning: choose Add files in the message box, then Guided Learning (on a computer it is under More tools). These guide with questions instead of giving the answer. Claude's learning mode is part of Claude for Education, so with Claude on a personal account, or with Copilot, use the tutor prompt in the next step.` },
         { title: 'Or tell it to be a tutor', body: `Start with "Don't give me the answer. Ask me questions to help me figure it out." It works in any assistant.` },
         { title: 'Agree on family rules', body: `For example: AI can explain and quiz; it can't write anything you hand in; tell your teacher if you used it.` },
         { title: 'Sit in, or run it yourself', body: `For children under the assistant's minimum age, you operate the account and type, and they answer your questions. For teens with their own account, sit in at first. Either way, you'll see how it explains and where it goes wrong.` },
@@ -150,6 +150,11 @@ export const HOME_AND_FAMILY: GuideTrack = {
       sources: [
         { label: 'OpenAI: Is ChatGPT safe for all ages?', url: 'https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages' },
         { label: 'Microsoft: Copilot age limits and parental controls', url: 'https://support.microsoft.com/en-US/microsoft-copilot/microsoft-copilot-age-limits-and-parental-controls' },
+        { label: 'Google: What you need to sign in to Gemini Apps (ages)', url: 'https://support.google.com/gemini/answer/13278668' },
+        { label: 'Google: Guide your child\'s Gemini Apps experience (Family Link)', url: 'https://support.google.com/families/answer/16109150' },
+        { label: 'Claude: Get started with Claude (age requirement)', url: 'https://support.claude.com/en/articles/8114491-get-started-with-claude' },
+        { label: 'OpenAI: Using study mode in ChatGPT', url: 'https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt' },
+        { label: 'Google: Use learning tools in Gemini Apps', url: 'https://support.google.com/gemini/answer/16448384' },
       ],
       tryIt: `Pick one homework problem and try the tutor prompt with your child, watching how it explains.`,
       goDeeper: { href: '/concepts/prompt-engineering', label: 'Why instructions change AI behavior: prompt engineering' },
