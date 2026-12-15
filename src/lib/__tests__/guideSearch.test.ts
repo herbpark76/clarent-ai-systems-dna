@@ -44,6 +44,9 @@ describe('searchLessons', () => {
     ['my dishwasher is broken', ['home-and-family/fix-things-around-the-house']],
     ['my washer shows an error code', ['home-and-family/troubleshoot-an-appliance']],
     ['is my oven still under warranty or recalled', ['home-and-family/troubleshoot-an-appliance']],
+    ['my dryer takes forever and clothes are still damp', ['home-and-family/troubleshoot-an-appliance']],
+    ['the check engine light came on', ['money-and-shopping/check-a-car-repair-estimate']],
+    ['can I bring my prescriptions abroad', ['home-and-family/get-ready-for-an-international-trip']],
     ['do I need a visa for Italy', ['home-and-family/get-ready-for-an-international-trip']],
     ['is my passport ok for a trip overseas', ['home-and-family/get-ready-for-an-international-trip']],
     ['what kind of plant is this', ['learn-anything/identify-things-from-a-photo']],
@@ -90,6 +93,16 @@ describe('searchLessons', () => {
 
   it('every task card returns at least one result', () => {
     for (const card of TASK_CARDS) expect(slugs(card.query).length).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ['car repair estimate', 'money-and-shopping/check-a-car-repair-estimate'],
+    ['get my tax documents ready', 'money-and-shopping/get-organized-for-tax-season'],
+    ['help my aging parent', 'home-and-family/help-an-aging-parent'],
+    ['international trip passport', 'home-and-family/get-ready-for-an-international-trip'],
+  ])('task card "%s" puts %s first', (query, expected) => {
+    expect(TASK_CARDS.some((c) => c.query === query)).toBe(true);
+    expect(slugs(query)[0]).toBe(expected);
   });
 
   it('every lesson has search tags and every tag key is a real lesson', () => {

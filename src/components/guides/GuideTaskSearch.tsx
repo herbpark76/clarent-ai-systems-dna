@@ -2,13 +2,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Search, X, ArrowRight, Clock, Mail, FileText, Stethoscope, Wallet, ShieldCheck, Image, Wrench, GraduationCap, Sparkles,
+  Car, Receipt, HeartHandshake, Plane,
   type LucideIcon,
 } from 'lucide-react';
 import { GUIDE_TRACKS } from '../../data/guides';
 import { LESSON_TAGS, TASK_CARDS } from '../../data/guides/search';
 import { buildIndex, searchLessons, toKeys } from '../../lib/guideSearch';
 
-const ICONS: Record<string, LucideIcon> = { Mail, FileText, Stethoscope, Wallet, ShieldCheck, Image, Wrench, GraduationCap };
+const ICONS: Record<string, LucideIcon> = {
+  Mail, FileText, Stethoscope, Wallet, ShieldCheck, Image, Wrench, GraduationCap, Car, Receipt, HeartHandshake, Plane,
+};
 
 /**
  * "What would you like AI to help you with today?" Task cards plus a
