@@ -115,6 +115,35 @@ A second ChatGPT review confirmed 8 of last round's 11 fixes and found 3 partly 
 | iCloud exception applies to Delete from device too | https://support.apple.com/en-us/108782 | Confirmed. The photo lesson intro, steps, practice and try-it now carry the exception. |
 | EOB may not subtract direct payments: the quiz answer must subtract them | CMS EOB guide (above) | Quiz answer updated. |
 
+## December 14, 2026 (tool-path re-check): Stay safe
+
+How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). A lesson's `checked` date is the oldest page copy behind that tool's steps, not the day the check was run, so the site never claims a page was current on a day nobody saw it. "Live" means the page was opened directly on December 14.
+
+| Instruction in lesson | Official page | Page copy | Status | Notes |
+|---|---|---|---|---|
+| iPhone: Settings > Apps > Phone > Screen Unknown Callers > Ask Reason for Calling (other options: Never, Silence) | https://support.apple.com/en-us/111106 | Dec 14 | Verified | Path and option names match. |
+| iPhone: what Ask Reason for Calling does (answers without ringing, asks name and reason, then rings and shows the answer) | https://support.apple.com/guide/iphone/screen-and-block-calls-iphe4b3f7823/ios | Dec 14 | Verified | Step reworded to match Apple's description. |
+| iPhone: unknown senders and spam in Messages | https://support.apple.com/en-us/125068, https://support.apple.com/en-us/124159 | Dec 11, Dec 12 | **Corrected** | The lesson said both are sorted automatically. Apple says Screen Unknown Senders is off by default in iOS 26 (Messages > Filter > Manage Filtering); only Filter Spam is on by default. Steps now say to turn it on. |
+| iPhone requirement: "iOS 26 or later (iPhone 11 and newer). No Apple Intelligence needed." | https://www.apple.com/ios/feature-availability/ | Dec 14 | **Corrected** | Call Screening is limited to listed languages and regions (English (United States) is listed). The lesson now says that. "iPhone 11 and newer" and "No Apple Intelligence needed" were removed: no Apple support page read today states either. |
+| iPhone fallback: iOS 18 uses Silence Unknown Callers in the same place | https://support.apple.com/guide/iphone/iphe4b3f7823/18.0/ios/18.0 | Live | Verified | Settings > Apps > Phone > Silence Unknown Callers. The Silence option on newer versions is confirmed on 111106. |
+| Android: Phone app > More > Settings > Scam Detection; off by default; beeps | https://support.google.com/phoneapp/answer/15654065 | Dec 6 | Verified | The beep also repeats every few minutes; added. |
+| Android requirement: "Pixel phones in supported countries, expanding to some Samsung phones" | same page | Dec 6 | **Corrected** | The page says Google Pixel only and lists models and countries; Samsung isn't mentioned. Requirement and "Don't see this option?" rewritten. |
+| Android: Google Messages > profile picture > Messages settings > Protection & Safety > Spam and scam protection | https://support.google.com/messages/answer/9327903 | Dec 9 | **Corrected** | The lesson said "Protection & Safety (or Spam protection)". The page gives one path and three choices (Enhanced, Standard, No protection), with Standard on by default. |
+| Android requirement: "Message protection: Google Messages in 20+ countries" | same page | Dec 9 | **Corrected** | No country count on the page; it says the option appears if it's available on your device. Claim removed. |
+| Pixel: Settings > Security & privacy > More security & privacy > Scam Detection > Message scams; on by default | https://support.google.com/pixelphone/answer/16704479 | Live | Verified | Toggle name added to the step. Regions and languages are listed on the page; the lesson doesn't repeat them. |
+| Privacy: on-device processing | 124159 (Messages spam), 15654065 (calls), 9327903 (texts), Apple Newsroom Oct 2025 (call screening) | Dec 12, Dec 6, Dec 9, Dec 14 | Partial | Google's statements are on its help pages. Apple's help page confirms on-device spam detection for Messages; the on-device statement for call screening is only in Apple's announcement, so the lesson attributes it ("Apple says"). Added that Google Messages sends links to Google for safety checks. |
+| Fake images lesson: reverse image search with Google Lens | https://support.google.com/websearch/answer/1325808 | Dec 12 | Verified | Results can include websites with the same or a similar image. "Where an image first appeared" was an overclaim; reworded. |
+
+Dates set in `staySafe.ts`: iPhone December 11, 2026; Android December 6, 2026 (oldest page copy behind each tool's steps).
+
+Sources swapped: the Google blog post is replaced by the three Google help pages above. Apple's help pages are now the step sources; the Apple Newsroom post stays, labeled as an announcement, because it is the only Apple page with the on-device statement for call screening.
+
+Not a menu path, so not dated: two-step verification in the phishing lesson (it names no menu), and the FTC and IC3 reporting links (checked December 11).
+
+Still unverified in this track:
+
+- Whether call screening needs Apple Intelligence, and which iPhone models get it. No Apple support page read today says.
+- The "Hang up or don't reply" warning step on Android is general advice, not taken from a help page.
 ## December 14, 2026: backlog lessons (aging parents, difficult conversations, starting a small business)
 
 Two new lessons in Home and family and one in Create with AI. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy, one of them (NIA) fetched November 19. People and numbers in the worked examples and practice questions are made up.
