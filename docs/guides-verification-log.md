@@ -7,6 +7,7 @@ Rules for keeping this honest:
 - Only add a date when the official page was actually opened and read that day.
 - "Verified" means the official page matches what the lesson says. "Partial" means the page supports part of it, or the feature varies by region, account, or rollout. "Unverified" means it hasn't been checked yet, or the page couldn't be read.
 - When a menu changes, fix the lesson, update the `checked` date in the guide data, and add a row here.
+- The fetch tool often returns a stored copy of a page and says when the copy was taken. From December 14, 2026, the `checked` date is the date of the page copy that was read (the oldest one, when a tool's steps rest on several pages), not the day the check was run. A page opened directly in a browser counts as that day.
 
 ## December 11, 2026 (Phase 1 audit)
 
@@ -115,6 +116,31 @@ A second ChatGPT review confirmed 8 of last round's 11 fixes and found 3 partly 
 | iCloud exception applies to Delete from device too | https://support.apple.com/en-us/108782 | Confirmed. The photo lesson intro, steps, practice and try-it now carry the exception. |
 | EOB may not subtract direct payments: the quiz answer must subtract them | CMS EOB guide (above) | Quiz answer updated. |
 
+## December 14, 2026 (tool-path re-check): ChatGPT custom instructions and memory (Organize your life, lesson 1)
+
+OpenAI's help center refuses the fetch tool (the reason this item was left open on December 11). Both pages were opened directly in Chrome on December 14 and read in full.
+
+| Instruction in lesson | Official page | Page copy | Status | Notes |
+|---|---|---|---|---|
+| "Open Settings, then Personalization (on the phone app it may say Customize ChatGPT)" | https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions | Live (page says "Updated: 14 hours ago") | Verified | Web and desktop: Settings > Personalization. iOS and Android: Settings > Customize ChatGPT. |
+| "Make sure 'Enable customization' is on, then fill in the custom instructions" | same page | Live | **Corrected** | That switch is the phone-app step. On web and desktop the page now says: under Custom instructions, select ChatGPT; if prompted, select Enable custom instructions; enter text in ChatGPT instructions; Save. Step split by device. |
+| "Memory is in the same place" | https://help.openai.com/en/articles/8590148-memory-faq (title: Memory in ChatGPT; "Updated: 13 days ago") | Live | **Corrected** | The page gives one path: Settings > Personalization > Memory. On the phone that is not where custom instructions are, so the step now gives the Memory path on its own. |
+| "you can review or delete what it saved" | same page | Live | Verified | Correcting, deleting, "Don't mention this again" and turning Memory off are all described. Available controls "can vary by plan, region, platform, and workspace settings". |
+| Don't see this option: "Older apps put custom instructions directly in the Settings menu" | both pages | Live | **Replaced** | Not on either page. Replaced with two things the pages do say: memory controls vary (examples named on the page: Reference saved memories, Reference chat history), and the custom-instruction limit is 1,500 characters on Free and Go, 5,000 on paid plans. |
+
+Date set in `organizeYourLife.ts`: ChatGPT December 14, 2026 (lesson 1, "Where to save your 'about me'"). The Claude, Gemini and Copilot dates in that section stay at December 11; they were not re-read today.
+
+Help link updated to the page's current address; "OpenAI: Memory in ChatGPT" added to the lesson's sources.
+
+Still unverified here: nothing for ChatGPT. The page warns that memory controls differ by account, so a reader may see fewer switches than the lesson names.
+
+## Not yet checked (do next)
+
+- ChatGPT custom instructions/memory path (L1): done December 14, 2026 (see that section).
+- Lessons outside Organize your life that name a specific menu path: re-checked December 14, 2026 in PRs #29 to #35, one section per track once each merges. Each section ends with its own "Still unverified" list; those lists are the open items.
+- OpenAI's help center refuses the fetch tool. Its pages have to be opened in a browser (Claude in Chrome was used on December 14).
+- Organize your life, other lessons: not part of the December 14 pass. The "Take notes for me" source in the meetings lesson is still a Google blog post, not a help page.
+- Editorial sources (TechCrunch, Yahoo Tech, Google blog) in the other seven tracks are swapped for official pages in PRs #29 and #30. Apple's Newsroom post remains in Stay safe as context for one on-device claim.
 ## December 14, 2026 (tool-path re-check): Health and fitness
 
 All five lessons were read in full for tool-specific menu paths and settings instructions: Prepare for a doctor visit, Understand test results and medical paperwork, Plan meals, Build a workout habit, Track how you feel. None names a menu, button or setting in a specific app, and the track has no per-tool step sections, so there was nothing to confirm against a vendor page and no `checked` date to set.

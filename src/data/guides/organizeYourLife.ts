@@ -55,9 +55,9 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
           title: 'Where to save your "about me"',
           steps: {
             chatgpt: [
-              'Open Settings, then Personalization (on the phone app it may say Customize ChatGPT).',
-              'Make sure "Enable customization" is on, then fill in the custom instructions: what ChatGPT should know about you and how you want it to answer.',
-              'Memory is in the same place. Leave it on if you want ChatGPT to remember useful details between chats; you can review or delete what it saved.',
+              'On a computer: open Settings, then Personalization. Under Custom instructions, select ChatGPT (choose "Enable custom instructions" if asked). In the phone app: open Settings, then Customize ChatGPT, and make sure "Enable customization" is on.',
+              'Type what ChatGPT should know about you and how you want it to answer. On a computer, select Save.',
+              'Memory has its own controls: open Settings, then Personalization, then Memory. Leave it on if you want ChatGPT to remember useful details between chats; you can review, correct or delete what it remembers there.',
             ],
             claude: [
               'Open Settings, then Your Claude.',
@@ -76,7 +76,7 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
             ],
           },
           help: {
-            chatgpt: { label: 'OpenAI: Custom instructions', url: 'https://help.openai.com/en/articles/8096356' },
+            chatgpt: { label: 'OpenAI: ChatGPT Custom Instructions', url: 'https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions' },
             claude: { label: 'Claude: Personalization features', url: 'https://support.claude.com/en/articles/10185728' },
             gemini: { label: 'Google: Save info in Gemini', url: 'https://support.google.com/gemini/answer/16413516' },
             copilot: { label: 'Microsoft: Copilot privacy controls', url: 'https://support.microsoft.com/privacy/microsoft-copilot/privacy-controls' },
@@ -84,9 +84,9 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
           requires: {
             gemini: 'Personal context is not available to users under 18, and you must be signed in.',
           },
-          checked: { claude: 'December 11, 2026', gemini: 'December 11, 2026', copilot: 'December 11, 2026' },
+          checked: { chatgpt: 'December 14, 2026', claude: 'December 11, 2026', gemini: 'December 11, 2026', copilot: 'December 11, 2026' },
           notFound: {
-            chatgpt: 'Older apps put custom instructions directly in the Settings menu. Search the settings for "custom instructions."',
+            chatgpt: 'Memory controls vary by plan, region and app version, so you may see different switches there, such as "Reference saved memories" or "Reference chat history." Free and Go accounts can save up to 1,500 characters of custom instructions; paid plans allow 5,000.',
             claude: 'In the older settings layout this is under Profile (or Account), called "personal preferences" or "Instructions for Claude."',
             gemini: 'Newer versions call this area Personal Intelligence, with a section named Instructions for Gemini. Some countries call it Saved info.',
             copilot: `These steps are for the new Copilot app (released August 2026). In the older app, memory is under your profile icon, then Memory, then "Personalization and memory." Either way, you can tell Copilot in a chat what to remember.`,
@@ -140,6 +140,9 @@ export const ORGANIZE_YOUR_LIFE: GuideTrack = {
       privacy:
         `Your "about me" should help, not expose you. First name, city and the apps you use are fine. Skip your full address, birthday, account numbers and anything about your health you wouldn't tell a stranger.`,
       tryIt: `Save your "about me" in your assistant's settings, then run the "first chat" prompt and try one of its ideas today.`,
+      sources: [
+        { label: 'OpenAI: Memory in ChatGPT', url: 'https://help.openai.com/en/articles/8590148-memory-faq' },
+      ],
       goDeeper: { href: '/concepts/llms', label: 'How AI assistants work: large language models' },
     },
 
