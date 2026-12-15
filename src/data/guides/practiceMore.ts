@@ -397,6 +397,73 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Use AI to prepare for routine visits. Possible poisoning or sudden serious symptoms mean call a vet now.',
   },
 
+  'home-and-family/prepare-for-a-difficult-conversation': {
+    title: 'Prepare, don’t outsource',
+    intro: 'You’re getting ready for a conversation you’ve been putting off. The situations are made up.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'You’re completely right. Your neighbor is being unreasonable and inconsiderate about the fence.' }],
+        prompt: 'You described a dispute with your neighbor. What should you make of this?',
+        choices: [
+          { id: 'a', text: 'It confirms you’re in the right.', feedback: 'It has heard one side: yours. Assistants tend to agree with whoever is typing.' },
+          { id: 'b', correct: true, text: 'It’s only heard your side. Ask it to argue your neighbor’s view before you plan what to say.', feedback: 'Right. You’ll walk in better prepared if you’ve already heard the strongest version of the other side.' },
+          { id: 'c', text: 'Show the neighbor the answer as proof.', feedback: 'That would make things worse, and it isn’t proof of anything.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'Which opening is most likely to get a yes?',
+        choices: [
+          { id: 'a', text: '"You always leave me to do everything."', feedback: '"Always" starts an argument about whether that’s true, and there’s nothing in it to say yes to.' },
+          { id: 'b', correct: true, text: '"I need help with Dad’s Tuesday appointments. Could you take the first Tuesday of each month?"', feedback: 'Right. It starts with "I," asks for one specific thing, and can be answered.' },
+          { id: 'c', text: '"We need to talk about your attitude."', feedback: 'That puts the other person on the defensive before you’ve asked for anything.' },
+        ],
+      },
+      {
+        id: 'q3', prompt: 'You need to raise something with a partner who has threatened you before, and you feel afraid. What’s the right first step?',
+        choices: [
+          { id: 'a', text: 'Rehearse it more times with your assistant.', feedback: 'Rehearsing doesn’t make an unsafe situation safe. Talk to a person first.' },
+          { id: 'b', text: 'Ask your assistant whether you’re overreacting.', feedback: 'It can’t judge your safety. Trust the fear and talk to someone trained to help.' },
+          { id: 'c', correct: true, text: 'Talk to a person first: the National Domestic Violence Hotline at 1-800-799-7233, or 911 if you’re in immediate danger.', feedback: 'Right. The hotline is free and confidential, 24/7, and you can also text START to 88788.' },
+        ],
+      },
+    ],
+    wrapUp: 'Use AI to find your one request and practice it. It hears only your side, and it’s no substitute for a person when safety is involved.',
+  },
+
+  'home-and-family/help-an-aging-parent': {
+    title: 'Helping without taking over',
+    intro: 'Your mother has asked you to help with her paperwork. The situations are made up.',
+    questions: [
+      {
+        id: 'q1', prompt: 'A Medicare notice confuses you both. What’s the best way to get an assistant’s help?',
+        choices: [
+          { id: 'a', text: 'Photograph the whole notice and upload it.', feedback: 'The notice shows her name and Medicare Number. Those don’t belong in a chat.' },
+          { id: 'b', correct: true, text: 'With her OK, type in the paragraph you need explained, leaving out her name and Medicare Number.', feedback: 'Right. The explanation doesn’t depend on who she is, and it stays her decision to share it.' },
+          { id: 'c', text: 'Sign in to her Medicare account with her password and paste what you see.', feedback: 'Don’t use her login. If she wants you to have access, Medicare has a way for her to give permission.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'You call Medicare about your father’s claim and they won’t discuss it with you. What fixes that?',
+        choices: [
+          { id: 'a', text: 'Explain that you’re his daughter and insist.', feedback: 'Being family isn’t enough. Medicare can’t share his information without his written permission.' },
+          { id: 'b', correct: true, text: 'He gives written permission: he can mail Medicare’s authorization form or grant it in his Medicare account.', feedback: 'Right. Set this up before you need it, and ask his doctor’s office and bank what they require too.' },
+          { id: 'c', text: 'Ask your assistant to write a letter saying you have authority.', feedback: 'A letter you wrote gives you no authority. The permission has to come from him.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'I’ve drafted a power of attorney for your father. Have him sign it and you can manage his accounts.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Print it and bring it to him to sign.', feedback: 'Power of attorney forms and rules depend on the state, and this is his decision to make, not a form to hand him.' },
+          { id: 'b', correct: true, text: 'Don’t use it. If he wants a power of attorney, that’s a conversation for him and a lawyer.', feedback: 'Right. AI can explain what the document is for and help you both write questions for the lawyer.' },
+        ],
+      },
+    ],
+    wrapUp: 'Work with your parent, keep their private details out of the chat, get permission in writing where it’s needed, and leave legal documents to them and a lawyer.',
+  },
+
   'health-and-fitness/understand-medical-paperwork': {
     title: 'Reassurance isn’t its job',
     intro: 'You pasted a lab result and asked what it means.',
@@ -551,6 +618,38 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Delete any claim you can’t prove, especially health claims.',
+  },
+
+  'create/start-a-small-business': {
+    title: 'Check the plan before you spend',
+    intro: 'You’re planning a small business. The numbers and claims below are made up.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'ai', label: 'From an AI-drafted plan', text: 'There are 4.2 million home bakers in your state, and the market is growing 18% a year.' }],
+        prompt: 'You’re writing a plan for a home bakery to show a lender. What do you do with this sentence?',
+        choices: [
+          { id: 'a', text: 'Keep it. Specific numbers make a plan convincing.', feedback: 'Specific isn’t the same as true. If a lender asks where it came from, you need an answer.' },
+          { id: 'b', correct: true, text: 'Take it out unless you can find and open a real source for it.', feedback: 'Right. AI can invent statistics that sound right. Use numbers you can trace, including your own sales.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'You’ll charge $25 a dog walk. Each walk costs you $5 in gas and supplies, and your monthly costs (insurance, phone, app) are $200. How many walks a month cover the monthly costs?',
+        choices: [
+          { id: 'a', text: '8', feedback: 'That’s $200 ÷ $25, which forgets the $5 each walk costs you.' },
+          { id: 'b', correct: true, text: '10', feedback: 'Right. You keep $25 − $5 = $20 a walk, and $200 ÷ $20 = 10. Always divide by what you keep, not by the price.' },
+          { id: 'c', text: '40', feedback: 'That’s $200 ÷ $5. Divide by what you keep per walk: $20.' },
+        ],
+      },
+      {
+        id: 'q3', prompt: 'A website offers to "file your EIN with the IRS" for $79. What do you do?',
+        choices: [
+          { id: 'a', text: 'Pay it. Tax paperwork is best left to a service.', feedback: 'You’d be paying for something the IRS does free, usually in minutes.' },
+          { id: 'b', correct: true, text: 'Skip it. The IRS issues EINs free at IRS.gov.', feedback: 'Right. The IRS itself warns about websites that charge for an EIN.' },
+        ],
+      },
+    ],
+    wrapUp: 'Trace every number to a source or to your own records, divide by what you keep per sale, and use the official sites for anything official.',
   },
 
   'create/social-posts': {
