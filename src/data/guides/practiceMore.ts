@@ -242,6 +242,42 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Look for the same company twice, then check the account itself before cancelling.',
   },
 
+  'money-and-shopping/sell-things-you-no-longer-need': {
+    title: 'Real buyer, or a scam?',
+    intro: 'You listed a bike for $150. These messages are made up, but each copies a common scam aimed at sellers.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'text', label: 'Buyer A', text: 'I’ll take it! I’m mailing a cashier’s check for $600 to cover my mover too. Just send the extra $450 back once it arrives.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Deposit the check, wait until the money shows in your account, then send back $450.', feedback: 'Money can show in your account before the bank finds out the check is fake, which can take weeks. Then you owe the bank $600 and your $450 is gone.' },
+          { id: 'b', correct: true, text: 'Say no. Never deposit a check for more than the selling price.', feedback: 'Right. A payment for more than the price with a request to send back the difference is the classic overpayment scam.' },
+          { id: 'c', text: 'Ask your assistant whether the buyer sounds genuine.', feedback: 'It can’t know who is writing. The overpayment itself is the warning sign, however friendly the message.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'text', label: 'Buyer B', text: 'Before I drive over I need to know you’re a real person. I’m texting you a 6-digit code. Read it back to me.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Read back the code. It’s only six digits.', feedback: 'That code lets the scammer set up a phone number or account tied to your number. Don’t share it.' },
+          { id: 'b', correct: true, text: 'Don’t share the code, and stop replying.', feedback: 'Right. Never share a verification code with someone you don’t know. A real buyer has no use for it.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'Assistant’s draft listing', text: 'Adult mountain bike in excellent condition. No issues. Ready to ride!' }],
+        prompt: 'You know the rear brake squeaks and one tire is worn. What do you post?',
+        choices: [
+          { id: 'a', text: 'The draft as written. Buyers expect a little exaggeration.', feedback: 'A buyer who finds the worn tire will want their money back, and "no issues" is simply untrue.' },
+          { id: 'b', correct: true, text: 'A version that says the rear brake squeaks and one tire is worn.', feedback: 'Right. Give the assistant your real facts and tell it to use only those.' },
+        ],
+      },
+    ],
+    wrapUp: 'Describe the item honestly, never accept an overpayment, and never share a verification code.',
+  },
+
   'money-and-shopping/understand-financial-paperwork': {
     title: 'Read the fine print',
     intro: 'A store card offers "No interest if paid in full in 12 months" on a $1,200 TV.',
@@ -253,6 +289,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Ask AI to explain the terms, then check the exact wording in the offer before you sign.',
+  },
+
+  'money-and-shopping/get-organized-for-tax-season': {
+    title: 'Safe to share, and safe to trust?',
+    intro: 'You’re getting ready to file. The messages below are made up.',
+    questions: [
+      {
+        id: 'q1', prompt: 'Which request is the right one to send your assistant?',
+        choices: [
+          { id: 'a', text: 'A photo of your W-2, so it can read the boxes for you.', feedback: 'A W-2 shows your Social Security number, employer and pay. Don’t upload tax forms, even in a temporary chat.' },
+          { id: 'b', correct: true, text: 'A description of your year (one job, some interest, sold crafts online) and a request for a document checklist, with no numbers.', feedback: 'Right. Form names and a description are all it needs to help you get organized.' },
+          { id: 'c', text: 'Your Social Security number, so it can look up your IRS records.', feedback: 'It can’t look up IRS records, and an ID number should never go in a chat. Your IRS online account at IRS.gov is the place for that.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'text', label: 'Text from an unknown number', text: 'IRS: Your refund of $1,286 is on hold. Confirm your bank details within 24 hours: irs-refund-verify.com' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Tap the link. You don’t want to lose the refund.', feedback: 'It’s unexpected, it rushes you and it asks for financial information: three of the IRS’s own warning signs.' },
+          { id: 'b', correct: true, text: 'Don’t tap. Check your refund by going to IRS.gov yourself.', feedback: 'Right. The IRS normally makes first contact by mail and texts only if you opted in. Go to IRS.gov by typing the address yourself.' },
+          { id: 'c', text: 'Reply and ask if it’s really the IRS.', feedback: 'You’d be asking the scammer. Go to IRS.gov yourself instead.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Once your refund arrives, you can throw away your tax papers.' }],
+        prompt: 'Is that right?',
+        choices: [
+          { id: 'a', text: 'Yes. A refund means the IRS accepted everything.', feedback: 'A refund isn’t the end of the story. The IRS can ask questions about a return later.' },
+          { id: 'b', correct: true, text: 'No. Keep a copy of the return, and keep supporting records for 3 years in most cases.', feedback: 'Right. That’s the IRS’s own guidance, and some situations need longer. Check before you throw anything out.' },
+        ],
+      },
+    ],
+    wrapUp: 'Share descriptions, not documents; check rules and deadlines on IRS.gov; and keep what you filed.',
   },
 
   'money-and-shopping/plan-a-savings-goal': {
@@ -296,6 +367,82 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
       ],
     }],
     wrapUp: 'Make the assistant quote your letter, and delete any rule or law you can’t find yourself.',
+  },
+
+  'money-and-shopping/check-a-car-repair-estimate': {
+    title: 'What can AI tell you about this estimate?',
+    intro: 'Your car squeals when it starts. The shop’s written estimate lists a drive belt replacement ($185), a coolant flush ($149) and a cabin air filter ($55). You type the lines into your assistant. Everything here is made up.',
+    context: [{ kind: 'ai', label: 'Assistant’s answer (illustrative)', text: 'The belt replacement will fix the squeal. $185 is a fair price in your area, so go ahead. The coolant flush is overdue on every car at your mileage.' }],
+    questions: [
+      {
+        id: 'q1', prompt: 'How should you use this answer?',
+        choices: [
+          { id: 'a', text: 'Approve everything. It sounds specific and confident.', feedback: 'Confident isn’t the same as checked. It hasn’t seen the car, the shop’s rates or your maintenance schedule.' },
+          { id: 'b', correct: true, text: 'As questions, not facts: ask the shop which line fixes the squeal, check the coolant interval in your owner’s manual, and compare the price with a second written estimate.', feedback: 'Right. AI can explain what a belt or a flush is. The diagnosis comes from the shop, the schedule from your manual, and the price from a second estimate.' },
+          { id: 'c', text: 'Trust the price check, since AI knows typical prices.', feedback: 'It doesn’t know local labor rates or which parts this shop uses. A second written estimate is the real price check.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'The shop calls: they found another problem and want to add $400 of work. What protects you here?',
+        choices: [
+          { id: 'a', correct: true, text: 'A written estimate that says the shop must get your approval before doing work beyond a set amount.', feedback: 'Right. The FTC recommends getting that in writing, and state law may require it. Ask for the new work as a written estimate too.' },
+          { id: 'b', text: 'Nothing. Once the car is in the shop, they decide.', feedback: 'You decide what work is done. That’s why the written estimate and the approval limit matter.' },
+          { id: 'c', text: 'Asking AI whether $400 is reasonable.', feedback: 'It can explain what the extra work is, but it can’t tell you whether the price is fair or the work is needed.' },
+        ],
+      },
+    ],
+    wrapUp: 'Let AI explain the lines, let the shop show you the problem, check maintenance in your owner’s manual, and compare prices with a second written estimate.',
+  },
+
+  'money-and-shopping/before-you-sign-a-contract': {
+    title: 'Find the renewal date that matters',
+    intro: 'You signed a one-year home alarm monitoring contract on June 1. The company and terms are made up.',
+    context: [{ kind: 'doc', label: 'Contract, section 7 (Fictional: SafeNest Alarm)', text: 'This agreement renews automatically for one-year terms unless the customer cancels in writing at least 60 days before the anniversary date.' }],
+    questions: [
+      {
+        id: 'q1', prompt: 'You want to leave after the first year. When does your written notice need to arrive?',
+        choices: [
+          { id: 'a', text: 'Any time before June 1 next year.', feedback: 'That misses the "at least 60 days before" part. Notice sent in May would be too late, and the contract would renew for another year.' },
+          { id: 'b', correct: true, text: 'By April 2 next year, which is 60 days before June 1. Send it earlier and keep proof.', feedback: 'Right. The date that matters is the notice deadline, not the renewal date. Put it on your calendar the day you sign.' },
+          { id: 'c', text: 'Within 60 days after June 1 next year.', feedback: 'By then it has already renewed. The notice has to arrive at least 60 days before the anniversary.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Don’t worry. By law you always have three days to cancel any contract.' }],
+        prompt: 'Is that right?',
+        choices: [
+          { id: 'a', text: 'Yes. Every contract has a three-day cancellation period.', feedback: 'There’s no such general rule. Assistants repeat this myth with confidence.' },
+          { id: 'b', correct: true, text: 'No. The FTC’s three-day rule covers only certain sales at your home or a seller’s temporary location, with many exceptions. Check the contract and your state’s rules before you sign.', feedback: 'Right. It doesn’t cover sales made entirely online, by mail or by phone, for example. Find the cancellation terms before signing, not after.' },
+        ],
+      },
+    ],
+    wrapUp: 'Find the notice deadline, not just the renewal date, and don’t count on a cooling-off period unless you’ve confirmed one applies.',
+  },
+
+  'money-and-shopping/plan-a-major-purchase': {
+    title: 'Monthly payment or total cost?',
+    intro: 'A dealer offers two ways to pay for the same car. The numbers are made up.',
+    context: [{ kind: 'doc', label: 'Two offers (Fictional)', text: 'Offer A: $450 a month for 60 months.\nOffer B: $399 a month for 72 months.' }],
+    questions: [
+      {
+        id: 'q1', prompt: 'Which offer costs more in total?',
+        choices: [
+          { id: 'a', text: 'Offer A, because the monthly payment is higher.', feedback: 'Multiply it out: $450 × 60 = $27,000. Offer B is $399 × 72 = $28,728.' },
+          { id: 'b', correct: true, text: 'Offer B: $399 × 72 = $28,728, against $450 × 60 = $27,000.', feedback: 'Right. The lower payment costs $1,728 more because it runs a year longer. Compare the total, not the monthly payment.' },
+          { id: 'c', text: 'They cost the same. It’s the same car.', feedback: 'Same car, different loans. Multiply payment by months for each one.' },
+        ],
+      },
+      {
+        id: 'q2', prompt: 'At checkout you’re offered a 3-year protection plan on a washer that comes with a 1-year manufacturer warranty. What do you check first?',
+        choices: [
+          { id: 'a', text: 'Nothing. A protection plan is always worth having.', feedback: 'Not always. It costs extra and may cover what the warranty already covers.' },
+          { id: 'b', correct: true, text: 'What it covers that the warranty doesn’t, who backs it, any deductible, and how claims work.', feedback: 'Right. Those are the questions the FTC suggests asking before you buy one.' },
+          { id: 'c', text: 'Ask your assistant whether protection plans are worth it.', feedback: 'It can explain how these plans work in general, but the answer is in this plan’s terms, which it hasn’t seen.' },
+        ],
+      },
+    ],
+    wrapUp: 'Multiply out the total, read what an add-on really covers, and decide at home rather than at the counter.',
   },
 
   'home-and-family/plan-a-trip': {
