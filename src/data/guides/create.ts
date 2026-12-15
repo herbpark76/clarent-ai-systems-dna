@@ -183,8 +183,8 @@ export const CREATE: GuideTrack = {
         { title: 'Build a first-year budget, and check the math', body: `List your startup costs and your monthly costs, then work out how many sales a month cover them. Use your own prices and costs, and check every sum in a spreadsheet or with a calculator.` },
         { title: 'Work through the SBA’s launch steps', body: `Pick a location, choose a business structure, choose and register a name, get federal and state tax ID numbers, apply for licenses and permits, open a business bank account and get business insurance. Your structure affects your taxes and your personal liability, and license and permit requirements vary by industry, state and location. Ask AI for a checklist of what to look up, not for the rules.` },
         { title: 'If you need an EIN, get it free from the IRS', body: `The IRS issues employer identification numbers free at IRS.gov. Beware of websites that charge for one. If you're creating a corporation or an LLC, the IRS says to form it with your state before you apply.` },
-        { title: 'Talk to a free mentor before you spend money', body: `The SBA and its partners offer free or low-cost counseling. SCORE has free counseling and workshops from volunteer business mentors, and Small Business Development Centers offer one-on-one help. Bring your one-page plan. For contracts, leases and tax setup, an hour with a lawyer or an accountant is money well spent.` },
-        { title: 'Be wary of anyone who promises income', body: `Courses, coaching programs and "business opportunities" that guarantee earnings deserve a hard look. Search the company's name with words like "complaint" or "scam," and don't pay because of a deadline.` },
+        { title: 'Talk to a free mentor before you spend money', body: `The SBA and its partners offer free or low-cost counseling. SCORE has free counseling and workshops from volunteer business mentors, and Small Business Development Centers offer one-on-one help. Bring your one-page plan. For contracts, leases and tax setup, an hour with a lawyer or an accountant is often worth paying for.` },
+        { title: 'Be wary of anyone who promises income', body: `The FTC says a business offer or coaching program that promises guaranteed income, large returns or a "proven system" is likely a scam. Search the company's name with words like "complaint" or "scam," and don't pay because of a deadline.` },
       ],
       prompts: [
         {
@@ -224,6 +224,7 @@ export const CREATE: GuideTrack = {
       sources: [
         { label: 'SBA: 10 steps to start your business', url: 'https://www.sba.gov/business-guide/10-steps-start-your-business' },
         { label: 'IRS: Get an employer identification number', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number' },
+        { label: 'FTC: When a business offer or coaching program is a scam', url: 'https://consumer.ftc.gov/articles/when-business-offer-or-coaching-program-scam' },
       ],
       checkWork: [
         'Redo every calculation in a spreadsheet, and check that it used what you keep per sale, not the price.',

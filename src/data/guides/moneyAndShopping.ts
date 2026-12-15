@@ -691,6 +691,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
         { label: 'FTC: Buying a used car from a dealer', url: 'https://consumer.ftc.gov/buying-used-car-dealer' },
         { label: 'FTC: Warranties', url: 'https://consumer.ftc.gov/articles/warranties' },
         { label: 'FTC: Extended warranties and service contracts', url: 'https://consumer.ftc.gov/node/77440' },
+        { label: 'ENERGY STAR: EnergyGuide and ENERGY STAR labels explained', url: 'https://www.energystar.gov/products/ask-the-experts/whats-difference-between-energy-guide-and-energy-star' },
         { label: 'NHTSA: Check for recalls', url: 'https://www.nhtsa.gov/recalls' },
         { label: 'CPSC: Recalls and product safety warnings', url: 'https://www.cpsc.gov/Recalls' },
       ],
