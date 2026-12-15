@@ -66,7 +66,7 @@ export const CREATE: GuideTrack = {
       minutes: 10,
       youNeed: ['An AI assistant that makes images'],
       why:
-        `ChatGPT, Gemini and Copilot can all make images from a description in the chat; Claude doesn't make images. They're good for invitations, slide backgrounds and simple graphics. How well they handle words in an image varies by tool and version: some get text right, others garble it. Exact details can drift too. Never use them to make images of real people without permission.`,
+        `ChatGPT, Gemini and Copilot can all make images from a description in the chat. Claude doesn't generate photos or illustrations; it can draw diagrams and charts. Gemini's image tools have age limits: 13 to generate, 18 to edit. Image tools are good for invitations, slide backgrounds and simple graphics. How well they handle words in an image varies by tool and version: some get text right, others garble it. Exact details can drift too. Never use them to make images of real people without permission.`,
       steps: [
         { title: 'Describe it like a designer would', body: `Subject, style, colors, mood, layout and what it's for. "Square, for Instagram" or "wide, for a slide."` },
         { title: 'Change one thing at a time', body: `"Same image, but warmer colors" works better than starting over.` },
@@ -104,6 +104,12 @@ export const CREATE: GuideTrack = {
       ],
       privacy: `Don't upload photos of other people (especially children) to edit without their or their parents' OK.`,
       tryIt: `Make one image for something real this month, like a card or a slide, and add any text yourself.`,
+      sources: [
+        { label: 'OpenAI: ChatGPT Free Tier FAQ (creating images)', url: 'https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq' },
+        { label: 'Google: Generate and edit images with Gemini Apps', url: 'https://support.google.com/gemini/answer/14286560' },
+        { label: 'Microsoft: Using image generation in Microsoft Copilot', url: 'https://support.microsoft.com/en-us/microsoft-copilot/using-image-generation-in-microsoft-copilot' },
+        { label: 'Claude: Can Claude produce images?', url: 'https://support.claude.com/en/articles/9002504-can-claude-produce-images' },
+      ],
       goDeeper: { href: '/concepts/llms', label: 'How AI models generate things: large language models' },
     },
     {

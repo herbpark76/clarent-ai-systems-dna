@@ -115,6 +115,24 @@ A second ChatGPT review confirmed 8 of last round's 11 fixes and found 3 partly 
 | iCloud exception applies to Delete from device too | https://support.apple.com/en-us/108782 | Confirmed. The photo lesson intro, steps, practice and try-it now carry the exception. |
 | EOB may not subtract direct payments: the quiz answer must subtract them | CMS EOB guide (above) | Quiz answer updated. |
 
+## December 14, 2026 (tool-path re-check): Create with AI
+
+How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so that page was opened in Chrome). This track has no per-tool step sections and names no menu paths, so no `checked` dates are shown on the site; the vendor claims in the image lesson are recorded here.
+
+| Claim in lesson | Official page | Page copy | Status | Notes |
+|---|---|---|---|---|
+| ChatGPT makes images from a description | https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq | Live | Verified | "Create images in ChatGPT" is listed for the Free tier, with separate limits. |
+| Gemini makes images from a description | https://support.google.com/gemini/answer/14286560 | Nov 25 | Verified | Enter a prompt, or open the sidebar and choose Images. Age limits on the page: 13 to generate, 18 to generate and edit. Added to the lesson. |
+| Copilot makes images from a description | https://support.microsoft.com/en-us/microsoft-copilot/using-image-generation-in-microsoft-copilot | Dec 14 | Verified | "Type a prompt that describes what you want." The page doesn't state plan, sign-in or age requirements. |
+| "Claude doesn't make images" | https://support.claude.com/en/articles/9002504-can-claude-produce-images | Live | **Corrected** | The page says Claude "doesn't generate photos or illustrations the way image-generation tools do" but can build diagrams, charts and interactive visuals. Lesson reworded. |
+| "How well they handle words in an image varies by tool and version" | Gemini page above | Nov 25 | Partial | Google describes its current models as having accurate or reliable text rendering. No equivalent statement was read for ChatGPT or Copilot, so the lesson's model-dependent wording (brief 3.4) stays, along with "check every letter". |
+
+Read and found no tool-specific instruction: Improve your writing, Small-business writing (FTC link checked December 11), Social posts, Use AI-made content honestly.
+
+Still unverified in this track:
+
+- Text rendering quality in ChatGPT and Copilot images (no official statement read; the lesson makes no claim either way).
+- Copilot image generation limits on the free plan (not on Microsoft's page).
 ## December 14, 2026 (tool-path re-check): Email and work
 ## December 14, 2026 (tool-path re-check): Money and shopping
 
