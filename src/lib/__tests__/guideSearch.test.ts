@@ -210,7 +210,7 @@ describe('searchGuides', () => {
     ['insurence letter', 'money-and-shopping/insurance-letters'],
     ['phising', 'stay-safe/spot-phishing'],
     ['phishing', 'stay-safe/spot-phishing'],
-    ['passwrod', 'stay-safe/spot-phishing'],
+    ['passwrod', 'stay-safe/secure-your-accounts'],
     ['privacy', 'organize-your-life/what-not-to-share'],
     ['is it safe to put my info in chatgpt', 'organize-your-life/what-not-to-share'],
     ['talk to it out loud', 'learn-anything/practice-a-language'],
