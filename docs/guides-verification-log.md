@@ -313,6 +313,21 @@ No lesson text changed in this track.
 
 Still unverified in this track: nothing tool-specific. The two privacy lines above rest on the December 11 and 12 checks.
 
+## December 15, 2026 (evening): Health and fitness, open items and safety audit
+
+Works through the open items from the hospital-stay lesson (December 15 new-lessons section) and audits Coordinate care after a hospital stay against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool; "stored copy" dates are the tool's, in UTC.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Medicare's inpatient/outpatient status web page (the Spanish-locale address refused the tool on December 15) | https://www.medicare.gov/what-medicare-covers/what-part-a-covers/inpatient-or-outpatient-hospital-status | Stored copy, Dec 15 | Verified | You're an outpatient under observation "even if you spend the night in the hospital"; you or your caregiver should ask about status each day you stay; the hospital must give a Medicare Outpatient Observation Notice (MOON) if you're in observation for more than 24 hours. The page says status may affect SNF coverage but doesn't spell out the 3-day rule, which stays sourced to the Medicare fact sheet. Added the daily-check and MOON sentences, and the page to sources. |
+| Discharge concerns for people without Medicare | https://www.hhs.gov/answers/health-care/how-can-i-complain-about-poor-medical-care/index.html | Stored copy, Nov 19 (last reviewed July 31, 2026) | Partial | HHS: "Talk to the hospital discharge planner (often a social worker)" if you don't think you're ready to leave; the planner takes your concerns to the doctor. For Medicare and Medicare managed-care plans, the Important Message explains the appeal, appeals are free and generally resolved in two to three days, and the hospital can't discharge you until the appeal is completed. The page gives no appeal steps for other insurance. The step now says to talk to the discharge planner whatever the insurance (HHS), and, with other insurance, to ask the hospital and the insurer how to appeal (general advice). Page added to sources. |
+
+Brief 3.4 audit, Coordinate care after a hospital stay: meets it. 911 comes first for chest pain, breathing trouble, stroke signs or sudden severe symptoms; AI never changes a medicine, dose or time; the pharmacist reviews the list; the worked example catches a kept STOP medicine, a moved dose and dropped warning signs; the patient's consent and no names, Medicare or record numbers in the chat. No change beyond the rows above.
+
+Still unverified in this track:
+
+- Appeal steps for people with private insurance or Medicaid (no official page read covers them; the lesson gives only the HHS discharge-planner advice and says to ask the hospital and insurer).
+
 ## December 14, 2026 (tool-path re-check): Create with AI
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so that page was opened in Chrome). This track has no per-tool step sections and names no menu paths, so no `checked` dates are shown on the site; the vendor claims in the image lesson are recorded here.
