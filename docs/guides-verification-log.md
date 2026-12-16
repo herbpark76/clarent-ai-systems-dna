@@ -493,6 +493,24 @@ Still unverified in this section:
 - https://www.ready.gov/plan (main planning page) could not be read.
 - The texting tip: FCC pages refused the fetch tool (search excerpts only).
 - The DOE thermostat page's English address refused the fetch tool; its content was read at the Spanish-locale address.
+
+## December 15, 2026 (night): new lesson, Know when to skip AI and get help now
+
+New lesson in Health and fitness (`health-and-fitness/when-to-get-help-now`), from the brief's section 7 ("Emergency guidance, safe examples of AI limitations"). The other health lessons each carry a one-line 911/988 step; this lesson gives the official warning signs in full and an example of an assistant answering "wait and see". It's placed here, away from the other new-lesson sections and from the ends of the track tool-path sections (where the December 16 re-check PRs add theirs), so that all of these PRs merge cleanly. Each source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. "Page copy" is the date of the stored copy the tool returned (UTC); "unknown" or "no date" means the tool gave none. The lesson has no per-tool step sections, so no `checked` date is shown on the site. The people in the worked example and practice question are made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Major heart attack symptoms: chest pain or discomfort; feeling weak, light-headed or faint; pain or discomfort in the jaw, neck or back; in one or both arms or shoulders; shortness of breath. Women more likely to also have unusual or unexplained tiredness and nausea or vomiting. Call 911 immediately, for yourself or someone else | https://www.cdc.gov/heart-disease/about/heart-attack.html | Dec 15 | Verified | Page last reviewed October 26, 2023; displayed date October 24, 2024. |
+| Stroke signs (sudden trouble walking, dizziness, loss of balance or coordination; sudden trouble seeing; sudden numbness or weakness in face, arm or leg, especially on one side; sudden confusion, trouble speaking or understanding speech; sudden severe headache with no known cause); B.E. F.A.S.T. (Balance, Eyes, Face, Arms, Speech, Time); call 911 right away; note the time symptoms first appear; don't drive or let someone drive you | https://www.cdc.gov/stroke/signs-symptoms/index.html | Dec 15 | Verified | Page last reviewed May 19, 2026. |
+| Poison Help 1-800-222-1222 connects you to your local poison center; call if someone may have been poisoned; don't wait for signs of poisoning; if the person is not breathing, call 911 | https://poisonhelp.hrsa.gov/what-can-you-do/index.html | no date | Verified | Page last modified January 9, 2025. The page says "toll-free" but not free of charge, confidential or 24/7, so the lesson states none of those for Poison Help. |
+| 988: text, call or chat; 24/7, free and confidential support for people in suicidal crisis or emotional distress; also mental health and substance use | https://www.samhsa.gov/mental-health/988 | unknown | Verified | Re-read today. The page doesn't say whether you can call on someone else's behalf, so the lesson doesn't say. 911 for immediate danger is the standard US emergency number, as in the other health lessons. |
+| "Not sure? Treat it as an emergency: call 911, or your doctor's office or nurse line if you've been told to use it" | none | n/a | General advice | Standard escalation advice, not from one of the pages above. |
+| Text-to-911 | https://www.911.gov/calling-911/text-to-911/ | n/a | Not used | The page showed a maintenance notice, so nothing about texting 911 is in the lesson. |
+
+Still unverified in this section:
+
+- Texting 911 (911.gov was under maintenance; FCC pages have refused the fetch tool before). The lesson only says "call".
+
 ## December 15, 2026: new everyday lessons (fake job offers, after a job loss, after a hospital stay)
 
 One new lesson each in Stay safe, Email and work, and Health and fitness. Each source below was opened on December 15 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. The "Page copy" column is the date of the stored copy the tool returned (UTC); "unknown" or "no date" means the tool gave none. None of the three lessons has per-tool step sections, so no `checked` dates are shown on the site. People, companies, messages, dates and medicines (given letters, not names) in the worked examples and practice questions are made up.
