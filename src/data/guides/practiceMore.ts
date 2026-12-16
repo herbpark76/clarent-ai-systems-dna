@@ -996,6 +996,40 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Ask it to quiz you one question at a time and wait for your answer.',
   },
 
+  'learn-anything/quiz-yourself': {
+    title: 'Quiz, wait, check',
+    intro: 'You’re learning about the cell for a class. The notes and the assistant’s answers are made up.',
+    context: [{ kind: 'you', label: 'Your notes', text: 'Ribosomes: build proteins. Mitochondria: release energy from food. Chloroplasts: in plant cells, not animal cells.' }],
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'ai', label: 'The assistant’s quiz answer', text: 'Answer: mitochondria build proteins.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Learn it. The assistant knows more biology than your notes.', feedback: 'Your notes say ribosomes build proteins. When the answer key and your source disagree, the source wins.' },
+          { id: 'b', correct: true, text: 'Go with your notes (ribosomes) and ask it to quote the line each answer comes from.', feedback: 'Right. Quoting the source makes a wrong answer key easy to spot.' },
+        ],
+      },
+      {
+        id: 'q2',
+        prompt: 'The test is in two months. Which plan fits the Department of Education practice guide best?',
+        choices: [
+          { id: 'a', text: 'Read the notes three times the night before.', feedback: 'The guide recommends spacing review over weeks or months and using quizzes, not cramming.' },
+          { id: 'b', correct: true, text: 'Quiz yourself this week, again in a couple of weeks, and again a month later.', feedback: 'Right. Spaced review and quizzing both have evidence behind them.' },
+          { id: 'c', text: 'Have the assistant summarize the notes and read the summary once.', feedback: 'A summary is more re-reading. Answering questions from memory is what helps.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'Which question does the most to help you understand, not just remember?',
+        choices: [
+          { id: 'a', text: '"What do ribosomes do?"', feedback: 'Useful for recall, but it only asks for the fact.' },
+          { id: 'b', correct: true, text: '"Why wouldn’t an animal cell need chloroplasts?"', feedback: 'Right. The guide found strong evidence for questions that make you explain why or how.' },
+        ],
+      },
+    ],
+    wrapUp: 'Quiz from your own material, answer before you look, come back after a gap, and let your notes settle any disagreement.',
+  },
   'learn-anything/practice-a-language': {
     title: 'Get useful corrections',
     intro: 'You’re practicing Spanish by talking with your assistant.',

@@ -399,6 +399,21 @@ Still open from the December 14 backlog sections (not editorial; unchanged here)
 - The SBA step descriptions come from SBA's legacy copy of its 10-steps page.
 - Eldercare Locator and Poison Help hours weren't on the pages read, so the lessons give none.
 
+## December 15, 2026 (night): new lesson, Quiz yourself so it sticks
+
+New lesson in Learn anything (`learn-anything/quiz-yourself`), from the brief's section 7 ("Interactive quizzes, personalized study plans"). The tutor lesson asks an assistant to quiz you during a lesson; this one is about quizzing from your own notes, spacing review over weeks, and checking the answer key, and links back to it. It's placed here, away from the other new-lesson sections and from the ends of the track tool-path sections (where the December 16 re-check PRs add theirs), so that all of these PRs merge cleanly. The source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page; the copy is dated by the tool (UTC). The lesson has no per-tool step sections, so no `checked` date is shown on the site. The student, notes and assistant answers in the worked example and practice question are made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| A U.S. Department of Education practice guide found strong evidence for using quizzes to re-expose learners to key content, and for prompts that get learners to pose and answer deep "why/how" questions; moderate evidence for spacing learning over time (review after a delay of several weeks to several months); minimal evidence for using quizzes to identify content still to be learned | https://ies.ed.gov/ncee/wwc/PracticeGuide/1 | Dec 16 (00:26 UTC, the evening of Dec 15 Central) | Verified | IES practice guide "Organizing Instruction and Study to Improve Student Learning", released September 2007. IES is part of the Department of Education. The guide was written for classroom teaching; the lesson applies its study recommendations to adults learning on their own and says "practice guide on how people learn", not that it studied AI. The evidence levels are stated as the guide rates them, including "minimal" for the misses list. |
+| "Answering questions from memory has better evidence behind it" than re-reading | Same guide | Dec 16 | Partial | The guide rates quizzing as strong evidence; the summary read didn't compare it with re-reading directly. The lesson's wording rests on the quizzing recommendation. |
+| Ribosomes build proteins; mitochondria release energy from food (cellular respiration); chloroplasts are in plant cells, not animal cells | none | n/a | General knowledge | Used only in the fictional notes. |
+| Follow your school's or course's rules about using AI | none | n/a | General advice | Links to the honest-use lesson. |
+
+Still unverified in this section:
+
+- Any comparison of quizzing with re-reading beyond the guide's own evidence ratings (see the Partial row).
+
 ## December 14, 2026: backlog lessons (tax season, selling unwanted items)
 
 Two new lessons in Money and shopping. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy fetched December 13–14. People, items and messages in the worked examples and practice questions are made up.

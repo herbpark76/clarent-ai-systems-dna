@@ -92,6 +92,68 @@ export const LEARN_ANYTHING: GuideTrack = {
       goDeeper: { href: '/concepts/prompt-engineering', label: 'How instructions change AI behavior: prompt engineering' },
     },
     {
+      slug: 'quiz-yourself',
+      title: 'Quiz yourself so it sticks',
+      win: `You'll turn your own notes into short quizzes, come back to them over the following weeks so you remember what you studied, and catch the answers AI gets wrong.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'Notes, a chapter or a handout from something you’re learning'],
+      why:
+        `Reading your notes again feels productive. Answering questions about them from memory has better evidence behind it: a U.S. Department of Education practice guide on how people learn found strong evidence for using quizzes to bring key material back, and moderate evidence for spacing review out over weeks or months. AI is good at writing questions from material you give it and explaining why an answer is right. It can also write a question from outside your material or mark a wrong answer as right, so your notes or textbook settle any disagreement.`,
+      steps: [
+        { title: 'Give it your material', body: `Paste your notes or a section of the reading and ask for questions from that text only, with the line each answer comes from. That keeps the quiz on what you're actually learning and gives you a way to check the answer key.` },
+        { title: 'Answer before you look', body: `Ask for one question at a time and answer from memory, typed or out loud in voice mode, before you see the answer. Guessing and then checking is the point.` },
+        { title: 'Ask "why" and "how" questions too', body: `The same practice guide found strong evidence for questions that make you explain why or how something works. Ask for a few of those, not only fill-in-the-blank facts.` },
+        { title: 'Come back after a gap', body: `The guide recommends reviewing key material again after a delay of several weeks to several months. Put two or three review dates on your calendar, and each time ask for a fresh quiz on the same notes, mixed with newer material.` },
+        { title: 'Use your misses to decide what to study', body: `Keep a short list of the questions you got wrong and start the next session with those. The guide suggests using quizzes to find what you still need to learn (it rates the evidence for this as minimal).` },
+        { title: 'Check the answer key', body: `If the assistant's answer and your notes disagree, the notes or the textbook win, or ask your teacher. Follow your school's or course's rules about using AI.` },
+      ],
+      prompts: [
+        {
+          label: 'Quiz from my notes',
+          text: `Here are my notes on [topic]: [paste]. Write 8 questions using only these notes: 5 short-answer and 3 that ask me to explain why or how. Ask them one at a time and wait for my answer. After each one, tell me whether I'm right, quote the line from my notes that has the answer, and explain briefly. If my notes don't answer something, say so instead of answering from elsewhere.`,
+        },
+        {
+          label: 'Review schedule',
+          text: `I'm learning [topic] and have about [time] a week. Make a review plan for the next two months that brings each week's material back a few days later, again a couple of weeks later, and again after a month or more. Keep each session under [minutes] minutes, and start each one with the questions I got wrong last time.`,
+        },
+      ],
+      example: {
+        setup: `Priya is studying for a community-college biology quiz. Her notes and the assistant's answers are made up.`,
+        evidence: [
+          { label: 'Priya’s notes', text: `Mitochondria: release energy from food (cellular respiration).\nRibosomes: build proteins.\nChloroplasts: found in plant cells, not animal cells. Carry out photosynthesis.` },
+        ],
+        input: `Quiz me on my notes. [pastes the notes]`,
+        output: `1. Which part of the cell builds proteins? Answer: mitochondria.\n2. Do animal cells have chloroplasts? Answer: yes, in small numbers.\n3. What do mitochondria do? Answer: release energy from food.`,
+        verdict: 'fix',
+        review: [
+          `Answer 1 is wrong. Priya's notes say ribosomes build proteins.`,
+          `Answer 2 contradicts the notes, which say chloroplasts are found in plant cells, not animal cells.`,
+          `It printed the answers with the questions, so Priya never had to remember anything. Asking one question at a time, and answering first, is the part that helps.`,
+        ],
+        followUp: {
+          input: `Use only my notes. Ask one question at a time, wait for my answer, and quote the line from my notes that has the answer.`,
+          output: `Question 1: Which part of the cell builds proteins?\n\n[Priya answers: "ribosomes"]\n\nRight. Your notes: "Ribosomes: build proteins."\n\nQuestion 2: Why wouldn't you find chloroplasts in an animal cell? Use your notes to explain.`,
+        },
+      },
+      sources: [
+        { label: 'Institute of Education Sciences: Organizing instruction and study to improve student learning (practice guide)', url: 'https://ies.ed.gov/ncee/wwc/PracticeGuide/1' },
+      ],
+      checkWork: [
+        'Check every answer key against your notes or textbook. If they disagree, the source wins.',
+        'Watch for questions about things that aren’t in your material. Ask it to stick to what you pasted.',
+        'Make sure you answer before you see the answer. A quiz with the answers showing is just re-reading.',
+      ],
+      privacy: `Course notes are usually fine to paste. Leave out classmates' names, grades, student ID numbers and anything your teacher shared privately.`,
+      tryIt: `Take notes from something you learned this week, do the 8-question quiz, and put two review dates on your calendar: one next week and one a month from now.`,
+      related: [
+        { href: '/guides/learn-anything/ai-as-a-tutor', label: 'Use AI as a tutor, not an answer machine' },
+        { href: '/guides/learn-anything/learning-plan', label: 'Make a plan to learn a new skill' },
+        { href: '/guides/home-and-family/homework-helper-rules', label: 'Help kids learn with AI (without doing their homework)' },
+        { href: '/guides/create/use-ai-honestly', label: 'Use AI-made content honestly' },
+      ],
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
       slug: 'practice-a-language',
       title: 'Practice a new language by talking',
       win: `You'll hold short spoken conversations in a new language and get gentle corrections.`,
