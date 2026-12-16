@@ -82,7 +82,7 @@ export const STAY_SAFE: GuideTrack = {
               'Calls (Pixel phones): open the Phone app (Phone by Google), tap More, then Settings, then Scam Detection, and turn it on. It\'s off by default, and it beeps at the start of calls and every few minutes so the other person knows it\'s on.',
               'Texts: in Google Messages, tap your profile picture, then Messages settings, then Protection & Safety, then Spam and scam protection. Standard protection is on by default; you can switch to Enhanced protection here.',
               'On Pixel phones, also open Settings, Security & privacy, More security & privacy, Scam Detection, and check that Message scams is on. It is on by default and warns you about suspicious messages in supported chat apps.',
-              'When a call or message is flagged, you\'ll see a warning on screen. Hang up or don\'t reply.',
+              'If Scam Detection thinks a call is likely a scam, it alerts you with a notification, sound and vibration. Tap End call (in the notification or at the bottom of the call screen); tap Not a scam only if you know who it is. If a message is flagged, don\'t reply or tap its links.',
             ],
           },
           requires: {
@@ -97,7 +97,7 @@ export const STAY_SAFE: GuideTrack = {
             iphone: 'If you don\'t see Ask Reason for Calling, choose Silence instead: calls from numbers you haven\'t saved are silenced and sent to voicemail. On iOS 18, the setting in the same place is called Silence Unknown Callers.',
             android: 'Scam Detection for calls is only on Pixel phones. On other Android phones, look in your Phone app\'s settings for a spam or caller ID option; the name varies by phone maker. If Google Messages doesn\'t show Spam and scam protection, it isn\'t available on your device yet.',
           },
-          checked: { iphone: 'December 11, 2026', android: 'December 6, 2026' },
+          checked: { iphone: 'December 11, 2026', android: 'November 23, 2026' },
         },
       ],
       prompts: [
@@ -190,7 +190,7 @@ export const STAY_SAFE: GuideTrack = {
         { title: 'Check the company outside the message', body: `Search the company's or the recruiter's name with the words "scam", "review" or "complaint". Find the company's careers page yourself, not through a link in the message, and see whether the job is listed. If you're unsure, contact the company through its own website. The FTC also suggests talking it over with someone you trust before you go further.` },
         { title: 'Use AI as a second pair of eyes', body: `Paste the posting or message, with your own details removed, and ask it to list warning signs and the questions to ask before going further. Treat "this looks legitimate" from an assistant as an opinion, not a check: it can't see who sent the message.` },
         { title: 'Keep your bank and ID numbers to yourself until it’s real', body: `Don't give your bank account or Social Security number to someone you haven't verified. A real employer needs them for payroll and tax forms after you've accepted an offer from a company you've checked, not to "hold your spot".` },
-        { title: 'Report it', body: `Report job scams to the FTC at ReportFraud.ftc.gov, and to your state attorney general. If you've already paid, see the lesson on what to do if you think you've been scammed.` },
+        { title: 'Report it', body: `Report job scams to the FTC at ReportFraud.ftc.gov, and to your state attorney general. If you've already paid, see the lesson on what to do if you think you've been scammed. If you gave a fake recruiter your Social Security number or bank details, call your bank and go to IdentityTheft.gov, the FTC's site for reporting identity theft and getting a recovery plan.` },
       ],
       prompts: [
         {
@@ -225,6 +225,7 @@ export const STAY_SAFE: GuideTrack = {
         { label: 'FTC: Job scams', url: 'https://consumer.ftc.gov/articles/job-scams' },
         { label: 'FTC: How to spot and avoid task scams', url: 'https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-and-avoid-task-scams' },
         { label: 'FTC: Report fraud', url: 'https://reportfraud.ftc.gov/' },
+        { label: 'FTC: IdentityTheft.gov (report and recovery plan)', url: 'https://www.identitytheft.gov/' },
       ],
       checkWork: [
         `An assistant saying a job "looks legitimate" isn't a check. Verify the company and the job on the company's own site.`,
