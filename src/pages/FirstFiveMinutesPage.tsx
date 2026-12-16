@@ -113,7 +113,7 @@ export default function FirstFiveMinutesPage() {
   return (
     <div className="min-h-screen bg-[#080c14] text-white font-sans antialiased">
       <NavBar />
-      <main className="relative pt-14">
+      <main id="main-content" className="relative pt-14">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <Link to="/guides" className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded">

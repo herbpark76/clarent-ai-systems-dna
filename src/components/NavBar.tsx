@@ -68,13 +68,30 @@ export default function NavBar() {
     }
   };
 
+  // Skip link target: the page's <main>, or its first heading on pages without one.
+  const skipToContent = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = document.querySelector<HTMLElement>('main') ?? document.querySelector<HTMLElement>('h1');
+    if (!target) return;
+    e.preventDefault();
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+  };
+
   const navLinkClass = "px-3 py-1.5 text-xs text-white/55 hover:text-white rounded-md hover:bg-white/[0.05] transition-all";
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.06] bg-[#080c14]/90 backdrop-blur-xl">
+    <nav aria-label="Main" className="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.06] bg-[#080c14]/90 backdrop-blur-xl">
+      <a
+        href="#main-content"
+        onClick={skipToContent}
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-[#080c14] focus:text-sm focus:font-semibold"
+      >
+        Skip to main content
+      </a>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" aria-label="AI Systems DNA home" className="flex items-center gap-3 group">
             <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 group-hover:scale-105 transition-transform">
               <Network className="w-3.5 h-3.5 text-white" />
             </div>
@@ -93,7 +110,7 @@ export default function NavBar() {
                   aria-expanded={openGroup === group.label}
                 >
                   {group.label}
-                  <ChevronDown className={`w-3 h-3 transition-transform ${openGroup === group.label ? 'rotate-180' : ''}`} />
+                  <ChevronDown aria-hidden="true" className={`w-3 h-3 transition-transform ${openGroup === group.label ? 'rotate-180' : ''}`} />
                 </button>
                 {openGroup === group.label && (
                   <div className="absolute left-0 top-full mt-1 w-64 rounded-xl border border-white/10 bg-[#0c1118] shadow-xl shadow-black/40 overflow-hidden">
@@ -130,13 +147,20 @@ export default function NavBar() {
               Get Updates
             </Link>
           </div>
-          <button className="md:hidden p-2 text-white/50 hover:text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          <button
+            type="button"
+            className="md:hidden p-2.5 text-white/50 hover:text-white"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-white/[0.06] bg-[#080c14] px-4 py-3 flex flex-col gap-1 max-h-[calc(100vh-3.5rem)] overflow-y-auto">
+        <div id="mobile-menu" className="md:hidden border-t border-white/[0.06] bg-[#080c14] px-4 py-3 flex flex-col gap-1 max-h-[calc(100vh-3.5rem)] overflow-y-auto">
           {NAV_GROUPS.map((group) => (
             <div key={group.label} className="mb-1">
               <div className="px-3 py-1.5 text-[10px] font-semibold text-white/40 uppercase tracking-wide">{group.label}</div>

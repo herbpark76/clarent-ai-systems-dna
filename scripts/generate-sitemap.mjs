@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Generates public/sitemap.xml at build time.
-// Lists: homepage, /signal-desk, every /articles/* route, every /concepts/* route,
+// Lists: homepage, /signal-desk, every /articles/* route, every /guides/* route
+// (from scripts/load-guide-data.mjs, the same list the prerender uses), every /concepts/* route,
 // and every PUBLISHED Signal Desk entry from the database (with lastmod from entry date).
 // Uses the public anon key — read-only, no service role.
 // If the database is unreachable, still emits a sitemap with the static routes.
@@ -9,6 +10,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { createClient } from '@supabase/supabase-js';
+import { loadGuideData } from './load-guide-data.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -82,21 +84,6 @@ function getExistingSignalDeskUrls() {
   return out;
 }
 
-// Practical guide tracks and lessons: one file per track in src/data/guides
-// (track slug first, then each lesson slug, all written as `slug: '...'`).
-function getGuidePaths() {
-  const dir = join(ROOT, 'src', 'data', 'guides');
-  if (!existsSync(dir)) return [];
-  const paths = [];
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts') && !['index.ts', 'types.ts'].includes(f))) {
-    const slugs = [...readFileSync(join(dir, file), 'utf-8').matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]);
-    if (slugs.length === 0) continue;
-    const [track, ...lessons] = slugs;
-    paths.push(track, ...lessons.map((l) => `${track}/${l}`));
-  }
-  return paths;
-}
-
 async function getPublishedEntries(url, anonKey) {
   const supabase = createClient(url, anonKey);
   const allEntries = [];
@@ -159,13 +146,11 @@ async function main() {
     urls.push({ loc: `${SITE_ORIGIN}/articles/${slug}`, lastmod: today, priority: '0.7' });
   }
 
-  urls.push({ loc: `${SITE_ORIGIN}/guides`, lastmod: today, priority: '0.8' });
-  urls.push({ loc: `${SITE_ORIGIN}/guides/first-5-minutes`, lastmod: today, priority: '0.8' });
-  urls.push({ loc: `${SITE_ORIGIN}/guides/family-safety-card`, lastmod: today, priority: '0.6' });
-  urls.push({ loc: `${SITE_ORIGIN}/guides/playbook`, lastmod: today, priority: '0.5' });
-  urls.push({ loc: `${SITE_ORIGIN}/guides/adults-60-plus`, lastmod: today, priority: '0.7' });
-  for (const path of getGuidePaths()) {
-    urls.push({ loc: `${SITE_ORIGIN}/guides/${path}`, lastmod: today, priority: '0.7' });
+  // Practical guides: the same route list the prerender step writes pages for.
+  const { GUIDE_TRACKS, ADULTS_60_PLUS, guideRoutes } = await loadGuideData();
+  const GUIDE_PRIORITY = { '/guides': '0.8', '/guides/first-5-minutes': '0.8', '/guides/family-safety-card': '0.6', '/guides/playbook': '0.5' };
+  for (const path of guideRoutes(GUIDE_TRACKS, [ADULTS_60_PLUS])) {
+    urls.push({ loc: `${SITE_ORIGIN}${path}`, lastmod: today, priority: GUIDE_PRIORITY[path] ?? '0.7' });
   }
 
   for (const id of getConceptIds()) {

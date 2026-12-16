@@ -10,10 +10,10 @@
 // Vercel's {"handle":"filesystem"} step serves dist/guides/<path>/index.html
 // before the SPA fallback, so no routing changes are needed.
 
-import { build } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
-import { fileURLToPath, pathToFileURL } from 'url';
+import { fileURLToPath } from 'url';
+import { loadGuideData } from './load-guide-data.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -22,24 +22,8 @@ const SITE_ORIGIN = 'https://aisystems.clarenttech.com';
 const SITE_NAME = 'AI Systems DNA';
 const OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 // Minimal styles for the no-JavaScript copy (Tailwind's reset strips heading sizes and list markers).
-const PR_CSS = '.pr h1{font-size:1.9rem;line-height:1.2;font-weight:700;margin:.5rem 0 1rem;color:#fff}.pr h2{font-size:1.25rem;font-weight:700;margin:1.75rem 0 .5rem;color:#fff}.pr h3{font-weight:600;margin:1rem 0 .25rem;color:#fff}.pr ol{list-style:decimal;padding-left:1.4rem}.pr ul{list-style:disc;padding-left:1.4rem}.pr li{margin:.35rem 0}.pr p{margin:.6rem 0}.pr a{color:#67e8f9;text-decoration:underline}.pr strong{color:#fff}';
+const PR_CSS = '.pr h1{font-size:1.9rem;line-height:1.2;font-weight:700;margin:.5rem 0 1rem;color:#fff}.pr h2{font-size:1.25rem;font-weight:700;margin:1.75rem 0 .5rem;color:#fff}.pr h3{font-weight:600;margin:1rem 0 .25rem;color:#fff}.pr ol{list-style:decimal;padding-left:1.4rem}.pr ul{list-style:disc;padding-left:1.4rem}.pr li{margin:.35rem 0}.pr p{margin:.6rem 0}.pr a{color:#67e8f9;text-decoration:underline}.pr strong{color:#fff}.pr .crumbs{font-size:.9rem;margin:0 0 1rem}.pr blockquote{border-left:3px solid #334155;padding-left:1rem;margin:.75rem 0;white-space:pre-wrap}';
 const TOOL_LABELS = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', copilot: 'Copilot', iphone: 'iPhone', android: 'Android', gmail: 'Gmail', outlook: 'Outlook' };
-
-// Bundle the TypeScript guide data so plain Node can import it.
-async function loadGuideData() {
-  const outDir = join(ROOT, 'node_modules', '.cache', 'prerender-guides');
-  mkdirSync(outDir, { recursive: true });
-  const entry = join(outDir, 'entry.ts');
-  writeFileSync(
-    entry,
-    `export { GUIDE_TRACKS } from ${JSON.stringify(join(ROOT, 'src/data/guides/index.ts'))};\nexport { ADULTS_60_PLUS } from ${JSON.stringify(join(ROOT, 'src/data/guides/pathways.ts'))};\n`,
-  );
-  const outfile = join(outDir, 'guides.mjs');
-  await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile, logLevel: 'silent' });
-  const mod = await import(`${pathToFileURL(outfile).href}?t=${Date.now()}`);
-  rmSync(outDir, { recursive: true, force: true });
-  return mod;
-}
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -69,12 +53,12 @@ function renderPage(template, { path, title, description, type = 'website', json
   html = setTag(
     html,
     /<div id="root"><\/div>/,
-    `<div id="root"><style>${PR_CSS}</style><div class="pr" style="background:#080c14;color:#d6dae1;min-height:100vh;font-family:system-ui,sans-serif;line-height:1.6"><div style="max-width:42rem;margin:0 auto;padding:4rem 1rem 6rem">${body}</div></div></div>`,
+    `<div id="root"><style>${PR_CSS}</style><div class="pr" style="background:#080c14;color:#d6dae1;min-height:100vh;font-family:system-ui,sans-serif;line-height:1.6"><main id="main-content" style="max-width:42rem;margin:0 auto;padding:4rem 1rem 6rem">${body}</main></div></div>`,
   );
   return html;
 }
 
-function writeRoute(path, html) {
+function writeRouteFile(path, html) {
   const dir = join(DIST, ...path.split('/').filter(Boolean));
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), html);
@@ -88,11 +72,22 @@ const breadcrumb = (items) => ({
 
 const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const link = (path, text) => `<a href="${path}">${esc(text)}</a>`;
+const extLink = (url, text) => `<a href="${esc(url)}" rel="noopener noreferrer">${esc(text)}</a>`;
+// Visible breadcrumb trail matching the BreadcrumbList JSON-LD (minus Home).
+const crumbs = (items) =>
+  `<nav aria-label="Breadcrumb" class="crumbs">${items
+    .map(([name, path], i) => (i === items.length - 1 ? `<a href="${path}" aria-current="page">${esc(name)}</a>` : link(path, name)))
+    .join(' › ')}</nav>`;
 
 async function main() {
   const template = readFileSync(join(DIST, 'index.html'), 'utf-8');
-  const { GUIDE_TRACKS, ADULTS_60_PLUS } = await loadGuideData();
+  const data = await loadGuideData();
+  const { GUIDE_TRACKS, ADULTS_60_PLUS, TASK_CARDS, LESSON_TAGS, buildIndex, searchLessons, guideRoutes, lessonNeighbours } = data;
+  const written = new Set();
+  const writeRoute = (path, html) => { writeRouteFile(path, html); written.add(path); };
   let count = 0;
+
+  const index = buildIndex(GUIDE_TRACKS, LESSON_TAGS);
 
   // Hub
   {
@@ -102,6 +97,13 @@ async function main() {
       `<h1>Practical AI for the stuff you deal with every day</h1>`,
       `<p>${esc(description)}</p>`,
       `<p>${link('/guides/first-5-minutes', 'New to AI? Your first session with AI')}</p>`,
+      // The task search needs JavaScript; without it, list each task card's top lessons.
+      `<h2>What would you like AI to help you with today?</h2>`,
+      list(TASK_CARDS.map((card) => {
+        const hits = searchLessons(index, card.query, 3);
+        return `<strong>${esc(card.label)}:</strong> ${hits.map(({ track: t, lesson: l }) => link(`/guides/${t.slug}/${l.slug}`, l.title)).join(', ')}`;
+      })),
+      `<p>${link('/guides/adults-60-plus', ADULTS_60_PLUS.title)} · ${link('/guides/playbook', 'My AI playbook')} · ${link('/guides/family-safety-card', 'Printable family safety card')}</p>`,
       ...GUIDE_TRACKS.map((t) => `<h2>${link(`/guides/${t.slug}`, t.title)}</h2><p>${esc(t.description)}</p>${list(t.lessons.map((l) => `${link(`/guides/${t.slug}/${l.slug}`, l.title)} (${l.minutes} min): ${esc(l.win)}`))}`),
     ].join('\n');
     writeRoute('/guides', renderPage(template, {
@@ -120,11 +122,21 @@ async function main() {
     const path = '/guides/first-5-minutes';
     const title = 'Your first session with AI | AI Systems DNA';
     const description = 'Never really used ChatGPT, Claude, Gemini or Copilot? Pick one, ask it something useful, try a photo and your voice. Most people take 10 to 15 minutes, including signing up. Nothing to sign up for on this site.';
+    const { ASSISTANT_START, FIRST_PROMPT, SAMPLE_IMAGE, VOICE_PROMPT } = data;
     const body = [
+      crumbs([['Practical guides', '/guides'], ['Your first session with AI', path]]),
       `<h1>Your first session with AI</h1>`,
       `<p>${esc(description)}</p>`,
-      `<ol><li>One rule before you start: don't share passwords, account numbers or anything private.</li><li>Pick an assistant: ChatGPT, Claude, Gemini or Copilot.</li><li>Open it on the web or in its official app.</li><li>Ask it something useful.</li><li>Show it a picture.</li><li>Talk to it out loud.</li></ol>`,
-      `<p>Next: ${link('/guides/organize-your-life/pick-your-assistant', 'Set up your assistant')}, ${link('/guides/organize-your-life/how-to-ask', 'How to ask')}, ${link('/guides/organize-your-life/what-not-to-share', 'What not to share')}.</p>`,
+      `<ol>`,
+      `<li><strong>One rule before you start.</strong> Treat it like talking to a helpful stranger at a company. Don't type passwords, account or card numbers, your Social Security number, or anything you'd mind a company keeping a copy of. ${link('/guides/organize-your-life/what-not-to-share', 'More on what not to share')}.</li>`,
+      `<li><strong>Pick an assistant.</strong> All four have a free version: ${Object.values(ASSISTANT_START).map((a) => extLink(a.web.url, a.web.label)).join(', ')}.</li>`,
+      `<li><strong>Open it</strong> on the web, or install the official app from the App Store or Google Play.</li>`,
+      `<li><strong>Ask it something useful.</strong> For example:<blockquote>${esc(FIRST_PROMPT)}</blockquote>Then reply with a follow-up. Going back and forth is the whole trick.</li>`,
+      `<li><strong>Show it a picture.</strong> Use the + or paperclip button to attach ${link(SAMPLE_IMAGE.src, 'the fictional sample recipe card')} or a photo of something harmless, then ask:<blockquote>${esc(SAMPLE_IMAGE.prompt)}</blockquote></li>`,
+      `<li><strong>Talk to it.</strong> Voice is easiest in the phone app. ${esc(VOICE_PROMPT)} Skip this if you're on a computer.</li>`,
+      `</ol>`,
+      `<h2>Next</h2>`,
+      `<ol><li>${link('/guides/organize-your-life/pick-your-assistant', 'Set up your assistant so it knows you')}</li><li>${link('/guides/organize-your-life/how-to-ask', 'How to ask so you get good answers')}</li><li>${link('/guides/organize-your-life/what-not-to-share', 'What not to share, and the privacy settings to change')}</li></ol>`,
     ].join('\n');
     writeRoute(path, renderPage(template, {
       path, title, description, type: 'article',
@@ -144,7 +156,7 @@ async function main() {
     const title = `${pw.title} | AI Systems DNA`;
     const description = 'A path through the practical AI guides for adults 60 and over: getting started, staying safe from scams, health paperwork and medical bills, and everyday family life.';
     const body = [
-      `<p>${link('/guides', 'All practical guides')}</p>`,
+      crumbs([['Practical guides', '/guides'], [pw.title, path]]),
       `<h1>${esc(pw.title)}</h1>`,
       `<p>${esc(pw.intro)}</p>`,
       `<h2>Good to know</h2>`, list(pw.tips.map(esc)),
@@ -167,7 +179,7 @@ async function main() {
     const title = 'My AI playbook | AI Systems DNA';
     const description = 'Save, edit and export the AI prompts and workflows you use most, and see your progress through the practical guides. Stored only in your browser.';
     const body = [
-      `<p>${link('/guides', 'All practical guides')}</p>`,
+      crumbs([['Practical guides', '/guides'], ['My AI playbook', path]]),
       `<h1>My AI playbook</h1>`,
       `<p>${esc(description)}</p>`,
       `<p>Nothing is sent to us and there is no account. Starter workflows: plan my week, understand a medical report, compare contractor quotes.</p>`,
@@ -186,6 +198,7 @@ async function main() {
     const title = 'Printable family safety card for phone scams | AI Systems DNA';
     const description = 'A one-page card for the fridge: the call-back rule for urgent money requests, warning signs, and space to write trusted numbers by hand. Your safe word never goes on it.';
     const body = [
+      crumbs([['Practical guides', '/guides'], ['Stay safe from AI scams', '/guides/stay-safe'], ['Family safety card', path]]),
       `<p>${link('/guides/stay-safe/family-safe-word', 'Beat voice-cloning scams with a family safe word')}</p>`,
       `<h1>Printable family safety card</h1>`,
       `<p>${esc(description)}</p>`,
@@ -205,7 +218,7 @@ async function main() {
     {
       const title = `${track.title} | AI Systems DNA`;
       const body = [
-        `<p>${link('/guides', 'All practical guides')}</p>`,
+        crumbs([['Practical guides', '/guides'], [track.title, tPath]]),
         `<h1>${esc(track.title)}</h1>`,
         `<p>${esc(track.tagline)}</p>`,
         `<p>${esc(track.description)}</p>`,
@@ -226,7 +239,7 @@ async function main() {
       const path = `${tPath}/${lesson.slug}`;
       const title = `${lesson.title} | ${track.title} | AI Systems DNA`;
       const parts = [
-        `<p>${link(tPath, track.title)}</p>`,
+        crumbs([['Practical guides', '/guides'], [track.title, tPath], [lesson.title, path]]),
         `<h1>${esc(lesson.title)}</h1>`,
         `<p><strong>What you'll get:</strong> ${esc(lesson.win)} About ${lesson.minutes} minutes.</p>`,
         `<p><strong>You need:</strong> ${esc([].concat(lesson.youNeed).join('; '))}</p>`,
@@ -244,9 +257,29 @@ async function main() {
       if (lesson.prompts?.length) {
         parts.push(`<h2>Prompts to copy</h2>`, list(lesson.prompts.map((p) => `<strong>${esc(p.label)}:</strong> ${esc(p.text)}`)));
       }
+      const ex = lesson.example;
+      if (ex) {
+        parts.push(
+          `<h2>Worked example</h2>`,
+          `<p>${esc(ex.setup)} (Illustration with made-up details. Real answers vary in wording.)</p>`,
+          `<p><strong>You typed:</strong></p><blockquote>${esc(ex.input)}</blockquote>`,
+          `<p><strong>AI answered:</strong></p><blockquote>${esc(ex.output)}</blockquote>`,
+          `<p><strong>${ex.verdict === 'fix' ? 'What went wrong' : ex.verdict === 'check' ? "The AI can't settle this one" : 'Good answer. What to check'}:</strong></p>`,
+          list(ex.review.map(esc)),
+        );
+        if (ex.followUp) parts.push(`<p><strong>The fix, a follow-up message:</strong></p><blockquote>${esc(ex.followUp.input)}</blockquote><blockquote>${esc(ex.followUp.output)}</blockquote>`);
+        if (ex.outsideCheck) parts.push(`<p><strong>The fix, check the source yourself:</strong> ${esc(ex.outsideCheck)}</p>`);
+      }
       if (lesson.checkWork?.length) parts.push(`<h2>Check the answer</h2>`, list(lesson.checkWork.map(esc)));
       parts.push(`<h2>Privacy</h2><p>${esc(lesson.privacy)}</p>`, `<h2>Try it</h2><p>${esc(lesson.tryIt)}</p>`);
       if (lesson.related?.length) parts.push(`<h2>Related lessons</h2>`, list(lesson.related.map((r) => link(r.href, r.label))));
+      if (lesson.sources?.length) parts.push(`<h2>Official sources for this lesson</h2>`, list(lesson.sources.map((src) => extLink(src.url, src.label))));
+      const { prev, next } = lessonNeighbours(track, lesson.slug);
+      const nav = [
+        prev && `Previous: ${link(`${tPath}/${prev.slug}`, prev.title)}`,
+        next && `Next: ${link(`${tPath}/${next.slug}`, next.title)}`,
+      ].filter(Boolean);
+      if (nav.length) parts.push(`<nav aria-label="More lessons in ${esc(track.title)}"><p>${nav.join(' · ')}</p></nav>`);
 
       writeRoute(path, renderPage(template, {
         path, title, description: lesson.win, type: 'article',
@@ -265,6 +298,13 @@ async function main() {
     }
   }
 
+  // Every route in the shared list (which the sitemap uses) must have a page, and nothing extra.
+  const expected = guideRoutes(GUIDE_TRACKS, [ADULTS_60_PLUS]);
+  const missing = expected.filter((r) => !written.has(r));
+  const extra = [...written].filter((r) => !expected.includes(r));
+  if (missing.length || extra.length) {
+    throw new Error(`prerender-guides: route list mismatch. Missing: ${missing.join(', ') || 'none'}. Extra: ${extra.join(', ') || 'none'}.`);
+  }
   console.log(`prerender-guides: wrote ${count} pages`);
 }
 
