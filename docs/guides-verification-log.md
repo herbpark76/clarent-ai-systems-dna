@@ -88,6 +88,24 @@ Rules for keeping this honest:
 | Claude web composer shows a voice (sound-wave) button | Screenshot in Chrome, paid account | Partial | First 5 minutes now says voice is in the phone app "and on the web for many accounts". Not confirmed on a free web account. |
 | Poultry safe minimum 165°F; beef/pork/veal/lamb steaks, chops and roasts 145°F with a 3-minute rest | https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart | Verified | Used in the "Cook from what you have" practice question. |
 
+## December 15, 2026 (night): new lesson, Compare health insurance plans by what you'd really pay
+
+New lesson in Money and shopping (`money-and-shopping/compare-health-insurance-plans`), from the brief's section 7 ("Insurance comparisons"). It sits beside the December 12 insurance-letter and medical-bill entries so that the eight new-lesson PRs of December 15 each touch a different part of this file. Each source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. "Page copy" is the date of the stored copy the tool returned (UTC); "no date" means the tool showed none. The lesson has no per-tool step sections, so no `checked` date is shown on the site. Plans, premiums and the surgery in the worked example and practice question are made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Premium is the monthly bill even if you don't use care; out-of-pocket costs include the deductible; think about both; you pay less in network; HealthCare.gov's plan view says whether each plan covers your doctors and drugs in network; four metal categories show how you and the plan share costs and have nothing to do with quality of care | https://www.healthcare.gov/choose-a-plan/comparing-plans/ | Dec 15 | Verified | The page shows no date; it was written for 2027 enrollment. The lesson gives no enrollment dates and tells readers to get them from the source. |
+| Deductible: what you spend for covered services and drugs before the plan pays anything (free preventive services excluded); copays and coinsurance are paid each time you get care; out-of-pocket maximum is the most you'll spend for covered services in a year, then the plan pays 100%; compare estimated total yearly costs, not just premiums; deductibles, copays and coinsurance can add more than the premium | https://www.healthcare.gov/choose-a-plan/your-total-costs/ | Dec 15 | Verified | |
+| Bronze, Silver, Gold, Platinum share costs differently; categories have nothing to do with quality of care; income-based extra savings come only with a Silver plan | https://www.healthcare.gov/choose-a-plan/plans-categories/ | Dec 15 | Verified | The page's percentage table isn't repeated in the lesson. |
+| Out-of-pocket maximum: the most you pay for covered services in a plan year; after it the plan pays 100% of covered in-network benefits; premiums, uncovered services and out-of-network care don't count toward it | https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/ | no date | Verified | The page also lists 2026 and 2027 Marketplace limits; the lesson doesn't state them because they change every year. |
+| SHIPs give people with Medicare and their families free counseling to choose a plan, review coverage and understand costs; Medicare.gov links to a tool to find health and drug plans; 1-800-MEDICARE (1-800-633-4227), TTY 1-877-486-2048 | https://www.medicare.gov/talk-to-someone | no date | Verified | The page doesn't say "unbiased" and doesn't name "Plan Finder", so the lesson uses neither word. |
+| "Total = 12 × premium + what you pay for care, up to the out-of-pocket maximum" | HealthCare.gov total-costs and glossary pages above | n/a | Verified (arithmetic) | The worked example's totals were recomputed: $3,720 + $9,200 = $12,920; $5,040 + $6,800 = $11,840; difference $1,080. Practice: $12,600 vs $10,800. |
+| Get enrollment deadlines from HealthCare.gov, a state Marketplace, an employer or Medicare.gov; use a job-based plan's own provider directory and drug list | none | n/a | General advice | Not from a single official page. |
+
+Still unverified in this section:
+
+- Job-based plan rules and enrollment windows: they vary by employer and no employer-plan page was read. The lesson sends readers to their benefits office.
+
 ## December 12, 2026 (evening): outside review follow-up
 
 An outside review (ChatGPT, Dec 12) flagged deadline, privacy and clarity issues. Each consequential finding was re-checked against the official source before changing the site.
