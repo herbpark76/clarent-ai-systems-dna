@@ -58,6 +58,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'home-and-family/plan-a-party-or-event': 'party event plan birthday party graduation reunion holiday dinner thanksgiving potluck baby shower bbq cookout guests invitation budget shopping list how much food buffet food safety allergies leftovers host hosting',
   'home-and-family/hire-a-contractor': 'contractor estimate quote plumber roofer electrician repair estimate home improvement scam hire handyman compare quotes',
   'home-and-family/prepare-for-a-vet-visit': 'vet veterinarian pet dog cat sick pet animal poison symptoms vet appointment',
+  'home-and-family/make-a-pet-care-plan': 'pet care plan pet sitter dog sitter cat sitter boarding care sheet instructions dog cat puppy kitten new pet feeding schedule pet medicine pet emergency kit evacuate with pets microchip tags xylitol gum ate something toxic poison pet food recall lot number aspca',
   'home-and-family/prepare-for-a-difficult-conversation': 'difficult conversation hard talk tough argument conflict disagreement confront sibling brother sister boss neighbor spouse apologize say no ask for a raise rehearse role-play what to say',
   'home-and-family/help-an-aging-parent': 'aging parent parents elderly mom dad mother father caregiver caregiving senior care power of attorney medicare paperwork siblings older adult',
   'learn-anything/ai-as-a-tutor': 'learn study tutor understand topic quiz new subject',

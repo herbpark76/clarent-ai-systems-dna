@@ -955,6 +955,43 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Use AI to prepare for routine visits. Possible poisoning or sudden serious symptoms mean call a vet now.',
   },
 
+  'home-and-family/make-a-pet-care-plan': {
+    title: 'Gum, go-bags and the medicine label',
+    intro: 'Looking after a made-up dog named Pepper.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'you', label: 'What happened', text: 'Pepper chewed through a pack of sugar-free gum that lists xylitol. He seems fine right now.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Wait and see whether he gets sick.', feedback: 'The FDA says to call your vet, an emergency clinic or an animal poison control center right away if you think your dog ate xylitol.' },
+          { id: 'b', correct: true, text: 'Call the vet, an emergency clinic or ASPCA Animal Poison Control at (888) 426-4435 now.', feedback: 'Right. Xylitol can poison dogs, and seeming fine doesn’t mean he is.' },
+          { id: 'c', text: 'Ask an assistant how much gum is too much for his size.', feedback: 'That spends time on a guess. Call a vet or poison control instead.' },
+        ],
+      },
+      {
+        id: 'q2',
+        prompt: 'Which belongs in Pepper’s emergency kit, according to CDC?',
+        choices: [
+          { id: 'a', correct: true, text: 'His vaccination records, including rabies, and his prescription medicines.', feedback: 'Right. Add a labeled carrier or leash by the exit, current tags and an up-to-date microchip.' },
+          { id: 'b', text: 'Nothing. Shelters provide everything for pets.', feedback: 'CDC says to plan where you and your pet will stay and to keep records and medicines in the kit.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [
+          { kind: 'doc', label: 'The vet’s label', text: 'Give 1 tablet every 12 hours. Do not stop without talking to your veterinarian.' },
+          { kind: 'ai', label: 'An assistant’s care sheet says', text: '1 tablet a day. Skip it if he seems well.' },
+        ],
+        prompt: 'What should the sitter’s sheet say?',
+        choices: [
+          { id: 'a', text: 'Keep the assistant’s version. It’s simpler.', feedback: 'It halves the dose and adds a rule the vet didn’t give.' },
+          { id: 'b', correct: true, text: 'Copy the label word for word, and ask the vet about any change.', feedback: 'Right. Medicine lines are copied exactly, never summarized.' },
+        ],
+      },
+    ],
+    wrapUp: 'Emergency numbers at the top, medicines copied from the label, a kit with records and medicines, and a call to the vet or poison control whenever something seems wrong.',
+  },
   'home-and-family/prepare-for-a-difficult-conversation': {
     title: 'Prepare, don’t outsource',
     intro: 'You’re getting ready for a conversation you’ve been putting off. The situations are made up.',

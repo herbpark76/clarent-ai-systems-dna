@@ -712,6 +712,73 @@ export const HOME_AND_FAMILY: GuideTrack = {
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds caveats: guardrails' },
     },
     {
+      slug: 'make-a-pet-care-plan',
+      title: 'Make a care plan for your pet',
+      win: `You'll have one sheet with your pet's routine, medicines and emergency numbers for anyone who looks after them, plus an emergency kit list and a short list of household dangers.`,
+      minutes: 15,
+      youNeed: ['Your AI assistant', 'Your pet’s vaccination records and medicine labels', 'Your vet’s phone number'],
+      why:
+        `When a sitter takes over, a storm forces you out, or your dog gets into the trash, the details you need are scattered across labels, papers and your memory. AI is good at turning rough notes into a clear care sheet and a checklist. It can't tell you whether something your pet ate is dangerous, or how much of a medicine to give; your vet and an animal poison control center can.`,
+      steps: [
+        { title: 'Put the emergency numbers at the top', body: `Your vet, the nearest emergency animal hospital, and the ASPCA Animal Poison Control Center at (888) 426-4435, which answers 24 hours a day, every day of the year (a consultation fee may apply). If you think your pet ate something poisonous, call; don't ask an assistant first.` },
+        { title: 'Write the routine down', body: `Feeding amounts and times, walks or litter, habits and quirks, and each medicine exactly as the vet's label says. Ask AI to format your notes into a one-page sheet, and check every medicine line against the label.` },
+        { title: 'Know one common danger: xylitol', body: `The FDA says xylitol, a sweetener, can be poisonous to dogs. It can be in sugar-free gum, breath mints and candy, baked goods, cough syrup, chewable vitamins, mouthwash, toothpaste and some peanut and nut butters; labels may call it birch sugar or wood sugar. Use only pet toothpaste, check nut butters before sharing, and if you think your dog ate xylitol, call your vet, an emergency clinic or an animal poison control center right away.` },
+        { title: 'Get ready for an emergency', body: `CDC's advice for pet owners: collars and tags with up-to-date contact information; a microchip, which it calls one of the best ways to be reunited if you're separated; a leash or carrier near the exit, with your pet's name and your contact details on the carrier; records of rabies and other vaccinations and prescription medicines in the kit; a plan for where you and your pet will stay if you have to leave home; and practicing evacuating together.` },
+        { title: 'Keep the food bag until it’s used up', body: `The FDA asks pet owners to keep the original packaging until the food is eaten, because the lot number identifies where and when it was made. You can report a problem with pet food through the FDA's Safety Reporting Portal.` },
+        { title: 'Bring the sheet to the vet', body: `The same sheet helps at a checkup. Use it with the vet-visit lesson to turn what you've noticed into a short summary and questions.` },
+      ],
+      prompts: [
+        {
+          label: 'Care sheet for a sitter',
+          text: `Make a one-page care sheet for my [dog/cat] from these notes: [notes]. Sections: emergency numbers at the top (my vet: [number], emergency clinic: [number], ASPCA Animal Poison Control: (888) 426-4435); daily routine; food (amounts exactly as I wrote them); medicines (copied word for word from these labels: [paste], no changes); behavior notes; and "If something seems wrong, call the vet." Don't add foods, treats, doses or medical advice that aren't in my notes.`,
+        },
+        {
+          label: 'Emergency kit and plan',
+          text: `Make a checklist for my pet's emergency kit and plan using this CDC advice: collar and tags with current contact information; microchip with current details; leash or carrier by the exit, labeled with the pet's name and my contact details; vaccination records, including rabies; prescription medicines; a plan for where we'll stay if we have to leave; practice evacuating together. Add my pet's details: [species, medicines, food]. Mark each item as done or to do.`,
+        },
+      ],
+      example: {
+        setup: `Ana is going away for a weekend and her neighbor will look after her dog, Biscuit. The dog, the medicine (given a letter) and the label are made up.`,
+        evidence: [
+          { label: 'Medicine label from the vet (fictional)', text: `Medicine A for Biscuit. Give 1 tablet by mouth every 12 hours with food. Do not stop giving this medicine without talking to your veterinarian.` },
+          { label: 'Ana’s notes', text: `Breakfast 7am, 1 cup. Dinner 6pm, 1 cup. Treats: plain carrots. He steals gum from bags, keep bags closed. Vet: Elm Street Animal Clinic.` },
+        ],
+        input: `Make a care sheet for my neighbor from my notes and Biscuit's medicine label.`,
+        output: `Biscuit's care sheet\nFood: 1 cup at 7am and 1 cup at 6pm.\nMedicine A: 1 tablet in the morning. If he seems fine, you can skip it.\nTreats: plain carrots, or a spoonful of peanut butter as a reward.\nIf there's a problem, search online for a nearby vet.`,
+        verdict: 'fix',
+        review: [
+          `The label says every 12 hours, and "Do not stop giving this medicine without talking to your veterinarian." "Morning only" and "skip it if he seems fine" contradict both.`,
+          `Peanut butter wasn't in Ana's notes. The FDA says some peanut and nut butters contain xylitol, which can poison dogs, so a sitter shouldn't be handed a treat nobody checked.`,
+          `"Search online for a vet" replaced the numbers that matter. The sheet needs the vet's number, an emergency clinic and animal poison control at the top.`,
+          `It dropped "keep bags closed", the one warning Ana wrote about gum, which is where xylitol often is.`,
+        ],
+        followUp: {
+          input: `Copy the medicine line word for word, put the emergency numbers at the top, keep my gum warning, and only include treats from my notes.`,
+          output: `EMERGENCY NUMBERS\nVet: Elm Street Animal Clinic [number]\nEmergency clinic: [number]\nASPCA Animal Poison Control: (888) 426-4435 (24/7; a fee may apply)\n\nFood: 1 cup at 7am, 1 cup at 6pm.\nMedicine A: "Give 1 tablet by mouth every 12 hours with food. Do not stop giving this medicine without talking to your veterinarian." (Ask Ana which times she uses.)\nTreats: plain carrots only.\nWarning: Biscuit steals gum from bags. Keep bags closed. If he eats gum or anything else he shouldn't, call the vet or poison control right away.`,
+        },
+      },
+      sources: [
+        { label: 'ASPCA: Animal Poison Control', url: 'https://www.aspca.org/pet-care/animal-poison-control' },
+        { label: 'FDA: Paws off xylitol, it’s dangerous for dogs', url: 'https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs' },
+        { label: 'CDC: Emergency preparedness for pet owners', url: 'https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html' },
+        { label: 'FDA: How to report a pet food complaint', url: 'https://www.fda.gov/animal-veterinary/report-problem/how-report-pet-food-complaint' },
+      ],
+      checkWork: [
+        'Check every medicine line against the vet’s label, word for word. Any change to a dose or time is a question for the vet.',
+        'Delete foods or treats AI added that aren’t in your notes.',
+        'Make sure the vet’s number, an emergency clinic and (888) 426-4435 are on the sheet and correct.',
+        'If AI says something your pet ate is “fine in small amounts”, don’t rely on it. Call the vet or poison control.',
+      ],
+      privacy: `A sitter sheet usually needs your address, door or alarm codes and the dates you're away. Leave those out of the chat and write them on the printed copy by hand.`,
+      tryIt: `Make the care sheet, save your vet's number and (888) 426-4435 in your phone, and check that your pet's tag and microchip have your current phone number.`,
+      related: [
+        { href: '/guides/home-and-family/prepare-for-a-vet-visit', label: 'Prepare for a vet visit' },
+        { href: '/guides/organize-your-life/household-emergency-plan', label: 'Make a household emergency plan' },
+        { href: '/guides/home-and-family/plan-a-trip', label: 'Plan a trip' },
+      ],
+      goDeeper: { href: '/concepts/rag', label: 'Why grounding AI in your facts matters: RAG' },
+    },
+    {
       slug: 'prepare-for-a-difficult-conversation',
       title: 'Prepare for a difficult conversation',
       win: `You'll go into a hard conversation knowing the one thing you're asking for, your opening line, and how you'll respond to the reaction you're dreading.`,
