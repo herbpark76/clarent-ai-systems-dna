@@ -935,6 +935,43 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Copy medicines exactly as written and check them with the pharmacist, ask about hospital status, and know the fast-appeal notice before discharge day.',
   },
 
+  'health-and-fitness/read-a-medicine-label': {
+    title: 'Read the box, not the brand',
+    intro: 'Your medicine cabinet, simplified. The products are made up.',
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'Which part of the Drug Facts label tells you how much to take, how often and for how long?',
+        choices: [
+          { id: 'a', text: 'Uses', feedback: 'Uses says what the product treats or prevents.' },
+          { id: 'b', correct: true, text: 'Directions', feedback: 'Right. Follow the directions on the label, not a number from a chat.' },
+          { id: 'c', text: 'Purpose', feedback: 'Purpose says what the active ingredient does, such as "pain reliever".' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [
+          { kind: 'doc', label: 'Prescription label (fictional)', text: 'Medicine X / APAP tablets. Take as directed by your doctor.' },
+          { kind: 'doc', label: 'Over-the-counter box (fictional)', text: 'Active ingredient (in each caplet): Acetaminophen' },
+        ],
+        prompt: 'What should you notice?',
+        choices: [
+          { id: 'a', text: 'Nothing. They’re different medicines.', feedback: 'APAP is a short form of acetaminophen, so both contain it.' },
+          { id: 'b', correct: true, text: 'Both contain acetaminophen. Don’t take them together unless a health professional tells you to; ask the pharmacist.', feedback: 'Right. The FDA lists APAP among the short forms of acetaminophen on prescription labels.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'You have expired pills that aren’t on the FDA’s flush list, and there’s no take-back option nearby. What does the FDA suggest?',
+        choices: [
+          { id: 'a', text: 'Flush them so nobody finds them.', feedback: 'The FDA says not to flush any medicine unless it’s on the flush list.' },
+          { id: 'b', correct: true, text: 'Mix them (uncrushed) with dirt, cat litter or used coffee grounds, seal in a plastic bag, put in the trash, and scratch out your details on the package.', feedback: 'Right. A take-back option is still the first choice when there is one.' },
+          { id: 'c', text: 'Put the bottle straight in the recycling.', feedback: 'That leaves the pills easy to find and your details on the label.' },
+        ],
+      },
+    ],
+    wrapUp: 'Compare active ingredients, not brand names, follow the label’s directions, and take questions to your pharmacist.',
+  },
   'health-and-fitness/meal-planning': {
     title: 'Check for the allergy',
     intro: 'A dinner guest has a peanut allergy. Your assistant’s menu includes "chicken satay with dipping sauce."',
