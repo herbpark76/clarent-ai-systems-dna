@@ -45,6 +45,8 @@ describe('searchLessons', () => {
     ['my washer shows an error code', ['home-and-family/troubleshoot-an-appliance']],
     ['is my oven still under warranty or recalled', ['home-and-family/troubleshoot-an-appliance']],
     ['my dryer takes forever and clothes are still damp', ['home-and-family/troubleshoot-an-appliance']],
+    ['how often should I test my smoke detectors', ['home-and-family/home-maintenance-calendar']],
+    ['make a home maintenance checklist', ['home-and-family/home-maintenance-calendar']],
     ['the check engine light came on', ['money-and-shopping/check-a-car-repair-estimate']],
     ['can I bring my prescriptions abroad', ['home-and-family/get-ready-for-an-international-trip']],
     ['do I need a visa for Italy', ['home-and-family/get-ready-for-an-international-trip']],

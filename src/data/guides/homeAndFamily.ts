@@ -429,6 +429,70 @@ export const HOME_AND_FAMILY: GuideTrack = {
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI refuses some things: guardrails' },
     },
     {
+      slug: 'home-maintenance-calendar',
+      title: 'Make a home maintenance calendar',
+      win: `You'll have a month-by-month list of the safety checks and upkeep your home needs, built from your own manuals and official safety advice, with reminders on your phone.`,
+      minutes: 15,
+      youNeed: ['Your AI assistant', 'A walk around your home with a notepad', 'Manuals or model numbers for your heating, cooling, water heater and major appliances, if you have them'],
+      why:
+        `Small jobs like testing alarms and changing filters are easy to forget, and cheap next to a repair or a fire. AI is good at turning a list of what's in your home into a calendar and reminder titles. It can't see your furnace, and it doesn't know what your manuals say unless you paste them in, so every interval should come from a manual or an official safety page, and gas, electrical and heating work goes to a professional.`,
+      steps: [
+        { title: 'Walk through and list what you have', body: `Heating (gas furnace, boiler, heat pump, fireplace or wood stove), cooling, water heater, dryer, and the smoke and carbon monoxide (CO) alarms: how many and where. Note model numbers. AI only needs this list to organize; it doesn't need photos or your address.` },
+        { title: 'Start with the alarms', body: `CPSC says to put smoke alarms on every level of the home and inside each bedroom, and CO alarms on every level and outside sleeping areas. Test the alarms every month. Replace batteries at least once a year, or use alarms with sealed 10-year batteries. The test button checks the circuitry, not the sensor's accuracy, and alarms have a replacement age given in the product literature; newer alarms signal when they reach end of life.` },
+        { title: 'Book the yearly heating inspection', body: `CPSC says to have a professional inspect all fuel-burning heating systems, including furnaces, boilers, fireplaces and wood stoves, every year, along with chimneys, flues and vents. Put it on the calendar before the cold season.` },
+        { title: 'Add filters and the dryer', body: `The Department of Energy says to clean or replace air conditioning filters every month or two during the cooling season, and more often with constant use, dusty conditions or furry pets; a dirty filter cuts airflow and efficiency. The U.S. Fire Administration says to clean the dryer's lint filter before and after each cycle, check that the vent behind the dryer isn't damaged, crushed or restricted, make sure the outdoor vent cover opens when the dryer runs, and have the dryer installed and serviced by a professional.` },
+        { title: 'Fill in the rest from your manuals', body: `For the water heater, furnace filter, appliances and anything else, copy the maintenance section of each manual and ask AI to schedule it exactly as written. If you don't have a manual, look up the model number on the manufacturer's own site. Don't keep any interval AI makes up.` },
+        { title: 'Know when to stop and call', body: `If a CO alarm sounds, CPSC says to move outside to fresh air right away, call 911 or the fire department, and not go back in until responders say it's safe. For a gas smell, follow the steps in the appliance troubleshooting lesson: leave first, then call. Anything involving gas lines, wiring or the inside of a furnace is a job for a licensed professional.` },
+      ],
+      prompts: [
+        {
+          label: 'Build the calendar',
+          text: `Here's what's in my home: [list: heating type, cooling, water heater, dryer, number of floors and bedrooms, where the smoke and CO alarms are].\nHere are maintenance instructions copied from my manuals: [paste].\nAnd these safety checks from CPSC, the Department of Energy and the U.S. Fire Administration: test smoke and CO alarms every month; replace alarm batteries at least once a year unless they have sealed 10-year batteries; a professional inspection of fuel-burning heating, chimneys, flues and vents every year; clean or replace AC filters every month or two in the cooling season; clean the dryer lint filter before and after each cycle and check the vent.\n\nMake a month-by-month calendar. For every task, say where it came from (which manual or which agency). Don't add tasks or intervals that aren't in what I gave you; list anything you think is missing as a question for me instead.`,
+        },
+        {
+          label: 'Reminder titles',
+          text: `Turn this calendar into short reminder titles I can paste into my phone's calendar, one per task, each with how often it repeats. Keep the wording from the calendar.`,
+        },
+      ],
+      example: {
+        setup: `Dana lives in a two-story house with a gas furnace and central air. There are smoke alarms upstairs only, and no CO alarm. The household is made up.`,
+        input: `Two-story house, gas furnace, central AC, gas water heater, smoke alarms in the upstairs hallway. Make me a yearly maintenance calendar.`,
+        output: `Each fall: test your smoke alarms when the clocks change.\nEvery 6 months: change the furnace filter.\nEach October: inspect the furnace yourself. Remove the front panel and check that the burners are clean.\nNothing needs doing monthly.`,
+        verdict: 'fix',
+        review: [
+          `CPSC says to test alarms every month, not once a year.`,
+          `It missed that the house has no CO alarm, with a gas furnace and a gas water heater. CPSC says CO alarms go on every level and outside sleeping areas.`,
+          `Smoke alarms belong on every level and inside each bedroom, so the downstairs and the bedrooms are missing.`,
+          `"Inspect the furnace yourself" is the wrong advice. CPSC says to have a professional inspect fuel-burning heating every year.`,
+          `"Every 6 months" for the filter came from nowhere. The Department of Energy says AC filters every month or two in the cooling season; the furnace manual gives the furnace filter's interval.`,
+        ],
+        followUp: {
+          input: `Use only CPSC's, the Department of Energy's and my manuals' intervals, flag what's missing in my house, and leave anything you don't know as a question.`,
+          output: `Missing now:\n- No CO alarm. CPSC: one on every level and outside sleeping areas.\n- Smoke alarms upstairs hallway only. CPSC: every level and inside each bedroom.\n\nEvery month: test all smoke and CO alarms (CPSC).\nEvery month or two during the cooling season: clean or replace the AC filter (Department of Energy).\nEvery year, before the heating season: book a professional inspection of the furnace and its chimney, flues and vents (CPSC).\nEvery year: replace alarm batteries unless they're sealed 10-year batteries (CPSC).\n\nQuestions for you: How often does your furnace manual say to change its filter? What does your water heater manual say about maintenance?`,
+        },
+      },
+      sources: [
+        { label: 'CPSC: Tips for using generators, furnaces and space heaters (January 2026)', url: 'https://cpsc.gov/Newsroom/News-Releases/2026/Keep-Warm-and-Safe-This-Winter-Tips-for-Using-Generators-Furnaces-and-Space-Heaters' },
+        { label: 'CPSC: Carbon monoxide fact sheet', url: 'https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet' },
+        { label: 'Department of Energy: Maintaining your air conditioner', url: 'https://www.energy.gov/energysaver/maintaining-your-air-conditioner' },
+        { label: 'U.S. Fire Administration: Clothes dryer fire safety (PDF)', url: 'https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf' },
+      ],
+      checkWork: [
+        'Trace every task and interval to a manual or one of the official pages. Delete any you can’t.',
+        'Count your alarms against CPSC’s placement: smoke alarms on every level and in each bedroom, CO alarms on every level and outside sleeping areas.',
+        'If a calendar tells you to open up a furnace or work on gas or wiring yourself, cross it out and book a professional.',
+      ],
+      privacy: `A list of what's in your home isn't sensitive, but leave out your address, photos that show it, and when the house will be empty.`,
+      tryIt: `Test every smoke and CO alarm today, write down any level or bedroom without one, and put "Test alarms" on your phone's calendar to repeat monthly.`,
+      related: [
+        { href: '/guides/home-and-family/troubleshoot-an-appliance', label: 'Troubleshoot an appliance before you call for repair' },
+        { href: '/guides/home-and-family/hire-a-contractor', label: 'Compare contractor estimates and avoid scams' },
+        { href: '/guides/organize-your-life/household-emergency-plan', label: 'Make a household emergency plan' },
+        { href: '/guides/money-and-shopping/lower-your-energy-bills', label: 'Understand your energy bill and lower it' },
+      ],
+      goDeeper: { href: '/concepts/planning', label: 'How AI breaks work into steps: planning' },
+    },
+    {
       slug: 'family-schedule',
       title: 'Keep the family schedule straight',
       win: `You'll turn school emails, sports schedules and appointments into one clear weekly plan for the family.`,

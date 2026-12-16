@@ -49,6 +49,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'home-and-family/homework-helper-rules': 'kids homework child tutor school learning',
   'home-and-family/fix-things-around-the-house': 'fix broken repair appliance dishwasher washer leak error code house home',
   'home-and-family/troubleshoot-an-appliance': 'error code refrigerator oven stove microwave freezer manual model number warranty recall replace technician not working stopped dryer gas smell carbon monoxide alarm',
+  'home-and-family/home-maintenance-calendar': 'home maintenance house maintenance checklist schedule calendar homeowner upkeep seasonal fall winter spring smoke alarm smoke detector carbon monoxide detector co alarm test batteries chirping furnace inspection heating tune-up chimney ac filter air filter hvac dryer vent lint water heater manual reminders',
   'home-and-family/family-schedule': 'family schedule calendar school sports activities kids organize week',
   'home-and-family/plan-a-party-or-event': 'party event plan birthday party graduation reunion holiday dinner thanksgiving potluck baby shower bbq cookout guests invitation budget shopping list how much food buffet food safety allergies leftovers host hosting',
   'home-and-family/hire-a-contractor': 'contractor estimate quote plumber roofer electrician repair estimate home improvement scam hire handyman compare quotes',
