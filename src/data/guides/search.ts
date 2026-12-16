@@ -70,6 +70,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'stay-safe/family-safe-word': 'scam call voice clone grandson family emergency money safe word grandparent',
   'stay-safe/screen-calls-and-texts': 'scam call text spam unknown number block screen suspicious message',
   'stay-safe/spot-phishing': 'phishing email scam fake email password link suspicious hacked',
+  'stay-safe/secure-your-accounts': 'secure my email account bank account password passwords strong password same password reuse password manager two-step verification two-factor authentication 2fa mfa multifactor verification code authenticator app security key passkey account hacked protect my accounts lock down security questions software updates update my phone',
   'stay-safe/spot-fake-job-offers': 'job scam fake job offer recruiter text whatsapp remote work from home task scam product optimization training fee check deposit reshipping is this job real employment scam',
   'stay-safe/fake-images-and-video': 'fake image video deepfake news real or fake viral',
   'stay-safe/if-you-get-scammed': 'scammed lost money fraud report gift cards what to do',

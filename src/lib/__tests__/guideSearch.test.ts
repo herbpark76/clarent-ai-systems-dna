@@ -40,6 +40,8 @@ describe('searchLessons', () => {
     ['a buyer wants to send me a check for more than the price', ['money-and-shopping/sell-things-you-no-longer-need']],
     ['someone called pretending to be my grandson and asked for money', ['stay-safe/family-safe-word']],
     ['is this text a scam', ['stay-safe/screen-calls-and-texts']],
+    ['how do I make my passwords stronger', ['stay-safe/secure-your-accounts']],
+    ['set up two-factor authentication on my email', ['stay-safe/secure-your-accounts']],
     ['my phone storage is full of pictures', ['organize-your-life/find-any-photo']],
     ['my dishwasher is broken', ['home-and-family/fix-things-around-the-house']],
     ['my washer shows an error code', ['home-and-family/troubleshoot-an-appliance']],

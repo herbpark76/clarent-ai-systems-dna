@@ -105,6 +105,24 @@ An outside review (ChatGPT, Dec 12) flagged deadline, privacy and clarity issues
 | Cooling-Off Rule: Saturday counts; midnight of the third business day; exclusions; cancel in writing, postmarked, certified mail | https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help | Confirmed. Added as its own step. |
 | After paying a scammer: contact the gift card issuer, wire service, payment app or crypto exchange used | https://consumer.ftc.gov/articles/what-do-if-you-were-scammed | Confirmed. Family safety card updated. |
 
+## December 15, 2026 (night): new lesson, Lock down your most important accounts
+
+New lesson in Stay safe (`stay-safe/secure-your-accounts`). The phishing lesson has one line on two-step verification; this lesson covers passwords, password managers, two-step methods, codes and updates in full, and links back to it. It's placed here, away from the other new-lesson sections and from the ends of the track tool-path sections (where the December 16 re-check PRs add theirs), so that all of these PRs merge cleanly. Each source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. "Page copy" is the date of the stored copy the tool returned (UTC); "unknown" means the tool said the copy date was unknown. The lesson names no menu in a specific app, so no `checked` date is shown on the site. The password and messages in the worked example and practice question are made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Strong password: at least 16 characters, random (mixed-case letters, numbers and symbols, or a passphrase of 5 to 7 random words), unique (one account only); a good password manager creates, stores and fills in passwords so you remember one | https://www.cisa.gov/secure-our-world/require-strong-passwords | unknown | Verified | The address https://www.cisa.gov/secure-our-world/use-strong-passwords failed for the fetch tool; this is the page that loaded. The page doesn't mention passkeys, so the lesson doesn't either (the search tags include "passkey" only so people searching for it land here). The page shows no date. |
+| Turn on MFA for every account that offers it; Settings may be called Account Settings, Settings & Privacy or similar; the option may be called two-factor authentication, two-step authentication or similar | https://www.cisa.gov/secure-our-world/turn-mfa | unknown | Verified | The page is part of the Secure Our World campaign on cisa.gov; the lesson attributes it to CISA's Secure Our World guidance. |
+| Turn on automatic updates; install all updates, especially web browsers and antivirus; install critical updates as soon as possible rather than "Remind me later" | https://www.cisa.gov/secure-our-world/update-software | unknown | Verified | The page doesn't cover fake update pop-ups, so the lesson doesn't. |
+| Start with the most sensitive accounts (bank, credit cards, email, social media, tax filing sites, payment apps), then others such as shopping; security key strongest, then authenticator app (code or push), text or email codes better than nothing; SIM swap risk; don't share a verification code with someone if you didn't contact them first | https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts | Dec 14 | Verified | Page last modified October 11, 2024. |
+| Avoid common phrases, song lyrics or movie quotes; choose a reputable password manager by reading expert reviews and give it a strong password; avoid security questions with answers that are easy to find; if needed, use random, long answers that are unique to the site | https://consumer.ftc.gov/articles/password-checklist | Dec 15 | Verified | Page last modified May 8, 2026. The FTC page says "at least 15 characters"; the lesson uses CISA's 16, the stricter figure. |
+| Contact the company using a number or website you know is real | https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages | not re-read | Verified earlier | Confirmed December 12 (see that section). Not re-read today. |
+| Keep security answers in a password manager; don't ask an assistant to invent or check a password; a notes app isn't a password manager | none | n/a | General advice | Not from an official page. |
+
+Still unverified in this section:
+
+- Passkeys: no official U.S. government page about them was read, so the lesson doesn't describe them.
+
 ## December 12, 2026 (night): re-review follow-up
 
 A second ChatGPT review confirmed 8 of last round's 11 fixes and found 3 partly fixed; the gaps were in quizzes and reusable prompts that hadn't been updated. Re-checked:
