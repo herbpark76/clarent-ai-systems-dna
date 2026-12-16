@@ -271,6 +271,40 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Pause, reverse-search the image, and look for the story from sources you trust before you share.',
   },
 
+  'stay-safe/secure-your-accounts': {
+    title: 'Passwords, codes and the order of work',
+    intro: 'You’re tightening up your accounts. The passwords and messages here are made up. Never type a real password into a practice or a chat.',
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'Which new password for your bank best fits CISA’s advice?',
+        choices: [
+          { id: 'a', text: 'Fluffy2019! (your cat’s name and the year you got her)', feedback: 'It’s short and built from facts people can find. CISA says at least 16 characters and random.' },
+          { id: 'b', correct: true, text: 'Six random words, used only for this account and saved in a password manager', feedback: 'Right. CISA says long, random and unique, and a passphrase of 5 to 7 random words counts as random.' },
+          { id: 'c', text: 'Your strong email password, so you only have one to remember', feedback: 'CISA says each password should be used for one account only. Let a password manager do the remembering.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'caller', label: 'A caller says', text: 'This is your bank’s fraud team. We’ve stopped a suspicious payment. To confirm it’s you, read me the six-digit code we just texted you.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Read the code. They called about fraud, so they must be the bank.', feedback: 'That code is what lets someone into your account. The FTC says don’t share a verification code with someone if you didn’t contact them first.' },
+          { id: 'b', correct: true, text: 'Hang up and call the bank using the number on your card or its official website.', feedback: 'Right. A real fraud team won’t need you to read out a code you just received.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'Your email account offers three kinds of two-step verification. Which does the FTC call the strongest?',
+        choices: [
+          { id: 'a', text: 'A code sent by text message', feedback: 'Better than nothing, but the FTC warns a phone number can be taken over with a SIM swap.' },
+          { id: 'b', text: 'An authenticator app', feedback: 'Safer than text or email codes, but not the strongest on the FTC’s list.' },
+          { id: 'c', correct: true, text: 'A security key', feedback: 'Right. The FTC calls a physical security key the strongest method, then an authenticator app.' },
+        ],
+      },
+    ],
+    wrapUp: 'Long, random, unique passwords in a password manager, two-step verification on the sensitive accounts first, and never read a code to anyone who contacted you.',
+  },
   'stay-safe/if-you-get-scammed': {
     title: 'The first hour',
     intro: 'You just realized you paid a fake "tech support" company $300 with your debit card and let them onto your computer.',
