@@ -332,6 +332,20 @@ Still unverified in this track:
 - Text rendering quality in ChatGPT and Copilot images (no official statement read; the lesson makes no claim either way).
 - Copilot image generation limits on the free plan (not on Microsoft's page).
 
+## December 15, 2026 (evening): Create with AI, open items
+
+Works through this track's open items (above) and the SBA note left open by the small-business lesson. Pages were opened on the evening of December 15 (US Central) with the fetch tool; "stored copy" dates are the tool's, in UTC. This track's new lesson (small business) was audited on December 15, so there is no separate 3.4 table here.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Text rendering in ChatGPT images (Make images for real uses) | https://openai.com/academy/image-generation | Stored copy, Dec 12 (page dated April 10, 2026) | Verified (OpenAI Academy, not the help center) | OpenAI says text "works best when instructions are very specific": put it in quotes or all caps, keep it short, and for heavy in-image text consider polishing in design tools. That supports the lesson's model-dependent wording and its "add the text yourself" advice. The Check every word step now gives OpenAI's tips (short, in quotes, polish heavy text in a design tool), and the page is added to sources. News reviews of newer OpenAI image models describe much better text; the lesson keeps "check each letter" either way. |
+| Text rendering in Copilot images | https://support.microsoft.com/en-us/microsoft-copilot/using-image-generation-in-microsoft-copilot | Stored copy, Dec 14 (updated October 30, 2026) | Still unverified | The page says nothing about text inside generated images. The lesson makes no Copilot-specific claim; no change. |
+| SBA step descriptions came from SBA's legacy copy of its 10-steps page (Take the first steps toward a small business) | https://www.sba.gov/business-guide/10-steps-start-your-business (modified November 23, 2026) and four current SBA step pages: market research, business plan, business structure, licenses and permits | No date given for the 10-steps page or the step pages (licenses page metadata: modified December 1, 2026) | Verified, one **correction** | The current 10-steps page still shows only step names, so each claim was checked on its own current SBA page instead. Business plan: "Your business plan is the foundation of your business" (matches). Structure: it "affects how much you pay in taxes" and "your personal liability" (matches). Licenses: "requirements and fees vary based on your business activities, location, and government rules" (matches). Market research: the current page says it "blends consumer behavior and economic trends to confirm and improve your business idea" and helps you find customers; the lesson's "gathering information about potential customers and the businesses already operating in your area" came from the legacy copy, so it now follows the current wording. The four step pages are added to sources. |
+
+Still unverified in this track:
+
+- Text rendering in Copilot images (Microsoft's page doesn't address it).
+
 ## December 15, 2026: open items from the December 14 tool-path re-checks
 
 This section closes or narrows the "Still unverified" items listed in the December 14 track sections above. Each page below was opened on December 15 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page; where the tool said it served a stored copy, the copy's date is given. Claude in Chrome and the desktop app's browser weren't connected in this session, so no help center was opened in a browser. Lessons changed only where a page confirmed something.
