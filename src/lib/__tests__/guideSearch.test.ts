@@ -31,6 +31,8 @@ describe('searchLessons', () => {
     ['what should go in an emergency kit', ['organize-your-life/household-emergency-plan']],
     ['compare contractor quotes for a new roof', ['home-and-family/hire-a-contractor']],
     ['my dog is sick', ['home-and-family/prepare-for-a-vet-visit']],
+    ['instructions for our dog sitter while we travel', ['home-and-family/make-a-pet-care-plan']],
+    ['my dog ate sugar-free gum', ['home-and-family/make-a-pet-care-plan', 'home-and-family/prepare-for-a-vet-visit']],
     ['deal with my emails', ['organize-your-life/tame-your-inbox']],
     ['prepare for a doctor visit', ['health-and-fitness/prepare-for-appointments']],
     ['how can I save money', ['money-and-shopping/simple-budget']],
