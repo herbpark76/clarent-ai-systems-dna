@@ -22,7 +22,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       why:
         `Most budgets fail because they're too detailed or too strict. AI can sort a month of messy transactions into a few categories and help you set one goal you'll actually keep. You stay in control of the numbers.`,
       steps: [
-        { title: 'Export or copy your transactions', body: `Most bank apps can export a month of transactions as a spreadsheet (CSV). Or copy the list from your statement. Delete account numbers first.` },
+        { title: 'Export or copy your transactions', body: `Many banks let you download a month of transactions as a spreadsheet (CSV file) from their website or app; look for an option to download or export near your transaction list. If yours doesn't, copy the list from your statement. Delete account numbers first.` },
         { title: 'Ask for 6 to 8 categories', body: `Housing, groceries, eating out, transport, subscriptions, shopping, other. More than that is hard to keep up.` },
         { title: 'Check the totals yourself', body: `Add up the category totals and compare with the month's total spending. If they don't match, ask which transactions it missed or counted twice.` },
         { title: 'Pick one goal', body: `"Eating out under $300" is a goal. "Spend less" isn't.` },
@@ -119,7 +119,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       steps: [
         { title: 'Use two or three months', body: `One month misses quarterly and yearly charges. Three months catches more.` },
         { title: 'Ask for repeats', body: `Ask it to find charges from the same merchant that repeat, with the amount and how often.` },
-        { title: 'Check your phone\'s subscription list', body: `On iPhone: Settings, your name, Subscriptions. On Android: go to play.google.com/store/account/subscriptions while signed in to your Google Account. (In the Play Store app, the same list is usually under your profile icon, then Payments & subscriptions.) These catch app subscriptions billed through Apple or Google.` },
+        { title: 'Check your phone\'s subscription list', body: `On iPhone: Settings, your name, Subscriptions. On Android: go to play.google.com/store/account/subscriptions while signed in to your Google Account. (In the Google Play Store app: tap your profile icon at the top right, then Payments & subscriptions, then Subscriptions.) These catch app subscriptions billed through Apple or Google.` },
         { title: 'Cancel at the source', body: `Cancel in the app or on the company's website. Ask AI for the steps if you can't find them, then confirm on the company's help page.` },
       ],
       prompts: [

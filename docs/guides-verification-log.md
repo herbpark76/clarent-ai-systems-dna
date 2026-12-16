@@ -267,6 +267,23 @@ Still unverified in this track:
 - The Play Store app path to subscriptions (profile picture > Payments & subscriptions): not on Google's help page today.
 - "Most bank apps can export a month of transactions as a spreadsheet (CSV)": general, varies by bank, no single official page.
 
+## December 15, 2026 (evening): Money and shopping, open items and safety audit
+
+Works through this track's open items (above, in the December 15 open-items section, and the DOE address from the energy-bill lesson) and audits Understand your energy bill and lower it (added December 15) against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool or read in search results, as noted.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| The Subscriptions item inside the Play Store app's Payments & subscriptions menu (Find and cut forgotten subscriptions) | https://support.google.com/googleplay/answer/7018481 (read in search results) | Search result text | Verified | Google's own page text, in its "Restart or resubscribe" steps: open the Google Play app, tap your Profile icon at the top right, tap Payments & subscriptions, then Subscriptions. The fetch tool's copies on December 14 and 15 showed only the play.google.com link, so this rests on Google's wording in a search excerpt. The step now gives the full app path without "usually"; the web address stays first. |
+| Settings > Google > Manage your Google Account > Payments & subscriptions | same page (search excerpt, "Find a subscription") | Search result text | Still not added | A search excerpt shows a "Find a subscription" section starting from the Settings app, but cuts off after "Manage your Google Account". The lesson doesn't need a third route. |
+| "Most bank apps can export a month of transactions as a spreadsheet (CSV)" (Build a simple budget) | none | n/a | **Reworded** | No official page covers every bank, so the claim is now "Many banks let you download a month of transactions as a spreadsheet (CSV file)…; if yours doesn't, copy the list from your statement." General advice, not attributed. |
+| DOE thermostat page at its English address (energy-bill lesson) | https://www.energy.gov/energysaver/thermostats | n/a | Still unverified | Failed at the site again. The lesson keeps linking the Spanish-locale address whose English text was read on December 15. |
+
+Brief 3.4 audit, Understand your energy bill and lower it: meets it. The worked example's arithmetic checks out (410 kWh more, about 41%, about $58 at $0.142); the heat-pump caution and the "as much as 10%" wording follow DOE; space heaters follow CPSC; assistance and shutoff rules are left to the state and the utility; the utility-scam advice follows the FTC; savings estimates are called guesses and checked against later bills; no account numbers in the chat. No change.
+
+Still unverified in this track:
+
+- DOE's thermostat page at its English address (refuses the fetch tool; content read at the Spanish-locale address).
+
 ## December 14, 2026 (tool-path re-check): Home and family
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so those pages were opened in Chrome). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
