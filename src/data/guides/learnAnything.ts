@@ -18,7 +18,7 @@ export const LEARN_ANYTHING: GuideTrack = {
       minutes: 10,
       youNeed: ['Your AI assistant', 'Something you want to understand'],
       why:
-        `If AI just gives you the answer, you'll forget it by tomorrow. Learning sticks when you have to explain, recall and get things wrong. All four assistants can act as a tutor that asks you questions, and ChatGPT and Gemini have a built-in study mode anyone can turn on.`,
+        `If AI just gives you the answer, you'll forget it by tomorrow. Learning sticks when you have to explain, recall and get things wrong. All four assistants can act as a tutor that asks you questions. ChatGPT and Gemini have a built-in study mode, and Claude has a Learning skill you can add.`,
       toolSections: [
         {
           kind: 'assistant',
@@ -30,8 +30,9 @@ export const LEARN_ANYTHING: GuideTrack = {
               'It will ask you questions instead of giving full answers. If it starts lecturing, say "quiz me instead."',
             ],
             claude: [
-              'Claude\'s learning mode is part of Claude for Education, which universities provide to their students. If your school gives you a Claude account, use it there.',
-              'On a personal account, start your chat with the tutor prompt on this page. It works the same way.',
+              'Add the Learning skill: open Customize, then Skills, select +, choose Browse skills, search for "Learning" and install it.',
+              'Turn it on in your chat, then tell Claude what you want to learn and what you already know. It guides you with questions instead of handing over the answer.',
+              'If you\'d rather not use skills, start your chat with the tutor prompt on this page instead.',
             ],
             gemini: [
               'On a computer, click Add files in the message box, then More tools, then Guided Learning. In the phone app, tap Add files, then Guided Learning at the bottom.',
@@ -48,11 +49,12 @@ export const LEARN_ANYTHING: GuideTrack = {
           help: {
             chatgpt: { label: 'OpenAI: Using study mode in ChatGPT', url: 'https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt' },
             gemini: { label: 'Google: Use learning tools in Gemini Apps', url: 'https://support.google.com/gemini/answer/16448384' },
+            claude: { label: 'Claude: Styles are moving to skills (the Learning skill)', url: 'https://support.claude.com/en/articles/10181068-configure-and-use-styles' },
           },
           notFound: {
             chatgpt: 'On the web you can also open chatgpt.com/studymode. Study mode works in regular and temporary chats, not in projects or custom GPTs.',
             gemini: 'If you don\'t see Guided Learning, use the tutor prompt instead.',
-            claude: 'Learning mode has been offered through Claude for Education; the tutor prompt gives you the same style anywhere.',
+            claude: 'Claude is moving its response styles to skills. Until that change reaches your account, Learning may still be in the styles menu instead. Can\'t find either? The tutor prompt gives you the same style anywhere.',
           },
           checked: { chatgpt: 'December 14, 2026', gemini: 'December 15, 2026' },
         },
@@ -87,6 +89,7 @@ export const LEARN_ANYTHING: GuideTrack = {
       sources: [
         { label: 'OpenAI: Using study mode in ChatGPT', url: 'https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt' },
         { label: 'Google: Use learning tools in Gemini Apps', url: 'https://support.google.com/gemini/answer/16448384' },
+        { label: 'Claude: Styles are moving to skills (the Learning skill)', url: 'https://support.claude.com/en/articles/10181068-configure-and-use-styles' },
         { label: 'Anthropic: Introducing Claude for Education (learning mode)', url: 'https://www.anthropic.com/news/introducing-claude-for-education' },
       ],
       goDeeper: { href: '/concepts/prompt-engineering', label: 'How instructions change AI behavior: prompt engineering' },
@@ -312,7 +315,7 @@ export const LEARN_ANYTHING: GuideTrack = {
         { title: 'Or ask your assistant', body: `Attach the photo, say where you found it and what you want to know. An assistant can explain as well as name: what a dashboard symbol means, what a tool is for, or what a part is called so you can search for a replacement.` },
         { title: 'Ask how sure it is, and what else it could be', body: `"What looks similar, and how would I tell them apart?" is the most useful follow-up you can ask.` },
         { title: 'Confirm anything you’ll act on', body: `Use a second source: a field guide or your state's extension service for plants, the maker's parts diagram or a store for a part, a qualified appraiser for anything you think is valuable.` },
-        { title: 'Know what a photo can’t settle', body: `Never eat a wild mushroom, berry or plant because an app or an assistant named it. Don't take or give a pill based on a photo; ask a pharmacist. Don't use a photo to decide that a bite, rash or mole is harmless; that's a question for a doctor or nurse.\n\nIf someone may have swallowed or touched something poisonous, call the toll-free Poison Help line at 1-800-222-1222 right away. Don't wait for signs of poisoning. Call 911 if the person isn't breathing.` },
+        { title: 'Know what a photo can’t settle', body: `Never eat a wild mushroom, berry or plant because an app or an assistant named it. Don't take or give a pill based on a photo; ask a pharmacist. Don't use a photo to decide that a bite, rash or mole is harmless; that's a question for a doctor or nurse.\n\nIf someone may have swallowed or touched something poisonous, call the toll-free Poison Help line at 1-800-222-1222 right away. It answers 24/7, in over 100 languages. Don't wait for signs of poisoning. Call 911 if the person isn't breathing.` },
         { title: 'Don’t use it to identify people', body: `Don't use a photo to work out who a stranger is. It's a privacy risk for them, and a wrong match can do real harm.` },
       ],
       prompts: [
