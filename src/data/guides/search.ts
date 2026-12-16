@@ -88,7 +88,7 @@ export const TASK_CARDS: TaskCard[] = [
   { label: 'Understand a document', query: 'explain a confusing letter or document', icon: 'FileText' },
   { label: 'Prepare for a doctor visit', query: 'prepare for a doctor visit', icon: 'Stethoscope' },
   { label: 'Save money', query: 'save money budget', icon: 'Wallet' },
-  { label: 'Check for a scam', query: 'is this a scam', icon: 'ShieldCheck' },
+  { label: 'Check for a scam', query: 'is this call, text or email a scam', icon: 'ShieldCheck' },
   { label: 'Organize my photos', query: 'organize my photos', icon: 'Image' },
   { label: 'Fix something at home', query: 'fix something broken at home', icon: 'Wrench' },
   { label: 'Check a car repair estimate', query: 'car repair estimate', icon: 'Car' },
@@ -96,4 +96,14 @@ export const TASK_CARDS: TaskCard[] = [
   { label: 'Help an aging parent', query: 'help my aging parent', icon: 'HeartHandshake' },
   { label: 'Travel abroad', query: 'international trip passport', icon: 'Plane' },
   { label: 'Learn something new', query: 'learn something new', icon: 'GraduationCap' },
+];
+
+/**
+ * Shown, in this order, when a search only says the person is new to AI or
+ * names an assistant ("how do I use ChatGPT", "I'm new to this").
+ */
+export const BEGINNER_LESSONS: readonly string[] = [
+  'organize-your-life/pick-your-assistant',
+  'organize-your-life/how-to-ask',
+  'organize-your-life/what-not-to-share',
 ];
