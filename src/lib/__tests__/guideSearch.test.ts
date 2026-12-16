@@ -24,6 +24,8 @@ describe('searchLessons', () => {
     ['my mechanic gave me an estimate for new brakes', ['money-and-shopping/check-a-car-repair-estimate']],
     ['is this car repair quote too high', ['money-and-shopping/check-a-car-repair-estimate']],
     ['should I sign this gym contract', ['money-and-shopping/before-you-sign-a-contract']],
+    ['there is a mistake on my credit report', ['money-and-shopping/check-your-credit-report']],
+    ['how do I freeze my credit', ['money-and-shopping/check-your-credit-report']],
     ['what does my lease say about cancelling', ['money-and-shopping/before-you-sign-a-contract']],
     ['buying a used car from a dealer', ['money-and-shopping/plan-a-major-purchase']],
     ['should I buy the extended warranty on a new washer', ['money-and-shopping/plan-a-major-purchase']],

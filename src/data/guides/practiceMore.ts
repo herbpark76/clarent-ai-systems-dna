@@ -433,6 +433,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Ask AI to explain the terms, then check the exact wording in the offer before you sign.',
   },
 
+  'money-and-shopping/check-your-credit-report': {
+    title: 'Reports, disputes and freezes',
+    intro: 'You’re checking your credit for the first time in years. The messages and companies are made up.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'email', label: 'An email you received', text: 'From: FreeCreditCheck Center. Your annual credit report is ready. To unlock it, reply with your Social Security number and date of birth.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Reply with the numbers. The report is free.', feedback: 'The FTC says AnnualCreditReport.com and the credit bureaus won’t email you asking for your Social Security number or account information.' },
+          { id: 'b', correct: true, text: 'Don’t reply or click. Type AnnualCreditReport.com into the browser yourself.', feedback: 'Right. That site, 1-877-322-8228 and the mail-in form are the only ways to order your free reports.' },
+          { id: 'c', text: 'Ask an assistant whether the email is real, then decide.', feedback: 'You don’t need to: an email asking for your Social Security number to unlock a credit report is the warning sign itself.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant’s dispute letter says', text: 'By law, you must correct this error within 15 days.' }],
+        prompt: 'What’s the problem?',
+        choices: [
+          { id: 'a', correct: true, text: 'The FTC says a bureau has 30 days to investigate. Take the made-up deadline out.', feedback: 'Right. Keep laws and deadlines out of the letter unless you’ve found them on an official page.' },
+          { id: 'b', text: 'Nothing. A firm deadline makes the letter stronger.', feedback: 'A wrong deadline makes the letter less credible. The FTC says 30 days.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'You’re worried someone might open a card in your name. What does a credit freeze do?',
+        choices: [
+          { id: 'a', text: 'It costs a monthly fee and lowers your credit score.', feedback: 'The FTC says placing and lifting a freeze is free, and a freeze doesn’t affect your credit score.' },
+          { id: 'b', correct: true, text: 'It stops anyone, including you, from opening new credit in your name until you lift it. It’s free, and you contact all three bureaus.', feedback: 'Right. Lift it when you need a lender to see your credit.' },
+          { id: 'c', text: 'It closes your existing credit cards.', feedback: 'A freeze is about new accounts being opened in your name, not your existing cards.' },
+        ],
+      },
+    ],
+    wrapUp: 'Get reports only from AnnualCreditReport.com, dispute real mistakes in writing with copies, and use a free freeze if you’re worried about identity theft.',
+  },
   'money-and-shopping/get-organized-for-tax-season': {
     title: 'Safe to share, and safe to trust?',
     intro: 'You’re getting ready to file. The messages below are made up.',
