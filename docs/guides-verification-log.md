@@ -675,3 +675,9 @@ Still unverified in this section:
 - OpenAI's help center refuses the fetch tool. Its pages have to be opened in a browser (Claude in Chrome was used on December 14).
 - Organize your life, other lessons: re-checked December 15, 2026 (see that section). The meetings lesson now cites Google Meet's help page instead of the Google blog post.
 - Editorial sources (TechCrunch, Yahoo Tech, Google blog) in the other seven tracks are swapped for official pages in PRs #29 and #30. Apple's Newsroom post remains in Stay safe as context for one on-device claim.
+- December 15, 2026 (evening) verification pass: every track's "Still unverified" list and the December 15 open-items list were worked through in PRs #51 to #54, #56 and #58 to #60 (one per track; each adds a "December 15, 2026 (evening)" section right after that track's earlier section). Still open after that pass, in priority order:
+  - ChatGPT steps in Organize your life lesson 3 (training switch, Temporary Chat): needs a browser; the fetch tool only returns undated, older copies of OpenAI's help center.
+  - Claude's styles-to-skills page (the Claude Learning skill): read only in an undated copy, so the Claude tutor steps carry no checked date.
+  - Which Claude plans can upload files; Copilot voice on the free app; Copilot image text rendering; Apple's call screening requirements; whether Google Photos "Delete from device" keeps the cloud copy; iPhone Files scans saving as PDF: no official page states them.
+  - Pages that refuse the fetch tool: ready.gov/plan, DOE's thermostat page at its English address, CareerOneStop's "Recover after a layoff".
+  - Appeal steps after a hospital stay for people without Medicare.
