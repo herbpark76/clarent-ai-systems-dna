@@ -243,6 +243,27 @@ Still unverified in this track:
 - Copilot's age rule for the new app (the only Microsoft article covers the older app).
 - "A photo of the fridge works with most assistants" is general, with no menu path; image upload was checked for the First 5 minutes page on December 11, not again today.
 
+## December 15, 2026 (evening): Home and family, open items and safety audit
+
+Works through this track's open items (above, in the move/party section and the backlog notes) and audits Plan a move and Plan a party or family gathering (both added December 15) against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool; "stored copy" dates are the tool's, in UTC.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Whether USPS warns about look-alike change-of-address sites (Plan a move) | https://faq.usps.com/articles/Knowledge/Change-of-Address-The-Basics | No date | Verified | USPS: "There are third party websites that will charge you fees of $40.00 or more to submit your change of address." The page also confirms the $1.25 online fee and says to use USPS.com for all change-of-address activities. The "start from usps.com" line is now attributed to USPS's warning, and the page is added to sources. |
+| In-state moving rules (Plan a move) | https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/who-regulates-local-movers | Stored copy, Nov 23 (page last updated October 26, 2023) | Verified | FMCSA: for a move within the same state, check with your state, county or local consumer affairs agency or state moving association; each state has its own rules. The lesson's unsourced "your state's consumer protection office" now follows FMCSA's wording, with the page added to sources. (USA.gov's state consumer office directory, https://www.usa.gov/state-consumer, doesn't mention movers.) |
+| Eldercare Locator hours (Help an aging parent) | https://eldercare.acl.gov/home | Stored copy, Dec 15 (last modified November 30, 2026) | Closed | The page still lists no hours: 1-800-677-1116, call or text, plus chat and email. The lesson gives no hours, which matches. No change. |
+| "A photo of the fridge works with most assistants" | none | n/a | General advice | Unchanged. It names no menu, and image upload on all four free plans was checked on December 11 (First 5 minutes). |
+
+Brief 3.4 audit:
+
+| Lesson | Finding | Change | Source |
+|---|---|---|---|
+| Plan a party or family gathering | The allergy step said to call 911 for a severe reaction but didn't mention epinephrine, which the FDA's own page names as emergency treatment. | Added: if the person carries prescribed epinephrine (such as an auto-injector), they may need it right away. 911 stays first. | https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know (read December 15; "evaluate the need for emergency treatment such as epinephrine") |
+| Plan a party or family gathering | Otherwise meets 3.4: FDA buffet times and temperatures, "never take allergen-free from AI", no guest names next to allergies, venue terms from the contract. | None | |
+| Plan a move | Meets 3.4 after the two sourcing fixes above: FMCSA registration lookup and red flags, written estimates only, AI doesn't judge a mover's honesty, no ID or account numbers in the chat. | None beyond the rows above | |
+
+Still unverified in this track: nothing new. The fridge-photo line stays general advice.
+
 ## December 14, 2026 (tool-path re-check): Learn anything
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). A lesson's `checked` date is the oldest page copy behind that tool's steps, not the day the check was run. "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so those pages were opened in Chrome).
