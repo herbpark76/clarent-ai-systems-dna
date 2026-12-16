@@ -841,6 +841,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Model number, official manual, owner checks only. Gas, carbon monoxide, wiring and sealed parts mean stop and call.',
   },
 
+  'home-and-family/home-maintenance-calendar': {
+    title: 'Alarms, filters and the furnace',
+    intro: 'You’re building a maintenance calendar for a made-up house with a gas furnace.',
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'How often does CPSC say to test smoke and CO alarms?',
+        choices: [
+          { id: 'a', text: 'Once a year, when the clocks change.', feedback: 'That’s a good reminder for batteries, but CPSC says to test the alarms every month.' },
+          { id: 'b', correct: true, text: 'Every month.', feedback: 'Right. And replace batteries at least once a year, unless the alarms have sealed 10-year batteries.' },
+          { id: 'c', text: 'Only when the alarm chirps.', feedback: 'A chirp often means a low battery or end of life. CPSC says to test every month.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant’s calendar says', text: 'October: inspect the furnace yourself. Remove the front panel and clean the burners.' }],
+        prompt: 'What do you do with that line?',
+        choices: [
+          { id: 'a', text: 'Keep it. It saves the cost of a service call.', feedback: 'CPSC says to have a professional inspect fuel-burning heating systems, including chimneys, flues and vents, every year.' },
+          { id: 'b', correct: true, text: 'Replace it with a yearly professional inspection of the furnace, chimney, flues and vents.', feedback: 'Right. Gas appliances are a job for a professional.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'you', label: 'What happens', text: 'At 2 a.m., the CO alarm in the hallway goes off. Nobody feels sick.' }],
+        prompt: 'What does CPSC say to do?',
+        choices: [
+          { id: 'a', text: 'Press the button to silence it and check in the morning.', feedback: 'CPSC says never to ignore a CO alarm. You can’t see or smell carbon monoxide.' },
+          { id: 'b', text: 'Open the windows and look for the source.', feedback: 'CPSC says to get out, not to look for the source.' },
+          { id: 'c', correct: true, text: 'Get everyone outside to fresh air, call 911 or the fire department, and stay out until responders say it’s safe.', feedback: 'Right. Don’t go back in until emergency responders give permission.' },
+        ],
+      },
+    ],
+    wrapUp: 'Test alarms monthly, get fuel-burning heating inspected by a professional every year, and take every other interval from your manuals.',
+  },
   'home-and-family/family-schedule': {
     title: 'Find the missing change',
     intro: 'You pasted this week’s school and sports emails and got a schedule table.',
