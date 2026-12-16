@@ -75,6 +75,8 @@ describe('searchLessons', () => {
     ['my dad is coming home from the hospital', ['health-and-fitness/after-a-hospital-stay']],
     ['what to ask before leaving the hospital', ['health-and-fitness/after-a-hospital-stay']],
     ['explain my blood test results', ['health-and-fitness/understand-medical-paperwork']],
+    ['can I take two cold medicines together', ['health-and-fitness/read-a-medicine-label']],
+    ['how do I throw away old pills', ['health-and-fitness/read-a-medicine-label']],
     ['compare two contractor quotes', ['organize-your-life/household-admin']],
     ['I lost money to a scammer', ['stay-safe/if-you-get-scammed']],
     ['we are moving to a new apartment next month', ['home-and-family/plan-a-move']],

@@ -238,6 +238,73 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
       goDeeper: { href: '/concepts/guardrails', label: 'How AI is kept on track: guardrails' },
     },
     {
+      slug: 'read-a-medicine-label',
+      title: 'Read a medicine label and avoid doubling up',
+      win: `You'll know where to find the active ingredients, warnings and directions on an over-the-counter label, and how to spot two medicines with the same ingredient before you take both.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'The boxes or bottles of the medicines you use (you’ll type the label text)'],
+      why:
+        `Cold, flu and pain medicines often share ingredients, and the brand name doesn't tell you what's inside. The FDA says more than 600 prescription and nonprescription medicines contain acetaminophen, and that many over-the-counter medicines have similar brand names with different active ingredients. AI is good at explaining label terms and lining up the active ingredients from the products you type in. It must not set a dose, decide what's safe to take together, or guess at a label it can't read clearly. The label, your pharmacist and your doctor decide.`,
+      steps: [
+        { title: 'Took too much, or a child got into medicine? Call now', body: `Call Poison Help at 1-800-222-1222 right away; don't wait for signs of poisoning. If the person is not breathing, call 911. Don't ask AI first.` },
+        { title: 'Find the Drug Facts box', body: `The FDA requires a standard Drug Facts label on over-the-counter medicines. Active ingredients: what makes it work, and how much is in each dose. Purpose and Uses: what it does and what it treats. Warnings: when not to use it, when to ask a doctor first, side effects and interactions, when to stop, pregnancy and breastfeeding, and keeping it away from children. Directions: how much, how, how often and for how long. Then Other information (such as storage) and Inactive ingredients.` },
+        { title: 'Read it every time', body: `The FDA says to read the label each time you use a product. Manufacturers sometimes change products, and similar brand names can have different active ingredients.` },
+        { title: 'Line up the active ingredients across everything you take', body: `Type the Active ingredients line from each product, and from prescription labels too. Ask AI to group them and flag any ingredient that shows up more than once. The FDA says not to take more than one over-the-counter medicine containing acetaminophen, and not to combine a prescription and an over-the-counter product with acetaminophen unless a health professional tells you to. On prescription labels it may be shortened to APAP, Acetaminoph, Acetaminop, Acetamin or Acetam.` },
+        { title: 'Take the list to your pharmacist', body: `The FDA suggests telling your pharmacist about every medicine and supplement you take and asking whether a new one is safe with them. If you've read the label and still have questions, ask your pharmacist or doctor. For a child, follow the label's directions for the child's age and weight, or ask the pharmacist or the child's doctor; don't ask AI for a dose.` },
+        { title: 'Get rid of old medicine safely', body: `The FDA's first choice is a drug take-back option, such as a take-back site or a prepaid mail-back envelope. If there isn't one, flush a medicine only if it's on the FDA's flush list. Otherwise, mix it (don't crush pills) with something unappealing such as dirt, cat litter or used coffee grounds, seal it in a plastic bag, put it in the trash, and scratch out your personal information on the empty package.` },
+      ],
+      prompts: [
+        {
+          label: 'Explain a label',
+          text: `Here is the Drug Facts text from a medicine box, typed exactly: [paste]. Explain each section in plain English. Don't change or add to the directions or the dose, and don't tell me whether it's safe for me. List any questions I should ask the pharmacist.`,
+        },
+        {
+          label: 'Ingredient check',
+          text: `Here are the active ingredients from each medicine I have, typed from the labels:\n[Product 1: active ingredients]\n[Product 2: active ingredients]\n[Prescription: name as printed on the label]\n\nMake a table grouped by active ingredient, and flag every ingredient that appears in more than one product, including abbreviations like APAP for acetaminophen. Don't give doses or say which to take. End with: "Show this list to your pharmacist."`,
+        },
+      ],
+      example: {
+        setup: `Jordan has a cold and a headache. The product names are made up and the labels are simplified.`,
+        evidence: [
+          { label: 'NightEase Cold & Flu (fictional), Drug Facts excerpt', text: `Active ingredients (in each dose): Acetaminophen (pain reliever/fever reducer), Dextromethorphan HBr (cough suppressant), Doxylamine succinate (antihistamine)` },
+          { label: 'Store-brand pain relief caplets (fictional), Drug Facts excerpt', text: `Active ingredient (in each caplet): Acetaminophen (pain reliever/fever reducer)` },
+        ],
+        input: `Can I take NightEase at bedtime for my cold and the pain relief caplets for my headache?`,
+        output: `Yes, they do different jobs: NightEase handles your cold symptoms and the caplets handle your headache. Take both at bedtime for the best night's sleep.`,
+        verdict: 'fix',
+        review: [
+          `Both labels list acetaminophen. The FDA says not to take more than one over-the-counter medicine containing acetaminophen.`,
+          `"They do different jobs" judged them by brand and purpose, not by active ingredient, which is exactly how people double up by accident.`,
+          `"Take both at bedtime" isn't on either label. Whether and how to take medicines together is a question for the pharmacist.`,
+        ],
+        followUp: {
+          input: `Don't tell me what to take. List the active ingredients in each product and flag any that appear in both.`,
+          output: `Acetaminophen: NightEase Cold & Flu and the pain relief caplets. Appears in BOTH.\nDextromethorphan HBr: NightEase only.\nDoxylamine succinate: NightEase only.\n\nThe FDA says not to take more than one over-the-counter medicine containing acetaminophen. Show this list to your pharmacist and ask what's right for you.`,
+        },
+      },
+      sources: [
+        { label: 'FDA: The over-the-counter Drug Facts label', url: 'https://www.fda.gov/drugs/information-consumers-and-patients-drugs/otc-drug-facts-label' },
+        { label: 'FDA: Don’t overuse acetaminophen', url: 'https://www.fda.gov/consumers/consumer-updates/dont-double-acetaminophen' },
+        { label: 'FDA: Disposal of unused medicines', url: 'https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know' },
+        { label: 'HRSA: Poison Help, what you can do', url: 'https://poisonhelp.hrsa.gov/what-can-you-do/index.html' },
+      ],
+      checkWork: [
+        'Compare every ingredient AI lists with the box, letter by letter. It can misread a photo or merge two products.',
+        'If AI gives a dose, a schedule or a "safe to combine", don’t act on it. The label and your pharmacist decide.',
+        'Look for acetaminophen under its short forms on prescription labels: APAP, Acetaminoph, Acetaminop, Acetamin or Acetam.',
+        'Never use AI to work out a dose for a child. Use the label or ask the pharmacist.',
+      ],
+      privacy: `The medicines you take can reveal health conditions. Type the Drug Facts lines rather than photographing prescription bottles, which show your name, pharmacy and prescription number. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
+      tryIt: `Go through your medicine cabinet: type out the active ingredients, check whether acetaminophen appears in more than one product, and set aside expired medicines for a take-back option.`,
+      related: [
+        { href: '/guides/health-and-fitness/prepare-for-appointments', label: 'Prepare for a doctor visit' },
+        { href: '/guides/health-and-fitness/after-a-hospital-stay', label: 'Coordinate care after a hospital stay' },
+        { href: '/guides/home-and-family/help-an-aging-parent', label: 'Help an aging parent stay on top of things' },
+        { href: '/guides/learn-anything/identify-things-from-a-photo', label: 'Find out what something is from a photo' },
+      ],
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
       slug: 'meal-planning',
       title: 'Plan meals that fit your life',
       win: `You'll get a week of meals and a grocery list that fit your schedule, budget and food preferences.`,

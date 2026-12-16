@@ -42,6 +42,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'health-and-fitness/when-to-get-help-now': 'emergency is this an emergency should I call 911 when to call 911 ambulance heart attack signs chest pain stroke signs face drooping slurred speech be fast poison poisoning swallowed poison control poison help 988 crisis suicide urgent serious symptoms wait and see emergency numbers fridge card',
   'health-and-fitness/understand-medical-paperwork': 'lab results blood test medical report explain doctor letter medical bill',
   'health-and-fitness/after-a-hospital-stay': 'hospital discharge leaving the hospital home from hospital after surgery caregiver medication list medicines schedule follow-up appointment observation status medicare appeal discharged too soon home health care',
+  'health-and-fitness/read-a-medicine-label': 'medicine label drug facts label over-the-counter otc cold medicine flu medicine pain reliever acetaminophen tylenol apap ibuprofen active ingredient same ingredient two medicines together double up overdose read the label pharmacist old expired medicine dispose throw away pills take-back',
   'health-and-fitness/meal-planning': 'meal plan dinners food recipes allergy diet grocery',
   'health-and-fitness/build-a-workout-habit': 'exercise workout fitness start running walking routine',
   'health-and-fitness/track-and-spot-patterns': 'sleep mood symptoms log track patterns headaches energy',
