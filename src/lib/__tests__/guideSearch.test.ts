@@ -64,6 +64,8 @@ describe('searchLessons', () => {
     ['what kind of plant is this', ['learn-anything/identify-things-from-a-photo']],
     ['identify a bird from a picture', ['learn-anything/identify-things-from-a-photo']],
     ['I want to learn Spanish', ['learn-anything/practice-a-language']],
+    ['quiz me on my notes for a test', ['learn-anything/quiz-yourself']],
+    ['how do I remember what I study', ['learn-anything/quiz-yourself']],
     ['help my kid with homework', ['home-and-family/homework-helper-rules']],
     ['I need to have a hard conversation with my boss', ['home-and-family/prepare-for-a-difficult-conversation']],
     ['how do I tell my sister I need help with mom', ['home-and-family/prepare-for-a-difficult-conversation', 'home-and-family/help-an-aging-parent']],

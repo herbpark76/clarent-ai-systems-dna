@@ -62,6 +62,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'home-and-family/prepare-for-a-difficult-conversation': 'difficult conversation hard talk tough argument conflict disagreement confront sibling brother sister boss neighbor spouse apologize say no ask for a raise rehearse role-play what to say',
   'home-and-family/help-an-aging-parent': 'aging parent parents elderly mom dad mother father caregiver caregiving senior care power of attorney medicare paperwork siblings older adult',
   'learn-anything/ai-as-a-tutor': 'learn study tutor understand topic quiz new subject',
+  'learn-anything/quiz-yourself': 'quiz quiz me quiz myself practice test practice questions flashcards study for a test exam prep studying remember memorize forget what I read retain spaced repetition review schedule study plan notes chapter textbook class',
   'learn-anything/practice-a-language': 'learn language spanish french speak practice conversation',
   'learn-anything/learning-plan': 'learn new skill plan guitar course hobby',
   'learn-anything/hard-reading': 'read book article hard reading understand confusing',
