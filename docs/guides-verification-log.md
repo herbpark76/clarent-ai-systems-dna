@@ -299,6 +299,26 @@ Still unverified in this track:
 - Whether call screening needs Apple Intelligence, and which iPhone models get it. No Apple support page read today says.
 - The "Hang up or don't reply" warning step on Android is general advice, not taken from a help page.
 
+## December 15, 2026 (evening): Stay safe, open items and safety audit
+
+Works through this track's open items (above and in the December 15 open-items section) and audits Spot fake job offers and recruiter scams (added December 15) against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool; "stored copy" dates are the tool's, in UTC.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Android "Hang up or don't reply" step (Let your phone screen scam calls and texts) | https://support.google.com/phoneapp/answer/15654065 | Stored copy, Nov 23 | **Corrected** | Google: when the likelihood of a scam is high, Scam Detection "alerts you with notification, sound, and vibration"; tap Not a scam to dismiss, or End call in the notification or at the bottom of the call screen. The step now uses Google's buttons for calls; "don't reply or tap its links" for a flagged message stays as general advice. Because the copy behind this step is older than the December 6 copy read before, the Android checked date moves to November 23, 2026 under the oldest-copy rule. |
+| Whether iPhone call screening needs Apple Intelligence, and which models | https://support.apple.com/guide/iphone/screen-and-block-calls-iphe4b3f7823/ios (both parts of the page) | Stored copy, Dec 14 | Still partial | The User Guide page names no models, iOS version, Apple Intelligence or region requirement; it only says Siri answers in the iPhone's default language. Several news sites (CNET, Engadget, TechRadar, Macworld) say it doesn't need Apple Intelligence and works on any iPhone that runs iOS 26; the log doesn't count them. The lesson makes neither claim; no change. |
+
+Brief 3.4 audit, Spot fake job offers and recruiter scams:
+
+| Finding | Change | Source |
+|---|---|---|
+| The lesson tells readers not to hand over a Social Security number or bank details, but said nothing about what to do if they already had. | Added to the Report it step: call your bank and go to IdentityTheft.gov, the FTC's site for reporting identity theft and getting a recovery plan. Source added. | https://www.identitytheft.gov/ (stored copy, Dec 15; the page's own description: report identity theft and get a recovery plan; site tags point to the FTC) |
+| Otherwise meets 3.4: "don't pay to get a job" and the fake-check and task-scam warnings follow the FTC; an assistant's "looks legitimate" is treated as an opinion and the worked example settles it outside the chat; no SSN, bank details or ID photos in the chat. | None | |
+
+Still unverified in this track:
+
+- An Apple statement on whether call screening needs Apple Intelligence, and which iPhone models get it (news sites only).
+
 ## December 14, 2026 (tool-path re-check): Health and fitness
 
 All five lessons were read in full for tool-specific menu paths and settings instructions: Prepare for a doctor visit, Understand test results and medical paperwork, Plan meals, Build a workout habit, Track how you feel. None names a menu, button or setting in a specific app, and the track has no per-tool step sections, so there was nothing to confirm against a vendor page and no `checked` date to set.
