@@ -12,6 +12,16 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
+  /* A visible keyboard focus outline everywhere. Elements that draw their own
+     focus ring (focus:outline-none + focus-visible:ring) override this, since
+     utilities come after the base layer. */
+  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 2px;
+  }
+  /* The skip link focuses <main> itself; an outline round the whole page helps no one. */
+  main[tabindex='-1']:focus, main[tabindex='-1']:focus-visible { outline: none; }
 }
 
 @keyframes lesson-pulse {

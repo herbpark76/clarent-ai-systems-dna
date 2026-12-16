@@ -16,7 +16,7 @@ import { loadGuideProgress, setLessonDone, loadToolPrefs, saveToolPref, lessonKe
 import { setPageMeta } from '../lib/seo';
 import { TRACK_CATEGORY, addItem, hasText, loadPlaybook, makeItem, savePlaybook } from '../lib/playbook';
 
-function CopyButton({ text }: { text: string }) {
+function CopyButton({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -27,13 +27,15 @@ function CopyButton({ text }: { text: string }) {
   };
   return (
     <button
+      type="button"
       onClick={copy}
       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border transition-all ${
         copied ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300' : 'border-white/10 bg-white/[0.04] text-white/60 hover:text-white hover:border-white/25'
       }`}
     >
-      {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-      {copied ? 'Copied' : 'Copy'}
+      {copied ? <Check className="w-3 h-3" aria-hidden="true" /> : <Copy className="w-3 h-3" aria-hidden="true" />}
+      <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+      {!copied && <span className="sr-only"> "{label}"</span>}
     </button>
   );
 }
@@ -65,7 +67,7 @@ function SavePromptButton({ title, text, trackSlug, source }: { title: string; t
 function SectionTitle({ icon: Icon, children, color = 'text-cyan-400' }: { icon: typeof Target; children: React.ReactNode; color?: string }) {
   return (
     <h2 className="flex items-center gap-2 text-lg font-bold text-white mb-3">
-      <Icon className={`w-[18px] h-[18px] ${color}`} />
+      <Icon className={`w-[18px] h-[18px] ${color}`} aria-hidden="true" />
       {children}
     </h2>
   );
@@ -255,18 +257,18 @@ export default function GuideLessonPage() {
   return (
     <div className="min-h-screen bg-[#080c14] text-white font-sans antialiased">
       <NavBar />
-      <div className="relative pt-14">
+      <main id="main-content" className="relative pt-14">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <Link to={`/guides/${track.slug}`} className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white/70 transition-colors group">
-              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" aria-hidden="true" />
               {track.title}
             </Link>
             <TextSizeControl />
           </div>
 
           {/* Lesson bar */}
-          <div className="mb-8 p-4 rounded-xl border border-white/[0.08] bg-white/[0.03]">
+          <nav aria-label={`Lessons in ${track.title}`} className="mb-8 p-4 rounded-xl border border-white/[0.08] bg-white/[0.03]">
             <div className="flex items-center justify-between gap-3 mb-2">
               <span className="text-xs font-semibold text-white truncate">{track.title}</span>
               <span className="text-xs text-white/60 flex-shrink-0">Lesson {index + 1} of {track.lessons.length}</span>
@@ -277,13 +279,15 @@ export default function GuideLessonPage() {
                   key={l.slug}
                   to={`/guides/${track.slug}/${l.slug}`}
                   title={l.title}
+                  aria-label={`Lesson ${i + 1}: ${l.title}${progress[lessonKey(track.slug, l.slug)] ? ' (done)' : ''}`}
+                  aria-current={i === index ? 'page' : undefined}
                   className={`h-1.5 flex-1 rounded-full transition-colors ${
                     i === index ? 'bg-cyan-400' : progress[lessonKey(track.slug, l.slug)] ? 'bg-emerald-500/70' : 'bg-white/[0.12] hover:bg-white/25'
                   }`}
                 />
               ))}
             </div>
-          </div>
+          </nav>
 
           {/* Header */}
           <h1 className="text-3xl sm:text-4xl font-bold leading-tight mb-3">{lesson.title}</h1>
@@ -346,7 +350,7 @@ export default function GuideLessonPage() {
                     <span className="text-xs font-semibold text-white/75">{p.label}</span>
                     <div className="flex items-center gap-1.5">
                       <SavePromptButton title={p.label} text={p.text} trackSlug={track.slug} source={key} />
-                      <CopyButton text={p.text} />
+                      <CopyButton text={p.text} label={p.label} />
                     </div>
                   </div>
                   <p className="px-4 py-3 text-sm text-white/70 leading-relaxed whitespace-pre-wrap">{p.text}</p>
@@ -506,7 +510,7 @@ export default function GuideLessonPage() {
             )}
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
