@@ -511,6 +511,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Make the assistant quote your letter, and delete any rule or law you can’t find yourself.',
   },
 
+  'money-and-shopping/compare-health-insurance-plans': {
+    title: 'Premium isn’t the whole price',
+    intro: 'You’re choosing between two health plans. The plans and numbers are made up.',
+    context: [{ kind: 'doc', label: 'Two plan summaries (fictional)', text: 'Plan A: premium $300 a month, deductible $6,000, out-of-pocket maximum $9,000.\nPlan B: premium $400 a month, deductible $2,000, out-of-pocket maximum $6,000.' }],
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'In a bad year that reaches the out-of-pocket maximum, which plan costs less in total?',
+        choices: [
+          { id: 'a', text: 'Plan A, because its premium is $100 a month lower.', feedback: 'Add the care costs too. Plan A: $3,600 in premiums + $9,000 = $12,600. Plan B: $4,800 + $6,000 = $10,800.' },
+          { id: 'b', correct: true, text: 'Plan B, by $1,800.', feedback: 'Right. $3,600 + $9,000 = $12,600 for Plan A and $4,800 + $6,000 = $10,800 for Plan B. In a year with only free preventive care, Plan A would cost $1,200 less.' },
+          { id: 'c', text: 'Plan A, because its deductible is the most you can pay.', feedback: 'The deductible is where the plan starts paying, not the limit. You can keep paying coinsurance until the out-of-pocket maximum.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Choose a Gold plan. Gold plans have better doctors than Silver or Bronze plans.' }],
+        prompt: 'What’s right?',
+        choices: [
+          { id: 'a', text: 'The assistant is right. Gold means better care.', feedback: 'HealthCare.gov says the metal categories have nothing to do with the quality of care.' },
+          { id: 'b', correct: true, text: 'Metal levels show how you and the plan share costs, not the quality of care.', feedback: 'Right. Compare total yearly costs and check the network instead.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Yes, your doctor almost certainly takes Plan B. Most doctors accept most plans.' }],
+        prompt: 'What do you do before enrolling?',
+        choices: [
+          { id: 'a', text: 'Trust it and enroll.', feedback: 'An assistant can’t see a plan’s current network. Out-of-network care can cost far more and doesn’t count toward the out-of-pocket maximum.' },
+          { id: 'b', correct: true, text: 'Check the plan’s provider directory or the enrollment site, or call the plan or the doctor’s office.', feedback: 'Right. On HealthCare.gov, the plan view tells you whether your doctors and drugs are covered in network.' },
+        ],
+      },
+    ],
+    wrapUp: 'Compare 12 months of premium plus what you’d pay for care, up to the out-of-pocket maximum, and check networks and drug lists at the source.',
+  },
   'money-and-shopping/check-a-car-repair-estimate': {
     title: 'What can AI tell you about this estimate?',
     intro: 'Your car squeals when it starts. The shop’s written estimate lists a drive belt replacement ($185), a coolant flush ($149) and a cabin air filter ($55). You type the lines into your assistant. Everything here is made up.',

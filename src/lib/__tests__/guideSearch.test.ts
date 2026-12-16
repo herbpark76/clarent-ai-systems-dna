@@ -18,6 +18,8 @@ describe('searchLessons', () => {
     ["my insurance company sent me a letter I don't understand", ['money-and-shopping/understand-financial-paperwork', 'organize-your-life/what-not-to-share', 'money-and-shopping/insurance-letters']],
     ['how do I hide my account number before asking AI about a bill', ['organize-your-life/prepare-a-document']],
     ['my insurance denied a claim', ['money-and-shopping/insurance-letters']],
+    ['which health insurance plan should I pick at open enrollment', ['money-and-shopping/compare-health-insurance-plans']],
+    ['compare a bronze and a silver plan', ['money-and-shopping/compare-health-insurance-plans']],
     ['the hospital bill looks too high', ['money-and-shopping/check-a-medical-bill']],
     ['my mechanic gave me an estimate for new brakes', ['money-and-shopping/check-a-car-repair-estimate']],
     ['is this car repair quote too high', ['money-and-shopping/check-a-car-repair-estimate']],

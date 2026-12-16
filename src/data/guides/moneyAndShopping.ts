@@ -577,6 +577,75 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
     {
+      slug: 'compare-health-insurance-plans',
+      title: 'Compare health insurance plans by what you’d really pay',
+      win: `You'll compare health plans by their estimated total cost for a year, not just the monthly premium, and check that your doctors and prescriptions are covered before you enroll.`,
+      minutes: 15,
+      youNeed: ['Your AI assistant', 'The plan summaries or quotes you’re choosing between', 'A rough idea of the care your household used last year'],
+      why:
+        `The plan with the lowest monthly price isn't always the cheapest. HealthCare.gov says deductibles, copayments and coinsurance can add a lot to your total yearly costs, sometimes more than the premium. AI is good at building a side-by-side table and working out what a light year, a normal year and a bad year would cost under each plan. It can't see which doctors are in a plan's network this year or what a plan covers, so those answers come from the plan or the enrollment site, and the choice is yours.`,
+      steps: [
+        { title: 'Copy the same numbers for every plan', body: `For each plan, write down the monthly premium, the deductible, the copayments and coinsurance for the care you use, and the out-of-pocket maximum. Copy them from the plan's summary or the enrollment site. Don't let AI fill in a number you didn't give it.` },
+        { title: 'Know what each number means', body: `HealthCare.gov's definitions: the premium is the monthly bill you pay even if you don't use care that month. The deductible is how much you spend for covered services and prescription drugs before the plan pays anything (free preventive services don't count). Copayments and coinsurance are what you pay each time you get care. The out-of-pocket maximum is the most you'd pay for covered services in a year; after that, the plan pays 100% of covered in-network services. Premiums, services the plan doesn't cover and out-of-network care don't count toward it.` },
+        { title: 'Price three kinds of year', body: `HealthCare.gov says to compare estimated total yearly costs, not just premiums. Ask AI to work out each plan's cost in a light year (checkups only), a normal year for your household, and a bad year that reaches the out-of-pocket maximum: 12 months of premium plus what you'd pay for care. Check every sum with a calculator.` },
+        { title: 'Check your doctors and prescriptions yourself', body: `You pay less with providers in the plan's network. On HealthCare.gov, when you view plans, the site tells you whether each plan covers your doctors and drugs in network. For a job-based or other plan, use the plan's own provider directory and drug list, or call the plan. AI doesn't know a plan's current network.` },
+        { title: 'Don’t read the metal level as quality', body: `Marketplace plans come in four categories, Bronze, Silver, Gold and Platinum, which show how you and the plan share costs. HealthCare.gov says the categories have nothing to do with the quality of care. If you qualify for extra savings based on income, you only get them with a Silver plan.` },
+        { title: 'Get the deadline from the source', body: `Enrollment dates differ for Marketplace, job-based and Medicare plans and can change. Get yours from HealthCare.gov, your state's Marketplace, your employer's benefits office or Medicare.gov, not from an assistant.` },
+        { title: 'With Medicare, ask a free counselor', body: `State Health Insurance Assistance Programs (SHIPs) give people with Medicare and their families free help choosing a plan, reviewing coverage and understanding costs. Medicare.gov links to them, has a tool for finding health and drug plans, and answers at 1-800-MEDICARE (1-800-633-4227; TTY 1-877-486-2048).` },
+      ],
+      prompts: [
+        {
+          label: 'Side-by-side costs',
+          text: `I'm comparing [number] health plans. Here are the numbers copied from each plan's summary:\n[Plan name: monthly premium, deductible, copay or coinsurance for primary care, specialist, generic drugs, emergency room and hospital stay, out-of-pocket maximum, network type]\n\nMake a table. Then estimate each plan's total cost for a year in three cases: light (preventive checkups only), normal ([describe the care you usually use]) and bad (reaching the out-of-pocket maximum). Total = 12 × monthly premium + what I'd pay for care, and what I pay for covered in-network care can't go past the out-of-pocket maximum. Show the arithmetic for every total. Don't add any number I didn't give you; write "not given" instead.`,
+        },
+        {
+          label: 'Questions for the plan',
+          text: `Write a short list of questions to ask [plan] before I enroll: whether my [types of doctors, clinic or hospital] are in network, whether my prescriptions [generic names] are on the drug list and what they'd cost, whether I need referrals to see specialists, and what counts toward the deductible. Only questions; don't answer them.`,
+        },
+      ],
+      example: {
+        setup: `Sam is choosing between two plans for next year and expects a planned knee surgery. The plans and numbers are made up.`,
+        evidence: [
+          { label: 'Plan A (fictional: Harbor Bronze)', text: `Monthly premium: $310\nDeductible: $7,500\nAfter the deductible: you pay 40%\nOut-of-pocket maximum: $9,200` },
+          { label: 'Plan B (fictional: Harbor Silver)', text: `Monthly premium: $420\nDeductible: $2,500\nAfter the deductible: you pay 30%\nOut-of-pocket maximum: $6,800` },
+        ],
+        input: `Which plan is cheaper for me next year? I'm having knee surgery in the spring.`,
+        output: `Plan A is the better deal. Its premium is $310 a month instead of $420, so you save $1,320 a year. Even with surgery, the most you'd pay with Plan A is the $7,500 deductible, so Plan A comes out ahead either way.`,
+        verdict: 'fix',
+        review: [
+          `It compared premiums and stopped. HealthCare.gov says to compare total yearly costs, and with surgery planned, Sam's year is a bad year.`,
+          `The deductible isn't the most you can pay. After it, Sam still pays 40% until the out-of-pocket maximum, which is $9,200 for Plan A.`,
+          `Worked out properly, a bad year costs $3,720 + $9,200 = $12,920 with Plan A and $5,040 + $6,800 = $11,840 with Plan B, so Plan B costs $1,080 less. In a year with only free preventive care, Plan A would be $1,320 cheaper.`,
+          `Neither answer says whether the surgeon and hospital are in each plan's network. That decides more than the table does, so Sam checks it with the plans.`,
+        ],
+        followUp: {
+          input: `Use the out-of-pocket maximum for a bad year and show the math for each plan. Also give a light year with only preventive care.`,
+          output: `Bad year (surgery reaches the out-of-pocket maximum):\nPlan A: 12 × $310 = $3,720 premium + $9,200 = $12,920\nPlan B: 12 × $420 = $5,040 premium + $6,800 = $11,840\nPlan B costs $1,080 less.\n\nLight year (preventive care only, which doesn't count toward the deductible):\nPlan A: $3,720\nPlan B: $5,040\nPlan A costs $1,320 less.\n\nBefore choosing, confirm that your surgeon, the hospital and any physical therapy are in network for the plan you pick. Out-of-network care doesn't count toward the out-of-pocket maximum.`,
+        },
+      },
+      sources: [
+        { label: 'HealthCare.gov: Comparing plans', url: 'https://www.healthcare.gov/choose-a-plan/comparing-plans/' },
+        { label: 'HealthCare.gov: Your total costs for health care', url: 'https://www.healthcare.gov/choose-a-plan/your-total-costs/' },
+        { label: 'HealthCare.gov: The "metal" categories', url: 'https://www.healthcare.gov/choose-a-plan/plans-categories/' },
+        { label: 'HealthCare.gov: Out-of-pocket maximum/limit', url: 'https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/' },
+        { label: 'Medicare.gov: Talk to someone (SHIP counseling)', url: 'https://www.medicare.gov/talk-to-someone' },
+      ],
+      checkWork: [
+        'Check every number in the table against the plan summaries. AI can swap two plans’ figures or misread a column.',
+        'Redo the totals with a calculator. Twelve months of premium plus the out-of-pocket maximum is the most you’d pay for covered in-network care in a year.',
+        'Confirm doctors, hospitals and prescriptions with the plan or the enrollment site. AI can’t see a plan’s current network or drug list.',
+        'Get deadlines and plan rules from HealthCare.gov, your employer or Medicare.gov, not from an assistant.',
+      ],
+      privacy: `Plan numbers and a rough description of the care you use are enough. Leave out names, member IDs, Social Security numbers and income documents, and describe a condition in general terms ("a planned knee surgery") rather than pasting medical records. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
+      tryIt: `Before your next enrollment period, copy the numbers for your current plan and one alternative, and compare a light year, a normal year and a bad year.`,
+      related: [
+        { href: '/guides/money-and-shopping/insurance-letters', label: 'Understand an insurance letter or denial' },
+        { href: '/guides/money-and-shopping/check-a-medical-bill', label: 'Check a medical bill before you pay it' },
+        { href: '/guides/email-and-work/after-a-job-loss', label: 'Get organized after a job loss' },
+      ],
+      goDeeper: { href: '/concepts/tool-calling', label: 'Why AI uses calculators: tool calling' },
+    },
+    {
       slug: 'check-a-car-repair-estimate',
       title: 'Check a car repair estimate before you approve it',
       win: `You'll understand each line of a repair estimate, know what to ask the shop, and decide whether a second opinion is worth it.`,

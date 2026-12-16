@@ -33,6 +33,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'money-and-shopping/plan-a-savings-goal': 'save money savings goal trip emergency fund monthly',
   'money-and-shopping/check-a-medical-bill': 'medical bill hospital bill doctor bill explanation of benefits EOB insurance claim overcharged itemized bill surprise bill billing error',
   'money-and-shopping/insurance-letters': 'insurance letter denial denied claim appeal coverage prior authorization renewal notice policy change health insurance',
+  'money-and-shopping/compare-health-insurance-plans': 'compare health insurance which insurance is cheaper open enrollment marketplace healthcare.gov obamacare aca employer benefits premium deductible copay coinsurance out-of-pocket maximum bronze silver gold platinum metal level in-network providers covered prescriptions drug list formulary medicare ship total yearly cost',
   'money-and-shopping/check-a-car-repair-estimate': 'car auto vehicle truck mechanic garage shop brakes oil change dealership service overcharged second opinion recall car warranty check engine light warning light',
   'money-and-shopping/before-you-sign-a-contract': 'contract lease agreement terms and conditions fine print sign signing gym membership phone plan rental landlord auto-renew automatic renewal cancellation fee clause cooling-off',
   'money-and-shopping/plan-a-major-purchase': 'big purchase major purchase expensive buy a car used car dealer new appliance refrigerator mattress laptop tv financing monthly payment extended warranty protection plan add-ons total cost',
