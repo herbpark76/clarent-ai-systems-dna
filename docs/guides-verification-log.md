@@ -227,6 +227,29 @@ Still unverified in this track:
 - Whether the free Copilot accepts document uploads (Microsoft's page doesn't cover it).
 - Which Claude plans can upload files (the page doesn't say).
 
+## December 15, 2026 (evening): Email and work, open items and safety audit
+
+Works through this track's open items (above and in the December 15 open-items section) and audits Get organized after a job loss (added December 15) against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool; "stored copy" dates are the tool's, in UTC.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Which Claude plans can upload files (Get through long documents) | https://support.claude.com/en/articles/8241126-upload-files-to-claude; https://support.claude.com/en/articles/8602283-about-free-claude-usage (search excerpt) | No date ("Updated over a week ago") | Still unverified | The upload page names no plans except an Enterprise size rule ("your limit may be 30MB or lower" if the organization checks uploads). The free-usage article excerpt is about session limits only. Free-plan uploads are stated only by news sites (Engadget, TechRadar), which the log doesn't count. The lesson already says limits differ by plan; no change. |
+| Microsoft's file-upload topic: snippet and stored copy disagreed | https://support.microsoft.com/en-us/topic/file-upload-in-microsoft-copilot-8b7bf432-9576-4b16-9dee-6c19a4169e62 | Stored copy, Dec 15 (page metadata: updated November 10, 2026) | Resolved | A fresh copy agrees with the earlier stored copy: the page covers Copilot for work or school and Copilot in Microsoft 365 Personal, Family, Premium and Pro, gives no file counts or sizes, and sends free-app users to a separate article. The 20-file / 50 MB snippet isn't on the current page. The lesson gives no Copilot numbers; no change. |
+| CareerOneStop "Recover after a layoff" | https://www.careeronestop.org/ResourcesFor/WorkersLaidOff/recover-after-a-layoff.aspx | n/a | Still unverified | Refused the fetch tool again (robots). The lesson keeps using the Unemployment Benefits Finder help page. |
+
+Brief 3.4 audit, Get organized after a job loss:
+
+| Finding | Change | Source |
+|---|---|---|
+| The lesson listed the final paycheck as a date to track but never said its timing depends on state law, or where to turn if it doesn't arrive. | Added to the first step: federal law doesn't require immediate payment, some states do; if the regular payday has passed unpaid, contact the state labor department or the Wage and Hour Division. Source added. | https://www.dol.gov/general/topic/wages/lastpaycheck (no date given): "Employers are not required by federal law to give former employees their final paycheck immediately"; "Some states, however, may require immediate payment." |
+| "A site that asks for [a fee] is a scam" went one step past CareerOneStop's statement that no official program charges a fee. | Now: "a site that asks for one isn't your state's official site." | CareerOneStop help page (December 15 row above) |
+| Everything else meets 3.4: deadlines checked against the notice, state site and HealthCare.gov; the worked example catches wrong COBRA and Marketplace windows and a false "not taxed" claim; 988 and 911; no investment or tax advice in the budget prompt; no logins or SSNs in the chat. | None | |
+
+Still unverified in this track:
+
+- Which Claude plans can upload files (no official page names plans).
+- CareerOneStop's "Recover after a layoff" page (refuses the fetch tool).
+
 ## December 14, 2026 (tool-path re-check): Money and shopping
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
