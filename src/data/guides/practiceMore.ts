@@ -1001,6 +1001,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Use AI to understand the terms; leave decisions about what a result means for you to your care team.',
   },
 
+  'health-and-fitness/when-to-get-help-now': {
+    title: 'Call, or keep typing?',
+    intro: 'Three moments at home. The people are made up. In real life, when in doubt, call.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'you', label: 'What you see', text: 'Your neighbor is suddenly confused. When she smiles, one side of her face droops, and one arm drifts down when she raises both.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Ask an assistant what could cause it.', feedback: 'These are stroke signs on the CDC’s B.E. F.A.S.T. check. Every minute spent typing is a minute lost.' },
+          { id: 'b', text: 'Drive her to the hospital yourself. It’s faster.', feedback: 'The CDC says not to drive to the hospital or let someone drive you. Call for an ambulance.' },
+          { id: 'c', correct: true, text: 'Call 911 right away and note the time the symptoms started.', feedback: 'Right. The time helps the care team choose treatment.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'you', label: 'What happened', text: 'Your grandson may have swallowed something from under the sink. He’s breathing and seems fine so far.' }],
+        prompt: 'What’s the right first step?',
+        choices: [
+          { id: 'a', correct: true, text: 'Call Poison Help at 1-800-222-1222 now.', feedback: 'Right. Don’t wait for signs of poisoning. If he stops breathing, call 911.' },
+          { id: 'b', text: 'Watch him for an hour and call if symptoms appear.', feedback: 'Poison Help says not to wait for signs of poisoning before calling.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Chest tightness and an aching jaw after shoveling snow is probably muscle strain. Rest and take a pain reliever.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Follow it. The explanation makes sense.', feedback: 'Chest discomfort and jaw pain are on the CDC’s list of heart attack symptoms. The CDC says to call 911 immediately.' },
+          { id: 'b', correct: true, text: 'Call 911 now.', feedback: 'Right. A plausible explanation from a chat isn’t a reason to wait.' },
+        ],
+      },
+    ],
+    wrapUp: 'Heart attack or stroke signs: 911. Possible poisoning: 1-800-222-1222, or 911 if they aren’t breathing. Crisis: 988. Call first; ask questions later.',
+  },
   'health-and-fitness/after-a-hospital-stay': {
     title: 'Home from the hospital',
     intro: 'You’re helping a parent who was just discharged. The medicines are lettered and the details are made up.',

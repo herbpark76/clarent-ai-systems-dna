@@ -39,6 +39,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'money-and-shopping/before-you-sign-a-contract': 'contract lease agreement terms and conditions fine print sign signing gym membership phone plan rental landlord auto-renew automatic renewal cancellation fee clause cooling-off',
   'money-and-shopping/plan-a-major-purchase': 'big purchase major purchase expensive buy a car used car dealer new appliance refrigerator mattress laptop tv financing monthly payment extended warranty protection plan add-ons total cost',
   'health-and-fitness/prepare-for-appointments': 'doctor visit appointment prepare questions symptoms',
+  'health-and-fitness/when-to-get-help-now': 'emergency is this an emergency should I call 911 when to call 911 ambulance heart attack signs chest pain stroke signs face drooping slurred speech be fast poison poisoning swallowed poison control poison help 988 crisis suicide urgent serious symptoms wait and see emergency numbers fridge card',
   'health-and-fitness/understand-medical-paperwork': 'lab results blood test medical report explain doctor letter medical bill',
   'health-and-fitness/after-a-hospital-stay': 'hospital discharge leaving the hospital home from hospital after surgery caregiver medication list medicines schedule follow-up appointment observation status medicare appeal discharged too soon home health care',
   'health-and-fitness/meal-planning': 'meal plan dinners food recipes allergy diet grocery',

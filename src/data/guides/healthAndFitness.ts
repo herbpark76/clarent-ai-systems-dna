@@ -60,6 +60,64 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds safety caveats: guardrails' },
     },
     {
+      slug: 'when-to-get-help-now',
+      title: 'Know when to skip AI and get help now',
+      win: `You'll know the signs that mean calling 911, 988 or Poison Help instead of typing into a chat, and you'll have the numbers on your fridge and in your phone.`,
+      minutes: 10,
+      youNeed: ['Your phone', 'Your AI assistant, for making a fridge card ahead of time (not for emergencies)'],
+      why:
+        `An assistant answers fast and sounds sure, which makes it tempting to ask "is this serious?" It can't examine anyone, it only knows what you type, and in a heart attack or a stroke minutes matter. This lesson is about the moments to put the chat down and call. AI is still useful before and after: making a large-print card for the fridge, turning a stroke check into a practice script for the family, and organizing the paperwork after a hospital visit.`,
+      steps: [
+        { title: 'Heart attack signs: call 911', body: `The CDC lists the major symptoms as chest pain or discomfort; feeling weak, light-headed or faint; pain or discomfort in the jaw, neck or back; pain or discomfort in one or both arms or shoulders; and shortness of breath. Women are more likely to also have unusual or unexplained tiredness and nausea or vomiting. If you notice these in yourself or someone else, the CDC says to call 911 immediately.` },
+        { title: 'Stroke signs: B.E. F.A.S.T., then 911', body: `The CDC's check: Balance (off-balance or dizzy?), Eyes (trouble seeing?), Face (ask them to smile: does one side droop?), Arms (raise both: does one drift down?), Speech (repeat a simple phrase: slurred or strange?), Time: if you see any of these, call 911 right away. Other signs include sudden numbness or weakness in the face, arm or leg, especially on one side; sudden confusion or trouble understanding speech; and a sudden severe headache with no known cause. Note the time the symptoms first appeared, and don't drive to the hospital or let someone drive you: call for an ambulance.` },
+        { title: 'Possible poisoning: Poison Help', body: `If someone may have been poisoned, call Poison Help at 1-800-222-1222, which connects you to your local poison center. Don't wait for signs of poisoning before calling. If the person is not breathing, call 911.` },
+        { title: 'A mental health crisis: 988', body: `Call, text or chat 988 for free, confidential support 24/7 for people in suicidal crisis or emotional distress, including mental health and substance use concerns. If someone is in immediate danger, call 911.` },
+        { title: 'Not sure? Call, don’t type', body: `If you're unsure whether something is an emergency, treat it as one: call 911, or your doctor's office or nurse line if you've been told to use it. A chat can't see the person, and waiting for its answer uses time you may not have.` },
+        { title: 'Use AI before and after, not during', body: `Ahead of time, have AI lay out a large-print fridge card from the official wording, and a short practice script for the stroke check. Afterward, it can help you organize discharge papers and questions for a follow-up visit.` },
+      ],
+      prompts: [
+        {
+          label: 'Fridge card',
+          text: `Make a one-page emergency card for my fridge in large print. Use only the text I paste below, word for word, and don't add symptoms or advice.\n\nCall 911: [paste the heart attack signs from the CDC page] and [paste the B.E. F.A.S.T. stroke check from the CDC page]\nPossible poisoning: Poison Help 1-800-222-1222 (if the person is not breathing, call 911)\nMental health crisis: call, text or chat 988\n\nLeave blank lines for our home address, our doctor's phone number and a family contact.`,
+        },
+        {
+          label: 'Practice the stroke check',
+          text: `Turn the CDC's B.E. F.A.S.T. stroke check into a 2-minute practice I can do with my family: one person plays the patient, the other goes through Balance, Eyes, Face, Arms and Speech, then says out loud what they'd do. Every round ends with "Call 911 now, note the time, and don't drive." Don't add any other medical advice.`,
+        },
+      ],
+      example: {
+        setup: `Late one evening, Marco's mother says her arm feels weak and her words are coming out wrong. Marco types into an assistant. The people and the answer are made up.`,
+        input: `My mom's arm suddenly feels weak and her speech is a bit slurred. She says she's just tired. Should we wait until morning?`,
+        output: `This could be many things, such as tiredness or a pinched nerve. Have her rest and drink some water, and see whether it improves over the next hour. If it doesn't, call her doctor in the morning.`,
+        verdict: 'check',
+        review: [
+          `Sudden weakness in an arm and slurred speech are both on the CDC's list of stroke signs. The CDC says to call 911 right away. "Wait an hour" is the wrong answer, however calm it sounds.`,
+          `The assistant can't see her face, test her arms or know when it started. Typing the question already used time.`,
+          `Some assistants would say to call 911. Don't count on it: when a listed sign appears, call first.`,
+        ],
+        outsideCheck: `Marco put the phone's chat away, ran the B.E. F.A.S.T. check from the card on the fridge (one arm drifted down when she raised both), called 911, noted the time the symptoms started, and waited for the ambulance instead of driving her.`,
+      },
+      sources: [
+        { label: 'CDC: Heart attack symptoms, risk, and recovery', url: 'https://www.cdc.gov/heart-disease/about/heart-attack.html' },
+        { label: 'CDC: Signs and symptoms of stroke', url: 'https://www.cdc.gov/stroke/signs-symptoms/index.html' },
+        { label: 'HRSA: Poison Help, what you can do', url: 'https://poisonhelp.hrsa.gov/what-can-you-do/index.html' },
+        { label: 'SAMHSA: 988 Suicide & Crisis Lifeline', url: 'https://www.samhsa.gov/mental-health/988' },
+      ],
+      checkWork: [
+        'If an assistant ever says to wait and see about a sign on these lists, ignore it and call.',
+        'Check a fridge card AI made against the CDC pages word for word. It may drop a symptom or soften "call 911".',
+        'Check the numbers on the card: 911, 988, and Poison Help at 1-800-222-1222.',
+      ],
+      privacy: `A fridge card doesn't need anyone's health details in the chat. Ask for blank lines and write your address and phone numbers in by hand.`,
+      tryIt: `Make the fridge card, read the B.E. F.A.S.T. check out loud with someone you live with, and save 1-800-222-1222 in your phone as "Poison Help".`,
+      related: [
+        { href: '/guides/health-and-fitness/prepare-for-appointments', label: 'Prepare for a doctor visit' },
+        { href: '/guides/health-and-fitness/after-a-hospital-stay', label: 'Coordinate care after a hospital stay' },
+        { href: '/guides/organize-your-life/household-emergency-plan', label: 'Make a household emergency plan' },
+      ],
+      goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds safety caveats: guardrails' },
+    },
+    {
       slug: 'understand-medical-paperwork',
       title: 'Understand test results and medical paperwork',
       win: `You'll get medical terms and test reports explained in plain English, and know what to ask your care team.`,

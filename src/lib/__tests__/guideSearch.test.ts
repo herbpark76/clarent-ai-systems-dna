@@ -37,6 +37,8 @@ describe('searchLessons', () => {
     ['my dog is sick', ['home-and-family/prepare-for-a-vet-visit']],
     ['deal with my emails', ['organize-your-life/tame-your-inbox']],
     ['prepare for a doctor visit', ['health-and-fitness/prepare-for-appointments']],
+    ['what are the signs of a stroke', ['health-and-fitness/when-to-get-help-now']],
+    ['my child swallowed something should I call poison control', ['health-and-fitness/when-to-get-help-now']],
     ['how can I save money', ['money-and-shopping/simple-budget']],
     ['get my tax documents ready', ['money-and-shopping/get-organized-for-tax-season']],
     ['what do I need to file my taxes', ['money-and-shopping/get-organized-for-tax-season']],
