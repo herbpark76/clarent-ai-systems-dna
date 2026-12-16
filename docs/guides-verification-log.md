@@ -88,6 +88,24 @@ Rules for keeping this honest:
 | Claude web composer shows a voice (sound-wave) button | Screenshot in Chrome, paid account | Partial | First 5 minutes now says voice is in the phone app "and on the web for many accounts". Not confirmed on a free web account. |
 | Poultry safe minimum 165°F; beef/pork/veal/lamb steaks, chops and roasts 145°F with a 3-minute rest | https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart | Verified | Used in the "Cook from what you have" practice question. |
 
+## December 15, 2026 (night): new lesson, Compare health insurance plans by what you'd really pay
+
+New lesson in Money and shopping (`money-and-shopping/compare-health-insurance-plans`), from the brief's section 7 ("Insurance comparisons"). It sits beside the December 12 insurance-letter and medical-bill entries so that the eight new-lesson PRs of December 15 each touch a different part of this file. Each source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. "Page copy" is the date of the stored copy the tool returned (UTC); "no date" means the tool showed none. The lesson has no per-tool step sections, so no `checked` date is shown on the site. Plans, premiums and the surgery in the worked example and practice question are made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Premium is the monthly bill even if you don't use care; out-of-pocket costs include the deductible; think about both; you pay less in network; HealthCare.gov's plan view says whether each plan covers your doctors and drugs in network; four metal categories show how you and the plan share costs and have nothing to do with quality of care | https://www.healthcare.gov/choose-a-plan/comparing-plans/ | Dec 15 | Verified | The page shows no date; it was written for 2027 enrollment. The lesson gives no enrollment dates and tells readers to get them from the source. |
+| Deductible: what you spend for covered services and drugs before the plan pays anything (free preventive services excluded); copays and coinsurance are paid each time you get care; out-of-pocket maximum is the most you'll spend for covered services in a year, then the plan pays 100%; compare estimated total yearly costs, not just premiums; deductibles, copays and coinsurance can add more than the premium | https://www.healthcare.gov/choose-a-plan/your-total-costs/ | Dec 15 | Verified | |
+| Bronze, Silver, Gold, Platinum share costs differently; categories have nothing to do with quality of care; income-based extra savings come only with a Silver plan | https://www.healthcare.gov/choose-a-plan/plans-categories/ | Dec 15 | Verified | The page's percentage table isn't repeated in the lesson. |
+| Out-of-pocket maximum: the most you pay for covered services in a plan year; after it the plan pays 100% of covered in-network benefits; premiums, uncovered services and out-of-network care don't count toward it | https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/ | no date | Verified | The page also lists 2026 and 2027 Marketplace limits; the lesson doesn't state them because they change every year. |
+| SHIPs give people with Medicare and their families free counseling to choose a plan, review coverage and understand costs; Medicare.gov links to a tool to find health and drug plans; 1-800-MEDICARE (1-800-633-4227), TTY 1-877-486-2048 | https://www.medicare.gov/talk-to-someone | no date | Verified | The page doesn't say "unbiased" and doesn't name "Plan Finder", so the lesson uses neither word. |
+| "Total = 12 × premium + what you pay for care, up to the out-of-pocket maximum" | HealthCare.gov total-costs and glossary pages above | n/a | Verified (arithmetic) | The worked example's totals were recomputed: $3,720 + $9,200 = $12,920; $5,040 + $6,800 = $11,840; difference $1,080. Practice: $12,600 vs $10,800. |
+| Get enrollment deadlines from HealthCare.gov, a state Marketplace, an employer or Medicare.gov; use a job-based plan's own provider directory and drug list | none | n/a | General advice | Not from a single official page. |
+
+Still unverified in this section:
+
+- Job-based plan rules and enrollment windows: they vary by employer and no employer-plan page was read. The lesson sends readers to their benefits office.
+
 ## December 12, 2026 (evening): outside review follow-up
 
 An outside review (ChatGPT, Dec 12) flagged deadline, privacy and clarity issues. Each consequential finding was re-checked against the official source before changing the site.
@@ -104,6 +122,24 @@ An outside review (ChatGPT, Dec 12) flagged deadline, privacy and clarity issues
 | FTC contractor warning signs are "pay everything up front or accept only cash"; some states limit down payments | https://consumer.ftc.gov/articles/how-avoid-home-improvement-scam | Confirmed. The worked example no longer claims B "matches" two signs. |
 | Cooling-Off Rule: Saturday counts; midnight of the third business day; exclusions; cancel in writing, postmarked, certified mail | https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help | Confirmed. Added as its own step. |
 | After paying a scammer: contact the gift card issuer, wire service, payment app or crypto exchange used | https://consumer.ftc.gov/articles/what-do-if-you-were-scammed | Confirmed. Family safety card updated. |
+
+## December 15, 2026 (night): new lesson, Lock down your most important accounts
+
+New lesson in Stay safe (`stay-safe/secure-your-accounts`). The phishing lesson has one line on two-step verification; this lesson covers passwords, password managers, two-step methods, codes and updates in full, and links back to it. It's placed here, away from the other new-lesson sections and from the ends of the track tool-path sections (where the December 16 re-check PRs add theirs), so that all of these PRs merge cleanly. Each source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. "Page copy" is the date of the stored copy the tool returned (UTC); "unknown" means the tool said the copy date was unknown. The lesson names no menu in a specific app, so no `checked` date is shown on the site. The password and messages in the worked example and practice question are made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Strong password: at least 16 characters, random (mixed-case letters, numbers and symbols, or a passphrase of 5 to 7 random words), unique (one account only); a good password manager creates, stores and fills in passwords so you remember one | https://www.cisa.gov/secure-our-world/require-strong-passwords | unknown | Verified | The address https://www.cisa.gov/secure-our-world/use-strong-passwords failed for the fetch tool; this is the page that loaded. The page doesn't mention passkeys, so the lesson doesn't either (the search tags include "passkey" only so people searching for it land here). The page shows no date. |
+| Turn on MFA for every account that offers it; Settings may be called Account Settings, Settings & Privacy or similar; the option may be called two-factor authentication, two-step authentication or similar | https://www.cisa.gov/secure-our-world/turn-mfa | unknown | Verified | The page is part of the Secure Our World campaign on cisa.gov; the lesson attributes it to CISA's Secure Our World guidance. |
+| Turn on automatic updates; install all updates, especially web browsers and antivirus; install critical updates as soon as possible rather than "Remind me later" | https://www.cisa.gov/secure-our-world/update-software | unknown | Verified | The page doesn't cover fake update pop-ups, so the lesson doesn't. |
+| Start with the most sensitive accounts (bank, credit cards, email, social media, tax filing sites, payment apps), then others such as shopping; security key strongest, then authenticator app (code or push), text or email codes better than nothing; SIM swap risk; don't share a verification code with someone if you didn't contact them first | https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts | Dec 14 | Verified | Page last modified October 11, 2024. |
+| Avoid common phrases, song lyrics or movie quotes; choose a reputable password manager by reading expert reviews and give it a strong password; avoid security questions with answers that are easy to find; if needed, use random, long answers that are unique to the site | https://consumer.ftc.gov/articles/password-checklist | Dec 15 | Verified | Page last modified May 8, 2026. The FTC page says "at least 15 characters"; the lesson uses CISA's 16, the stricter figure. |
+| Contact the company using a number or website you know is real | https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages | not re-read | Verified earlier | Confirmed December 12 (see that section). Not re-read today. |
+| Keep security answers in a password manager; don't ask an assistant to invent or check a password; a notes app isn't a password manager | none | n/a | General advice | Not from an official page. |
+
+Still unverified in this section:
+
+- Passkeys: no official U.S. government page about them was read, so the lesson doesn't describe them.
 
 ## December 12, 2026 (night): re-review follow-up
 
@@ -178,6 +214,31 @@ Still unverified in this track:
 - That iPhone scans save as PDF, and that Drive search finds text in scans.
 - Gemini Personal context steps on the phone.
 
+## December 15, 2026 (evening): Organize your life, open items and safety audit
+
+Works through the "Still unverified" list above and audits the household emergency plan lesson (added December 15) against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool, which returns a summary with quotes. "Stored copy" dates are the tool's, in UTC; "no date" means the tool showed none. Claude in Chrome was not connected (tried several times), so no help center was opened in a browser.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| ChatGPT training and Temporary Chat steps (lesson 3) | https://help.openai.com/en/articles/7730893-data-controls-faq, https://help.openai.com/en/articles/8914046-temporary-chat-faq | Stored copies, date unknown | Still unverified | The tool served old copies with no date. The Temporary Chat copy still describes the feature as rolling out "this week" and doesn't mention Personalized or Unpersonalized, so it predates the December 12 live reading and can't confirm or contradict it. The data-controls copy matches the web path (profile icon, Settings, Data Controls, "Improve the model for everyone") but gives older phone paths (iOS: three dots; Android: three lines). Nothing changed; the ChatGPT checked date stays December 11. Needs a browser. |
+| Outlook Copilot button names (Tame your inbox) | https://support.microsoft.com/en-us/outlook/welcome-to-copilot-in-outlook | No date (page metadata: updated November 26, 2026) | **Corrected** | Summary: "Summary by Copilot" box at the top of the thread in new Outlook, Summarize in classic Outlook (matched). Drafting: the page describes a new message, Copilot icon in the toolbar, then Draft (new Outlook) or Draft with Copilot (classic), then Generate. The lesson said to start a reply and choose Draft with Copilot; it now follows the page. The page doesn't describe drafting a reply, so the lesson no longer does. Help link now points to this page; the plans page moved to the lesson's sources. Outlook checked date: December 15, 2026 (the plans page copy is also December 15). |
+| Naming people and pets in iPhone Photos (Find photos faster) | https://support.apple.com/en-us/108795 | Stored copy, Dec 14 (page published January 16, 2026) | Verified | Collections, People & Pets, tap the thumbnail, Name This Person (or Name This Pet from a photo), Done. Step now names the buttons. Every iPhone step in the section is now confirmed, so the iPhone checked date is set to December 13, 2026, the oldest copy behind it (Duplicates page, 102260). Apple page added to sources. |
+| Google Photos "Delete from device" keeps the cloud copy; iCloud warning for iPhone users | https://support.google.com/photos/answer/6128858?co=GENIE.Platform%3DiOS | No date | Still partial | The iPhone version gives the same steps (More, Delete from device) but, like the Android copy, doesn't say the Google Photos copy stays, and never mentions iCloud. The iCloud warning rests on Apple's page (108782: deleting with iCloud Photos on deletes everywhere). No change; Android checked date stays December 11. |
+| iPhone scans save as PDF (Get your documents in order) | https://support.apple.com/guide/iphone/scan-text-and-documents-iphd81075862/ios | Stored copy, Dec 14 | Still unverified | That page is about Preview ("create a PDF by scanning"), not Notes or Files. Only news sites (Macworld, MacRumors) say Files scans save as PDF. No change; iPhone checked date stays December 11. |
+| Drive search finds text in scans | https://support.google.com/a/users/answer/9308649 | Stored copy, Nov 21 | Verified (Workspace guide) | "Search for text in PDFs and images you've stored in Google Drive", including scanned documents. This is the Google Workspace Learning Center, the same audience as the scanning page the lesson already cites. Step reworded to attribute it ("Google says…"), page added to sources. With every Android step now confirmed, the Android checked date is set to October 10, 2026, the oldest copy behind it (the scanning page). |
+| Gemini Personal context on the phone (Pick your assistant) | https://support.google.com/gemini/answer/16413516?co=GENIE.Platform%3DAndroid | No date | Verified (Android) | Android app: Menu, profile picture or initial, Personal context, Add, Submit. Added to step 1. The iPhone tab showed no steps, so the lesson gives none for iPhone. Gemini checked date stays December 15. |
+| ready.gov/plan (household emergency plan) | https://www.ready.gov/plan | n/a | Still unverified | Failed at the site again. |
+| "A short text may get through when a call won't" | https://ready.gov/kids/make-a-plan; https://www.fcc.gov/fcc-fema-emergency-tips (search excerpt; the FCC page and its consumer guide failed at the site) | Stored copy, date unknown (page last updated June 9, 2023) | Verified | The Ready.gov family page, already the lesson's source, says "Text, don't talk": phone lines may be tied up and texting leaves them open for emergency workers. It also suggests meeting places in the house, the neighborhood and outside town, which closes the December 15 note that this rested on a search excerpt. The FCC excerpt says texts may go through when calls may not, and to keep calls brief. The lesson already says to call 911 for life-threatening emergencies. No text change. |
+
+Brief 3.4 audit, Make a household emergency plan: meets it. Generator advice follows CPSC (outdoors, 20 feet, never in a garage, never refuel while running); CO and smoke alarms with monthly tests; 911 for life-threatening emergencies; local evacuation routes left to local officials; no documents or ID numbers in the chat; the privacy line says temporary chats aren't zero retention; the worked example catches an unsafe generator answer, candles and a water-math error. No change.
+
+Still unverified in this track:
+
+- ChatGPT training and Temporary Chat steps in lesson 3 (needs a browser; the fetch tool only has undated, older copies).
+- That Google Photos' "Delete from device" keeps the cloud copy (not stated on either version of Google's page).
+- That iPhone Files scans save as PDF (no Apple page found that says so).
+- https://www.ready.gov/plan (fails at the site).
+
 ## December 14, 2026 (tool-path re-check): Email and work
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). "Live" means the page was opened directly on December 14 (OpenAI's help center refuses the fetch tool, so those pages were opened in Chrome). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
@@ -202,6 +263,29 @@ Still unverified in this track:
 - Whether the free Copilot accepts document uploads (Microsoft's page doesn't cover it).
 - Which Claude plans can upload files (the page doesn't say).
 
+## December 15, 2026 (evening): Email and work, open items and safety audit
+
+Works through this track's open items (above and in the December 15 open-items section) and audits Get organized after a job loss (added December 15) against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool; "stored copy" dates are the tool's, in UTC.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Which Claude plans can upload files (Get through long documents) | https://support.claude.com/en/articles/8241126-upload-files-to-claude; https://support.claude.com/en/articles/8602283-about-free-claude-usage (search excerpt) | No date ("Updated over a week ago") | Still unverified | The upload page names no plans except an Enterprise size rule ("your limit may be 30MB or lower" if the organization checks uploads). The free-usage article excerpt is about session limits only. Free-plan uploads are stated only by news sites (Engadget, TechRadar), which the log doesn't count. The lesson already says limits differ by plan; no change. |
+| Microsoft's file-upload topic: snippet and stored copy disagreed | https://support.microsoft.com/en-us/topic/file-upload-in-microsoft-copilot-8b7bf432-9576-4b16-9dee-6c19a4169e62 | Stored copy, Dec 15 (page metadata: updated November 10, 2026) | Resolved | A fresh copy agrees with the earlier stored copy: the page covers Copilot for work or school and Copilot in Microsoft 365 Personal, Family, Premium and Pro, gives no file counts or sizes, and sends free-app users to a separate article. The 20-file / 50 MB snippet isn't on the current page. The lesson gives no Copilot numbers; no change. |
+| CareerOneStop "Recover after a layoff" | https://www.careeronestop.org/ResourcesFor/WorkersLaidOff/recover-after-a-layoff.aspx | n/a | Still unverified | Refused the fetch tool again (robots). The lesson keeps using the Unemployment Benefits Finder help page. |
+
+Brief 3.4 audit, Get organized after a job loss:
+
+| Finding | Change | Source |
+|---|---|---|
+| The lesson listed the final paycheck as a date to track but never said its timing depends on state law, or where to turn if it doesn't arrive. | Added to the first step: federal law doesn't require immediate payment, some states do; if the regular payday has passed unpaid, contact the state labor department or the Wage and Hour Division. Source added. | https://www.dol.gov/general/topic/wages/lastpaycheck (no date given): "Employers are not required by federal law to give former employees their final paycheck immediately"; "Some states, however, may require immediate payment." |
+| "A site that asks for [a fee] is a scam" went one step past CareerOneStop's statement that no official program charges a fee. | Now: "a site that asks for one isn't your state's official site." | CareerOneStop help page (December 15 row above) |
+| Everything else meets 3.4: deadlines checked against the notice, state site and HealthCare.gov; the worked example catches wrong COBRA and Marketplace windows and a false "not taxed" claim; 988 and 911; no investment or tax advice in the budget prompt; no logins or SSNs in the chat. | None | |
+
+Still unverified in this track:
+
+- Which Claude plans can upload files (no official page names plans).
+- CareerOneStop's "Recover after a layoff" page (refuses the fetch tool).
+
 ## December 14, 2026 (tool-path re-check): Money and shopping
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). This track has no per-tool step sections, so no `checked` dates are shown on the site; the evidence is recorded here.
@@ -218,6 +302,23 @@ Still unverified in this track:
 
 - The Play Store app path to subscriptions (profile picture > Payments & subscriptions): not on Google's help page today.
 - "Most bank apps can export a month of transactions as a spreadsheet (CSV)": general, varies by bank, no single official page.
+
+## December 15, 2026 (evening): Money and shopping, open items and safety audit
+
+Works through this track's open items (above, in the December 15 open-items section, and the DOE address from the energy-bill lesson) and audits Understand your energy bill and lower it (added December 15) against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool or read in search results, as noted.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| The Subscriptions item inside the Play Store app's Payments & subscriptions menu (Find and cut forgotten subscriptions) | https://support.google.com/googleplay/answer/7018481 (read in search results) | Search result text | Verified | Google's own page text, in its "Restart or resubscribe" steps: open the Google Play app, tap your Profile icon at the top right, tap Payments & subscriptions, then Subscriptions. The fetch tool's copies on December 14 and 15 showed only the play.google.com link, so this rests on Google's wording in a search excerpt. The step now gives the full app path without "usually"; the web address stays first. |
+| Settings > Google > Manage your Google Account > Payments & subscriptions | same page (search excerpt, "Find a subscription") | Search result text | Still not added | A search excerpt shows a "Find a subscription" section starting from the Settings app, but cuts off after "Manage your Google Account". The lesson doesn't need a third route. |
+| "Most bank apps can export a month of transactions as a spreadsheet (CSV)" (Build a simple budget) | none | n/a | **Reworded** | No official page covers every bank, so the claim is now "Many banks let you download a month of transactions as a spreadsheet (CSV file)…; if yours doesn't, copy the list from your statement." General advice, not attributed. |
+| DOE thermostat page at its English address (energy-bill lesson) | https://www.energy.gov/energysaver/thermostats | n/a | Still unverified | Failed at the site again. The lesson keeps linking the Spanish-locale address whose English text was read on December 15. |
+
+Brief 3.4 audit, Understand your energy bill and lower it: meets it. The worked example's arithmetic checks out (410 kWh more, about 41%, about $58 at $0.142); the heat-pump caution and the "as much as 10%" wording follow DOE; space heaters follow CPSC; assistance and shutoff rules are left to the state and the utility; the utility-scam advice follows the FTC; savings estimates are called guesses and checked against later bills; no account numbers in the chat. No change.
+
+Still unverified in this track:
+
+- DOE's thermostat page at its English address (refuses the fetch tool; content read at the Spanish-locale address).
 
 ## December 14, 2026 (tool-path re-check): Home and family
 
@@ -242,6 +343,27 @@ Still unverified in this track:
 
 - Copilot's age rule for the new app (the only Microsoft article covers the older app).
 - "A photo of the fridge works with most assistants" is general, with no menu path; image upload was checked for the First 5 minutes page on December 11, not again today.
+
+## December 15, 2026 (evening): Home and family, open items and safety audit
+
+Works through this track's open items (above, in the move/party section and the backlog notes) and audits Plan a move and Plan a party or family gathering (both added December 15) against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool; "stored copy" dates are the tool's, in UTC.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Whether USPS warns about look-alike change-of-address sites (Plan a move) | https://faq.usps.com/articles/Knowledge/Change-of-Address-The-Basics | No date | Verified | USPS: "There are third party websites that will charge you fees of $40.00 or more to submit your change of address." The page also confirms the $1.25 online fee and says to use USPS.com for all change-of-address activities. The "start from usps.com" line is now attributed to USPS's warning, and the page is added to sources. |
+| In-state moving rules (Plan a move) | https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/who-regulates-local-movers | Stored copy, Nov 23 (page last updated October 26, 2023) | Verified | FMCSA: for a move within the same state, check with your state, county or local consumer affairs agency or state moving association; each state has its own rules. The lesson's unsourced "your state's consumer protection office" now follows FMCSA's wording, with the page added to sources. (USA.gov's state consumer office directory, https://www.usa.gov/state-consumer, doesn't mention movers.) |
+| Eldercare Locator hours (Help an aging parent) | https://eldercare.acl.gov/home | Stored copy, Dec 15 (last modified November 30, 2026) | Closed | The page still lists no hours: 1-800-677-1116, call or text, plus chat and email. The lesson gives no hours, which matches. No change. |
+| "A photo of the fridge works with most assistants" | none | n/a | General advice | Unchanged. It names no menu, and image upload on all four free plans was checked on December 11 (First 5 minutes). |
+
+Brief 3.4 audit:
+
+| Lesson | Finding | Change | Source |
+|---|---|---|---|
+| Plan a party or family gathering | The allergy step said to call 911 for a severe reaction but didn't mention epinephrine, which the FDA's own page names as emergency treatment. | Added: if the person carries prescribed epinephrine (such as an auto-injector), they may need it right away. 911 stays first. | https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know (read December 15; "evaluate the need for emergency treatment such as epinephrine") |
+| Plan a party or family gathering | Otherwise meets 3.4: FDA buffet times and temperatures, "never take allergen-free from AI", no guest names next to allergies, venue terms from the contract. | None | |
+| Plan a move | Meets 3.4 after the two sourcing fixes above: FMCSA registration lookup and red flags, written estimates only, AI doesn't judge a mover's honesty, no ID or account numbers in the chat. | None beyond the rows above | |
+
+Still unverified in this track: nothing new. The fridge-photo line stays general advice.
 
 ## December 14, 2026 (tool-path re-check): Learn anything
 
@@ -268,6 +390,21 @@ Still unverified in this track:
 - Claude: no official help page for a learning mode on personal accounts.
 - Gemini Guided Learning on iPhone: no recent copy of the iPhone help page.
 - Copilot voice on the free plan: Microsoft's page says it depends on subscription and region without listing which.
+
+## December 15, 2026 (evening): Learn anything, open items
+
+Works through this track's open items (above and in the December 15 open-items section) plus the Poison Help hours left open by the photo-identification lesson. Pages were opened on the evening of December 15 (US Central) with the fetch tool. This track's new lessons were already audited on December 15 (editorial review of the backlog lessons), so there is no separate 3.4 table here.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Claude learning mode on personal accounts (Use AI as a tutor; also Help kids learn with AI) | https://support.claude.com/en/articles/10181068-configure-and-use-styles | Stored copy, date unknown | **Corrected, not dated** | The page now reads "Styles are moving to skills". It says Learning, "formerly a default style, is now available as a skill": Customize > Skills, select +, Browse skills, search for "Learning", install it, and activate it in any conversation. It names no plan limits. Until the migration reaches an account, existing styles stay available, and the styles menu is removed once it's complete. The lesson said learning mode was only part of Claude for Education and pointed personal accounts to the tutor prompt. The Claude steps now give the Learning skill path, with the styles menu and the tutor prompt as fallbacks, and the page is the Claude help link and a source. The homework lesson's Use a study mode step gets the same fix. No `checked` date: the tool couldn't say when its copy was taken. This replaces the December 14 reading of an older copy of the same page, which listed Normal, Concise, Formal and Explanatory. The page doesn't say how to switch the skill on inside a chat beyond "activate it", so the step says "turn it on in your chat". News reports from August 2025 said the Learning style was opened to all Claude.ai users; they aren't used as sources. |
+| Copilot voice on the free plan (Practice a new language by talking) | https://support.microsoft.com/en-gb/topic/using-copilot-voice-with-microsoft-copilot-efad42fc-d593-49c6-98bf-5ed94c881c32 | No date (page: last updated October 2026, metadata updated November 18, 2026) | Still unverified | Copilot Voice is listed for "Work or school and personal accounts", and the page applies to "All Microsoft Copilot experiences" including free Copilot Chat, but it also says "Voice features require an eligible Microsoft subscription" and points to a separate page for which subscriptions qualify. The lesson's "can depend on your plan and region" matches; no change. |
+| Poison Help hours (Find out what something is from a photo) | https://poisonhelp.hrsa.gov/ | No date (page last modified December 11, 2024) | Verified | "Poison Help is available 24/7 in over 100 languages"; 1-800-222-1222, toll-free. The step now says it answers 24/7 in over 100 languages. The page doesn't mention cost beyond "toll-free" or confidentiality, so the lesson states neither. |
+
+Still unverified in this track:
+
+- Copilot voice on the free Copilot app (Microsoft's wording is ambiguous).
+- A dated copy of Claude's styles-to-skills page (the Claude tutor steps stay undated until one is read).
 
 ## December 14, 2026 (tool-path re-check): Stay safe
 
@@ -299,6 +436,26 @@ Still unverified in this track:
 - Whether call screening needs Apple Intelligence, and which iPhone models get it. No Apple support page read today says.
 - The "Hang up or don't reply" warning step on Android is general advice, not taken from a help page.
 
+## December 15, 2026 (evening): Stay safe, open items and safety audit
+
+Works through this track's open items (above and in the December 15 open-items section) and audits Spot fake job offers and recruiter scams (added December 15) against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool; "stored copy" dates are the tool's, in UTC.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Android "Hang up or don't reply" step (Let your phone screen scam calls and texts) | https://support.google.com/phoneapp/answer/15654065 | Stored copy, Nov 23 | **Corrected** | Google: when the likelihood of a scam is high, Scam Detection "alerts you with notification, sound, and vibration"; tap Not a scam to dismiss, or End call in the notification or at the bottom of the call screen. The step now uses Google's buttons for calls; "don't reply or tap its links" for a flagged message stays as general advice. Because the copy behind this step is older than the December 6 copy read before, the Android checked date moves to November 23, 2026 under the oldest-copy rule. |
+| Whether iPhone call screening needs Apple Intelligence, and which models | https://support.apple.com/guide/iphone/screen-and-block-calls-iphe4b3f7823/ios (both parts of the page) | Stored copy, Dec 14 | Still partial | The User Guide page names no models, iOS version, Apple Intelligence or region requirement; it only says Siri answers in the iPhone's default language. Several news sites (CNET, Engadget, TechRadar, Macworld) say it doesn't need Apple Intelligence and works on any iPhone that runs iOS 26; the log doesn't count them. The lesson makes neither claim; no change. |
+
+Brief 3.4 audit, Spot fake job offers and recruiter scams:
+
+| Finding | Change | Source |
+|---|---|---|
+| The lesson tells readers not to hand over a Social Security number or bank details, but said nothing about what to do if they already had. | Added to the Report it step: call your bank and go to IdentityTheft.gov, the FTC's site for reporting identity theft and getting a recovery plan. Source added. | https://www.identitytheft.gov/ (stored copy, Dec 15; the page's own description: report identity theft and get a recovery plan; site tags point to the FTC) |
+| Otherwise meets 3.4: "don't pay to get a job" and the fake-check and task-scam warnings follow the FTC; an assistant's "looks legitimate" is treated as an opinion and the worked example settles it outside the chat; no SSN, bank details or ID photos in the chat. | None | |
+
+Still unverified in this track:
+
+- An Apple statement on whether call screening needs Apple Intelligence, and which iPhone models get it (news sites only).
+
 ## December 14, 2026 (tool-path re-check): Health and fitness
 
 All five lessons were read in full for tool-specific menu paths and settings instructions: Prepare for a doctor visit, Understand test results and medical paperwork, Plan meals, Build a workout habit, Track how you feel. None names a menu, button or setting in a specific app, and the track has no per-tool step sections, so there was nothing to confirm against a vendor page and no `checked` date to set.
@@ -312,6 +469,21 @@ All five lessons were read in full for tool-specific menu paths and settings ins
 No lesson text changed in this track.
 
 Still unverified in this track: nothing tool-specific. The two privacy lines above rest on the December 11 and 12 checks.
+
+## December 15, 2026 (evening): Health and fitness, open items and safety audit
+
+Works through the open items from the hospital-stay lesson (December 15 new-lessons section) and audits Coordinate care after a hospital stay against brief section 3.4. Pages were opened on the evening of December 15 (US Central) with the fetch tool; "stored copy" dates are the tool's, in UTC.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Medicare's inpatient/outpatient status web page (the Spanish-locale address refused the tool on December 15) | https://www.medicare.gov/what-medicare-covers/what-part-a-covers/inpatient-or-outpatient-hospital-status | Stored copy, Dec 15 | Verified | You're an outpatient under observation "even if you spend the night in the hospital"; you or your caregiver should ask about status each day you stay; the hospital must give a Medicare Outpatient Observation Notice (MOON) if you're in observation for more than 24 hours. The page says status may affect SNF coverage but doesn't spell out the 3-day rule, which stays sourced to the Medicare fact sheet. Added the daily-check and MOON sentences, and the page to sources. |
+| Discharge concerns for people without Medicare | https://www.hhs.gov/answers/health-care/how-can-i-complain-about-poor-medical-care/index.html | Stored copy, Nov 19 (last reviewed July 31, 2026) | Partial | HHS: "Talk to the hospital discharge planner (often a social worker)" if you don't think you're ready to leave; the planner takes your concerns to the doctor. For Medicare and Medicare managed-care plans, the Important Message explains the appeal, appeals are free and generally resolved in two to three days, and the hospital can't discharge you until the appeal is completed. The page gives no appeal steps for other insurance. The step now says to talk to the discharge planner whatever the insurance (HHS), and, with other insurance, to ask the hospital and the insurer how to appeal (general advice). Page added to sources. |
+
+Brief 3.4 audit, Coordinate care after a hospital stay: meets it. 911 comes first for chest pain, breathing trouble, stroke signs or sudden severe symptoms; AI never changes a medicine, dose or time; the pharmacist reviews the list; the worked example catches a kept STOP medicine, a moved dose and dropped warning signs; the patient's consent and no names, Medicare or record numbers in the chat. No change beyond the rows above.
+
+Still unverified in this track:
+
+- Appeal steps for people with private insurance or Medicaid (no official page read covers them; the lesson gives only the HHS discharge-planner advice and says to ask the hospital and insurer).
 
 ## December 14, 2026 (tool-path re-check): Create with AI
 
@@ -331,6 +503,20 @@ Still unverified in this track:
 
 - Text rendering quality in ChatGPT and Copilot images (no official statement read; the lesson makes no claim either way).
 - Copilot image generation limits on the free plan (not on Microsoft's page).
+
+## December 15, 2026 (evening): Create with AI, open items
+
+Works through this track's open items (above) and the SBA note left open by the small-business lesson. Pages were opened on the evening of December 15 (US Central) with the fetch tool; "stored copy" dates are the tool's, in UTC. This track's new lesson (small business) was audited on December 15, so there is no separate 3.4 table here.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Text rendering in ChatGPT images (Make images for real uses) | https://openai.com/academy/image-generation | Stored copy, Dec 12 (page dated April 10, 2026) | Verified (OpenAI Academy, not the help center) | OpenAI says text "works best when instructions are very specific": put it in quotes or all caps, keep it short, and for heavy in-image text consider polishing in design tools. That supports the lesson's model-dependent wording and its "add the text yourself" advice. The Check every word step now gives OpenAI's tips (short, in quotes, polish heavy text in a design tool), and the page is added to sources. News reviews of newer OpenAI image models describe much better text; the lesson keeps "check each letter" either way. |
+| Text rendering in Copilot images | https://support.microsoft.com/en-us/microsoft-copilot/using-image-generation-in-microsoft-copilot | Stored copy, Dec 14 (updated October 30, 2026) | Still unverified | The page says nothing about text inside generated images. The lesson makes no Copilot-specific claim; no change. |
+| SBA step descriptions came from SBA's legacy copy of its 10-steps page (Take the first steps toward a small business) | https://www.sba.gov/business-guide/10-steps-start-your-business (modified November 23, 2026) and four current SBA step pages: market research, business plan, business structure, licenses and permits | No date given for the 10-steps page or the step pages (licenses page metadata: modified December 1, 2026) | Verified, one **correction** | The current 10-steps page still shows only step names, so each claim was checked on its own current SBA page instead. Business plan: "Your business plan is the foundation of your business" (matches). Structure: it "affects how much you pay in taxes" and "your personal liability" (matches). Licenses: "requirements and fees vary based on your business activities, location, and government rules" (matches). Market research: the current page says it "blends consumer behavior and economic trends to confirm and improve your business idea" and helps you find customers; the lesson's "gathering information about potential customers and the businesses already operating in your area" came from the legacy copy, so it now follows the current wording. The four step pages are added to sources. |
+
+Still unverified in this track:
+
+- Text rendering in Copilot images (Microsoft's page doesn't address it).
 
 ## December 15, 2026: open items from the December 14 tool-path re-checks
 
@@ -376,6 +562,20 @@ Three new lessons in Money and shopping. Each source below was opened on Decembe
 | Search product recalls; report unsafe products at SaferProducts.gov | https://www.cpsc.gov/Recalls | Verified | |
 | Yellow EnergyGuide label shows estimated annual energy cost and a comparison range for similar models | https://www.ftc.gov/system/files/ftc_gov/pdf/R611004EnergyLabelingANPR.pdf | Verified | This is an FTC rulemaking notice, not a consumer page, so the lesson doesn't link to it. A consumer-facing FTC or ENERGY STAR page would be a better source. |
 
+## December 15, 2026 (night): new lesson, Check your credit report and fix mistakes
+
+New lesson in Money and shopping (`money-and-shopping/check-your-credit-report`), chosen as an everyday money task that no existing lesson covers. It's placed here, away from the other new-lesson sections and from the ends of the track tool-path sections (where the December 16 re-check PRs add theirs), so that all of these PRs merge cleanly. Each source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. "Page copy" is the date of the stored copy the tool returned (UTC); "no date" means the tool showed none. The lesson has no per-tool step sections, so no `checked` date is shown on the site. The companies, amounts and dates in the worked example and practice question are made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| The only ways to order free reports: AnnualCreditReport.com, 1-877-322-8228, or the mail-in request form; check each bureau's report once a week for free; Equifax, Experian and TransUnion collect the information; imposter sites pretend to be associated; AnnualCreditReport.com and the bureaus won't email asking for your Social Security number or account information; check that information is accurate, complete and up to date; mistakes can be a sign of identity theft | https://consumer.ftc.gov/articles/free-credit-reports | Dec 15 | Verified | Page last modified November 16, 2026. The weekly program is described as permanently extended. |
+| Dispute with each bureau that has the mistake; include name and address, each mistake and why, copies (not originals) of supporting documents, and a copy of the report with mistakes circled; certified mail with return receipt, or online or by phone; keep records; bureau has 30 days to investigate; may stop a dispute it calls frivolous or irrelevant if it tells you why; results in writing and a free copy if something changed; also write to the business that supplied the information, which must note the dispute if it keeps reporting it; sample letters | https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports | Dec 15 | Verified | Page last modified July 15, 2026. The worked example's wrong "15 days" is corrected to the page's 30 days. |
+| Credit freeze: nobody can open a new account in your name, including you; free to place and lift; contact all three bureaus; doesn't affect your credit score. Initial fraud alert lasts one year, renewable; contact one bureau | https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts | no date | Verified | Page last modified September 30, 2025. Extended alerts (seven years, after an identity theft report) aren't in the lesson. |
+| "A freeze doesn't close your existing cards" (practice feedback) | Same FTC freeze page | no date | Partial | The page says a freeze stops new accounts being opened. It doesn't discuss existing accounts; the practice line is a plain reading of that. |
+| Don't paste or upload a report; type only the creditor and what's wrong; never type a Social Security number into a chat | none | n/a | General advice | Privacy guidance consistent with the site's shared privacy line. |
+
+Still unverified in this section: nothing the lesson states as fact. IdentityTheft.gov wasn't opened, so the lesson sends readers to the existing "What to do if you think you've been scammed" lesson instead of naming it.
+
 ## December 15, 2026: editorial review of the 11 backlog lessons (brief section 3.4)
 
 The 11 lessons added December 14 were read in full against section 3.4 of the brief (safety, verification, professional help, no guarantees) and against the existing lessons' structure: why, steps, prompts, a worked example with review and outside check, sources, check-your-work, privacy, try it, related. All 11 already had every part, including a flawed AI answer that the review corrects. Where a lesson already met the brief, it's listed as reviewed with no change. New sources were opened December 15 with the fetch tool, or read in search results where noted.
@@ -398,6 +598,21 @@ Still open from the December 14 backlog sections (not editorial; unchanged here)
 
 - The SBA step descriptions come from SBA's legacy copy of its 10-steps page.
 - Eldercare Locator and Poison Help hours weren't on the pages read, so the lessons give none.
+
+## December 15, 2026 (night): new lesson, Quiz yourself so it sticks
+
+New lesson in Learn anything (`learn-anything/quiz-yourself`), from the brief's section 7 ("Interactive quizzes, personalized study plans"). The tutor lesson asks an assistant to quiz you during a lesson; this one is about quizzing from your own notes, spacing review over weeks, and checking the answer key, and links back to it. It's placed here, away from the other new-lesson sections and from the ends of the track tool-path sections (where the December 16 re-check PRs add theirs), so that all of these PRs merge cleanly. The source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page; the copy is dated by the tool (UTC). The lesson has no per-tool step sections, so no `checked` date is shown on the site. The student, notes and assistant answers in the worked example and practice question are made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| A U.S. Department of Education practice guide found strong evidence for using quizzes to re-expose learners to key content, and for prompts that get learners to pose and answer deep "why/how" questions; moderate evidence for spacing learning over time (review after a delay of several weeks to several months); minimal evidence for using quizzes to identify content still to be learned | https://ies.ed.gov/ncee/wwc/PracticeGuide/1 | Dec 16 (00:26 UTC, the evening of Dec 15 Central) | Verified | IES practice guide "Organizing Instruction and Study to Improve Student Learning", released September 2007. IES is part of the Department of Education. The guide was written for classroom teaching; the lesson applies its study recommendations to adults learning on their own and says "practice guide on how people learn", not that it studied AI. The evidence levels are stated as the guide rates them, including "minimal" for the misses list. |
+| "Answering questions from memory has better evidence behind it" than re-reading | Same guide | Dec 16 | Partial | The guide rates quizzing as strong evidence; the summary read didn't compare it with re-reading directly. The lesson's wording rests on the quizzing recommendation. |
+| Ribosomes build proteins; mitochondria release energy from food (cellular respiration); chloroplasts are in plant cells, not animal cells | none | n/a | General knowledge | Used only in the fictional notes. |
+| Follow your school's or course's rules about using AI | none | n/a | General advice | Links to the honest-use lesson. |
+
+Still unverified in this section:
+
+- Any comparison of quizzing with re-reading beyond the guide's own evidence ratings (see the Partial row).
 
 ## December 14, 2026: backlog lessons (tax season, selling unwanted items)
 
@@ -432,6 +647,22 @@ Two new lessons in Home and family and one in Learn anything. Each source below 
 | Google "Search with an image" on a computer: google.com, the "Search by image" icon, upload a file | https://support.google.com/websearch/answer/1325808 | Partial | The page as read gave computer steps only. The Android steps in the lesson (Google app, camera icon) were **not** confirmed, so they carry no checked date and the page shows the "not re-checked yet" line. |
 | Poison Help line 1-800-222-1222 (toll-free); don't wait for signs of poisoning before calling; call 911 if the person is not breathing | https://poisonhelp.hrsa.gov/what-can-you-do/index.html | Verified | Hours and confidentiality weren't on the page read, so the lesson doesn't state them. |
 
+## December 15, 2026 (night): new lesson, Make a home maintenance calendar
+
+New lesson in Home and family (`home-and-family/home-maintenance-calendar`), from the brief's section 7 ("Appliance troubleshooting, maintenance, pet care"); troubleshooting already has its own lesson. It's placed here, away from the other new-lesson sections and from the ends of the track tool-path sections (where the December 16 re-check PRs add theirs), so that all of these PRs merge cleanly. Each source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. "Page copy" is the date of the stored copy the tool returned (UTC); "unknown" means the tool said the copy date was unknown. The lesson has no per-tool step sections, so no `checked` date is shown on the site. The house in the worked example and practice question is made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Smoke alarms on every level and inside each bedroom; CO alarms on every level and outside sleeping areas; test the alarms every month; replace batteries at least once a year or use sealed 10-year batteries; a professional inspects all fuel-burning heating (furnaces, boilers, fireplaces, wood stoves), chimneys, flues and vents every year | https://cpsc.gov/Newsroom/News-Releases/2026/Keep-Warm-and-Safe-This-Winter-Tips-for-Using-Generators-Furnaces-and-Space-Heaters | Dec 15 | Verified | CPSC news release dated January 23, 2026. Re-read today (first used in the energy-bill and emergency-plan lessons). |
+| The test button checks circuitry, not sensor accuracy; alarms have a replacement age in the product literature; newer alarms have an end-of-life signal; heating system professionally inspected yearly, including chimneys and flues; when a CO alarm sounds: move outside to fresh air, call emergency services, the fire department or 911, don't re-enter until responders allow | https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet | Dec 16 (01:14 UTC, the evening of Dec 15 Central) | Verified | The page shows no date. The practice question's "don't look for the source" was confirmed on this page on December 14 (see that section). |
+| Clean or replace AC filters every month or two in the cooling season; more often with constant use, dusty conditions or fur-bearing pets; dirty filters reduce airflow and efficiency | https://www.energy.gov/energysaver/maintaining-your-air-conditioner | unknown | Verified | The page also gives a 5% to 15% energy saving; the lesson doesn't use the figure. No date on the page. |
+| Clean the lint filter before and after each cycle; check the vent behind the dryer isn't damaged, crushed or restricted; outdoor vent cover opens when the dryer runs; dryer installed and serviced by a professional | https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf | Dec 15 | Verified | No date on the flyer. |
+| Furnace filter and water heater intervals come from the manual or the manufacturer's site; gas, wiring and the inside of a furnace are for a licensed professional; leave first if you smell gas (pointing to the appliance lesson, which cites CPSC) | none | n/a | General advice | No official page read today gives a furnace-filter or water-heater interval, so the lesson gives none. |
+
+Still unverified in this section:
+
+- USFA's smoke alarm page and DOE's furnace and water-heater pages failed for the fetch tool, so smoke alarm advice rests on CPSC's release and the lesson states no furnace-filter or water-heater interval.
+
 ## December 14, 2026: backlog lessons (aging parents, difficult conversations, starting a small business)
 
 Two new lessons in Home and family and one in Create with AI. Each source below was opened on December 14 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. Several pages came from a stored copy, one of them (NIA) fetched November 19. People and numbers in the worked examples and practice questions are made up.
@@ -446,6 +677,22 @@ Two new lessons in Home and family and one in Create with AI. Each source below 
 | SBA launch steps: location, business structure, name, registration, federal and state tax IDs, licenses and permits, business bank account, business insurance; SBA and partners offer free or low-cost counseling; SCORE: free counseling and workshops from volunteer mentors; SBDCs: one-on-one and low-cost training | https://www.sba.gov/business-guide/10-steps-start-your-business | Verified | New lesson: Take the first steps toward a small business. Page last modified November 23, 2026. |
 | Market research comes first; the business plan is "the foundation of your business"; structure affects taxes and personal liability; licenses and permits "vary by industry, state, location, and other factors" | https://legacy.sba.gov/business-guide/10-steps-start-your-business | Partial | The descriptions of each step came from SBA's legacy copy of the page; the current page as read showed only the step names. The lesson links to the current page. |
 | An EIN is free from the IRS ("Beware of websites that charge for an EIN"); form a corporation or LLC with the state before applying | https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number | Verified | Page last updated October 16, 2026. The page doesn't say whether a sole proprietor needs an EIN, so the lesson says "if you need an EIN". |
+
+## December 15, 2026 (night): new lesson, Make a care plan for your pet
+
+New lesson in Home and family (`home-and-family/make-a-pet-care-plan`), from the brief's section 7 ("pet care"). The existing vet-visit lesson covers preparing for an appointment; this one covers day-to-day care, sitters, emergencies and a common household poison, and links to it. This section follows the December 14 backlog section on aging parents, difficult conversations and small business, so that the eight new-lesson PRs of December 15 each touch a different part of this file. Each source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. "Page copy" is the date of the stored copy the tool returned (UTC); "no date" means the tool showed none. The lesson has no per-tool step sections, so no `checked` date is shown on the site. The pets, people, clinic and medicine (given a letter) in the worked example and practice question are made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| ASPCA Animal Poison Control Center (888) 426-4435; available 24/7, 365 days a year; a consultation fee may apply; call if you think your pet ingested something potentially poisonous | https://www.aspca.org/pet-care/animal-poison-control | Dec 15 | Verified | Re-read today (first checked December 12 for the vet-visit lesson). The ASPCA is a nonprofit, not a government agency; it runs the line. |
+| Xylitol can be poisonous to dogs; found in sugar-free gum, breath mints, sugar-free candy, baked goods, cough syrup, chewable vitamins, mouthwash, toothpaste, some peanut and nut butters, and more; may be listed as birch sugar or wood sugar; use only pet toothpaste; check nut butters; if a dog may have eaten it, call your vet, an emergency clinic or an animal poison control center right away | https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs | Dec 15 | Verified | Content current as of December 17, 2025. The page's timing and symptom details aren't in the lesson, which only says to call. |
+| Collars and tags with up-to-date contact information; microchip ("one of the best ways" to be reunited); leash or carrier near the exit; pet's name and your contact details on the carrier; vaccination records (rabies and others) and prescription medicines in the kit; plan where you and your pet will stay if you evacuate; practice evacuating with pets | https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html | Dec 15 | Verified | Last reviewed April 9, 2024. CDC's separate pet disaster kit page and Ready.gov's pets page failed for the fetch tool, so the lesson lists only what this page says (no food or water amounts). |
+| Save the original pet food packaging until the food is eaten; the lot number identifies the plant and production date; report complaints through the Safety Reporting Portal | https://www.fda.gov/animal-veterinary/report-problem/how-report-pet-food-complaint | Dec 15 | Verified | Content current as of July 20, 2026. |
+| Keep address, door codes and travel dates out of the chat; copy medicine lines word for word | none | n/a | General advice | |
+
+Still unverified in this section:
+
+- Ready.gov's pets page and CDC's pet disaster kit page (both failed for the fetch tool). The lesson doesn't give food or water amounts for a pet kit.
 
 ## December 15, 2026: new everyday lessons (plan a move, plan a party or event)
 
@@ -493,6 +740,24 @@ Still unverified in this section:
 - https://www.ready.gov/plan (main planning page) could not be read.
 - The texting tip: FCC pages refused the fetch tool (search excerpts only).
 - The DOE thermostat page's English address refused the fetch tool; its content was read at the Spanish-locale address.
+
+## December 15, 2026 (night): new lesson, Know when to skip AI and get help now
+
+New lesson in Health and fitness (`health-and-fitness/when-to-get-help-now`), from the brief's section 7 ("Emergency guidance, safe examples of AI limitations"). The other health lessons each carry a one-line 911/988 step; this lesson gives the official warning signs in full and an example of an assistant answering "wait and see". It's placed here, away from the other new-lesson sections and from the ends of the track tool-path sections (where the December 16 re-check PRs add theirs), so that all of these PRs merge cleanly. Each source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. "Page copy" is the date of the stored copy the tool returned (UTC); "unknown" or "no date" means the tool gave none. The lesson has no per-tool step sections, so no `checked` date is shown on the site. The people in the worked example and practice question are made up.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Major heart attack symptoms: chest pain or discomfort; feeling weak, light-headed or faint; pain or discomfort in the jaw, neck or back; in one or both arms or shoulders; shortness of breath. Women more likely to also have unusual or unexplained tiredness and nausea or vomiting. Call 911 immediately, for yourself or someone else | https://www.cdc.gov/heart-disease/about/heart-attack.html | Dec 15 | Verified | Page last reviewed October 26, 2023; displayed date October 24, 2024. |
+| Stroke signs (sudden trouble walking, dizziness, loss of balance or coordination; sudden trouble seeing; sudden numbness or weakness in face, arm or leg, especially on one side; sudden confusion, trouble speaking or understanding speech; sudden severe headache with no known cause); B.E. F.A.S.T. (Balance, Eyes, Face, Arms, Speech, Time); call 911 right away; note the time symptoms first appear; don't drive or let someone drive you | https://www.cdc.gov/stroke/signs-symptoms/index.html | Dec 15 | Verified | Page last reviewed May 19, 2026. |
+| Poison Help 1-800-222-1222 connects you to your local poison center; call if someone may have been poisoned; don't wait for signs of poisoning; if the person is not breathing, call 911 | https://poisonhelp.hrsa.gov/what-can-you-do/index.html | no date | Verified | Page last modified January 9, 2025. The page says "toll-free" but not free of charge, confidential or 24/7, so the lesson states none of those for Poison Help. |
+| 988: text, call or chat; 24/7, free and confidential support for people in suicidal crisis or emotional distress; also mental health and substance use | https://www.samhsa.gov/mental-health/988 | unknown | Verified | Re-read today. The page doesn't say whether you can call on someone else's behalf, so the lesson doesn't say. 911 for immediate danger is the standard US emergency number, as in the other health lessons. |
+| "Not sure? Treat it as an emergency: call 911, or your doctor's office or nurse line if you've been told to use it" | none | n/a | General advice | Standard escalation advice, not from one of the pages above. |
+| Text-to-911 | https://www.911.gov/calling-911/text-to-911/ | n/a | Not used | The page showed a maintenance notice, so nothing about texting 911 is in the lesson. |
+
+Still unverified in this section:
+
+- Texting 911 (911.gov was under maintenance; FCC pages have refused the fetch tool before). The lesson only says "call".
+
 ## December 15, 2026: new everyday lessons (fake job offers, after a job loss, after a hospital stay)
 
 One new lesson each in Stay safe, Email and work, and Health and fitness. Each source below was opened on December 15 with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. The "Page copy" column is the date of the stored copy the tool returned (UTC); "unknown" or "no date" means the tool gave none. None of the three lessons has per-tool step sections, so no `checked` dates are shown on the site. People, companies, messages, dates and medicines (given letters, not names) in the worked examples and practice questions are made up.
@@ -518,6 +783,21 @@ Still unverified in this section:
 - CareerOneStop's "Recover after a layoff" page and Medicare's inpatient/outpatient status web page (both refused the fetch tool); the lesson uses the CareerOneStop help page and the Medicare fact sheet instead.
 - Appeal rights for people without Medicare: not covered by any page read; the lesson tells them to ask the hospital.
 
+## December 15, 2026 (night): new lesson, Read a medicine label and avoid doubling up
+
+New lesson in Health and fitness (`health-and-fitness/read-a-medicine-label`), under the brief's section 7 ("safe examples of AI limitations") and section 8's health-literacy aim. It's placed here, away from the other new-lesson sections and from the ends of the track tool-path sections (where the December 16 re-check PRs add theirs), so that all of these PRs merge cleanly. Each source below was opened on December 15 (US Central time) with the fetch tool, which returns the page's text as a summary with quotes rather than the raw page. "Page copy" is the date of the stored copy the tool returned (UTC); "no date" means the tool showed none. The lesson has no per-tool step sections, so no `checked` date is shown on the site. Product names and labels in the worked example and practice question are made up; the active ingredients are real generic names, and no amounts or doses are given anywhere in the lesson.
+
+| Claim in lesson | Source | Page copy | Status | Notes |
+|---|---|---|---|---|
+| Drug Facts sections: Active ingredient(s) and amount per dosage unit; Purpose(s); Use(s); Warning(s) (when not to use, when to ask a doctor, interactions and side effects, when to stop, pregnancy or breastfeeding, keep from children); Directions (how much, how, how often, how long); Other information (storage, certain ingredients); Inactive ingredients. Many OTC medicines have similar brand names with different active ingredients; read the label each time; if you still have questions, ask your doctor or pharmacist | https://www.fda.gov/drugs/information-consumers-and-patients-drugs/otc-drug-facts-label | Dec 13 | Verified | Content current as of September 2, 2026. The older address (fda.gov/drugs/understanding-over-counter-medicines/otc-drug-facts-label) and FDA's "Take a look" page failed for the fetch tool. FDA's sample-label page (fda.gov/drugs/special-features/sample-drug-facts-label, same copy date) says manufacturers sometimes change products; that is the source for "manufacturers sometimes change products". |
+| Over 600 prescription and nonprescription medicines contain acetaminophen; don't take more than one OTC medicine containing acetaminophen; don't combine prescription and OTC acetaminophen unless a health professional advises it; check the Drug Facts label or the prescription container; short forms APAP, Acetaminoph, Acetaminop, Acetamin, Acetam; tell the pharmacist about all medicines and supplements and ask whether it's safe | https://www.fda.gov/consumers/consumer-updates/dont-double-acetaminophen | Dec 15 | Verified | Page title is now "Don't Overuse Acetaminophen"; content current as of February 1, 2024. The page's maximum adult daily amount isn't in the lesson, on purpose: the lesson gives no doses. |
+| Take-back first (including prepaid mail-back envelopes); flush only medicines on the FDA flush list; otherwise mix (don't crush) with dirt, cat litter or used coffee grounds, seal in a plastic bag, trash, scratch out personal information | https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know | no date | Verified | Content current as of October 31, 2024. |
+| Poison Help 1-800-222-1222; don't wait for signs; not breathing: 911 | https://poisonhelp.hrsa.gov/what-can-you-do/index.html | no date | Verified | Read today for this lesson and the emergency-signs lesson. |
+| "For a child, follow the label's directions for the child's age and weight, or ask the pharmacist or the child's doctor; don't ask AI for a dose" | none | n/a | General advice | The FDA label page says Directions give how much to take; it doesn't use the words "age and weight". Kept as safety advice. |
+| Acetaminophen is a pain reliever/fever reducer, dextromethorphan a cough suppressant, doxylamine an antihistamine | none | n/a | General knowledge | Used only to make the fictional labels realistic. |
+
+Still unverified in this section: nothing the lesson states as fact.
+
 ## Not yet checked (do next)
 
 - ChatGPT custom instructions/memory path (L1): done December 14, 2026 (see that section).
@@ -525,3 +805,9 @@ Still unverified in this section:
 - OpenAI's help center refuses the fetch tool. Its pages have to be opened in a browser (Claude in Chrome was used on December 14).
 - Organize your life, other lessons: re-checked December 15, 2026 (see that section). The meetings lesson now cites Google Meet's help page instead of the Google blog post.
 - Editorial sources (TechCrunch, Yahoo Tech, Google blog) in the other seven tracks are swapped for official pages in PRs #29 and #30. Apple's Newsroom post remains in Stay safe as context for one on-device claim.
+- December 15, 2026 (evening) verification pass: every track's "Still unverified" list and the December 15 open-items list were worked through in PRs #51 to #54, #56 and #58 to #60 (one per track; each adds a "December 15, 2026 (evening)" section right after that track's earlier section). Still open after that pass, in priority order:
+  - ChatGPT steps in Organize your life lesson 3 (training switch, Temporary Chat): needs a browser; the fetch tool only returns undated, older copies of OpenAI's help center.
+  - Claude's styles-to-skills page (the Claude Learning skill): read only in an undated copy, so the Claude tutor steps carry no checked date.
+  - Which Claude plans can upload files; Copilot voice on the free app; Copilot image text rendering; Apple's call screening requirements; whether Google Photos "Delete from device" keeps the cloud copy; iPhone Files scans saving as PDF: no official page states them.
+  - Pages that refuse the fetch tool: ready.gov/plan, DOE's thermostat page at its English address, CareerOneStop's "Recover after a layoff".
+  - Appeal steps after a hospital stay for people without Medicare.

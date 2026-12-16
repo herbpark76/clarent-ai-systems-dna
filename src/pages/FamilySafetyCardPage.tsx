@@ -31,7 +31,7 @@ export default function FamilySafetyCardPage() {
   return (
     <div className="min-h-screen bg-[#080c14] text-white font-sans antialiased print:bg-white print:text-black">
       <div className="print:hidden"><NavBar /></div>
-      <main className="pt-14 print:pt-0">
+      <main id="main-content" className="pt-14 print:pt-0">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-24 print:p-0 print:max-w-none">
           <div className="print:hidden">
             <Link to="/guides/stay-safe/family-safe-word" className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white mb-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded">

@@ -22,7 +22,7 @@ export default function TextSizeControl({ className = '' }: { className?: string
           key={s.id}
           type="button"
           aria-pressed={size === s.id}
-          aria-label={s.name}
+          aria-label={`${s.label}, ${s.name.toLowerCase()}`}
           onClick={() => setSize(s.id)}
           className={`min-w-[2.25rem] h-9 px-2 rounded-lg border font-semibold leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
             size === s.id ? 'border-cyan-400/60 bg-cyan-500/15 text-white' : 'border-white/15 bg-white/[0.03] text-white/70 hover:text-white'

@@ -32,11 +32,11 @@ export default function GuideTrackPage() {
   return (
     <div className="min-h-screen bg-[#080c14] text-white font-sans antialiased">
       <NavBar />
-      <div className="relative pt-14">
+      <main id="main-content" className="relative pt-14">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <Link to="/guides" className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white/70 transition-colors group">
-            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" aria-hidden="true" />
             All practical guides
           </Link>
             <TextSizeControl />
@@ -72,8 +72,8 @@ export default function GuideTrackPage() {
                     className="group flex items-start gap-3 p-4 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/[0.16] transition-all"
                   >
                     {done
-                      ? <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                      : <Circle className="w-5 h-5 text-white/20 flex-shrink-0 mt-0.5" />}
+                      ? <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" aria-label="Done" />
+                      : <Circle className="w-5 h-5 text-white/20 flex-shrink-0 mt-0.5" aria-hidden="true" />}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline justify-between gap-3">
                         <h2 className="text-sm font-bold text-white group-hover:text-cyan-200 transition-colors">
@@ -95,7 +95,7 @@ export default function GuideTrackPage() {
             })}
           </ol>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

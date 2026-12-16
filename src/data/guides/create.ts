@@ -70,7 +70,7 @@ export const CREATE: GuideTrack = {
       steps: [
         { title: 'Describe it like a designer would', body: `Subject, style, colors, mood, layout and what it's for. "Square, for Instagram" or "wide, for a slide."` },
         { title: 'Change one thing at a time', body: `"Same image, but warmer colors" works better than starting over.` },
-        { title: 'Check every word, or add text yourself', body: `If you ask for words in the image, check each letter. If they come out wrong, ask for the image without text and add it afterward in a design or photo app.` },
+        { title: 'Check every word, or add text yourself', body: `If you ask for words in the image, keep them short and put them in quotes; OpenAI's own image guide says text works best that way, and suggests polishing heavy text in a design tool. Check each letter. If they come out wrong, ask for the image without text and add it afterward in a design or photo app.` },
         { title: 'Zoom in before you use it', body: `Look for extra fingers, warped objects and nonsense text.` },
       ],
       prompts: [
@@ -110,6 +110,7 @@ export const CREATE: GuideTrack = {
         { label: 'Microsoft: Using image generation in Microsoft Copilot', url: 'https://support.microsoft.com/en-us/microsoft-copilot/using-image-generation-in-microsoft-copilot' },
         { label: 'Microsoft: Copilot app updates (free use and limits)', url: 'https://support.microsoft.com/en-gb/microsoft-365-copilot/learning/changes-microsoft-copilot-app' },
         { label: 'Claude: Can Claude produce images?', url: 'https://support.claude.com/en/articles/9002504-can-claude-produce-images' },
+        { label: 'OpenAI Academy: Creating images with ChatGPT (text in images)', url: 'https://openai.com/academy/image-generation' },
       ],
       goDeeper: { href: '/concepts/llms', label: 'How AI models generate things: large language models' },
     },
@@ -178,7 +179,7 @@ export const CREATE: GuideTrack = {
         `Starting a business means answering a lot of questions at once: who will buy this, what it costs, what to charge, what to register. AI is a good thinking partner for the plan and a quick way to build checklists and budgets. It can't tell you whether the idea will work, its market "facts" may be invented, and licensing, tax and legal requirements depend on your state, your city and your industry. Those come from official sources and from people who advise businesses for a living, many of them free.`,
       steps: [
         { title: 'Describe the idea in plain words', body: `What you'll sell, to whom, where, and why they'd choose you. Ask AI to question you until it's clear. If you can't explain it in three sentences yet, that's the first job.` },
-        { title: 'Test it with real people and real numbers', body: `The SBA puts market research first: gathering information about potential customers and the businesses already operating in your area. AI can help you write the questions to ask and a list of competitors to look at. The answers have to come from actual customers and actual competitors.` },
+        { title: 'Test it with real people and real numbers', body: `The SBA lists market research as the first planning step and says it helps you confirm and improve your idea and find customers. AI can help you write the questions to ask and a list of competitors to look at. The answers have to come from actual customers and actual competitors.` },
         { title: 'Write a one-page plan', body: `Customer, product, price, how people will find you, what it costs to start and to run, and what a good first year looks like. The SBA calls a business plan the foundation of your business, and you'll need it if you ever ask anyone for money.` },
         { title: 'Build a first-year budget, and check the math', body: `List your startup costs and your monthly costs, then work out how many sales a month cover them. Use your own prices and costs, and check every sum in a spreadsheet or with a calculator.` },
         { title: 'Work through the SBA’s launch steps', body: `Pick a location, choose a business structure, choose and register a name, get federal and state tax ID numbers, apply for licenses and permits, open a business bank account and get business insurance. Your structure affects your taxes and your personal liability, and license and permit requirements vary by industry, state and location. Ask AI for a checklist of what to look up, not for the rules.` },
@@ -223,6 +224,10 @@ export const CREATE: GuideTrack = {
       },
       sources: [
         { label: 'SBA: 10 steps to start your business', url: 'https://www.sba.gov/business-guide/10-steps-start-your-business' },
+        { label: 'SBA: Market research and competitive analysis', url: 'https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis' },
+        { label: 'SBA: Write your business plan', url: 'https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan' },
+        { label: 'SBA: Choose a business structure', url: 'https://www.sba.gov/business-guide/launch-your-business/choose-business-structure' },
+        { label: 'SBA: Apply for licenses and permits', url: 'https://www.sba.gov/business-guide/launch-your-business/apply-licenses-permits' },
         { label: 'IRS: Get an employer identification number', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number' },
         { label: 'FTC: When a business offer or coaching program is a scam', url: 'https://consumer.ftc.gov/articles/when-business-offer-or-coaching-program-scam' },
       ],

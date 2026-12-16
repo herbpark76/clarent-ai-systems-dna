@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Search, X, ArrowRight, Clock, Mail, FileText, Stethoscope, Wallet, ShieldCheck, Image, Wrench, GraduationCap, Sparkles,
@@ -6,8 +6,13 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { GUIDE_TRACKS } from '../../data/guides';
-import { LESSON_TAGS, TASK_CARDS } from '../../data/guides/search';
-import { buildIndex, searchLessons, toKeys } from '../../lib/guideSearch';
+import { BEGINNER_LESSONS, LESSON_TAGS, TASK_CARDS } from '../../data/guides/search';
+import { buildIndex, searchGuides } from '../../lib/guideSearch';
+
+/** Results shown before "Show more". */
+const FIRST_SHOWN = 5;
+/** Most results ever listed. */
+const MAX_RESULTS = 10;
 
 const ICONS: Record<string, LucideIcon> = {
   Mail, FileText, Stethoscope, Wallet, ShieldCheck, Image, Wrench, GraduationCap, Car, Receipt, HeartHandshake, Plane,
@@ -22,9 +27,27 @@ export default function GuideTaskSearch() {
   const index = useMemo(() => buildIndex(GUIDE_TRACKS, LESSON_TAGS), []);
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState(params.get('q') ?? '');
+  const [showAll, setShowAll] = useState(false);
+  const resultsHeading = useRef<HTMLParagraphElement>(null);
   const trimmed = query.trim();
-  const results = useMemo(() => (trimmed ? searchLessons(index, trimmed) : []), [index, trimmed]);
-  const beginner = useMemo(() => toKeys(trimmed).includes('#start'), [trimmed]);
+  const { results, analysis } = useMemo(
+    () => searchGuides(index, trimmed, { limit: MAX_RESULTS, beginnerLessons: BEGINNER_LESSONS }),
+    [index, trimmed],
+  );
+  const beginner = analysis.beginner;
+  const shown = showAll ? results : results.slice(0, FIRST_SHOWN);
+  const corrected = analysis.corrections.length > 0 && results.length > 0;
+
+  // A new search starts collapsed again.
+  useEffect(() => setShowAll(false), [trimmed]);
+
+  const status = !trimmed
+    ? ''
+    : results.length === 0
+      ? 'No lesson matches that yet.'
+      : `${results.length === 1 ? '1 lesson' : `${results.length} lessons`} found${
+          corrected ? `, searching for ${analysis.corrections.map((c) => c.to).join(', ')}` : ''
+        }.`;
 
   // Keep the URL in step with the box, without adding history entries per keystroke.
   useEffect(() => {
@@ -41,9 +64,18 @@ export default function GuideTaskSearch() {
       <h2 id="task-search-heading" className="text-xl sm:text-2xl font-bold text-white text-center mb-2">
         What would you like AI to help you with today?
       </h2>
-      <p className="text-sm text-white/55 text-center mb-5">Pick one, or describe it in your own words.</p>
+      <p id="guide-search-hint" className="text-sm text-white/55 text-center mb-5">Pick one, or describe it in your own words. Results update as you type.</p>
 
-      <form role="search" onSubmit={(e) => e.preventDefault()} className="max-w-2xl mx-auto mb-4">
+      <form
+        role="search"
+        aria-label="Guides"
+        onSubmit={(e) => {
+          e.preventDefault();
+          // Enter takes keyboard and screen reader users straight to the answers.
+          if (results.length > 0) resultsHeading.current?.focus();
+        }}
+        className="max-w-2xl mx-auto mb-4"
+      >
         <label htmlFor="guide-search" className="sr-only">Describe what you want help with</label>
         <div className="relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/55 pointer-events-none" aria-hidden="true" />
@@ -54,6 +86,7 @@ export default function GuideTaskSearch() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={`For example: "my insurance company sent me a letter I don't understand"`}
             autoComplete="off"
+            aria-describedby="guide-search-hint"
             className="w-full pl-12 pr-12 py-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-base text-white placeholder:text-white/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:border-transparent"
           />
           {query && (
@@ -69,34 +102,18 @@ export default function GuideTaskSearch() {
         </div>
       </form>
 
-      <ul className="flex flex-wrap justify-center gap-2 max-w-3xl mx-auto mb-6" aria-label="Common tasks">
-        {TASK_CARDS.map((card) => {
-          const Icon = ICONS[card.icon] ?? Sparkles;
-          const active = trimmed === card.query;
-          return (
-            <li key={card.label}>
-              <button
-                type="button"
-                onClick={() => setQuery(active ? '' : card.query)}
-                aria-pressed={active}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                  active ? 'border-cyan-400/60 bg-cyan-500/15 text-cyan-100' : 'border-white/12 bg-white/[0.03] text-white/75 hover:bg-white/[0.07] hover:text-white'
-                }`}
-              >
-                <Icon className="w-4 h-4" aria-hidden="true" />
-                {card.label}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div aria-live="polite" className="max-w-3xl mx-auto">
+      <p role="status" className="sr-only">{status}</p>
+      <div className={`max-w-3xl mx-auto ${trimmed ? 'mb-6' : ''}`}>
         {trimmed && results.length > 0 && (
           <>
-            <p className="text-xs text-white/60 mb-2">{results.length === 1 ? '1 lesson' : `${results.length} lessons`} that can help:</p>
+            <p ref={resultsHeading} tabIndex={-1} className="text-xs text-white/60 mb-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+              {results.length === 1 ? '1 lesson' : `${results.length} lessons`} that can help
+              {corrected && (
+                <> (searched for <span className="text-white/80">{analysis.corrections.map((c) => `“${c.to}”`).join(', ')}</span>)</>
+              )}:
+            </p>
             <ol className="space-y-2">
-              {results.map(({ track, lesson }) => (
+              {shown.map(({ track, lesson }) => (
                 <li key={`${track.slug}/${lesson.slug}`}>
                   <Link
                     to={`/guides/${track.slug}/${lesson.slug}`}
@@ -115,6 +132,16 @@ export default function GuideTaskSearch() {
                 </li>
               ))}
             </ol>
+            {results.length > FIRST_SHOWN && (
+              <button
+                type="button"
+                onClick={() => setShowAll((v) => !v)}
+                aria-expanded={showAll}
+                className="mt-3 px-3.5 py-2 rounded-lg border border-white/12 text-sm font-medium text-white/75 hover:text-white hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                {showAll ? 'Show fewer' : `Show ${results.length - FIRST_SHOWN} more`}
+              </button>
+            )}
           </>
         )}
         {trimmed && results.length === 0 && (
@@ -137,6 +164,28 @@ export default function GuideTaskSearch() {
           </Link>
         )}
       </div>
+      <ul className="flex flex-wrap justify-center gap-2 max-w-3xl mx-auto" aria-label="Common tasks">
+        {TASK_CARDS.map((card) => {
+          const Icon = ICONS[card.icon] ?? Sparkles;
+          const active = trimmed === card.query;
+          return (
+            <li key={card.label}>
+              <button
+                type="button"
+                onClick={() => setQuery(active ? '' : card.query)}
+                aria-pressed={active}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                  active ? 'border-cyan-400/60 bg-cyan-500/15 text-cyan-100' : 'border-white/12 bg-white/[0.03] text-white/75 hover:bg-white/[0.07] hover:text-white'
+                }`}
+              >
+                <Icon className="w-4 h-4" aria-hidden="true" />
+                {card.label}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
     </section>
   );
 }

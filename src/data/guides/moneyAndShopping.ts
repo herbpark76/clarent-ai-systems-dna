@@ -22,7 +22,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       why:
         `Most budgets fail because they're too detailed or too strict. AI can sort a month of messy transactions into a few categories and help you set one goal you'll actually keep. You stay in control of the numbers.`,
       steps: [
-        { title: 'Export or copy your transactions', body: `Most bank apps can export a month of transactions as a spreadsheet (CSV). Or copy the list from your statement. Delete account numbers first.` },
+        { title: 'Export or copy your transactions', body: `Many banks let you download a month of transactions as a spreadsheet (CSV file) from their website or app; look for an option to download or export near your transaction list. If yours doesn't, copy the list from your statement. Delete account numbers first.` },
         { title: 'Ask for 6 to 8 categories', body: `Housing, groceries, eating out, transport, subscriptions, shopping, other. More than that is hard to keep up.` },
         { title: 'Check the totals yourself', body: `Add up the category totals and compare with the month's total spending. If they don't match, ask which transactions it missed or counted twice.` },
         { title: 'Pick one goal', body: `"Eating out under $300" is a goal. "Spend less" isn't.` },
@@ -119,7 +119,7 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       steps: [
         { title: 'Use two or three months', body: `One month misses quarterly and yearly charges. Three months catches more.` },
         { title: 'Ask for repeats', body: `Ask it to find charges from the same merchant that repeat, with the amount and how often.` },
-        { title: 'Check your phone\'s subscription list', body: `On iPhone: Settings, your name, Subscriptions. On Android: go to play.google.com/store/account/subscriptions while signed in to your Google Account. (In the Play Store app, the same list is usually under your profile icon, then Payments & subscriptions.) These catch app subscriptions billed through Apple or Google.` },
+        { title: 'Check your phone\'s subscription list', body: `On iPhone: Settings, your name, Subscriptions. On Android: go to play.google.com/store/account/subscriptions while signed in to your Google Account. (In the Google Play Store app: tap your profile icon at the top right, then Payments & subscriptions, then Subscriptions.) These catch app subscriptions billed through Apple or Google.` },
         { title: 'Cancel at the source', body: `Cancel in the app or on the company's website. Ask AI for the steps if you can't find them, then confirm on the company's help page.` },
       ],
       prompts: [
@@ -357,6 +357,73 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds caveats: guardrails' },
     },
     {
+      slug: 'check-your-credit-report',
+      title: 'Check your credit report and fix mistakes',
+      win: `You'll get your free credit reports from the official site, go through them with a checklist, and dispute anything that's wrong, in writing.`,
+      minutes: 15,
+      youNeed: ['Your AI assistant (it never needs your Social Security number)', 'Your credit reports from AnnualCreditReport.com', 'Your own statements or receipts for anything that looks wrong'],
+      why:
+        `The three nationwide credit bureaus, Equifax, Experian and TransUnion, collect information about your accounts and how you pay them. The FTC says to check that it's accurate, complete and up to date, and that mistakes can be a sign of identity theft. AI is good at turning a dense report into a checklist and drafting a clear dispute letter from facts you give it. It can't see your report, it can't tell whether a debt is yours, and it can make up legal rules and deadlines, so those come from the FTC and your own records.`,
+      steps: [
+        { title: 'Get your reports from the official site only', body: `The FTC says the only ways to order your free reports are AnnualCreditReport.com, 1-877-322-8228, or the mail-in request form. You can check your report from each of the three bureaus once a week for free. Type the address yourself: other sites pretend to be connected to AnnualCreditReport.com, and neither it nor the bureaus will email you asking for your Social Security number or account information.` },
+        { title: 'Go through each section against your own records', body: `Check your name and addresses, each account, balances, late payments and collections, and the list of who has looked at your report. Ask AI for a checklist of what to look for in each section. Don't paste or upload the report; when you want help with one line, type the creditor's name and what the report says, with account numbers removed.` },
+        { title: 'Treat an account you don’t recognize as a warning', body: `An account or address you don't know can be a sign of identity theft. Don't wait: follow the steps in What to do if you think you've been scammed, and consider a credit freeze (below).` },
+        { title: 'Dispute errors with the bureau, in writing', body: `The FTC says to dispute with each credit bureau that has the mistake. Include your full name and address, each mistake and why it's wrong, copies (not originals) of documents that back you up, and a copy of the report with the mistakes circled. Send it by certified mail with a return receipt, or dispute online or by phone, and keep records of everything you send. The bureau has 30 days to investigate, and must give you the results in writing, plus a free copy of your report if something changed. The FTC has sample letters for this.` },
+        { title: 'Tell the business that reported it, too', body: `The FTC says to also write to the business that supplied the information, with the same details and copies. If it keeps reporting the item after your dispute, it has to tell the bureau that you dispute it.` },
+        { title: 'Know what a freeze and a fraud alert do', body: `A credit freeze is free to place and lift. While it's in place nobody can open a new credit account in your name, including you, and it doesn't affect your credit score. You contact all three bureaus to place it, and lift it when you need a lender to see your credit. An initial fraud alert lasts one year and can be renewed; contacting one bureau is enough.` },
+      ],
+      prompts: [
+        {
+          label: 'Report checklist',
+          text: `I'm about to read my credit report from one of the three bureaus. Make a checklist of what to check in each section (personal information, accounts, payment history, collections, and the list of companies that looked at my report) and what a mistake in each section might look like. Don't ask me for my Social Security number, birth date or account numbers.`,
+        },
+        {
+          label: 'Dispute letter draft',
+          text: `Draft a short dispute letter to a credit bureau about one item. Use only these facts: [creditor or collection agency name], what the report says: [status, balance, date], what's actually true: [for example, paid in full on a date], and the copies I'll enclose: [list]. Leave [brackets] for my name and address. Ask them to correct or delete the item. Don't cite any law, section number or deadline, and don't dispute anything I haven't listed.`,
+        },
+      ],
+      example: {
+        setup: `Lee's report shows a collection for a dental bill she already paid. The companies, amounts and dates are made up.`,
+        evidence: [
+          { label: 'Credit report item (fictional)', text: `Collection account: Brightline Collections\nOriginal creditor: Maple Dental\nBalance: $240\nStatus: Unpaid\nReported: August 2026` },
+          { label: 'Lee’s receipt (fictional)', text: `Maple Dental. Payment received June 3, 2026: $240.00. Account balance: $0.00.` },
+        ],
+        input: `This collection is wrong, I paid it in June. Write a dispute letter.`,
+        output: `"To whom it may concern: Under Section 611 of the Fair Credit Reporting Act, you must remove this item within 15 days. The Brightline Collections account was paid in full. While you're reviewing my file, please also remove all other negative items, including late payments. My Social Security number is [SSN]."`,
+        verdict: 'fix',
+        review: [
+          `"Within 15 days" is wrong. The FTC says a bureau has 30 days to investigate. A deadline you can't find on an official page doesn't belong in your letter, and neither does a law section you haven't checked.`,
+          `"Remove all other negative items" disputes things Lee hasn't said are wrong. A dispute is for mistakes. The FTC says a bureau can stop investigating a dispute it decides is frivolous or irrelevant, as long as it tells you why.`,
+          `It left out what makes a dispute strong: the date and amount she paid, a copy (not the original) of the receipt, and a copy of the report with the item circled.`,
+          `It asked for her Social Security number. Never type it into a chat. If a bureau's own dispute form asks for identifying information, fill that in on the form yourself.`,
+          `Lee should also write to Brightline Collections, the business that reported the item.`,
+        ],
+        followUp: {
+          input: `Remove the law citation, the deadline, the SSN line and the request about other items. Dispute only the Brightline Collections item, say when I paid, and list the enclosed copies.`,
+          output: `"[Your name]\n[Your address]\n\nI am writing to dispute one item on my credit report. The collection account from Brightline Collections (original creditor: Maple Dental), shown as unpaid with a $240 balance, is inaccurate. I paid this balance in full on June 3, 2026. Please correct or delete this item.\n\nEnclosed:\n1. A copy of the Maple Dental receipt showing $240.00 paid on June 3, 2026\n2. A copy of my credit report with the item circled\n\nSincerely,\n[Your name]"`,
+        },
+      },
+      sources: [
+        { label: 'FTC: Free credit reports', url: 'https://consumer.ftc.gov/articles/free-credit-reports' },
+        { label: 'FTC: Disputing errors on your credit reports', url: 'https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports' },
+        { label: 'FTC: Credit freezes and fraud alerts', url: 'https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts' },
+      ],
+      checkWork: [
+        'Type AnnualCreditReport.com yourself instead of clicking a link or a search ad.',
+        'Check every item AI flags against your own statements and receipts. It can’t tell whether a debt is yours.',
+        'Delete any law, section number or deadline in a draft that you can’t find on the FTC’s pages.',
+        'Dispute only what’s actually wrong, and keep copies of everything you send and the date you sent it.',
+      ],
+      privacy: `Never paste or upload a credit report. It holds your Social Security number, birth date, addresses and account numbers. Type only the creditor's name and what's wrong, and add your name and address to the final letter yourself. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
+      tryIt: `Order your free report from one of the three bureaus at AnnualCreditReport.com this week, go through it with the checklist, and put a reminder on your calendar to check the other two.`,
+      related: [
+        { href: '/guides/stay-safe/if-you-get-scammed', label: 'What to do if you think you’ve been scammed' },
+        { href: '/guides/stay-safe/spot-phishing', label: 'Spot AI-written phishing emails' },
+        { href: '/guides/money-and-shopping/understand-financial-paperwork', label: 'Understand financial paperwork' },
+      ],
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
       slug: 'get-organized-for-tax-season',
       title: 'Get organized for tax season',
       win: `You'll have a checklist of the tax documents to expect, a way to spot what's missing, and a list of questions for your preparer or tax software.`,
@@ -575,6 +642,75 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       privacy: `Remove your name, member ID, claim number and date of birth before pasting. Add them back only when you send the final letter to the insurer.`,
       tryIt: `Take an insurance letter you've only skimmed and get the three key facts out of it: what happened, why, and the deadline.`,
       goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
+      slug: 'compare-health-insurance-plans',
+      title: 'Compare health insurance plans by what you’d really pay',
+      win: `You'll compare health plans by their estimated total cost for a year, not just the monthly premium, and check that your doctors and prescriptions are covered before you enroll.`,
+      minutes: 15,
+      youNeed: ['Your AI assistant', 'The plan summaries or quotes you’re choosing between', 'A rough idea of the care your household used last year'],
+      why:
+        `The plan with the lowest monthly price isn't always the cheapest. HealthCare.gov says deductibles, copayments and coinsurance can add a lot to your total yearly costs, sometimes more than the premium. AI is good at building a side-by-side table and working out what a light year, a normal year and a bad year would cost under each plan. It can't see which doctors are in a plan's network this year or what a plan covers, so those answers come from the plan or the enrollment site, and the choice is yours.`,
+      steps: [
+        { title: 'Copy the same numbers for every plan', body: `For each plan, write down the monthly premium, the deductible, the copayments and coinsurance for the care you use, and the out-of-pocket maximum. Copy them from the plan's summary or the enrollment site. Don't let AI fill in a number you didn't give it.` },
+        { title: 'Know what each number means', body: `HealthCare.gov's definitions: the premium is the monthly bill you pay even if you don't use care that month. The deductible is how much you spend for covered services and prescription drugs before the plan pays anything (free preventive services don't count). Copayments and coinsurance are what you pay each time you get care. The out-of-pocket maximum is the most you'd pay for covered services in a year; after that, the plan pays 100% of covered in-network services. Premiums, services the plan doesn't cover and out-of-network care don't count toward it.` },
+        { title: 'Price three kinds of year', body: `HealthCare.gov says to compare estimated total yearly costs, not just premiums. Ask AI to work out each plan's cost in a light year (checkups only), a normal year for your household, and a bad year that reaches the out-of-pocket maximum: 12 months of premium plus what you'd pay for care. Check every sum with a calculator.` },
+        { title: 'Check your doctors and prescriptions yourself', body: `You pay less with providers in the plan's network. On HealthCare.gov, when you view plans, the site tells you whether each plan covers your doctors and drugs in network. For a job-based or other plan, use the plan's own provider directory and drug list, or call the plan. AI doesn't know a plan's current network.` },
+        { title: 'Don’t read the metal level as quality', body: `Marketplace plans come in four categories, Bronze, Silver, Gold and Platinum, which show how you and the plan share costs. HealthCare.gov says the categories have nothing to do with the quality of care. If you qualify for extra savings based on income, you only get them with a Silver plan.` },
+        { title: 'Get the deadline from the source', body: `Enrollment dates differ for Marketplace, job-based and Medicare plans and can change. Get yours from HealthCare.gov, your state's Marketplace, your employer's benefits office or Medicare.gov, not from an assistant.` },
+        { title: 'With Medicare, ask a free counselor', body: `State Health Insurance Assistance Programs (SHIPs) give people with Medicare and their families free help choosing a plan, reviewing coverage and understanding costs. Medicare.gov links to them, has a tool for finding health and drug plans, and answers at 1-800-MEDICARE (1-800-633-4227; TTY 1-877-486-2048).` },
+      ],
+      prompts: [
+        {
+          label: 'Side-by-side costs',
+          text: `I'm comparing [number] health plans. Here are the numbers copied from each plan's summary:\n[Plan name: monthly premium, deductible, copay or coinsurance for primary care, specialist, generic drugs, emergency room and hospital stay, out-of-pocket maximum, network type]\n\nMake a table. Then estimate each plan's total cost for a year in three cases: light (preventive checkups only), normal ([describe the care you usually use]) and bad (reaching the out-of-pocket maximum). Total = 12 × monthly premium + what I'd pay for care, and what I pay for covered in-network care can't go past the out-of-pocket maximum. Show the arithmetic for every total. Don't add any number I didn't give you; write "not given" instead.`,
+        },
+        {
+          label: 'Questions for the plan',
+          text: `Write a short list of questions to ask [plan] before I enroll: whether my [types of doctors, clinic or hospital] are in network, whether my prescriptions [generic names] are on the drug list and what they'd cost, whether I need referrals to see specialists, and what counts toward the deductible. Only questions; don't answer them.`,
+        },
+      ],
+      example: {
+        setup: `Sam is choosing between two plans for next year and expects a planned knee surgery. The plans and numbers are made up.`,
+        evidence: [
+          { label: 'Plan A (fictional: Harbor Bronze)', text: `Monthly premium: $310\nDeductible: $7,500\nAfter the deductible: you pay 40%\nOut-of-pocket maximum: $9,200` },
+          { label: 'Plan B (fictional: Harbor Silver)', text: `Monthly premium: $420\nDeductible: $2,500\nAfter the deductible: you pay 30%\nOut-of-pocket maximum: $6,800` },
+        ],
+        input: `Which plan is cheaper for me next year? I'm having knee surgery in the spring.`,
+        output: `Plan A is the better deal. Its premium is $310 a month instead of $420, so you save $1,320 a year. Even with surgery, the most you'd pay with Plan A is the $7,500 deductible, so Plan A comes out ahead either way.`,
+        verdict: 'fix',
+        review: [
+          `It compared premiums and stopped. HealthCare.gov says to compare total yearly costs, and with surgery planned, Sam's year is a bad year.`,
+          `The deductible isn't the most you can pay. After it, Sam still pays 40% until the out-of-pocket maximum, which is $9,200 for Plan A.`,
+          `Worked out properly, a bad year costs $3,720 + $9,200 = $12,920 with Plan A and $5,040 + $6,800 = $11,840 with Plan B, so Plan B costs $1,080 less. In a year with only free preventive care, Plan A would be $1,320 cheaper.`,
+          `Neither answer says whether the surgeon and hospital are in each plan's network. That decides more than the table does, so Sam checks it with the plans.`,
+        ],
+        followUp: {
+          input: `Use the out-of-pocket maximum for a bad year and show the math for each plan. Also give a light year with only preventive care.`,
+          output: `Bad year (surgery reaches the out-of-pocket maximum):\nPlan A: 12 × $310 = $3,720 premium + $9,200 = $12,920\nPlan B: 12 × $420 = $5,040 premium + $6,800 = $11,840\nPlan B costs $1,080 less.\n\nLight year (preventive care only, which doesn't count toward the deductible):\nPlan A: $3,720\nPlan B: $5,040\nPlan A costs $1,320 less.\n\nBefore choosing, confirm that your surgeon, the hospital and any physical therapy are in network for the plan you pick. Out-of-network care doesn't count toward the out-of-pocket maximum.`,
+        },
+      },
+      sources: [
+        { label: 'HealthCare.gov: Comparing plans', url: 'https://www.healthcare.gov/choose-a-plan/comparing-plans/' },
+        { label: 'HealthCare.gov: Your total costs for health care', url: 'https://www.healthcare.gov/choose-a-plan/your-total-costs/' },
+        { label: 'HealthCare.gov: The "metal" categories', url: 'https://www.healthcare.gov/choose-a-plan/plans-categories/' },
+        { label: 'HealthCare.gov: Out-of-pocket maximum/limit', url: 'https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/' },
+        { label: 'Medicare.gov: Talk to someone (SHIP counseling)', url: 'https://www.medicare.gov/talk-to-someone' },
+      ],
+      checkWork: [
+        'Check every number in the table against the plan summaries. AI can swap two plans’ figures or misread a column.',
+        'Redo the totals with a calculator. Twelve months of premium plus the out-of-pocket maximum is the most you’d pay for covered in-network care in a year.',
+        'Confirm doctors, hospitals and prescriptions with the plan or the enrollment site. AI can’t see a plan’s current network or drug list.',
+        'Get deadlines and plan rules from HealthCare.gov, your employer or Medicare.gov, not from an assistant.',
+      ],
+      privacy: `Plan numbers and a rough description of the care you use are enough. Leave out names, member IDs, Social Security numbers and income documents, and describe a condition in general terms ("a planned knee surgery") rather than pasting medical records. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
+      tryIt: `Before your next enrollment period, copy the numbers for your current plan and one alternative, and compare a light year, a normal year and a bad year.`,
+      related: [
+        { href: '/guides/money-and-shopping/insurance-letters', label: 'Understand an insurance letter or denial' },
+        { href: '/guides/money-and-shopping/check-a-medical-bill', label: 'Check a medical bill before you pay it' },
+        { href: '/guides/email-and-work/after-a-job-loss', label: 'Get organized after a job loss' },
+      ],
+      goDeeper: { href: '/concepts/tool-calling', label: 'Why AI uses calculators: tool calling' },
     },
     {
       slug: 'check-a-car-repair-estimate',

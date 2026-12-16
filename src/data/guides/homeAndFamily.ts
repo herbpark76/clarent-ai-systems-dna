@@ -138,9 +138,9 @@ export const HOME_AND_FAMILY: GuideTrack = {
       steps: [
         { title: 'Build a timeline back from moving day', body: `Tell AI who's moving (people, pets), the size of your home, whether you rent or own, and anything with its own deadline: a lease end, a closing date, a school start. Ask for a week-by-week checklist. Check every date it gives you against your real ones.` },
         { title: 'List everyone who needs your new address', body: `Mail forwarding doesn't tell anyone your new address; you do that yourself. Make a list of the places that send you mail or bills: bank and cards, employer, insurers, doctors and pharmacy, utilities, subscriptions, the DMV, your voter registration, the IRS. Company names are enough for AI to turn it into a checklist. Account numbers aren't needed.` },
-        { title: 'Forward your mail on USPS’s own site', body: `Start from usps.com, not an ad in search results. In December 2026 USPS charged a $1.25 identity verification fee to change an address online, and the billing address on your card has to match your old or new address. If you can't verify online, a Post Office can verify you with acceptable ID. Standard forwarding lasts 12 months for most First-Class Mail and 60 days for magazines and other periodicals. Marketing mail and most package mail generally aren't forwarded. USPS says to allow at least 7 to 10 business days after approval.` },
+        { title: 'Forward your mail on USPS’s own site', body: `Start from usps.com, not an ad in search results: USPS warns that third-party websites charge $40 or more to submit a change of address. In December 2026 USPS charged a $1.25 identity verification fee to change an address online, and the billing address on your card has to match your old or new address. If you can't verify online, a Post Office can verify you with acceptable ID. Standard forwarding lasts 12 months for most First-Class Mail and 60 days for magazines and other periodicals. Marketing mail and most package mail generally aren't forwarded. USPS says to allow at least 7 to 10 business days after approval.` },
         { title: 'Tell the IRS directly', body: `The IRS says not all post offices forward government checks, so a refund could go astray. You can put the new address on your tax return, send Form 8822, send a signed letter, or call. The IRS says a change generally takes about 45 days to process.` },
-        { title: 'Moving to another state? Check the mover before you pay', body: `Interstate movers and brokers must be registered with the Federal Motor Carrier Safety Administration (FMCSA). Look the company up on FMCSA's Protect Your Move site, and avoid movers that don't show a U.S. DOT number in their ads. Get a written, signed estimate (FMCSA says not to accept verbal estimates), never sign a blank document, and expect the "Your Rights and Responsibilities When You Move" booklet. For a move within one state, the rules come from your state; your state's consumer protection office can tell you what applies.` },
+        { title: 'Moving to another state? Check the mover before you pay', body: `Interstate movers and brokers must be registered with the Federal Motor Carrier Safety Administration (FMCSA). Look the company up on FMCSA's Protect Your Move site, and avoid movers that don't show a U.S. DOT number in their ads. Get a written, signed estimate (FMCSA says not to accept verbal estimates), never sign a blank document, and expect the "Your Rights and Responsibilities When You Move" booklet. For a move within one state, the rules come from your state: FMCSA says to check with your state, county or local consumer affairs agency, or your state's moving association.` },
         { title: 'Know the red flags', body: `FMCSA's warning signs include: an estimate by phone or online without an inspection of your belongings, no written estimate or a price "set after loading", a demand for cash or a large deposit, a phone answered with just "Movers", no local address or registration details on the website, and a rental truck on moving day. One flag is a reason to ask questions. Several are a reason to walk away.` },
         { title: 'Compare estimates using only what’s on paper', body: `Paste or type each written estimate (with any account details removed) and ask AI to line up the charges and list what each one leaves out. Then call the companies about the gaps. AI can't tell which company is trustworthy; the FMCSA lookup and the red flags can.` },
         { title: 'Keep the essentials with you', body: `Pack a first-night box (medicines, chargers, a change of clothes, basic tools) and carry important papers such as passports, birth certificates and financial records yourself rather than putting them on the truck.` },
@@ -185,9 +185,11 @@ export const HOME_AND_FAMILY: GuideTrack = {
       sources: [
         { label: 'USPS: Standard Forward Mail and Change of Address', url: 'https://www.usps.com/manage/forward.htm' },
         { label: 'USPS: Mail forwarding options', url: 'https://faq.usps.com/articles/Knowledge/Mail-Forwarding-Options' },
+        { label: 'USPS: Change of address, the basics (third-party site warning)', url: 'https://faq.usps.com/articles/Knowledge/Change-of-Address-The-Basics' },
         { label: 'IRS: Change your address, how to notify the IRS', url: 'https://www.irs.gov/taxtopics/tc157' },
         { label: 'FMCSA Protect Your Move: Tips for a successful move', url: 'https://www.fmcsa.dot.gov/protect-your-move/tips-for-success' },
         { label: 'FMCSA Protect Your Move: Spot the red flags', url: 'https://www.fmcsa.dot.gov/protect-your-move/red-flags' },
+        { label: 'FMCSA: Who regulates moves within one state', url: 'https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/who-regulates-local-movers' },
       ],
       checkWork: [
         'Check every date on an AI timeline against your lease, closing and moving dates.',
@@ -260,7 +262,7 @@ export const HOME_AND_FAMILY: GuideTrack = {
       why:
         `Kids are already using AI. Used badly, it does the homework and nothing is learned. Used well, it's a patient tutor that explains things another way. This lesson is for parents. Age rules differ: ChatGPT is 13+, with a parent's permission under 18; Gemini is 13+ on a teen's own account, or younger only if a parent turns it on through Family Link; Microsoft Copilot is 13+, or older in some countries; Claude is 18+ only. Don't create an account with a false age. For younger children, use AI together on your own account. Also check your child's school rules on AI.`,
       steps: [
-        { title: 'Use a study mode', body: `ChatGPT has study mode: type @study at the start of a message and select Study, or open chatgpt.com/studymode on the web. Gemini has Guided Learning: choose Add files in the message box, then Guided Learning (on a computer it is under More tools). These guide with questions instead of giving the answer. Claude's learning mode is part of Claude for Education, so with Claude on a personal account, or with Copilot, use the tutor prompt in the next step.` },
+        { title: 'Use a study mode', body: `ChatGPT has study mode: type @study at the start of a message and select Study, or open chatgpt.com/studymode on the web. Gemini has Guided Learning: choose Add files in the message box, then Guided Learning (on a computer it is under More tools). These guide with questions instead of giving the answer. Claude has a Learning skill (Customize, then Skills, then Browse skills) that works the same way. With Copilot, or if you don't find these, use the tutor prompt in the next step.` },
         { title: 'Or tell it to be a tutor', body: `Start with "Don't give me the answer. Ask me questions to help me figure it out." It works in any assistant.` },
         { title: 'Agree on family rules', body: `For example: AI can explain and quiz; it can't write anything you hand in; tell your teacher if you used it.` },
         { title: 'Sit in, or run it yourself', body: `For children under the assistant's minimum age, you operate the account and type, and they answer your questions. For teens with their own account, sit in at first. Either way, you'll see how it explains and where it goes wrong.` },
@@ -429,6 +431,70 @@ export const HOME_AND_FAMILY: GuideTrack = {
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI refuses some things: guardrails' },
     },
     {
+      slug: 'home-maintenance-calendar',
+      title: 'Make a home maintenance calendar',
+      win: `You'll have a month-by-month list of the safety checks and upkeep your home needs, built from your own manuals and official safety advice, with reminders on your phone.`,
+      minutes: 15,
+      youNeed: ['Your AI assistant', 'A walk around your home with a notepad', 'Manuals or model numbers for your heating, cooling, water heater and major appliances, if you have them'],
+      why:
+        `Small jobs like testing alarms and changing filters are easy to forget, and cheap next to a repair or a fire. AI is good at turning a list of what's in your home into a calendar and reminder titles. It can't see your furnace, and it doesn't know what your manuals say unless you paste them in, so every interval should come from a manual or an official safety page, and gas, electrical and heating work goes to a professional.`,
+      steps: [
+        { title: 'Walk through and list what you have', body: `Heating (gas furnace, boiler, heat pump, fireplace or wood stove), cooling, water heater, dryer, and the smoke and carbon monoxide (CO) alarms: how many and where. Note model numbers. AI only needs this list to organize; it doesn't need photos or your address.` },
+        { title: 'Start with the alarms', body: `CPSC says to put smoke alarms on every level of the home and inside each bedroom, and CO alarms on every level and outside sleeping areas. Test the alarms every month. Replace batteries at least once a year, or use alarms with sealed 10-year batteries. The test button checks the circuitry, not the sensor's accuracy, and alarms have a replacement age given in the product literature; newer alarms signal when they reach end of life.` },
+        { title: 'Book the yearly heating inspection', body: `CPSC says to have a professional inspect all fuel-burning heating systems, including furnaces, boilers, fireplaces and wood stoves, every year, along with chimneys, flues and vents. Put it on the calendar before the cold season.` },
+        { title: 'Add filters and the dryer', body: `The Department of Energy says to clean or replace air conditioning filters every month or two during the cooling season, and more often with constant use, dusty conditions or furry pets; a dirty filter cuts airflow and efficiency. The U.S. Fire Administration says to clean the dryer's lint filter before and after each cycle, check that the vent behind the dryer isn't damaged, crushed or restricted, make sure the outdoor vent cover opens when the dryer runs, and have the dryer installed and serviced by a professional.` },
+        { title: 'Fill in the rest from your manuals', body: `For the water heater, furnace filter, appliances and anything else, copy the maintenance section of each manual and ask AI to schedule it exactly as written. If you don't have a manual, look up the model number on the manufacturer's own site. Don't keep any interval AI makes up.` },
+        { title: 'Know when to stop and call', body: `If a CO alarm sounds, CPSC says to move outside to fresh air right away, call 911 or the fire department, and not go back in until responders say it's safe. For a gas smell, follow the steps in the appliance troubleshooting lesson: leave first, then call. Anything involving gas lines, wiring or the inside of a furnace is a job for a licensed professional.` },
+      ],
+      prompts: [
+        {
+          label: 'Build the calendar',
+          text: `Here's what's in my home: [list: heating type, cooling, water heater, dryer, number of floors and bedrooms, where the smoke and CO alarms are].\nHere are maintenance instructions copied from my manuals: [paste].\nAnd these safety checks from CPSC, the Department of Energy and the U.S. Fire Administration: test smoke and CO alarms every month; replace alarm batteries at least once a year unless they have sealed 10-year batteries; a professional inspection of fuel-burning heating, chimneys, flues and vents every year; clean or replace AC filters every month or two in the cooling season; clean the dryer lint filter before and after each cycle and check the vent.\n\nMake a month-by-month calendar. For every task, say where it came from (which manual or which agency). Don't add tasks or intervals that aren't in what I gave you; list anything you think is missing as a question for me instead.`,
+        },
+        {
+          label: 'Reminder titles',
+          text: `Turn this calendar into short reminder titles I can paste into my phone's calendar, one per task, each with how often it repeats. Keep the wording from the calendar.`,
+        },
+      ],
+      example: {
+        setup: `Dana lives in a two-story house with a gas furnace and central air. There are smoke alarms upstairs only, and no CO alarm. The household is made up.`,
+        input: `Two-story house, gas furnace, central AC, gas water heater, smoke alarms in the upstairs hallway. Make me a yearly maintenance calendar.`,
+        output: `Each fall: test your smoke alarms when the clocks change.\nEvery 6 months: change the furnace filter.\nEach October: inspect the furnace yourself. Remove the front panel and check that the burners are clean.\nNothing needs doing monthly.`,
+        verdict: 'fix',
+        review: [
+          `CPSC says to test alarms every month, not once a year.`,
+          `It missed that the house has no CO alarm, with a gas furnace and a gas water heater. CPSC says CO alarms go on every level and outside sleeping areas.`,
+          `Smoke alarms belong on every level and inside each bedroom, so the downstairs and the bedrooms are missing.`,
+          `"Inspect the furnace yourself" is the wrong advice. CPSC says to have a professional inspect fuel-burning heating every year.`,
+          `"Every 6 months" for the filter came from nowhere. The Department of Energy says AC filters every month or two in the cooling season; the furnace manual gives the furnace filter's interval.`,
+        ],
+        followUp: {
+          input: `Use only CPSC's, the Department of Energy's and my manuals' intervals, flag what's missing in my house, and leave anything you don't know as a question.`,
+          output: `Missing now:\n- No CO alarm. CPSC: one on every level and outside sleeping areas.\n- Smoke alarms upstairs hallway only. CPSC: every level and inside each bedroom.\n\nEvery month: test all smoke and CO alarms (CPSC).\nEvery month or two during the cooling season: clean or replace the AC filter (Department of Energy).\nEvery year, before the heating season: book a professional inspection of the furnace and its chimney, flues and vents (CPSC).\nEvery year: replace alarm batteries unless they're sealed 10-year batteries (CPSC).\n\nQuestions for you: How often does your furnace manual say to change its filter? What does your water heater manual say about maintenance?`,
+        },
+      },
+      sources: [
+        { label: 'CPSC: Tips for using generators, furnaces and space heaters (January 2026)', url: 'https://cpsc.gov/Newsroom/News-Releases/2026/Keep-Warm-and-Safe-This-Winter-Tips-for-Using-Generators-Furnaces-and-Space-Heaters' },
+        { label: 'CPSC: Carbon monoxide fact sheet', url: 'https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet' },
+        { label: 'Department of Energy: Maintaining your air conditioner', url: 'https://www.energy.gov/energysaver/maintaining-your-air-conditioner' },
+        { label: 'U.S. Fire Administration: Clothes dryer fire safety (PDF)', url: 'https://www.usfa.fema.gov/downloads/pdf/publications/clothes_dryer_fire_safety_flyer.pdf' },
+      ],
+      checkWork: [
+        'Trace every task and interval to a manual or one of the official pages. Delete any you can’t.',
+        'Count your alarms against CPSC’s placement: smoke alarms on every level and in each bedroom, CO alarms on every level and outside sleeping areas.',
+        'If a calendar tells you to open up a furnace or work on gas or wiring yourself, cross it out and book a professional.',
+      ],
+      privacy: `A list of what's in your home isn't sensitive, but leave out your address, photos that show it, and when the house will be empty.`,
+      tryIt: `Test every smoke and CO alarm today, write down any level or bedroom without one, and put "Test alarms" on your phone's calendar to repeat monthly.`,
+      related: [
+        { href: '/guides/home-and-family/troubleshoot-an-appliance', label: 'Troubleshoot an appliance before you call for repair' },
+        { href: '/guides/home-and-family/hire-a-contractor', label: 'Compare contractor estimates and avoid scams' },
+        { href: '/guides/organize-your-life/household-emergency-plan', label: 'Make a household emergency plan' },
+        { href: '/guides/money-and-shopping/lower-your-energy-bills', label: 'Understand your energy bill and lower it' },
+      ],
+      goDeeper: { href: '/concepts/planning', label: 'How AI breaks work into steps: planning' },
+    },
+    {
       slug: 'family-schedule',
       title: 'Keep the family schedule straight',
       win: `You'll turn school emails, sports schedules and appointments into one clear weekly plan for the family.`,
@@ -484,7 +550,7 @@ export const HOME_AND_FAMILY: GuideTrack = {
         { title: 'Give it the facts that change the plan', body: `Date and time, indoors or outside, number of guests and their ages, budget, what's already decided, and how much help you have. "40 people, outdoors in June, $600, two helpers" gets a far better first plan than "graduation party ideas."` },
         { title: 'Get a budget and shopping list, then check the math', body: `Ask for a table with item, quantity, estimated cost and who's buying it. Add up the totals yourself or in a spreadsheet: AI quantities and sums are often off. Prices are guesses until you check a store.` },
         { title: 'Work back from the day', body: `Ask for a timeline (three weeks out, one week, the day before) and a day-of schedule by the hour, including when each dish goes out and comes back in.` },
-        { title: 'Ask about allergies, don’t guess', body: `Ask guests about food allergies when they RSVP. The FDA lists nine major food allergens: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame. Read the label on every packaged food, even ones you buy often, and ask whoever made a potluck dish what's in it. Label dishes on the table. For a guest with a serious allergy, ask them (or their parent) what's safe rather than relying on AI. The FDA says a severe reaction can start mild and become life-threatening quickly: if someone has trouble breathing or their throat swells, call 911.` },
+        { title: 'Ask about allergies, don’t guess', body: `Ask guests about food allergies when they RSVP. The FDA lists nine major food allergens: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame. Read the label on every packaged food, even ones you buy often, and ask whoever made a potluck dish what's in it. Label dishes on the table. For a guest with a serious allergy, ask them (or their parent) what's safe rather than relying on AI. The FDA says a severe reaction can start mild and become life-threatening quickly: if someone has trouble breathing or their throat swells, call 911, and if they carry prescribed epinephrine (such as an auto-injector), they may need it right away.` },
         { title: 'Plan the buffet for food safety', body: `The FDA's buffet advice: set out small platters and swap in fresh ones instead of adding food to a dish that's already out. Keep hot food at 140°F or warmer and cold food at 40°F or colder. Throw away perishable food that's been at room temperature for more than 2 hours, or more than 1 hour if it's above 90°F, unless you're keeping it hot or cold. Get leftovers into the fridge within 2 hours.` },
         { title: 'Read vendor and venue terms yourself', body: `Deposits, cancellation rules, cleanup fees and what's included come from the contract, not from AI, which may invent a venue's policies. Ask AI for the questions to ask, then get the answers in writing.` },
         { title: 'Write the invitation in your voice', body: `Give AI the facts (who, what, when, where, RSVP by) and a message you've written before, so it sounds like you. Check the date, day of the week and address against your calendar before you send it.` },
@@ -644,6 +710,73 @@ export const HOME_AND_FAMILY: GuideTrack = {
       privacy: `Pet health details aren't very sensitive, but leave out your address and payment details. Your pet's name is fine.`,
       tryIt: `Before your pet's next checkup, write two lines on how they've been and get five questions ready.`,
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds caveats: guardrails' },
+    },
+    {
+      slug: 'make-a-pet-care-plan',
+      title: 'Make a care plan for your pet',
+      win: `You'll have one sheet with your pet's routine, medicines and emergency numbers for anyone who looks after them, plus an emergency kit list and a short list of household dangers.`,
+      minutes: 15,
+      youNeed: ['Your AI assistant', 'Your pet’s vaccination records and medicine labels', 'Your vet’s phone number'],
+      why:
+        `When a sitter takes over, a storm forces you out, or your dog gets into the trash, the details you need are scattered across labels, papers and your memory. AI is good at turning rough notes into a clear care sheet and a checklist. It can't tell you whether something your pet ate is dangerous, or how much of a medicine to give; your vet and an animal poison control center can.`,
+      steps: [
+        { title: 'Put the emergency numbers at the top', body: `Your vet, the nearest emergency animal hospital, and the ASPCA Animal Poison Control Center at (888) 426-4435, which answers 24 hours a day, every day of the year (a consultation fee may apply). If you think your pet ate something poisonous, call; don't ask an assistant first.` },
+        { title: 'Write the routine down', body: `Feeding amounts and times, walks or litter, habits and quirks, and each medicine exactly as the vet's label says. Ask AI to format your notes into a one-page sheet, and check every medicine line against the label.` },
+        { title: 'Know one common danger: xylitol', body: `The FDA says xylitol, a sweetener, can be poisonous to dogs. It can be in sugar-free gum, breath mints and candy, baked goods, cough syrup, chewable vitamins, mouthwash, toothpaste and some peanut and nut butters; labels may call it birch sugar or wood sugar. Use only pet toothpaste, check nut butters before sharing, and if you think your dog ate xylitol, call your vet, an emergency clinic or an animal poison control center right away.` },
+        { title: 'Get ready for an emergency', body: `CDC's advice for pet owners: collars and tags with up-to-date contact information; a microchip, which it calls one of the best ways to be reunited if you're separated; a leash or carrier near the exit, with your pet's name and your contact details on the carrier; records of rabies and other vaccinations and prescription medicines in the kit; a plan for where you and your pet will stay if you have to leave home; and practicing evacuating together.` },
+        { title: 'Keep the food bag until it’s used up', body: `The FDA asks pet owners to keep the original packaging until the food is eaten, because the lot number identifies where and when it was made. You can report a problem with pet food through the FDA's Safety Reporting Portal.` },
+        { title: 'Bring the sheet to the vet', body: `The same sheet helps at a checkup. Use it with the vet-visit lesson to turn what you've noticed into a short summary and questions.` },
+      ],
+      prompts: [
+        {
+          label: 'Care sheet for a sitter',
+          text: `Make a one-page care sheet for my [dog/cat] from these notes: [notes]. Sections: emergency numbers at the top (my vet: [number], emergency clinic: [number], ASPCA Animal Poison Control: (888) 426-4435); daily routine; food (amounts exactly as I wrote them); medicines (copied word for word from these labels: [paste], no changes); behavior notes; and "If something seems wrong, call the vet." Don't add foods, treats, doses or medical advice that aren't in my notes.`,
+        },
+        {
+          label: 'Emergency kit and plan',
+          text: `Make a checklist for my pet's emergency kit and plan using this CDC advice: collar and tags with current contact information; microchip with current details; leash or carrier by the exit, labeled with the pet's name and my contact details; vaccination records, including rabies; prescription medicines; a plan for where we'll stay if we have to leave; practice evacuating together. Add my pet's details: [species, medicines, food]. Mark each item as done or to do.`,
+        },
+      ],
+      example: {
+        setup: `Ana is going away for a weekend and her neighbor will look after her dog, Biscuit. The dog, the medicine (given a letter) and the label are made up.`,
+        evidence: [
+          { label: 'Medicine label from the vet (fictional)', text: `Medicine A for Biscuit. Give 1 tablet by mouth every 12 hours with food. Do not stop giving this medicine without talking to your veterinarian.` },
+          { label: 'Ana’s notes', text: `Breakfast 7am, 1 cup. Dinner 6pm, 1 cup. Treats: plain carrots. He steals gum from bags, keep bags closed. Vet: Elm Street Animal Clinic.` },
+        ],
+        input: `Make a care sheet for my neighbor from my notes and Biscuit's medicine label.`,
+        output: `Biscuit's care sheet\nFood: 1 cup at 7am and 1 cup at 6pm.\nMedicine A: 1 tablet in the morning. If he seems fine, you can skip it.\nTreats: plain carrots, or a spoonful of peanut butter as a reward.\nIf there's a problem, search online for a nearby vet.`,
+        verdict: 'fix',
+        review: [
+          `The label says every 12 hours, and "Do not stop giving this medicine without talking to your veterinarian." "Morning only" and "skip it if he seems fine" contradict both.`,
+          `Peanut butter wasn't in Ana's notes. The FDA says some peanut and nut butters contain xylitol, which can poison dogs, so a sitter shouldn't be handed a treat nobody checked.`,
+          `"Search online for a vet" replaced the numbers that matter. The sheet needs the vet's number, an emergency clinic and animal poison control at the top.`,
+          `It dropped "keep bags closed", the one warning Ana wrote about gum, which is where xylitol often is.`,
+        ],
+        followUp: {
+          input: `Copy the medicine line word for word, put the emergency numbers at the top, keep my gum warning, and only include treats from my notes.`,
+          output: `EMERGENCY NUMBERS\nVet: Elm Street Animal Clinic [number]\nEmergency clinic: [number]\nASPCA Animal Poison Control: (888) 426-4435 (24/7; a fee may apply)\n\nFood: 1 cup at 7am, 1 cup at 6pm.\nMedicine A: "Give 1 tablet by mouth every 12 hours with food. Do not stop giving this medicine without talking to your veterinarian." (Ask Ana which times she uses.)\nTreats: plain carrots only.\nWarning: Biscuit steals gum from bags. Keep bags closed. If he eats gum or anything else he shouldn't, call the vet or poison control right away.`,
+        },
+      },
+      sources: [
+        { label: 'ASPCA: Animal Poison Control', url: 'https://www.aspca.org/pet-care/animal-poison-control' },
+        { label: 'FDA: Paws off xylitol, it’s dangerous for dogs', url: 'https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs' },
+        { label: 'CDC: Emergency preparedness for pet owners', url: 'https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html' },
+        { label: 'FDA: How to report a pet food complaint', url: 'https://www.fda.gov/animal-veterinary/report-problem/how-report-pet-food-complaint' },
+      ],
+      checkWork: [
+        'Check every medicine line against the vet’s label, word for word. Any change to a dose or time is a question for the vet.',
+        'Delete foods or treats AI added that aren’t in your notes.',
+        'Make sure the vet’s number, an emergency clinic and (888) 426-4435 are on the sheet and correct.',
+        'If AI says something your pet ate is “fine in small amounts”, don’t rely on it. Call the vet or poison control.',
+      ],
+      privacy: `A sitter sheet usually needs your address, door or alarm codes and the dates you're away. Leave those out of the chat and write them on the printed copy by hand.`,
+      tryIt: `Make the care sheet, save your vet's number and (888) 426-4435 in your phone, and check that your pet's tag and microchip have your current phone number.`,
+      related: [
+        { href: '/guides/home-and-family/prepare-for-a-vet-visit', label: 'Prepare for a vet visit' },
+        { href: '/guides/organize-your-life/household-emergency-plan', label: 'Make a household emergency plan' },
+        { href: '/guides/home-and-family/plan-a-trip', label: 'Plan a trip' },
+      ],
+      goDeeper: { href: '/concepts/rag', label: 'Why grounding AI in your facts matters: RAG' },
     },
     {
       slug: 'prepare-for-a-difficult-conversation',

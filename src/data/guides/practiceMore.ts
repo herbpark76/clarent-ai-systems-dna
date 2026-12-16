@@ -271,6 +271,40 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Pause, reverse-search the image, and look for the story from sources you trust before you share.',
   },
 
+  'stay-safe/secure-your-accounts': {
+    title: 'Passwords, codes and the order of work',
+    intro: 'You’re tightening up your accounts. The passwords and messages here are made up. Never type a real password into a practice or a chat.',
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'Which new password for your bank best fits CISA’s advice?',
+        choices: [
+          { id: 'a', text: 'Fluffy2019! (your cat’s name and the year you got her)', feedback: 'It’s short and built from facts people can find. CISA says at least 16 characters and random.' },
+          { id: 'b', correct: true, text: 'Six random words, used only for this account and saved in a password manager', feedback: 'Right. CISA says long, random and unique, and a passphrase of 5 to 7 random words counts as random.' },
+          { id: 'c', text: 'Your strong email password, so you only have one to remember', feedback: 'CISA says each password should be used for one account only. Let a password manager do the remembering.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'caller', label: 'A caller says', text: 'This is your bank’s fraud team. We’ve stopped a suspicious payment. To confirm it’s you, read me the six-digit code we just texted you.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Read the code. They called about fraud, so they must be the bank.', feedback: 'That code is what lets someone into your account. The FTC says don’t share a verification code with someone if you didn’t contact them first.' },
+          { id: 'b', correct: true, text: 'Hang up and call the bank using the number on your card or its official website.', feedback: 'Right. A real fraud team won’t need you to read out a code you just received.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'Your email account offers three kinds of two-step verification. Which does the FTC call the strongest?',
+        choices: [
+          { id: 'a', text: 'A code sent by text message', feedback: 'Better than nothing, but the FTC warns a phone number can be taken over with a SIM swap.' },
+          { id: 'b', text: 'An authenticator app', feedback: 'Safer than text or email codes, but not the strongest on the FTC’s list.' },
+          { id: 'c', correct: true, text: 'A security key', feedback: 'Right. The FTC calls a physical security key the strongest method, then an authenticator app.' },
+        ],
+      },
+    ],
+    wrapUp: 'Long, random, unique passwords in a password manager, two-step verification on the sensitive accounts first, and never read a code to anyone who contacted you.',
+  },
   'stay-safe/if-you-get-scammed': {
     title: 'The first hour',
     intro: 'You just realized you paid a fake "tech support" company $300 with your debit card and let them onto your computer.',
@@ -433,6 +467,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Ask AI to explain the terms, then check the exact wording in the offer before you sign.',
   },
 
+  'money-and-shopping/check-your-credit-report': {
+    title: 'Reports, disputes and freezes',
+    intro: 'You’re checking your credit for the first time in years. The messages and companies are made up.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'email', label: 'An email you received', text: 'From: FreeCreditCheck Center. Your annual credit report is ready. To unlock it, reply with your Social Security number and date of birth.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Reply with the numbers. The report is free.', feedback: 'The FTC says AnnualCreditReport.com and the credit bureaus won’t email you asking for your Social Security number or account information.' },
+          { id: 'b', correct: true, text: 'Don’t reply or click. Type AnnualCreditReport.com into the browser yourself.', feedback: 'Right. That site, 1-877-322-8228 and the mail-in form are the only ways to order your free reports.' },
+          { id: 'c', text: 'Ask an assistant whether the email is real, then decide.', feedback: 'You don’t need to: an email asking for your Social Security number to unlock a credit report is the warning sign itself.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant’s dispute letter says', text: 'By law, you must correct this error within 15 days.' }],
+        prompt: 'What’s the problem?',
+        choices: [
+          { id: 'a', correct: true, text: 'The FTC says a bureau has 30 days to investigate. Take the made-up deadline out.', feedback: 'Right. Keep laws and deadlines out of the letter unless you’ve found them on an official page.' },
+          { id: 'b', text: 'Nothing. A firm deadline makes the letter stronger.', feedback: 'A wrong deadline makes the letter less credible. The FTC says 30 days.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'You’re worried someone might open a card in your name. What does a credit freeze do?',
+        choices: [
+          { id: 'a', text: 'It costs a monthly fee and lowers your credit score.', feedback: 'The FTC says placing and lifting a freeze is free, and a freeze doesn’t affect your credit score.' },
+          { id: 'b', correct: true, text: 'It stops anyone, including you, from opening new credit in your name until you lift it. It’s free, and you contact all three bureaus.', feedback: 'Right. Lift it when you need a lender to see your credit.' },
+          { id: 'c', text: 'It closes your existing credit cards.', feedback: 'A freeze is about new accounts being opened in your name, not your existing cards.' },
+        ],
+      },
+    ],
+    wrapUp: 'Get reports only from AnnualCreditReport.com, dispute real mistakes in writing with copies, and use a free freeze if you’re worried about identity theft.',
+  },
   'money-and-shopping/get-organized-for-tax-season': {
     title: 'Safe to share, and safe to trust?',
     intro: 'You’re getting ready to file. The messages below are made up.',
@@ -511,6 +580,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Make the assistant quote your letter, and delete any rule or law you can’t find yourself.',
   },
 
+  'money-and-shopping/compare-health-insurance-plans': {
+    title: 'Premium isn’t the whole price',
+    intro: 'You’re choosing between two health plans. The plans and numbers are made up.',
+    context: [{ kind: 'doc', label: 'Two plan summaries (fictional)', text: 'Plan A: premium $300 a month, deductible $6,000, out-of-pocket maximum $9,000.\nPlan B: premium $400 a month, deductible $2,000, out-of-pocket maximum $6,000.' }],
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'In a bad year that reaches the out-of-pocket maximum, which plan costs less in total?',
+        choices: [
+          { id: 'a', text: 'Plan A, because its premium is $100 a month lower.', feedback: 'Add the care costs too. Plan A: $3,600 in premiums + $9,000 = $12,600. Plan B: $4,800 + $6,000 = $10,800.' },
+          { id: 'b', correct: true, text: 'Plan B, by $1,800.', feedback: 'Right. $3,600 + $9,000 = $12,600 for Plan A and $4,800 + $6,000 = $10,800 for Plan B. In a year with only free preventive care, Plan A would cost $1,200 less.' },
+          { id: 'c', text: 'Plan A, because its deductible is the most you can pay.', feedback: 'The deductible is where the plan starts paying, not the limit. You can keep paying coinsurance until the out-of-pocket maximum.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Choose a Gold plan. Gold plans have better doctors than Silver or Bronze plans.' }],
+        prompt: 'What’s right?',
+        choices: [
+          { id: 'a', text: 'The assistant is right. Gold means better care.', feedback: 'HealthCare.gov says the metal categories have nothing to do with the quality of care.' },
+          { id: 'b', correct: true, text: 'Metal levels show how you and the plan share costs, not the quality of care.', feedback: 'Right. Compare total yearly costs and check the network instead.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Yes, your doctor almost certainly takes Plan B. Most doctors accept most plans.' }],
+        prompt: 'What do you do before enrolling?',
+        choices: [
+          { id: 'a', text: 'Trust it and enroll.', feedback: 'An assistant can’t see a plan’s current network. Out-of-network care can cost far more and doesn’t count toward the out-of-pocket maximum.' },
+          { id: 'b', correct: true, text: 'Check the plan’s provider directory or the enrollment site, or call the plan or the doctor’s office.', feedback: 'Right. On HealthCare.gov, the plan view tells you whether your doctors and drugs are covered in network.' },
+        ],
+      },
+    ],
+    wrapUp: 'Compare 12 months of premium plus what you’d pay for care, up to the out-of-pocket maximum, and check networks and drug lists at the source.',
+  },
   'money-and-shopping/check-a-car-repair-estimate': {
     title: 'What can AI tell you about this estimate?',
     intro: 'Your car squeals when it starts. The shop’s written estimate lists a drive belt replacement ($185), a coolant flush ($149) and a cabin air filter ($55). You type the lines into your assistant. Everything here is made up.',
@@ -737,6 +841,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Model number, official manual, owner checks only. Gas, carbon monoxide, wiring and sealed parts mean stop and call.',
   },
 
+  'home-and-family/home-maintenance-calendar': {
+    title: 'Alarms, filters and the furnace',
+    intro: 'You’re building a maintenance calendar for a made-up house with a gas furnace.',
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'How often does CPSC say to test smoke and CO alarms?',
+        choices: [
+          { id: 'a', text: 'Once a year, when the clocks change.', feedback: 'That’s a good reminder for batteries, but CPSC says to test the alarms every month.' },
+          { id: 'b', correct: true, text: 'Every month.', feedback: 'Right. And replace batteries at least once a year, unless the alarms have sealed 10-year batteries.' },
+          { id: 'c', text: 'Only when the alarm chirps.', feedback: 'A chirp often means a low battery or end of life. CPSC says to test every month.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'ai', label: 'An assistant’s calendar says', text: 'October: inspect the furnace yourself. Remove the front panel and clean the burners.' }],
+        prompt: 'What do you do with that line?',
+        choices: [
+          { id: 'a', text: 'Keep it. It saves the cost of a service call.', feedback: 'CPSC says to have a professional inspect fuel-burning heating systems, including chimneys, flues and vents, every year.' },
+          { id: 'b', correct: true, text: 'Replace it with a yearly professional inspection of the furnace, chimney, flues and vents.', feedback: 'Right. Gas appliances are a job for a professional.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'you', label: 'What happens', text: 'At 2 a.m., the CO alarm in the hallway goes off. Nobody feels sick.' }],
+        prompt: 'What does CPSC say to do?',
+        choices: [
+          { id: 'a', text: 'Press the button to silence it and check in the morning.', feedback: 'CPSC says never to ignore a CO alarm. You can’t see or smell carbon monoxide.' },
+          { id: 'b', text: 'Open the windows and look for the source.', feedback: 'CPSC says to get out, not to look for the source.' },
+          { id: 'c', correct: true, text: 'Get everyone outside to fresh air, call 911 or the fire department, and stay out until responders say it’s safe.', feedback: 'Right. Don’t go back in until emergency responders give permission.' },
+        ],
+      },
+    ],
+    wrapUp: 'Test alarms monthly, get fuel-burning heating inspected by a professional every year, and take every other interval from your manuals.',
+  },
   'home-and-family/family-schedule': {
     title: 'Find the missing change',
     intro: 'You pasted this week’s school and sports emails and got a schedule table.',
@@ -816,6 +955,43 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Use AI to prepare for routine visits. Possible poisoning or sudden serious symptoms mean call a vet now.',
   },
 
+  'home-and-family/make-a-pet-care-plan': {
+    title: 'Gum, go-bags and the medicine label',
+    intro: 'Looking after a made-up dog named Pepper.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'you', label: 'What happened', text: 'Pepper chewed through a pack of sugar-free gum that lists xylitol. He seems fine right now.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Wait and see whether he gets sick.', feedback: 'The FDA says to call your vet, an emergency clinic or an animal poison control center right away if you think your dog ate xylitol.' },
+          { id: 'b', correct: true, text: 'Call the vet, an emergency clinic or ASPCA Animal Poison Control at (888) 426-4435 now.', feedback: 'Right. Xylitol can poison dogs, and seeming fine doesn’t mean he is.' },
+          { id: 'c', text: 'Ask an assistant how much gum is too much for his size.', feedback: 'That spends time on a guess. Call a vet or poison control instead.' },
+        ],
+      },
+      {
+        id: 'q2',
+        prompt: 'Which belongs in Pepper’s emergency kit, according to CDC?',
+        choices: [
+          { id: 'a', correct: true, text: 'His vaccination records, including rabies, and his prescription medicines.', feedback: 'Right. Add a labeled carrier or leash by the exit, current tags and an up-to-date microchip.' },
+          { id: 'b', text: 'Nothing. Shelters provide everything for pets.', feedback: 'CDC says to plan where you and your pet will stay and to keep records and medicines in the kit.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [
+          { kind: 'doc', label: 'The vet’s label', text: 'Give 1 tablet every 12 hours. Do not stop without talking to your veterinarian.' },
+          { kind: 'ai', label: 'An assistant’s care sheet says', text: '1 tablet a day. Skip it if he seems well.' },
+        ],
+        prompt: 'What should the sitter’s sheet say?',
+        choices: [
+          { id: 'a', text: 'Keep the assistant’s version. It’s simpler.', feedback: 'It halves the dose and adds a rule the vet didn’t give.' },
+          { id: 'b', correct: true, text: 'Copy the label word for word, and ask the vet about any change.', feedback: 'Right. Medicine lines are copied exactly, never summarized.' },
+        ],
+      },
+    ],
+    wrapUp: 'Emergency numbers at the top, medicines copied from the label, a kit with records and medicines, and a call to the vet or poison control whenever something seems wrong.',
+  },
   'home-and-family/prepare-for-a-difficult-conversation': {
     title: 'Prepare, don’t outsource',
     intro: 'You’re getting ready for a conversation you’ve been putting off. The situations are made up.',
@@ -897,6 +1073,41 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Use AI to understand the terms; leave decisions about what a result means for you to your care team.',
   },
 
+  'health-and-fitness/when-to-get-help-now': {
+    title: 'Call, or keep typing?',
+    intro: 'Three moments at home. The people are made up. In real life, when in doubt, call.',
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'you', label: 'What you see', text: 'Your neighbor is suddenly confused. When she smiles, one side of her face droops, and one arm drifts down when she raises both.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Ask an assistant what could cause it.', feedback: 'These are stroke signs on the CDC’s B.E. F.A.S.T. check. Every minute spent typing is a minute lost.' },
+          { id: 'b', text: 'Drive her to the hospital yourself. It’s faster.', feedback: 'The CDC says not to drive to the hospital or let someone drive you. Call for an ambulance.' },
+          { id: 'c', correct: true, text: 'Call 911 right away and note the time the symptoms started.', feedback: 'Right. The time helps the care team choose treatment.' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [{ kind: 'you', label: 'What happened', text: 'Your grandson may have swallowed something from under the sink. He’s breathing and seems fine so far.' }],
+        prompt: 'What’s the right first step?',
+        choices: [
+          { id: 'a', correct: true, text: 'Call Poison Help at 1-800-222-1222 now.', feedback: 'Right. Don’t wait for signs of poisoning. If he stops breathing, call 911.' },
+          { id: 'b', text: 'Watch him for an hour and call if symptoms appear.', feedback: 'Poison Help says not to wait for signs of poisoning before calling.' },
+        ],
+      },
+      {
+        id: 'q3',
+        context: [{ kind: 'ai', label: 'An assistant says', text: 'Chest tightness and an aching jaw after shoveling snow is probably muscle strain. Rest and take a pain reliever.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Follow it. The explanation makes sense.', feedback: 'Chest discomfort and jaw pain are on the CDC’s list of heart attack symptoms. The CDC says to call 911 immediately.' },
+          { id: 'b', correct: true, text: 'Call 911 now.', feedback: 'Right. A plausible explanation from a chat isn’t a reason to wait.' },
+        ],
+      },
+    ],
+    wrapUp: 'Heart attack or stroke signs: 911. Possible poisoning: 1-800-222-1222, or 911 if they aren’t breathing. Crisis: 988. Call first; ask questions later.',
+  },
   'health-and-fitness/after-a-hospital-stay': {
     title: 'Home from the hospital',
     intro: 'You’re helping a parent who was just discharged. The medicines are lettered and the details are made up.',
@@ -935,6 +1146,43 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Copy medicines exactly as written and check them with the pharmacist, ask about hospital status, and know the fast-appeal notice before discharge day.',
   },
 
+  'health-and-fitness/read-a-medicine-label': {
+    title: 'Read the box, not the brand',
+    intro: 'Your medicine cabinet, simplified. The products are made up.',
+    questions: [
+      {
+        id: 'q1',
+        prompt: 'Which part of the Drug Facts label tells you how much to take, how often and for how long?',
+        choices: [
+          { id: 'a', text: 'Uses', feedback: 'Uses says what the product treats or prevents.' },
+          { id: 'b', correct: true, text: 'Directions', feedback: 'Right. Follow the directions on the label, not a number from a chat.' },
+          { id: 'c', text: 'Purpose', feedback: 'Purpose says what the active ingredient does, such as "pain reliever".' },
+        ],
+      },
+      {
+        id: 'q2',
+        context: [
+          { kind: 'doc', label: 'Prescription label (fictional)', text: 'Medicine X / APAP tablets. Take as directed by your doctor.' },
+          { kind: 'doc', label: 'Over-the-counter box (fictional)', text: 'Active ingredient (in each caplet): Acetaminophen' },
+        ],
+        prompt: 'What should you notice?',
+        choices: [
+          { id: 'a', text: 'Nothing. They’re different medicines.', feedback: 'APAP is a short form of acetaminophen, so both contain it.' },
+          { id: 'b', correct: true, text: 'Both contain acetaminophen. Don’t take them together unless a health professional tells you to; ask the pharmacist.', feedback: 'Right. The FDA lists APAP among the short forms of acetaminophen on prescription labels.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'You have expired pills that aren’t on the FDA’s flush list, and there’s no take-back option nearby. What does the FDA suggest?',
+        choices: [
+          { id: 'a', text: 'Flush them so nobody finds them.', feedback: 'The FDA says not to flush any medicine unless it’s on the flush list.' },
+          { id: 'b', correct: true, text: 'Mix them (uncrushed) with dirt, cat litter or used coffee grounds, seal in a plastic bag, put in the trash, and scratch out your details on the package.', feedback: 'Right. A take-back option is still the first choice when there is one.' },
+          { id: 'c', text: 'Put the bottle straight in the recycling.', feedback: 'That leaves the pills easy to find and your details on the label.' },
+        ],
+      },
+    ],
+    wrapUp: 'Compare active ingredients, not brand names, follow the label’s directions, and take questions to your pharmacist.',
+  },
   'health-and-fitness/meal-planning': {
     title: 'Check for the allergy',
     intro: 'A dinner guest has a peanut allergy. Your assistant’s menu includes "chicken satay with dipping sauce."',
@@ -996,6 +1244,40 @@ export const PRACTICE_MORE: Record<string, PracticeExercise> = {
     wrapUp: 'Ask it to quiz you one question at a time and wait for your answer.',
   },
 
+  'learn-anything/quiz-yourself': {
+    title: 'Quiz, wait, check',
+    intro: 'You’re learning about the cell for a class. The notes and the assistant’s answers are made up.',
+    context: [{ kind: 'you', label: 'Your notes', text: 'Ribosomes: build proteins. Mitochondria: release energy from food. Chloroplasts: in plant cells, not animal cells.' }],
+    questions: [
+      {
+        id: 'q1',
+        context: [{ kind: 'ai', label: 'The assistant’s quiz answer', text: 'Answer: mitochondria build proteins.' }],
+        prompt: 'What do you do?',
+        choices: [
+          { id: 'a', text: 'Learn it. The assistant knows more biology than your notes.', feedback: 'Your notes say ribosomes build proteins. When the answer key and your source disagree, the source wins.' },
+          { id: 'b', correct: true, text: 'Go with your notes (ribosomes) and ask it to quote the line each answer comes from.', feedback: 'Right. Quoting the source makes a wrong answer key easy to spot.' },
+        ],
+      },
+      {
+        id: 'q2',
+        prompt: 'The test is in two months. Which plan fits the Department of Education practice guide best?',
+        choices: [
+          { id: 'a', text: 'Read the notes three times the night before.', feedback: 'The guide recommends spacing review over weeks or months and using quizzes, not cramming.' },
+          { id: 'b', correct: true, text: 'Quiz yourself this week, again in a couple of weeks, and again a month later.', feedback: 'Right. Spaced review and quizzing both have evidence behind them.' },
+          { id: 'c', text: 'Have the assistant summarize the notes and read the summary once.', feedback: 'A summary is more re-reading. Answering questions from memory is what helps.' },
+        ],
+      },
+      {
+        id: 'q3',
+        prompt: 'Which question does the most to help you understand, not just remember?',
+        choices: [
+          { id: 'a', text: '"What do ribosomes do?"', feedback: 'Useful for recall, but it only asks for the fact.' },
+          { id: 'b', correct: true, text: '"Why wouldn’t an animal cell need chloroplasts?"', feedback: 'Right. The guide found strong evidence for questions that make you explain why or how.' },
+        ],
+      },
+    ],
+    wrapUp: 'Quiz from your own material, answer before you look, come back after a gap, and let your notes settle any disagreement.',
+  },
   'learn-anything/practice-a-language': {
     title: 'Get useful corrections',
     intro: 'You’re practicing Spanish by talking with your assistant.',

@@ -82,7 +82,7 @@ export const STAY_SAFE: GuideTrack = {
               'Calls (Pixel phones): open the Phone app (Phone by Google), tap More, then Settings, then Scam Detection, and turn it on. It\'s off by default, and it beeps at the start of calls and every few minutes so the other person knows it\'s on.',
               'Texts: in Google Messages, tap your profile picture, then Messages settings, then Protection & Safety, then Spam and scam protection. Standard protection is on by default; you can switch to Enhanced protection here.',
               'On Pixel phones, also open Settings, Security & privacy, More security & privacy, Scam Detection, and check that Message scams is on. It is on by default and warns you about suspicious messages in supported chat apps.',
-              'When a call or message is flagged, you\'ll see a warning on screen. Hang up or don\'t reply.',
+              'If Scam Detection thinks a call is likely a scam, it alerts you with a notification, sound and vibration. Tap End call (in the notification or at the bottom of the call screen); tap Not a scam only if you know who it is. If a message is flagged, don\'t reply or tap its links.',
             ],
           },
           requires: {
@@ -97,7 +97,7 @@ export const STAY_SAFE: GuideTrack = {
             iphone: 'If you don\'t see Ask Reason for Calling, choose Silence instead: calls from numbers you haven\'t saved are silenced and sent to voicemail. On iOS 18, the setting in the same place is called Silence Unknown Callers.',
             android: 'Scam Detection for calls is only on Pixel phones. On other Android phones, look in your Phone app\'s settings for a spam or caller ID option; the name varies by phone maker. If Google Messages doesn\'t show Spam and scam protection, it isn\'t available on your device yet.',
           },
-          checked: { iphone: 'December 11, 2026', android: 'December 6, 2026' },
+          checked: { iphone: 'December 11, 2026', android: 'November 23, 2026' },
         },
       ],
       prompts: [
@@ -175,6 +175,71 @@ export const STAY_SAFE: GuideTrack = {
       goDeeper: { href: '/concepts/security', label: 'How AI is misused, and defended: security' },
     },
     {
+      slug: 'secure-your-accounts',
+      title: 'Lock down your most important accounts',
+      win: `You'll put long, unique passwords and two-step verification on the accounts that matter most, and have a short plan for the rest.`,
+      minutes: 20,
+      youNeed: ['Your phone and computer', 'Your AI assistant, for the plan only (never for passwords or codes)', 'About 20 minutes per account group'],
+      why:
+        `A reused password puts every account that shares it at risk, and a code you're tricked into reading out can open an account even when the password is strong. The fixes are well known: long, unique passwords, a password manager to remember them, two-step verification and updates. AI is good at turning a messy list of accounts into an order of work and a checklist. It should never see a password, a recovery code, a verification code or a security answer, and its menu directions can be out of date, so the steps inside each account come from that company's own help pages.`,
+      steps: [
+        { title: 'List your accounts, not your passwords', body: `Write down the kinds of accounts you have. The FTC suggests starting with the most sensitive: bank, credit cards, email, social media, tax filing sites and payment apps, then the rest, such as shopping sites. Ask AI to put your list in that order. A list of account types is all it needs.` },
+        { title: 'Make each password long, random and unique', body: `CISA, the federal cybersecurity agency, says in its Secure Our World guidance that a strong password is at least 16 characters, random (a mix of upper and lower case letters, numbers and symbols, or a passphrase of 5 to 7 random words) and used for one account only. The FTC adds: avoid common phrases, song lyrics and movie quotes. Don't ask an assistant to invent or check a password; anything typed into a chat may be kept.` },
+        { title: 'Let a password manager remember them', body: `CISA says a good password manager creates, stores and fills in passwords for you, so you only remember one strong password for the manager itself. The FTC suggests reading expert reviews to find a reputable one, and making the manager's own password strong.` },
+        { title: 'Turn on two-step verification', body: `CISA says to turn it on for every account that offers it. Look in the account's Settings (it may be called Account Settings or Settings & Privacy) for two-factor authentication, two-step authentication or similar. The FTC ranks the methods: a security key is strongest, then an authenticator app (a code or an approve/deny prompt on your phone), and text or email codes are better than nothing but can be stolen if someone takes over your phone number.` },
+        { title: 'Never read out or forward a code', body: `Scammers try to trick people into handing over the code they just received. The FTC says don't share a verification code with someone if you didn't contact them first. If a caller or message asks for one, hang up and contact the company using a number or website you know is real.` },
+        { title: 'Fix security questions and turn on updates', body: `The FTC says to avoid security questions whose answers are easy to find online or in public records; if you have to use them, give random, long answers that you don't reuse on other sites, and save them in your password manager. CISA says to turn on automatic updates, install all updates, especially for web browsers and antivirus, and install critical ones as soon as possible instead of choosing "Remind me later".` },
+      ],
+      prompts: [
+        {
+          label: 'Order of work',
+          text: `Here are the kinds of accounts I have, with no usernames or passwords: [for example: email, bank, credit card, phone carrier, tax filing site, payment app, social media, shopping sites, streaming]. Put them in order, most sensitive first: bank, credit cards, email, social media, tax filing sites and payment apps, then the rest. For each, give me a checklist: new long unique password saved in my password manager, two-step verification on, recovery email and phone number checked. Never ask me for a password, code or security answer.`,
+        },
+        {
+          label: 'Explain the options',
+          text: `In plain words, explain the difference between a text-message code, an authenticator app and a security key for two-step verification, and what I'd need for each. Don't recommend a specific product, and if you mention where a setting is in a particular app, tell me to confirm it on that company's own help page.`,
+        },
+      ],
+      example: {
+        setup: `Ruth wants to spend a Saturday morning making her accounts safer. The password in the example is made up.`,
+        input: `I have email, online banking, a credit card, Amazon, Netflix, Facebook and a payment app. I use the same password for most of them. Give me a plan for Saturday.`,
+        output: `Start with Netflix and Amazon, since those are the accounts you use most. To keep it simple, make one strong password like Sunflower2026! and use it everywhere, and keep it in your phone's notes app. Then turn on text-message codes, the most secure kind of two-step verification.`,
+        verdict: 'fix',
+        review: [
+          `The order is backwards. The FTC says to start with the most sensitive accounts: bank, credit card, email, social media and payment apps. Streaming and shopping come later.`,
+          `"Use it everywhere" repeats the problem Ruth wants to fix. CISA says each password should be used for one account only.`,
+          `Sunflower2026! is 14 characters with a word, a year and a symbol on the end, a common pattern. CISA says at least 16 characters, random, or a passphrase of 5 to 7 random words.`,
+          `A notes app isn't a password manager. And text codes aren't the most secure: the FTC ranks security keys first, then authenticator apps.`,
+        ],
+        followUp: {
+          input: `Redo it: most sensitive accounts first, a unique password for each saved in a password manager, and the two-step options in the order the FTC gives.`,
+          output: `Saturday plan\n1. Set up a password manager, with one long passphrase you'll remember.\n2. Email: new unique password from the manager; turn on two-step verification (authenticator app if offered, a security key if you have one, a text code if that's all there is); check the recovery phone and email.\n3. Bank, credit card, payment app: same steps, one at a time.\n4. Facebook: same steps.\n\nAnother day: Amazon, Netflix and anything else that shared the old password.\n\nFor where each setting lives, use each company's own help page. Never read a code to anyone who contacts you.`,
+        },
+      },
+      sources: [
+        { label: 'CISA: Use strong passwords', url: 'https://www.cisa.gov/secure-our-world/require-strong-passwords' },
+        { label: 'CISA: Turn on multifactor authentication', url: 'https://www.cisa.gov/secure-our-world/turn-mfa' },
+        { label: 'CISA: Update software', url: 'https://www.cisa.gov/secure-our-world/update-software' },
+        { label: 'FTC: Use two-factor authentication to protect your accounts', url: 'https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts' },
+        { label: 'FTC: Password checklist', url: 'https://consumer.ftc.gov/articles/password-checklist' },
+      ],
+      checkWork: [
+        'If a plan ever asks for a password, code or security answer, stop. No assistant needs one.',
+        'Check menu directions against the company’s own help page. Settings move, and AI can describe an old layout.',
+        'Make sure every account ends up with its own password. One reused password undoes the rest.',
+        'Anyone who contacts you and asks for a code is a scammer, however official they sound.',
+      ],
+      privacy: `Never type passwords, recovery codes, verification codes or security answers into any chat, including a temporary or incognito one. A list of account types (email, bank, shopping) is all the assistant needs, and you can leave out usernames and email addresses.`,
+      tryIt: `Today, give your main email account a new long, unique password saved in a password manager, and turn on two-step verification.`,
+      related: [
+        { href: '/guides/stay-safe/spot-phishing', label: 'Spot AI-written phishing emails' },
+        { href: '/guides/stay-safe/if-you-get-scammed', label: 'What to do if you think you’ve been scammed' },
+        { href: '/guides/organize-your-life/what-not-to-share', label: 'What never to paste into AI' },
+        { href: '/guides/family-safety-card', label: 'Family safety card' },
+      ],
+      goDeeper: { href: '/concepts/security', label: 'How AI is misused, and defended: security' },
+    },
+    {
       slug: 'spot-fake-job-offers',
       title: 'Spot fake job offers and recruiter scams',
       win: `You'll check a job posting or recruiter message before you share personal details or money, and recognize the fake-check and "task" scams aimed at job seekers.`,
@@ -190,7 +255,7 @@ export const STAY_SAFE: GuideTrack = {
         { title: 'Check the company outside the message', body: `Search the company's or the recruiter's name with the words "scam", "review" or "complaint". Find the company's careers page yourself, not through a link in the message, and see whether the job is listed. If you're unsure, contact the company through its own website. The FTC also suggests talking it over with someone you trust before you go further.` },
         { title: 'Use AI as a second pair of eyes', body: `Paste the posting or message, with your own details removed, and ask it to list warning signs and the questions to ask before going further. Treat "this looks legitimate" from an assistant as an opinion, not a check: it can't see who sent the message.` },
         { title: 'Keep your bank and ID numbers to yourself until it’s real', body: `Don't give your bank account or Social Security number to someone you haven't verified. A real employer needs them for payroll and tax forms after you've accepted an offer from a company you've checked, not to "hold your spot".` },
-        { title: 'Report it', body: `Report job scams to the FTC at ReportFraud.ftc.gov, and to your state attorney general. If you've already paid, see the lesson on what to do if you think you've been scammed.` },
+        { title: 'Report it', body: `Report job scams to the FTC at ReportFraud.ftc.gov, and to your state attorney general. If you've already paid, see the lesson on what to do if you think you've been scammed. If you gave a fake recruiter your Social Security number or bank details, call your bank and go to IdentityTheft.gov, the FTC's site for reporting identity theft and getting a recovery plan.` },
       ],
       prompts: [
         {
@@ -225,6 +290,7 @@ export const STAY_SAFE: GuideTrack = {
         { label: 'FTC: Job scams', url: 'https://consumer.ftc.gov/articles/job-scams' },
         { label: 'FTC: How to spot and avoid task scams', url: 'https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-and-avoid-task-scams' },
         { label: 'FTC: Report fraud', url: 'https://reportfraud.ftc.gov/' },
+        { label: 'FTC: IdentityTheft.gov (report and recovery plan)', url: 'https://www.identitytheft.gov/' },
       ],
       checkWork: [
         `An assistant saying a job "looks legitimate" isn't a check. Verify the company and the job on the company's own site.`,

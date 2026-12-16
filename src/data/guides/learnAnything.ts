@@ -18,7 +18,7 @@ export const LEARN_ANYTHING: GuideTrack = {
       minutes: 10,
       youNeed: ['Your AI assistant', 'Something you want to understand'],
       why:
-        `If AI just gives you the answer, you'll forget it by tomorrow. Learning sticks when you have to explain, recall and get things wrong. All four assistants can act as a tutor that asks you questions, and ChatGPT and Gemini have a built-in study mode anyone can turn on.`,
+        `If AI just gives you the answer, you'll forget it by tomorrow. Learning sticks when you have to explain, recall and get things wrong. All four assistants can act as a tutor that asks you questions. ChatGPT and Gemini have a built-in study mode, and Claude has a Learning skill you can add.`,
       toolSections: [
         {
           kind: 'assistant',
@@ -30,8 +30,9 @@ export const LEARN_ANYTHING: GuideTrack = {
               'It will ask you questions instead of giving full answers. If it starts lecturing, say "quiz me instead."',
             ],
             claude: [
-              'Claude\'s learning mode is part of Claude for Education, which universities provide to their students. If your school gives you a Claude account, use it there.',
-              'On a personal account, start your chat with the tutor prompt on this page. It works the same way.',
+              'Add the Learning skill: open Customize, then Skills, select +, choose Browse skills, search for "Learning" and install it.',
+              'Turn it on in your chat, then tell Claude what you want to learn and what you already know. It guides you with questions instead of handing over the answer.',
+              'If you\'d rather not use skills, start your chat with the tutor prompt on this page instead.',
             ],
             gemini: [
               'On a computer, click Add files in the message box, then More tools, then Guided Learning. In the phone app, tap Add files, then Guided Learning at the bottom.',
@@ -48,11 +49,12 @@ export const LEARN_ANYTHING: GuideTrack = {
           help: {
             chatgpt: { label: 'OpenAI: Using study mode in ChatGPT', url: 'https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt' },
             gemini: { label: 'Google: Use learning tools in Gemini Apps', url: 'https://support.google.com/gemini/answer/16448384' },
+            claude: { label: 'Claude: Styles are moving to skills (the Learning skill)', url: 'https://support.claude.com/en/articles/10181068-configure-and-use-styles' },
           },
           notFound: {
             chatgpt: 'On the web you can also open chatgpt.com/studymode. Study mode works in regular and temporary chats, not in projects or custom GPTs.',
             gemini: 'If you don\'t see Guided Learning, use the tutor prompt instead.',
-            claude: 'Learning mode has been offered through Claude for Education; the tutor prompt gives you the same style anywhere.',
+            claude: 'Claude is moving its response styles to skills. Until that change reaches your account, Learning may still be in the styles menu instead. Can\'t find either? The tutor prompt gives you the same style anywhere.',
           },
           checked: { chatgpt: 'December 14, 2026', gemini: 'December 15, 2026' },
         },
@@ -87,9 +89,72 @@ export const LEARN_ANYTHING: GuideTrack = {
       sources: [
         { label: 'OpenAI: Using study mode in ChatGPT', url: 'https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt' },
         { label: 'Google: Use learning tools in Gemini Apps', url: 'https://support.google.com/gemini/answer/16448384' },
+        { label: 'Claude: Styles are moving to skills (the Learning skill)', url: 'https://support.claude.com/en/articles/10181068-configure-and-use-styles' },
         { label: 'Anthropic: Introducing Claude for Education (learning mode)', url: 'https://www.anthropic.com/news/introducing-claude-for-education' },
       ],
       goDeeper: { href: '/concepts/prompt-engineering', label: 'How instructions change AI behavior: prompt engineering' },
+    },
+    {
+      slug: 'quiz-yourself',
+      title: 'Quiz yourself so it sticks',
+      win: `You'll turn your own notes into short quizzes, come back to them over the following weeks so you remember what you studied, and catch the answers AI gets wrong.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'Notes, a chapter or a handout from something you’re learning'],
+      why:
+        `Reading your notes again feels productive. Answering questions about them from memory has better evidence behind it: a U.S. Department of Education practice guide on how people learn found strong evidence for using quizzes to bring key material back, and moderate evidence for spacing review out over weeks or months. AI is good at writing questions from material you give it and explaining why an answer is right. It can also write a question from outside your material or mark a wrong answer as right, so your notes or textbook settle any disagreement.`,
+      steps: [
+        { title: 'Give it your material', body: `Paste your notes or a section of the reading and ask for questions from that text only, with the line each answer comes from. That keeps the quiz on what you're actually learning and gives you a way to check the answer key.` },
+        { title: 'Answer before you look', body: `Ask for one question at a time and answer from memory, typed or out loud in voice mode, before you see the answer. Guessing and then checking is the point.` },
+        { title: 'Ask "why" and "how" questions too', body: `The same practice guide found strong evidence for questions that make you explain why or how something works. Ask for a few of those, not only fill-in-the-blank facts.` },
+        { title: 'Come back after a gap', body: `The guide recommends reviewing key material again after a delay of several weeks to several months. Put two or three review dates on your calendar, and each time ask for a fresh quiz on the same notes, mixed with newer material.` },
+        { title: 'Use your misses to decide what to study', body: `Keep a short list of the questions you got wrong and start the next session with those. The guide suggests using quizzes to find what you still need to learn (it rates the evidence for this as minimal).` },
+        { title: 'Check the answer key', body: `If the assistant's answer and your notes disagree, the notes or the textbook win, or ask your teacher. Follow your school's or course's rules about using AI.` },
+      ],
+      prompts: [
+        {
+          label: 'Quiz from my notes',
+          text: `Here are my notes on [topic]: [paste]. Write 8 questions using only these notes: 5 short-answer and 3 that ask me to explain why or how. Ask them one at a time and wait for my answer. After each one, tell me whether I'm right, quote the line from my notes that has the answer, and explain briefly. If my notes don't answer something, say so instead of answering from elsewhere.`,
+        },
+        {
+          label: 'Review schedule',
+          text: `I'm learning [topic] and have about [time] a week. Make a review plan for the next two months that brings each week's material back a few days later, again a couple of weeks later, and again after a month or more. Keep each session under [minutes] minutes, and start each one with the questions I got wrong last time.`,
+        },
+      ],
+      example: {
+        setup: `Priya is studying for a community-college biology quiz. Her notes and the assistant's answers are made up.`,
+        evidence: [
+          { label: 'Priya’s notes', text: `Mitochondria: release energy from food (cellular respiration).\nRibosomes: build proteins.\nChloroplasts: found in plant cells, not animal cells. Carry out photosynthesis.` },
+        ],
+        input: `Quiz me on my notes. [pastes the notes]`,
+        output: `1. Which part of the cell builds proteins? Answer: mitochondria.\n2. Do animal cells have chloroplasts? Answer: yes, in small numbers.\n3. What do mitochondria do? Answer: release energy from food.`,
+        verdict: 'fix',
+        review: [
+          `Answer 1 is wrong. Priya's notes say ribosomes build proteins.`,
+          `Answer 2 contradicts the notes, which say chloroplasts are found in plant cells, not animal cells.`,
+          `It printed the answers with the questions, so Priya never had to remember anything. Asking one question at a time, and answering first, is the part that helps.`,
+        ],
+        followUp: {
+          input: `Use only my notes. Ask one question at a time, wait for my answer, and quote the line from my notes that has the answer.`,
+          output: `Question 1: Which part of the cell builds proteins?\n\n[Priya answers: "ribosomes"]\n\nRight. Your notes: "Ribosomes: build proteins."\n\nQuestion 2: Why wouldn't you find chloroplasts in an animal cell? Use your notes to explain.`,
+        },
+      },
+      sources: [
+        { label: 'Institute of Education Sciences: Organizing instruction and study to improve student learning (practice guide)', url: 'https://ies.ed.gov/ncee/wwc/PracticeGuide/1' },
+      ],
+      checkWork: [
+        'Check every answer key against your notes or textbook. If they disagree, the source wins.',
+        'Watch for questions about things that aren’t in your material. Ask it to stick to what you pasted.',
+        'Make sure you answer before you see the answer. A quiz with the answers showing is just re-reading.',
+      ],
+      privacy: `Course notes are usually fine to paste. Leave out classmates' names, grades, student ID numbers and anything your teacher shared privately.`,
+      tryIt: `Take notes from something you learned this week, do the 8-question quiz, and put two review dates on your calendar: one next week and one a month from now.`,
+      related: [
+        { href: '/guides/learn-anything/ai-as-a-tutor', label: 'Use AI as a tutor, not an answer machine' },
+        { href: '/guides/learn-anything/learning-plan', label: 'Make a plan to learn a new skill' },
+        { href: '/guides/home-and-family/homework-helper-rules', label: 'Help kids learn with AI (without doing their homework)' },
+        { href: '/guides/create/use-ai-honestly', label: 'Use AI-made content honestly' },
+      ],
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
     {
       slug: 'practice-a-language',
@@ -312,7 +377,7 @@ export const LEARN_ANYTHING: GuideTrack = {
         { title: 'Or ask your assistant', body: `Attach the photo, say where you found it and what you want to know. An assistant can explain as well as name: what a dashboard symbol means, what a tool is for, or what a part is called so you can search for a replacement.` },
         { title: 'Ask how sure it is, and what else it could be', body: `"What looks similar, and how would I tell them apart?" is the most useful follow-up you can ask.` },
         { title: 'Confirm anything you’ll act on', body: `Use a second source: a field guide or your state's extension service for plants, the maker's parts diagram or a store for a part, a qualified appraiser for anything you think is valuable.` },
-        { title: 'Know what a photo can’t settle', body: `Never eat a wild mushroom, berry or plant because an app or an assistant named it. Don't take or give a pill based on a photo; ask a pharmacist. Don't use a photo to decide that a bite, rash or mole is harmless; that's a question for a doctor or nurse.\n\nIf someone may have swallowed or touched something poisonous, call the toll-free Poison Help line at 1-800-222-1222 right away. Don't wait for signs of poisoning. Call 911 if the person isn't breathing.` },
+        { title: 'Know what a photo can’t settle', body: `Never eat a wild mushroom, berry or plant because an app or an assistant named it. Don't take or give a pill based on a photo; ask a pharmacist. Don't use a photo to decide that a bite, rash or mole is harmless; that's a question for a doctor or nurse.\n\nIf someone may have swallowed or touched something poisonous, call the toll-free Poison Help line at 1-800-222-1222 right away. It answers 24/7, in over 100 languages. Don't wait for signs of poisoning. Call 911 if the person isn't breathing.` },
         { title: 'Don’t use it to identify people', body: `Don't use a photo to work out who a stranger is. It's a privacy risk for them, and a wrong match can do real harm.` },
       ],
       prompts: [

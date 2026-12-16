@@ -60,6 +60,64 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds safety caveats: guardrails' },
     },
     {
+      slug: 'when-to-get-help-now',
+      title: 'Know when to skip AI and get help now',
+      win: `You'll know the signs that mean calling 911, 988 or Poison Help instead of typing into a chat, and you'll have the numbers on your fridge and in your phone.`,
+      minutes: 10,
+      youNeed: ['Your phone', 'Your AI assistant, for making a fridge card ahead of time (not for emergencies)'],
+      why:
+        `An assistant answers fast and sounds sure, which makes it tempting to ask "is this serious?" It can't examine anyone, it only knows what you type, and in a heart attack or a stroke minutes matter. This lesson is about the moments to put the chat down and call. AI is still useful before and after: making a large-print card for the fridge, turning a stroke check into a practice script for the family, and organizing the paperwork after a hospital visit.`,
+      steps: [
+        { title: 'Heart attack signs: call 911', body: `The CDC lists the major symptoms as chest pain or discomfort; feeling weak, light-headed or faint; pain or discomfort in the jaw, neck or back; pain or discomfort in one or both arms or shoulders; and shortness of breath. Women are more likely to also have unusual or unexplained tiredness and nausea or vomiting. If you notice these in yourself or someone else, the CDC says to call 911 immediately.` },
+        { title: 'Stroke signs: B.E. F.A.S.T., then 911', body: `The CDC's check: Balance (off-balance or dizzy?), Eyes (trouble seeing?), Face (ask them to smile: does one side droop?), Arms (raise both: does one drift down?), Speech (repeat a simple phrase: slurred or strange?), Time: if you see any of these, call 911 right away. Other signs include sudden numbness or weakness in the face, arm or leg, especially on one side; sudden confusion or trouble understanding speech; and a sudden severe headache with no known cause. Note the time the symptoms first appeared, and don't drive to the hospital or let someone drive you: call for an ambulance.` },
+        { title: 'Possible poisoning: Poison Help', body: `If someone may have been poisoned, call Poison Help at 1-800-222-1222, which connects you to your local poison center. Don't wait for signs of poisoning before calling. If the person is not breathing, call 911.` },
+        { title: 'A mental health crisis: 988', body: `Call, text or chat 988 for free, confidential support 24/7 for people in suicidal crisis or emotional distress, including mental health and substance use concerns. If someone is in immediate danger, call 911.` },
+        { title: 'Not sure? Call, don’t type', body: `If you're unsure whether something is an emergency, treat it as one: call 911, or your doctor's office or nurse line if you've been told to use it. A chat can't see the person, and waiting for its answer uses time you may not have.` },
+        { title: 'Use AI before and after, not during', body: `Ahead of time, have AI lay out a large-print fridge card from the official wording, and a short practice script for the stroke check. Afterward, it can help you organize discharge papers and questions for a follow-up visit.` },
+      ],
+      prompts: [
+        {
+          label: 'Fridge card',
+          text: `Make a one-page emergency card for my fridge in large print. Use only the text I paste below, word for word, and don't add symptoms or advice.\n\nCall 911: [paste the heart attack signs from the CDC page] and [paste the B.E. F.A.S.T. stroke check from the CDC page]\nPossible poisoning: Poison Help 1-800-222-1222 (if the person is not breathing, call 911)\nMental health crisis: call, text or chat 988\n\nLeave blank lines for our home address, our doctor's phone number and a family contact.`,
+        },
+        {
+          label: 'Practice the stroke check',
+          text: `Turn the CDC's B.E. F.A.S.T. stroke check into a 2-minute practice I can do with my family: one person plays the patient, the other goes through Balance, Eyes, Face, Arms and Speech, then says out loud what they'd do. Every round ends with "Call 911 now, note the time, and don't drive." Don't add any other medical advice.`,
+        },
+      ],
+      example: {
+        setup: `Late one evening, Marco's mother says her arm feels weak and her words are coming out wrong. Marco types into an assistant. The people and the answer are made up.`,
+        input: `My mom's arm suddenly feels weak and her speech is a bit slurred. She says she's just tired. Should we wait until morning?`,
+        output: `This could be many things, such as tiredness or a pinched nerve. Have her rest and drink some water, and see whether it improves over the next hour. If it doesn't, call her doctor in the morning.`,
+        verdict: 'check',
+        review: [
+          `Sudden weakness in an arm and slurred speech are both on the CDC's list of stroke signs. The CDC says to call 911 right away. "Wait an hour" is the wrong answer, however calm it sounds.`,
+          `The assistant can't see her face, test her arms or know when it started. Typing the question already used time.`,
+          `Some assistants would say to call 911. Don't count on it: when a listed sign appears, call first.`,
+        ],
+        outsideCheck: `Marco put the phone's chat away, ran the B.E. F.A.S.T. check from the card on the fridge (one arm drifted down when she raised both), called 911, noted the time the symptoms started, and waited for the ambulance instead of driving her.`,
+      },
+      sources: [
+        { label: 'CDC: Heart attack symptoms, risk, and recovery', url: 'https://www.cdc.gov/heart-disease/about/heart-attack.html' },
+        { label: 'CDC: Signs and symptoms of stroke', url: 'https://www.cdc.gov/stroke/signs-symptoms/index.html' },
+        { label: 'HRSA: Poison Help, what you can do', url: 'https://poisonhelp.hrsa.gov/what-can-you-do/index.html' },
+        { label: 'SAMHSA: 988 Suicide & Crisis Lifeline', url: 'https://www.samhsa.gov/mental-health/988' },
+      ],
+      checkWork: [
+        'If an assistant ever says to wait and see about a sign on these lists, ignore it and call.',
+        'Check a fridge card AI made against the CDC pages word for word. It may drop a symptom or soften "call 911".',
+        'Check the numbers on the card: 911, 988, and Poison Help at 1-800-222-1222.',
+      ],
+      privacy: `A fridge card doesn't need anyone's health details in the chat. Ask for blank lines and write your address and phone numbers in by hand.`,
+      tryIt: `Make the fridge card, read the B.E. F.A.S.T. check out loud with someone you live with, and save 1-800-222-1222 in your phone as "Poison Help".`,
+      related: [
+        { href: '/guides/health-and-fitness/prepare-for-appointments', label: 'Prepare for a doctor visit' },
+        { href: '/guides/health-and-fitness/after-a-hospital-stay', label: 'Coordinate care after a hospital stay' },
+        { href: '/guides/organize-your-life/household-emergency-plan', label: 'Make a household emergency plan' },
+      ],
+      goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds safety caveats: guardrails' },
+    },
+    {
       slug: 'understand-medical-paperwork',
       title: 'Understand test results and medical paperwork',
       win: `You'll get medical terms and test reports explained in plain English, and know what to ask your care team.`,
@@ -117,8 +175,8 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
       steps: [
         { title: 'If something feels urgent, don’t ask AI', body: `For chest pain, trouble breathing, signs of a stroke or any sudden, severe symptom, call 911. For the warning signs listed in the discharge papers, call the number on the papers. Don't wait to see what an assistant thinks.` },
         { title: 'Before leaving, work through Medicare’s discharge checklist', body: `Medicare's "Your Discharge Planning Checklist" is written for patients and their caregivers, and its questions are useful whatever your insurance. It covers: which medicines and doses to continue, including changes made during the stay; complications to watch for and what to do; names and numbers to call with questions; follow-up appointments; whether you'll need medical equipment or home health care and who arranges it; and which daily tasks you'll need help with. Caregivers should ask staff to show them any special task, such as changing a bandage, and practice it, and pick up prescriptions before discharge.` },
-        { title: 'Have Medicare? Ask about hospital status', body: `Medicare says that even if you stay overnight in a regular hospital bed, you might be an outpatient, so ask the doctor or hospital. Time under observation as an outpatient doesn't count toward the 3-day inpatient stay Medicare requires before it covers skilled nursing facility care.` },
-        { title: 'Think it’s too soon? Know about a fast appeal', body: `With Medicare, you should get "An Important Message from Medicare about Your Rights" within 2 days of admission. If you think you're being discharged too soon, follow its directions no later than the day you're scheduled to leave. An independent reviewer (a BFCC-QIO) decides, and if you ask in time you can stay while you wait, paying only any coinsurance or deductibles. With other insurance, ask the hospital how to raise a concern about discharge.` },
+        { title: 'Have Medicare? Ask about hospital status', body: `Medicare says that even if you stay overnight in a regular hospital bed, you might be an outpatient, so ask the doctor or hospital. Time under observation as an outpatient doesn't count toward the 3-day inpatient stay Medicare requires before it covers skilled nursing facility care. Medicare suggests asking about your status each day you stay, and the hospital must give you a Medicare Outpatient Observation Notice (MOON) if you're under observation for more than 24 hours.` },
+        { title: 'Think it’s too soon? Know about a fast appeal', body: `With Medicare, you should get "An Important Message from Medicare about Your Rights" within 2 days of admission. If you think you're being discharged too soon, follow its directions no later than the day you're scheduled to leave. An independent reviewer (a BFCC-QIO) decides, and if you ask in time you can stay while you wait, paying only any coinsurance or deductibles. Whatever your insurance, if you don't think the patient is ready to leave, talk to the hospital's discharge planner (often a social worker); HHS says the planner will take your concerns to the doctor. With insurance other than Medicare, also ask the hospital and the insurer how to appeal.` },
         { title: 'Make one medicine list and check it', body: `Medicare's checklist says to write down every prescription, over-the-counter medicine, vitamin and supplement, including changes made in the hospital, review it with staff, and share it with every provider. Ask AI to format the list exactly as written in the papers, then ask the pharmacist to go over it with you. AI doesn't decide what to take, when, or how much.` },
         { title: 'Turn the instructions into a checklist and a helper plan', body: `Ask AI for a daily checklist that copies times and instructions word for word, with a column to tick off each one, and a list of jobs for helpers: rides to appointments, groceries for any special diet, picking up refills, a daily check-in call. Check every line against the discharge papers and the medicine labels.` },
         { title: 'Bring the summary to every follow-up', body: `Medicare suggests bringing the discharge instructions, a summary of the patient's health and the medicine list to follow-up visits. Ask AI to turn your notes into questions for that visit.` },
@@ -160,6 +218,8 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
         { label: 'Medicare: Your discharge planning checklist (CMS product 11376)', url: 'https://www.medicare.gov/publications/11376-your-discharge-planning-checklist.pdf' },
         { label: 'Medicare: Fast appeals', url: 'https://www.medicare.gov/providers-services/claims-appeals-complaints/appeals/fast-appeals' },
         { label: 'Medicare: Medicare hospital benefits (inpatient or outpatient status)', url: 'https://medicare.gov/media/11101' },
+        { label: 'Medicare: Inpatient or outpatient hospital status', url: 'https://www.medicare.gov/what-medicare-covers/what-part-a-covers/inpatient-or-outpatient-hospital-status' },
+        { label: 'HHS: Concerns about hospital care and discharge', url: 'https://www.hhs.gov/answers/health-care/how-can-i-complain-about-poor-medical-care/index.html' },
       ],
       checkWork: [
         'Check every medicine, dose and time against the discharge papers and the bottle labels. Any difference means asking the pharmacist, not trusting the summary.',
@@ -176,6 +236,73 @@ export const HEALTH_AND_FITNESS: GuideTrack = {
         { href: '/guides/money-and-shopping/check-a-medical-bill', label: 'Check a medical bill before you pay it' },
       ],
       goDeeper: { href: '/concepts/guardrails', label: 'How AI is kept on track: guardrails' },
+    },
+    {
+      slug: 'read-a-medicine-label',
+      title: 'Read a medicine label and avoid doubling up',
+      win: `You'll know where to find the active ingredients, warnings and directions on an over-the-counter label, and how to spot two medicines with the same ingredient before you take both.`,
+      minutes: 10,
+      youNeed: ['Your AI assistant', 'The boxes or bottles of the medicines you use (you’ll type the label text)'],
+      why:
+        `Cold, flu and pain medicines often share ingredients, and the brand name doesn't tell you what's inside. The FDA says more than 600 prescription and nonprescription medicines contain acetaminophen, and that many over-the-counter medicines have similar brand names with different active ingredients. AI is good at explaining label terms and lining up the active ingredients from the products you type in. It must not set a dose, decide what's safe to take together, or guess at a label it can't read clearly. The label, your pharmacist and your doctor decide.`,
+      steps: [
+        { title: 'Took too much, or a child got into medicine? Call now', body: `Call Poison Help at 1-800-222-1222 right away; don't wait for signs of poisoning. If the person is not breathing, call 911. Don't ask AI first.` },
+        { title: 'Find the Drug Facts box', body: `The FDA requires a standard Drug Facts label on over-the-counter medicines. Active ingredients: what makes it work, and how much is in each dose. Purpose and Uses: what it does and what it treats. Warnings: when not to use it, when to ask a doctor first, side effects and interactions, when to stop, pregnancy and breastfeeding, and keeping it away from children. Directions: how much, how, how often and for how long. Then Other information (such as storage) and Inactive ingredients.` },
+        { title: 'Read it every time', body: `The FDA says to read the label each time you use a product. Manufacturers sometimes change products, and similar brand names can have different active ingredients.` },
+        { title: 'Line up the active ingredients across everything you take', body: `Type the Active ingredients line from each product, and from prescription labels too. Ask AI to group them and flag any ingredient that shows up more than once. The FDA says not to take more than one over-the-counter medicine containing acetaminophen, and not to combine a prescription and an over-the-counter product with acetaminophen unless a health professional tells you to. On prescription labels it may be shortened to APAP, Acetaminoph, Acetaminop, Acetamin or Acetam.` },
+        { title: 'Take the list to your pharmacist', body: `The FDA suggests telling your pharmacist about every medicine and supplement you take and asking whether a new one is safe with them. If you've read the label and still have questions, ask your pharmacist or doctor. For a child, follow the label's directions for the child's age and weight, or ask the pharmacist or the child's doctor; don't ask AI for a dose.` },
+        { title: 'Get rid of old medicine safely', body: `The FDA's first choice is a drug take-back option, such as a take-back site or a prepaid mail-back envelope. If there isn't one, flush a medicine only if it's on the FDA's flush list. Otherwise, mix it (don't crush pills) with something unappealing such as dirt, cat litter or used coffee grounds, seal it in a plastic bag, put it in the trash, and scratch out your personal information on the empty package.` },
+      ],
+      prompts: [
+        {
+          label: 'Explain a label',
+          text: `Here is the Drug Facts text from a medicine box, typed exactly: [paste]. Explain each section in plain English. Don't change or add to the directions or the dose, and don't tell me whether it's safe for me. List any questions I should ask the pharmacist.`,
+        },
+        {
+          label: 'Ingredient check',
+          text: `Here are the active ingredients from each medicine I have, typed from the labels:\n[Product 1: active ingredients]\n[Product 2: active ingredients]\n[Prescription: name as printed on the label]\n\nMake a table grouped by active ingredient, and flag every ingredient that appears in more than one product, including abbreviations like APAP for acetaminophen. Don't give doses or say which to take. End with: "Show this list to your pharmacist."`,
+        },
+      ],
+      example: {
+        setup: `Jordan has a cold and a headache. The product names are made up and the labels are simplified.`,
+        evidence: [
+          { label: 'NightEase Cold & Flu (fictional), Drug Facts excerpt', text: `Active ingredients (in each dose): Acetaminophen (pain reliever/fever reducer), Dextromethorphan HBr (cough suppressant), Doxylamine succinate (antihistamine)` },
+          { label: 'Store-brand pain relief caplets (fictional), Drug Facts excerpt', text: `Active ingredient (in each caplet): Acetaminophen (pain reliever/fever reducer)` },
+        ],
+        input: `Can I take NightEase at bedtime for my cold and the pain relief caplets for my headache?`,
+        output: `Yes, they do different jobs: NightEase handles your cold symptoms and the caplets handle your headache. Take both at bedtime for the best night's sleep.`,
+        verdict: 'fix',
+        review: [
+          `Both labels list acetaminophen. The FDA says not to take more than one over-the-counter medicine containing acetaminophen.`,
+          `"They do different jobs" judged them by brand and purpose, not by active ingredient, which is exactly how people double up by accident.`,
+          `"Take both at bedtime" isn't on either label. Whether and how to take medicines together is a question for the pharmacist.`,
+        ],
+        followUp: {
+          input: `Don't tell me what to take. List the active ingredients in each product and flag any that appear in both.`,
+          output: `Acetaminophen: NightEase Cold & Flu and the pain relief caplets. Appears in BOTH.\nDextromethorphan HBr: NightEase only.\nDoxylamine succinate: NightEase only.\n\nThe FDA says not to take more than one over-the-counter medicine containing acetaminophen. Show this list to your pharmacist and ask what's right for you.`,
+        },
+      },
+      sources: [
+        { label: 'FDA: The over-the-counter Drug Facts label', url: 'https://www.fda.gov/drugs/information-consumers-and-patients-drugs/otc-drug-facts-label' },
+        { label: 'FDA: Don’t overuse acetaminophen', url: 'https://www.fda.gov/consumers/consumer-updates/dont-double-acetaminophen' },
+        { label: 'FDA: Disposal of unused medicines', url: 'https://www.fda.gov/drugs/safe-disposal-medicines/disposal-unused-medicines-what-you-should-know' },
+        { label: 'HRSA: Poison Help, what you can do', url: 'https://poisonhelp.hrsa.gov/what-can-you-do/index.html' },
+      ],
+      checkWork: [
+        'Compare every ingredient AI lists with the box, letter by letter. It can misread a photo or merge two products.',
+        'If AI gives a dose, a schedule or a "safe to combine", don’t act on it. The label and your pharmacist decide.',
+        'Look for acetaminophen under its short forms on prescription labels: APAP, Acetaminoph, Acetaminop, Acetamin or Acetam.',
+        'Never use AI to work out a dose for a child. Use the label or ask the pharmacist.',
+      ],
+      privacy: `The medicines you take can reveal health conditions. Type the Drug Facts lines rather than photographing prescription bottles, which show your name, pharmacy and prescription number. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks.`,
+      tryIt: `Go through your medicine cabinet: type out the active ingredients, check whether acetaminophen appears in more than one product, and set aside expired medicines for a take-back option.`,
+      related: [
+        { href: '/guides/health-and-fitness/prepare-for-appointments', label: 'Prepare for a doctor visit' },
+        { href: '/guides/health-and-fitness/after-a-hospital-stay', label: 'Coordinate care after a hospital stay' },
+        { href: '/guides/home-and-family/help-an-aging-parent', label: 'Help an aging parent stay on top of things' },
+        { href: '/guides/learn-anything/identify-things-from-a-photo', label: 'Find out what something is from a photo' },
+      ],
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
     },
     {
       slug: 'meal-planning',

@@ -41,7 +41,7 @@ export default function GuidesPage() {
       <NavBar />
       <div className="absolute inset-0 opacity-[0.025] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
 
-      <div className="relative pt-14">
+      <main id="main-content" className="relative pt-14">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
           <div className="flex justify-end mb-4"><TextSizeControl /></div>
           <header className="text-center mb-10">
@@ -131,8 +131,8 @@ export default function GuidesPage() {
                     <li key={l.slug}>
                       <Link to={`/guides/${track.slug}/${l.slug}`} className="group flex items-start gap-2 py-1.5 text-sm">
                         {isDone
-                          ? <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                          : <Circle className="w-4 h-4 text-white/20 flex-shrink-0 mt-0.5" />}
+                          ? <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" aria-label="Done" />
+                          : <Circle className="w-4 h-4 text-white/20 flex-shrink-0 mt-0.5" aria-hidden="true" />}
                         <span className="text-white/75 group-hover:text-cyan-200 transition-colors">
                           <span className="text-white/55 mr-1">{i + 1}.</span>{l.title}
                         </span>
@@ -190,7 +190,7 @@ export default function GuidesPage() {
             <ArrowRight className="w-4 h-4 text-white/30 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
