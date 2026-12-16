@@ -269,6 +269,21 @@ Still unverified in this track:
 - Gemini Guided Learning on iPhone: no recent copy of the iPhone help page.
 - Copilot voice on the free plan: Microsoft's page says it depends on subscription and region without listing which.
 
+## December 15, 2026 (evening): Learn anything, open items
+
+Works through this track's open items (above and in the December 15 open-items section) plus the Poison Help hours left open by the photo-identification lesson. Pages were opened on the evening of December 15 (US Central) with the fetch tool. This track's new lessons were already audited on December 15 (editorial review of the backlog lessons), so there is no separate 3.4 table here.
+
+| Open item | Source | Copy read | Result | What changed |
+|---|---|---|---|---|
+| Claude learning mode on personal accounts (Use AI as a tutor; also Help kids learn with AI) | https://support.claude.com/en/articles/10181068-configure-and-use-styles | Stored copy, date unknown | **Corrected, not dated** | The page now reads "Styles are moving to skills". It says Learning, "formerly a default style, is now available as a skill": Customize > Skills, select +, Browse skills, search for "Learning", install it, and activate it in any conversation. It names no plan limits. Until the migration reaches an account, existing styles stay available, and the styles menu is removed once it's complete. The lesson said learning mode was only part of Claude for Education and pointed personal accounts to the tutor prompt. The Claude steps now give the Learning skill path, with the styles menu and the tutor prompt as fallbacks, and the page is the Claude help link and a source. The homework lesson's Use a study mode step gets the same fix. No `checked` date: the tool couldn't say when its copy was taken. This replaces the December 14 reading of an older copy of the same page, which listed Normal, Concise, Formal and Explanatory. The page doesn't say how to switch the skill on inside a chat beyond "activate it", so the step says "turn it on in your chat". News reports from August 2025 said the Learning style was opened to all Claude.ai users; they aren't used as sources. |
+| Copilot voice on the free plan (Practice a new language by talking) | https://support.microsoft.com/en-gb/topic/using-copilot-voice-with-microsoft-copilot-efad42fc-d593-49c6-98bf-5ed94c881c32 | No date (page: last updated October 2026, metadata updated November 18, 2026) | Still unverified | Copilot Voice is listed for "Work or school and personal accounts", and the page applies to "All Microsoft Copilot experiences" including free Copilot Chat, but it also says "Voice features require an eligible Microsoft subscription" and points to a separate page for which subscriptions qualify. The lesson's "can depend on your plan and region" matches; no change. |
+| Poison Help hours (Find out what something is from a photo) | https://poisonhelp.hrsa.gov/ | No date (page last modified December 11, 2024) | Verified | "Poison Help is available 24/7 in over 100 languages"; 1-800-222-1222, toll-free. The step now says it answers 24/7 in over 100 languages. The page doesn't mention cost beyond "toll-free" or confidentiality, so the lesson states neither. |
+
+Still unverified in this track:
+
+- Copilot voice on the free Copilot app (Microsoft's wording is ambiguous).
+- A dated copy of Claude's styles-to-skills page (the Claude tutor steps stay undated until one is read).
+
 ## December 14, 2026 (tool-path re-check): Stay safe
 
 How to read the dates in this section: the fetch tool often returns a stored copy of a help page and says when that copy was taken. The "Page copy" column is that date (UTC). A lesson's `checked` date is the oldest page copy behind that tool's steps, not the day the check was run, so the site never claims a page was current on a day nobody saw it. "Live" means the page was opened directly on December 14.
