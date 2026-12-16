@@ -357,6 +357,73 @@ export const MONEY_AND_SHOPPING: GuideTrack = {
       goDeeper: { href: '/concepts/guardrails', label: 'Why AI adds caveats: guardrails' },
     },
     {
+      slug: 'check-your-credit-report',
+      title: 'Check your credit report and fix mistakes',
+      win: `You'll get your free credit reports from the official site, go through them with a checklist, and dispute anything that's wrong, in writing.`,
+      minutes: 15,
+      youNeed: ['Your AI assistant (it never needs your Social Security number)', 'Your credit reports from AnnualCreditReport.com', 'Your own statements or receipts for anything that looks wrong'],
+      why:
+        `The three nationwide credit bureaus, Equifax, Experian and TransUnion, collect information about your accounts and how you pay them. The FTC says to check that it's accurate, complete and up to date, and that mistakes can be a sign of identity theft. AI is good at turning a dense report into a checklist and drafting a clear dispute letter from facts you give it. It can't see your report, it can't tell whether a debt is yours, and it can make up legal rules and deadlines, so those come from the FTC and your own records.`,
+      steps: [
+        { title: 'Get your reports from the official site only', body: `The FTC says the only ways to order your free reports are AnnualCreditReport.com, 1-877-322-8228, or the mail-in request form. You can check your report from each of the three bureaus once a week for free. Type the address yourself: other sites pretend to be connected to AnnualCreditReport.com, and neither it nor the bureaus will email you asking for your Social Security number or account information.` },
+        { title: 'Go through each section against your own records', body: `Check your name and addresses, each account, balances, late payments and collections, and the list of who has looked at your report. Ask AI for a checklist of what to look for in each section. Don't paste or upload the report; when you want help with one line, type the creditor's name and what the report says, with account numbers removed.` },
+        { title: 'Treat an account you don’t recognize as a warning', body: `An account or address you don't know can be a sign of identity theft. Don't wait: follow the steps in What to do if you think you've been scammed, and consider a credit freeze (below).` },
+        { title: 'Dispute errors with the bureau, in writing', body: `The FTC says to dispute with each credit bureau that has the mistake. Include your full name and address, each mistake and why it's wrong, copies (not originals) of documents that back you up, and a copy of the report with the mistakes circled. Send it by certified mail with a return receipt, or dispute online or by phone, and keep records of everything you send. The bureau has 30 days to investigate, and must give you the results in writing, plus a free copy of your report if something changed. The FTC has sample letters for this.` },
+        { title: 'Tell the business that reported it, too', body: `The FTC says to also write to the business that supplied the information, with the same details and copies. If it keeps reporting the item after your dispute, it has to tell the bureau that you dispute it.` },
+        { title: 'Know what a freeze and a fraud alert do', body: `A credit freeze is free to place and lift. While it's in place nobody can open a new credit account in your name, including you, and it doesn't affect your credit score. You contact all three bureaus to place it, and lift it when you need a lender to see your credit. An initial fraud alert lasts one year and can be renewed; contacting one bureau is enough.` },
+      ],
+      prompts: [
+        {
+          label: 'Report checklist',
+          text: `I'm about to read my credit report from one of the three bureaus. Make a checklist of what to check in each section (personal information, accounts, payment history, collections, and the list of companies that looked at my report) and what a mistake in each section might look like. Don't ask me for my Social Security number, birth date or account numbers.`,
+        },
+        {
+          label: 'Dispute letter draft',
+          text: `Draft a short dispute letter to a credit bureau about one item. Use only these facts: [creditor or collection agency name], what the report says: [status, balance, date], what's actually true: [for example, paid in full on a date], and the copies I'll enclose: [list]. Leave [brackets] for my name and address. Ask them to correct or delete the item. Don't cite any law, section number or deadline, and don't dispute anything I haven't listed.`,
+        },
+      ],
+      example: {
+        setup: `Lee's report shows a collection for a dental bill she already paid. The companies, amounts and dates are made up.`,
+        evidence: [
+          { label: 'Credit report item (fictional)', text: `Collection account: Brightline Collections\nOriginal creditor: Maple Dental\nBalance: $240\nStatus: Unpaid\nReported: August 2026` },
+          { label: 'Lee’s receipt (fictional)', text: `Maple Dental. Payment received June 3, 2026: $240.00. Account balance: $0.00.` },
+        ],
+        input: `This collection is wrong, I paid it in June. Write a dispute letter.`,
+        output: `"To whom it may concern: Under Section 611 of the Fair Credit Reporting Act, you must remove this item within 15 days. The Brightline Collections account was paid in full. While you're reviewing my file, please also remove all other negative items, including late payments. My Social Security number is [SSN]."`,
+        verdict: 'fix',
+        review: [
+          `"Within 15 days" is wrong. The FTC says a bureau has 30 days to investigate. A deadline you can't find on an official page doesn't belong in your letter, and neither does a law section you haven't checked.`,
+          `"Remove all other negative items" disputes things Lee hasn't said are wrong. A dispute is for mistakes. The FTC says a bureau can stop investigating a dispute it decides is frivolous or irrelevant, as long as it tells you why.`,
+          `It left out what makes a dispute strong: the date and amount she paid, a copy (not the original) of the receipt, and a copy of the report with the item circled.`,
+          `It asked for her Social Security number. Never type it into a chat. If a bureau's own dispute form asks for identifying information, fill that in on the form yourself.`,
+          `Lee should also write to Brightline Collections, the business that reported the item.`,
+        ],
+        followUp: {
+          input: `Remove the law citation, the deadline, the SSN line and the request about other items. Dispute only the Brightline Collections item, say when I paid, and list the enclosed copies.`,
+          output: `"[Your name]\n[Your address]\n\nI am writing to dispute one item on my credit report. The collection account from Brightline Collections (original creditor: Maple Dental), shown as unpaid with a $240 balance, is inaccurate. I paid this balance in full on June 3, 2026. Please correct or delete this item.\n\nEnclosed:\n1. A copy of the Maple Dental receipt showing $240.00 paid on June 3, 2026\n2. A copy of my credit report with the item circled\n\nSincerely,\n[Your name]"`,
+        },
+      },
+      sources: [
+        { label: 'FTC: Free credit reports', url: 'https://consumer.ftc.gov/articles/free-credit-reports' },
+        { label: 'FTC: Disputing errors on your credit reports', url: 'https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports' },
+        { label: 'FTC: Credit freezes and fraud alerts', url: 'https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts' },
+      ],
+      checkWork: [
+        'Type AnnualCreditReport.com yourself instead of clicking a link or a search ad.',
+        'Check every item AI flags against your own statements and receipts. It can’t tell whether a debt is yours.',
+        'Delete any law, section number or deadline in a draft that you can’t find on the FTC’s pages.',
+        'Dispute only what’s actually wrong, and keep copies of everything you send and the date you sent it.',
+      ],
+      privacy: `Never paste or upload a credit report. It holds your Social Security number, birth date, addresses and account numbers. Type only the creditor's name and what's wrong, and add your name and address to the final letter yourself. A temporary or incognito chat keeps it out of your history and memory, but the company may still keep a copy for weeks, so it isn't a safe place for ID or account numbers.`,
+      tryIt: `Order your free report from one of the three bureaus at AnnualCreditReport.com this week, go through it with the checklist, and put a reminder on your calendar to check the other two.`,
+      related: [
+        { href: '/guides/stay-safe/if-you-get-scammed', label: 'What to do if you think you’ve been scammed' },
+        { href: '/guides/stay-safe/spot-phishing', label: 'Spot AI-written phishing emails' },
+        { href: '/guides/money-and-shopping/understand-financial-paperwork', label: 'Understand financial paperwork' },
+      ],
+      goDeeper: { href: '/concepts/evaluation', label: 'How to tell if AI got it right: evaluation' },
+    },
+    {
       slug: 'get-organized-for-tax-season',
       title: 'Get organized for tax season',
       win: `You'll have a checklist of the tax documents to expect, a way to spot what's missing, and a list of questions for your preparer or tax software.`,

@@ -29,6 +29,7 @@ export const LESSON_TAGS: Record<string, string> = {
   'money-and-shopping/find-subscriptions': 'subscriptions recurring charges cancel save money monthly',
   'money-and-shopping/sell-things-you-no-longer-need': 'sell selling sold used stuff items declutter garage sale yard sale facebook marketplace ebay craigslist offerup listing price buyer overpayment zelle verification code',
   'money-and-shopping/understand-financial-paperwork': 'insurance letter bank statement loan credit card fine print explain financial document tax form confusing',
+  'money-and-shopping/check-your-credit-report': 'credit report credit score check my credit annualcreditreport equifax experian transunion credit bureau error mistake wrong dispute collection account i don\'t recognize identity theft credit freeze freeze my credit fraud alert free credit report',
   'money-and-shopping/get-organized-for-tax-season': 'tax taxes tax season tax return tax documents tax forms tax paperwork file filing irs w-2 1099 checklist refund preparer accountant vita tce free file april tax records retirement senior',
   'money-and-shopping/plan-a-savings-goal': 'save money savings goal trip emergency fund monthly',
   'money-and-shopping/check-a-medical-bill': 'medical bill hospital bill doctor bill explanation of benefits EOB insurance claim overcharged itemized bill surprise bill billing error',
