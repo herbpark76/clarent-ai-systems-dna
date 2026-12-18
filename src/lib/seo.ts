@@ -7,7 +7,7 @@ const SITE_NAME = 'AI Systems DNA';
 const DEFAULT_TITLE = 'Understand AI. Then put it to work. | AI Systems DNA';
 
 const DEFAULT_DESCRIPTION =
-  'Short, plain-English lessons on the ideas behind tools like ChatGPT and Claude: LLMs, tokens, RAG, agents and more. No background needed.';
+  'Practical, plain-English lessons on using AI for email, photos, documents and everyday life, plus how tools like ChatGPT and Claude work. No background needed.';
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 
 type MetaInput = {
