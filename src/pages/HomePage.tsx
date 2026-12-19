@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ChevronRight, ArrowRight,
@@ -23,6 +23,9 @@ import { getAllArticleMetas, type ArticleMeta } from '../lib/articles';
 import { fetchLatestPublished, getSourceDate, TYPE_LABELS, TYPE_COLORS, FromTheFieldBadge, type SignalEntry as SignalEntryType } from '../lib/signalDesk';
 import { setPageMeta } from '../lib/seo';
 import { lessonsTotalMinutes, articleMinutesRange } from '../lib/readingTime';
+
+// Loaded on its own so the guides' lesson data stays out of the first download.
+const GuideTaskSearch = lazy(() => import('../components/guides/GuideTaskSearch'));
 
 type AppMode = 'explore' | 'roadmap';
 
@@ -455,7 +458,21 @@ export default function HomePage() {
               </button>
             </p>
           )}
-          <p className="text-sm text-white/50 mb-3">Building something? Explore the system map by goal:</p>
+          {/* Everyday help first: the same task search as the guides page */}
+          <div className="max-w-4xl mx-auto text-left mb-12 pt-10 border-t border-white/[0.06]">
+            <Suspense fallback={<div className="min-h-[19rem]" aria-hidden="true" />}>
+              <GuideTaskSearch />
+            </Suspense>
+            <p className="-mt-6 text-center text-sm text-white/55">
+              Never really used AI?{' '}
+              <Link to="/guides/first-5-minutes" className="text-emerald-300 hover:text-emerald-200 underline underline-offset-2 transition-colors">
+                Do your first session with AI
+              </Link>
+              , about 10 to 15 minutes.
+            </p>
+          </div>
+
+          <p className="text-sm text-white/50 mb-3 pt-10 border-t border-white/[0.06]">Building something? Explore the system map by goal:</p>
 
           {/* Mode Toggle */}
           <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-white/[0.04]">
