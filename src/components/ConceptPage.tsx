@@ -156,7 +156,7 @@ export default function ConceptPage() {
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
           {/* Back link */}
           <Link
-            to={lesson ? '/#learning-paths' : '/#system-map'}
+            to={lesson ? '/#learning-paths' : '/build#system-map'}
             className="inline-flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors mb-6 group"
           >
             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
@@ -548,7 +548,7 @@ export default function ConceptPage() {
           {!lesson && (
           <div className="mt-12 pt-8 border-t border-white/[0.05]">
             <Link
-              to="/#system-map"
+              to="/build#system-map"
               className="inline-flex items-center gap-1.5 text-sm text-white/50 hover:text-white transition-colors group"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />

@@ -98,7 +98,7 @@ export default function ArticlePage() {
           <BookOpen className="w-10 h-10 text-white/20 mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-white mb-2">Article not found</h1>
           <p className="text-white/40 text-sm mb-6">This deep dive hasn't been published yet.</p>
-          <Link to="/#deep-dives" className="inline-flex items-center gap-1.5 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+          <Link to="/build#deep-dives" className="inline-flex items-center gap-1.5 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Deep Dives
           </Link>
         </div>
@@ -119,8 +119,8 @@ export default function ArticlePage() {
     : null;
 
   const backLink = lessonHref ?? (meta.track === 'domain-builder'
-    ? '/#domain-track'
-    : '/#deep-dives');
+    ? '/build#domain-track'
+    : '/build#deep-dives');
   const backLabel = lessonConcept
     ? `Back to the ${lessonConcept.label} lesson`
     : meta.track === 'domain-builder'

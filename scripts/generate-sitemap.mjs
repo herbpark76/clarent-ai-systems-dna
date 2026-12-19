@@ -134,6 +134,7 @@ async function main() {
   const urls = [];
 
   urls.push({ loc: `${SITE_ORIGIN}/`, lastmod: today, priority: '1.0' });
+  urls.push({ loc: `${SITE_ORIGIN}/build`, lastmod: today, priority: '0.8' });
   urls.push({ loc: `${SITE_ORIGIN}/signal-desk`, lastmod: today, priority: '0.8' });
   urls.push({ loc: `${SITE_ORIGIN}/labs`, lastmod: today, priority: '0.6' });
   urls.push({ loc: `${SITE_ORIGIN}/use-cases`, lastmod: today, priority: '0.6' });

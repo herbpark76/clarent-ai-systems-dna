@@ -250,7 +250,19 @@ function LatestSignalDeskStrip() {
   );
 }
 
-export default function HomePage() {
+type PageVariant = 'home' | 'build';
+
+/** Old homepage section links that now live on /build. */
+const MOVED_TO_BUILD = ['#system-map', '#deep-dives', '#domain-track', '#ai-dna'];
+
+/**
+ * The homepage and the builder page share this component because they share
+ * lesson progress and the learning paths. `home` is for everyone: hero, task
+ * search, learning paths, news and sign-up. `build` holds the goal picker,
+ * system map, deep dives, the domain track and the AI DNA framework.
+ */
+function SitePage({ variant }: { variant: PageVariant }) {
+  const isBuild = variant === 'build';
   const navigate = useNavigate();
   // Start on the goal picker: it is the easiest way in for someone new.
   const [mode, setMode] = useState<AppMode>('roadmap');
@@ -274,8 +286,24 @@ export default function HomePage() {
   });
 
   useEffect(() => {
-    setPageMeta({ path: '/' });
-  }, []);
+    if (isBuild) {
+      setPageMeta({
+        title: 'Build with AI: the system map | AI Systems DNA',
+        description:
+          'For leaders, developers and architects: pick what you want to build and see the concepts you need, in order. System map, learning paths and deep dives on RAG, agents, evaluation and production.',
+        path: '/build',
+      });
+    } else {
+      setPageMeta({ path: '/' });
+    }
+  }, [isBuild]);
+
+  // Links and bookmarks to homepage sections that moved keep working.
+  useEffect(() => {
+    if (!isBuild && MOVED_TO_BUILD.includes(window.location.hash)) {
+      navigate(`/build${window.location.hash}`, { replace: true });
+    }
+  }, [isBuild, navigate]);
 
   useEffect(() => {
     loadContent().then(setContent);
@@ -388,15 +416,62 @@ export default function HomePage() {
     ? activePathDef.conceptIds
     : (selectedRoadmap ? selectedRoadmap.conceptIds : null);
 
+  const modeToggle = (
+          <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-white/[0.04]">
+            <button
+              onClick={() => handleSelectMode('roadmap')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
+                mode === 'roadmap'
+                  ? 'bg-gradient-to-r from-blue-500/30 to-cyan-500/20 text-white border border-blue-500/30 shadow-sm'
+                  : 'text-white/45 hover:text-white/70'
+              }`}
+            >
+              <Map className={`w-3.5 h-3.5 ${mode === 'roadmap' ? 'text-blue-400' : 'text-white/30'}`} />
+              Pick a goal
+            </button>
+            <button
+              onClick={() => handleSelectMode('explore')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
+                mode === 'explore'
+                  ? 'bg-white/[0.1] text-white shadow-sm'
+                  : 'text-white/45 hover:text-white/70'
+              }`}
+            >
+              <Compass className={`w-3.5 h-3.5 ${mode === 'explore' ? 'text-cyan-400' : 'text-white/30'}`} />
+              Explore the whole map
+            </button>
+          </div>
+  );
+
   return (
     <div className="min-h-screen bg-[#080c14] text-white font-sans antialiased">
       <NavBar />
 
-      {/* HERO + MAP */}
-      <section id="system-map" className="pt-14 relative">
+      {/* HERO (+ MAP on the builder page) */}
+      <section id={isBuild ? 'system-map' : undefined} className="pt-14 relative">
         <div className="absolute inset-0 opacity-[0.025] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
 
         {/* Hero text */}
+        {isBuild ? (
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4 text-center">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">
+            <span className="text-white">Build with AI.</span>{' '}
+            <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
+              See how the pieces fit.
+            </span>
+          </h1>
+          <p className="max-w-2xl mx-auto text-base sm:text-lg text-white/60 leading-relaxed mb-7">
+            For leaders, developers and architects. Pick what you want to build and the map shows the concepts you need, in the order to learn them.
+          </p>
+          <p className="text-sm text-white/50 mb-3">
+            Just want to use AI day to day?{' '}
+            <Link to="/guides" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 transition-colors">
+              Go to the practical guides
+            </Link>
+          </p>
+          {modeToggle}
+        </div>
+        ) : (
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4 text-center">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-4">
             <span className="text-white">Understand AI.</span>{' '}
@@ -439,16 +514,15 @@ export default function HomePage() {
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
             </button>
-            <a
-              href="#learning-paths"
-              onClick={(e) => { e.preventDefault(); document.getElementById('learning-paths')?.scrollIntoView({ behavior: 'smooth' }); }}
+            <Link
+              to="/build"
               className="group flex flex-col items-start justify-start p-5 rounded-2xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.07] transition-all"
             >
               <Wrench className="w-5 h-5 text-emerald-300 mb-3" />
               <div className="text-base font-bold text-white mb-1">Build with AI</div>
               <p className="text-xs text-white/55 leading-relaxed mb-3">For leaders, developers and architects: RAG, agents, evaluation and production systems.</p>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-200">Choose a learning path <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" /></span>
-            </a>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-200">Open the system map <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" /></span>
+            </Link>
           </div>
           {pathAfterBeginner && (
             <p className="mb-10 text-sm text-white/50">
@@ -472,44 +546,18 @@ export default function HomePage() {
             </p>
           </div>
 
-          <p className="text-sm text-white/50 mb-3 pt-10 border-t border-white/[0.06]">Building something? Explore the system map by goal:</p>
-
-          {/* Mode Toggle */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-white/[0.04]">
-            <button
-              onClick={() => handleSelectMode('roadmap')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
-                mode === 'roadmap'
-                  ? 'bg-gradient-to-r from-blue-500/30 to-cyan-500/20 text-white border border-blue-500/30 shadow-sm'
-                  : 'text-white/45 hover:text-white/70'
-              }`}
-            >
-              <Map className={`w-3.5 h-3.5 ${mode === 'roadmap' ? 'text-blue-400' : 'text-white/30'}`} />
-              Pick a goal
-            </button>
-            <button
-              onClick={() => handleSelectMode('explore')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
-                mode === 'explore'
-                  ? 'bg-white/[0.1] text-white shadow-sm'
-                  : 'text-white/45 hover:text-white/70'
-              }`}
-            >
-              <Compass className={`w-3.5 h-3.5 ${mode === 'explore' ? 'text-cyan-400' : 'text-white/30'}`} />
-              Explore the whole map
-            </button>
-          </div>
         </div>
+        )}
 
         {/* Goal Selector (roadmap mode, no roadmap selected) */}
-        {mode === 'roadmap' && !selectedRoadmap && (
+        {isBuild && mode === 'roadmap' && !selectedRoadmap && (
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
             <GoalSelector onSelect={(id) => { setSelectedRoadmapId(id); setSelectedId(null); }} />
           </div>
         )}
 
         {/* Active roadmap badge */}
-        {mode === 'roadmap' && selectedRoadmap && (
+        {isBuild && mode === 'roadmap' && selectedRoadmap && (
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 flex items-center justify-center gap-3">
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-blue-500/30 bg-blue-500/[0.08]">
               <Map className="w-3.5 h-3.5 text-blue-400" />
@@ -525,6 +573,8 @@ export default function HomePage() {
           </div>
         )}
 
+        {isBuild && (
+        <>
         {/* Interactive Map */}
         <MobileConceptList />
         <div
@@ -541,10 +591,12 @@ export default function HomePage() {
             currentLessonId={currentLessonId}
           />
         </div>
+        </>
+        )}
       </section>
 
       {/* Roadmap Panel (right side, behind SidePanel) */}
-      {showRoadmapPanel && (
+      {isBuild && showRoadmapPanel && (
         <RoadmapPanel
           roadmap={selectedRoadmap!}
           conceptsMap={content.conceptsMap}
@@ -556,7 +608,7 @@ export default function HomePage() {
       )}
 
       {/* Learning Path Sidebar (right side, behind SidePanel) */}
-      {activePathDef && !showRoadmapPanel && (
+      {isBuild && activePathDef && !showRoadmapPanel && (
         <LearningPathSidebar
           path={activePathDef}
           conceptsMap={content.conceptsMap}
@@ -569,6 +621,7 @@ export default function HomePage() {
       )}
 
       {/* Concept Side Panel */}
+      {isBuild && (
       <SidePanel
         conceptsMap={content.conceptsMap}
         selectedId={selectedId}
@@ -579,6 +632,7 @@ export default function HomePage() {
         nextRecommended={getNextRecommended()}
         showProgressControls={(mode === 'roadmap' && selectedRoadmap !== null) || activePath !== null}
       />
+      )}
 
       {/* LEARNING PATHS */}
       <section id="learning-paths" className="py-20 border-t border-white/[0.05]">
@@ -644,6 +698,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      {isBuild && (
+      <>
       {/* DEEP DIVES */}
       <section id="deep-dives" className="py-20 border-t border-white/[0.05]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -735,10 +791,39 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </>
+      )}
+
+      {/* GO DEEPER (home): the way into the builder page */}
+      {!isBuild && (
+        <section className="pb-20">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Link
+              to="/build"
+              className="group flex flex-col sm:flex-row sm:items-center gap-4 p-6 rounded-2xl border border-white/12 bg-white/[0.03] hover:bg-white/[0.06] transition-colors"
+            >
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-400/20 flex items-center justify-center flex-shrink-0">
+                <Map className="w-5 h-5 text-emerald-300" />
+              </div>
+              <div className="flex-1">
+                <div className="text-base font-bold text-white mb-1">Building something with AI?</div>
+                <p className="text-sm text-white/55 leading-relaxed">
+                  Pick a goal, such as a support bot or an internal knowledge assistant, and see the {CONCEPTS.length} concepts on one map, with deep dives on each.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-200">
+                Open the system map <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* LATEST FROM SIGNAL DESK */}
-      <LatestSignalDeskStrip />
+      {!isBuild && <LatestSignalDeskStrip />}
 
+      {isBuild && (
+      <>
       {/* AI DNA CALLOUT */}
       <section id="ai-dna" className="py-16 border-t border-white/[0.05]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -777,8 +862,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </>
+      )}
 
-
+      {!isBuild && (
+      <>
       {/* WAITLIST */}
       <section id="waitlist" className="py-20 border-t border-white/[0.05]">
         <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
@@ -825,6 +913,8 @@ export default function HomePage() {
           )}
         </div>
       </section>
+      </>
+      )}
 
       {/* Completion Screen */}
       {showCompletion && (
@@ -862,11 +952,11 @@ export default function HomePage() {
           <div className="flex items-center gap-4 flex-wrap justify-center">
             {[
               { label: 'Learning Paths', href: '/#learning-paths' },
-              { label: 'Deep Dives', href: '/#deep-dives' },
+              { label: 'Deep Dives', href: '/build#deep-dives' },
               { label: 'Labs', href: '/labs' },
-              { label: 'System Map', href: '/#system-map' },
+              { label: 'System Map', href: '/build#system-map' },
               { label: 'Signal Desk', href: '/signal-desk' },
-              { label: 'AI DNA', href: '/#ai-dna' },
+              { label: 'AI DNA', href: '/build#ai-dna' },
               { label: 'Contact', href: '/contact' },
               { label: 'Privacy', href: '/privacy' },
             ].map((l) => (
@@ -874,14 +964,11 @@ export default function HomePage() {
                 key={l.label}
                 to={l.href}
                 onClick={(e) => {
-                  if (l.href.startsWith('/#')) {
+                  // Same-page section links scroll; the rest navigate and NavBar scrolls on arrival.
+                  const [path, hash] = l.href.split('#');
+                  if (hash && window.location.pathname === path) {
                     e.preventDefault();
-                    const hash = l.href.slice(1);
-                    if (window.location.pathname === '/') {
-                      document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' });
-                    } else {
-                      window.location.href = l.href;
-                    }
+                    document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
                 className="text-xs text-white/25 hover:text-white/60 transition-colors"
@@ -897,4 +984,12 @@ export default function HomePage() {
       </footer>
     </div>
   );
+}
+
+export default function HomePage() {
+  return <SitePage variant="home" />;
+}
+
+export function BuildPage() {
+  return <SitePage variant="build" />;
 }
