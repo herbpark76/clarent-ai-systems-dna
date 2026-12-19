@@ -67,79 +67,78 @@ function normalizeType(rawType: string): string | null {
   return null;
 }
 
-// ── Valid concept IDs (from the AI Systems DNA concept map) ──
-const VALID_CONCEPT_IDS = new Set([
-  'llms', 'tokens', 'context-windows', 'embeddings', 'prompt-engineering',
-  'vector-databases', 'knowledge-graphs', 'rag', 'chunking', 'metadata',
-  'search', 'tool-calling', 'mcp', 'agents', 'multi-agent-systems',
-  'memory', 'planning', 'evaluation', 'guardrails', 'apis',
-  'orchestration', 'monitoring', 'security', 'deployment',
-]);
-
-// ── Concept detection (deterministic, no AI) ─────────
-const CONCEPT_KEYWORDS: Array<{ id: string; patterns: RegExp }> = [
-  { id: 'llms', patterns: /\b(llm|gpt|claude|gemini|llama|foundation model|language model)\b/i },
-  { id: 'rag', patterns: /\b(rag|retriev|grounding|hallucinat)\b/i },
-  { id: 'agents', patterns: /\b(agent|autonomous|agentic|workflow)\b/i },
-  { id: 'tool-calling', patterns: /\b(tool call|function call|tool use)\b/i },
+// ── Concept tagging ─────────────────────────────────
+// A story is tagged with a concept only when its own text mentions the idea.
+// The block between the markers is a word-for-word copy of the one in
+// src/lib/conceptEvidence.ts (a test in the site repo fails if they differ).
+// <concept-evidence>
+const CONCEPT_EVIDENCE: Array<{ id: string; patterns: RegExp }> = [
+  { id: 'llms', patterns: /\b(llms?|(large )?language models?|foundation models?|frontier models?|open[- ]weights?|open[- ]source models?|reasoning models?|model (release|family|weights|launch)|fine[- ]?tun\w+|new (ai )?models?|ai models?|(releases?|launch(es|ed)?|unveils?|ships?|debuts?) [\w.,' -]{0,60}\bmodels?)\b/i },
+  { id: 'tokens', patterns: /\b(tokens?|tokeni[sz]\w+)\b/i },
+  { id: 'context-windows', patterns: /\b(context (windows?|length|limits?)|long[- ]context|\d+[km][- ]token)\b/i },
+  { id: 'embeddings', patterns: /\bembeddings?\b/i },
+  { id: 'prompt-engineering', patterns: /\b(prompts?|prompting|few[- ]shot|chain[- ]of[- ]thought)\b/i },
+  { id: 'context-engineering', patterns: /\b(context engineering|context files?|about me file|claude\.md|agents\.md|(project|custom) instructions)\b/i },
+  { id: 'vector-databases', patterns: /\b(vector (db|databases?|stores?|search|index\w*)|pinecone|weaviate|qdrant|pgvector)\b/i },
+  { id: 'knowledge-graphs', patterns: /\b(knowledge graphs?|graphrag|neo4j|ontolog\w+)\b/i },
+  { id: 'rag', patterns: /\b(rag|retrieval|retriev(e|es|ed|ing)|grounded in|grounding|knowledge bases?|searchable (archive|library|index)|cit(es|ed|ing) (its |the |their )?sources|(answers?|answering|questions?) (from|about|over|across) (your|its|their|the|a|his|her|our|my) (own |company |internal |uploaded )?(documents?|docs|files?|notes|data|handbook|pdfs?|records|transcripts?))\b/i },
+  { id: 'chunking', patterns: /\bchunk(s|ed|ing)?\b/i },
+  { id: 'metadata', patterns: /\bmetadata\b/i },
+  { id: 'search', patterns: /\b((web|ai|semantic|hybrid|enterprise|vector) search|search (engines?|index\w*|results|rankings?|mode)|bm25|rerank\w*|deep research)\b/i },
+  { id: 'tool-calling', patterns: /\b(tool[- ]?(calls?|calling|use)|function call\w*|connectors?|integrat(es?|ed|ions?)|plug-?ins?|(uses?|using|calls?|calling) (external |its |their )?tools)\b/i },
   { id: 'mcp', patterns: /\b(mcp|model context protocol)\b/i },
-  { id: 'embeddings', patterns: /\b(embedding|vector represent)\b/i },
-  { id: 'vector-databases', patterns: /\b(vector db|vector database|pinecone|weaviate|qdrant|pgvector)\b/i },
-  { id: 'chunking', patterns: /\b(chunk|split.*document)\b/i },
-  { id: 'knowledge-graphs', patterns: /\b(knowledge graph|graphrag|neo4j|ontology)\b/i },
-  { id: 'context-windows', patterns: /\b(context window|context length|long context)\b/i },
-  { id: 'tokens', patterns: /\b(token|tokenizer|bpe)\b/i },
-  { id: 'prompt-engineering', patterns: /\b(prompt engineer|prompting|chain.of.thought|few.shot)\b/i },
-  { id: 'evaluation', patterns: /\b(eval|evaluation|benchmark|leaderboard|ragas|trulens)\b/i },
-  { id: 'guardrails', patterns: /\b(guardrail|safety|content filter|constitutional ai)\b/i },
-  { id: 'memory', patterns: /\b(memory|memgpt|letta|zep)\b/i },
-  { id: 'planning', patterns: /\b(planning|plan.*execution|react)\b/i },
-  { id: 'multi-agent-systems', patterns: /\b(multi.agent|multiagent|crewai|autogen)\b/i },
-  { id: 'orchestration', patterns: /\b(orchestrat|pipeline|langgraph|temporal)\b/i },
-  { id: 'monitoring', patterns: /\b(monitor|observ|langsmith|helicone|telemetry)\b/i },
-  { id: 'security', patterns: /\b(security|prompt injection|data leak|adversar|owasp)\b/i },
-  { id: 'deployment', patterns: /\b(deploy|inference|serving|kubernetes|docker)\b/i },
-  { id: 'apis', patterns: /\b(api|rest|graphql|endpoint)\b/i },
-  { id: 'search', patterns: /\b(search|bm25|hybrid search|rerank)\b/i },
+  { id: 'agent-skills', patterns: /\b((agent|claude|reusable|custom) skills?|skill packs?|skill\.md)\b/i },
+  { id: 'coding-agents', patterns: /\b(coding (agents?|assistants?)|claude code|codex|vibe[- ]cod\w+|pull requests?)\b/i },
+  { id: 'agents', patterns: /\b(agents?|agentic)\b/i },
+  { id: 'multi-agent-systems', patterns: /\b(multi[- ]?agents?|sub-?agents?|agent teams?|teams? of (ai )?agents|agent swarms?)\b/i },
+  { id: 'computer-use', patterns: /\b(computer use|browser agents?|(controls?|operates?|drives?) (the|your|a) (browser|computer|desktop|screen))\b/i },
+  { id: 'memory', patterns: /\b(memory|memories|remembers?)\b/i },
+  { id: 'planning', patterns: /\b(plan(ning)? mode|plans? (and|then) (execut\w+|acts?)|task decomposition|multi[- ]step (plans?|reasoning|tasks?)|breaks? [\w ]{0,30} into (steps|subtasks|smaller tasks))\b/i },
+  { id: 'evaluation', patterns: /\b(evals?|evaluat\w+|benchmark\w*|leaderboards?|accuracy|scor(es|ed) \d|test(s|ed|ing) (the |each |which |whether |ai |a |several |six |five |four |three |two )?(models?|tools?|assistants?|answers?|outputs?))\b/i },
+  { id: 'agent-evaluation', patterns: /\b(agent (evals?|evaluations?|benchmarks?)|time horizons?|swe-bench|os-?world)\b/i },
+  { id: 'guardrails', patterns: /\b(guardrails?|content (filters?|moderation)|safety (filters?|classifiers?|measures|rules|checks|layers?|systems?)|refus(es|ed|als?|ing)|jailbreak\w*|safeguards?)\b/i },
+  { id: 'apis', patterns: /\b(apis?|sdks?|endpoints?|developer platform)\b/i },
+  { id: 'orchestration', patterns: /\b(orchestrat\w+|pipelines?|langgraph|n8n|zapier|automations?|automated workflows?|workflow automation|scheduled (tasks?|workflows?|runs?))\b/i },
+  { id: 'long-running-agents', patterns: /\b(long[- ]running|background agents?|(runs?|works?|working) (for|over) (hours|days)|overnight)\b/i },
+  { id: 'monitoring', patterns: /\b(monitor(s|ed|ing)?|observab\w+|telemetry|tracing|audit (logs?|trails?)|usage (logs?|dashboards?))\b/i },
+  { id: 'cost-and-latency', patterns: /\b(latency|per million tokens|inference costs?|token costs?|usage limits?|cheaper models?)\b/i },
+  { id: 'security', patterns: /\b(security|cyber\w*|prompt injection|data (leaks?|breach\w*)|breach(es|ed)?|hack(s|ed|ers?|ing)?|vulnerabilit\w+|malware|ransomware|phishing|scams?|fraud\w*|deepfakes?|adversar\w+|exploit(s|ed|ing)?|passwords?|encrypt\w+)\b/i },
+  { id: 'agent-sandboxing', patterns: /\b(sandbox\w*|permission (modes?|prompts?|settings?)|approval (modes?|prompts?|steps?)|least privilege)\b/i },
+  { id: 'deployment', patterns: /\b(deploy(s|ed|ing|ments?)?|self[- ]host\w*|on[- ]prem\w*|on[- ]device|(runs?|running) (locally|offline|on (a|one|your) (laptop|workstation|phone))|data cent(er|re)s?|inference (chips?|servers?|capacity|providers?)|kubernetes|docker|serverless)\b/i },
 ];
 
-const LAYER_TO_CONCEPT: Record<string, string> = {
-  model: 'llms',
-  data_context: 'rag',
-  agent: 'agents',
-  tools_connectors: 'tool-calling',
-  evals: 'evaluation',
-  security_governance: 'security',
-  interface: 'apis',
+type ConceptText = {
+  title?: string | null;
+  summary?: string | null;
+  why_it_matters?: string | null;
+  how_its_built?: string | null;
+  tags?: string[] | null;
 };
 
+/** Concept ids whose idea the story's own text mentions, in concept-map order. */
+function conceptsWithEvidence(entry: ConceptText): string[] {
+  const haystack = [entry.title, entry.summary, entry.why_it_matters, entry.how_its_built, (entry.tags || []).join(' ')]
+    .filter(Boolean)
+    .join(' ');
+  return CONCEPT_EVIDENCE.filter(({ patterns }) => patterns.test(haystack)).map(({ id }) => id);
+}
+
+/**
+ * Final tags for a story, at most three. `suggested` is the model's pick (or
+ * the tags already stored): only those the text backs up are kept, so an empty
+ * pick stays empty. With no pick at all (null), the first concepts the text
+ * mentions. Never a guess from the story's system layer.
+ */
+function supportedConcepts(entry: ConceptText, suggested?: readonly unknown[] | null): string[] {
+  const evidence = conceptsWithEvidence(entry);
+  if (!Array.isArray(suggested)) return evidence.slice(0, 3);
+  const wanted = suggested.map((c) => String(c).toLowerCase().trim());
+  return [...new Set(wanted)].filter((id) => evidence.includes(id)).slice(0, 3);
+}
+// </concept-evidence>
+
 function detectConcepts(entry: ProcessedEntry, aiConcepts?: string[] | null): string[] {
-  const ids = new Set<string>();
-
-  // If the AI provided concept IDs, validate them against the fixed list
-  if (aiConcepts && Array.isArray(aiConcepts)) {
-    for (const c of aiConcepts) {
-      const normalized = String(c).toLowerCase().trim();
-      if (VALID_CONCEPT_IDS.has(normalized)) {
-        ids.add(normalized);
-      }
-      if (ids.size >= 3) break;
-    }
-  }
-
-  // Fall back to deterministic keyword matching if AI gave nothing valid
-  if (ids.size === 0) {
-    if (entry.system_layer && LAYER_TO_CONCEPT[entry.system_layer]) {
-      ids.add(LAYER_TO_CONCEPT[entry.system_layer]);
-    }
-    const haystack = `${entry.title || ''} ${entry.summary || ''} ${(entry.tags || []).join(' ')}`;
-    for (const { id, patterns } of CONCEPT_KEYWORDS) {
-      if (ids.size >= 3) break;
-      if (patterns.test(haystack)) ids.add(id);
-    }
-  }
-
-  return Array.from(ids).slice(0, 3);
+  return supportedConcepts(entry, aiConcepts);
 }
 
 // ── Risk/Security classification check ─────────────────
@@ -285,7 +284,7 @@ MODEL RELEASES: Only use type "model_release" if the entry reports at least one 
 
 RISK CLASSIFICATION: Only use type "risk" or system_layer "security_governance" for entries about AI risks, AI security, AI safety, AI policy/regulation, or AI governance. General tech business, geopolitics, or non-AI security stories should be type "news" with system_layer null.
 
-CONCEPT TAGGING: Pick 1-3 concept IDs from this fixed list that best match the entry: llms, tokens, context-windows, embeddings, prompt-engineering, vector-databases, knowledge-graphs, rag, chunking, metadata, search, tool-calling, mcp, agents, multi-agent-systems, memory, planning, evaluation, guardrails, apis, orchestration, monitoring, security, deployment.
+CONCEPT TAGGING: Pick 0-3 concept IDs from this fixed list: llms, tokens, context-windows, embeddings, prompt-engineering, context-engineering, vector-databases, knowledge-graphs, rag, chunking, metadata, search, tool-calling, mcp, agent-skills, coding-agents, agents, multi-agent-systems, computer-use, memory, planning, evaluation, agent-evaluation, guardrails, apis, orchestration, long-running-agents, monitoring, cost-and-latency, security, agent-sandboxing, deployment. Only pick a concept the entry is actually about, meaning its text names or plainly describes that idea. Do not pick one just because of the entry's type or system layer. If none fits, return an empty list.
 
 You MUST call the save_entry tool with your result. Do not output any text.`;
 
@@ -364,8 +363,11 @@ Only use type "risk" or system_layer "security_governance" for entries about AI 
 SPONSORED CONTENT:
 Skip sponsored sections entirely — never create entries for them. Sponsored markers include: "Together with", "Sponsored by", "Presented by", "Brought to you by", "In partnership with", "Our partner", ad blocks, and promotional blurbs. Do NOT create entries from these sections.
 
+AI STORIES ONLY:
+Signal Desk covers AI. Skip any story that is not about AI: general science, health, space, gadgets, business or politics news where AI plays no part in the story. Never create entries for those. A story counts when AI is the subject or is what made the result possible.
+
 CONCEPT TAGGING:
-For each entry, pick 1-3 concept IDs from this fixed list that best match: llms, tokens, context-windows, embeddings, prompt-engineering, vector-databases, knowledge-graphs, rag, chunking, metadata, search, tool-calling, mcp, agents, multi-agent-systems, memory, planning, evaluation, guardrails, apis, orchestration, monitoring, security, deployment.
+For each entry, pick 0-3 concept IDs from this fixed list: llms, tokens, context-windows, embeddings, prompt-engineering, context-engineering, vector-databases, knowledge-graphs, rag, chunking, metadata, search, tool-calling, mcp, agent-skills, coding-agents, agents, multi-agent-systems, computer-use, memory, planning, evaluation, agent-evaluation, guardrails, apis, orchestration, long-running-agents, monitoring, cost-and-latency, security, agent-sandboxing, deployment. Only pick a concept the entry is actually about, meaning its text names or plainly describes that idea. Do not pick one just because of the entry's type or system layer. If none fits, return an empty list.
 
 DUPLICATE DETECTION:
 You will receive a list of existing entries from the last 30 days. Only flag an item as a duplicate if it covers the SAME SPECIFIC EVENT or ANNOUNCEMENT as an existing entry. Do NOT flag just because two entries mention the same company or product.
@@ -663,7 +665,7 @@ const ENTRY_PROPERTIES = {
   concepts: {
     type: "array" as const,
     items: { type: "string" as const },
-    description: "1-3 concept IDs from this fixed list: llms, tokens, context-windows, embeddings, prompt-engineering, vector-databases, knowledge-graphs, rag, chunking, metadata, search, tool-calling, mcp, agents, multi-agent-systems, memory, planning, evaluation, guardrails, apis, orchestration, monitoring, security, deployment. Pick the most relevant concepts for this entry.",
+    description: "0-3 concept IDs from this fixed list: llms, tokens, context-windows, embeddings, prompt-engineering, context-engineering, vector-databases, knowledge-graphs, rag, chunking, metadata, search, tool-calling, mcp, agent-skills, coding-agents, agents, multi-agent-systems, computer-use, memory, planning, evaluation, agent-evaluation, guardrails, apis, orchestration, long-running-agents, monitoring, cost-and-latency, security, agent-sandboxing, deployment. Only concepts the entry is actually about; an empty list if none fits.",
   },
 };
 
