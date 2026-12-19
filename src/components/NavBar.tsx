@@ -11,14 +11,15 @@ const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     items: [
       { label: 'Use AI in everyday life', href: '/guides', desc: 'Practical lessons: photos, email, documents and more' },
       { label: 'Learning Paths', href: '/#learning-paths', desc: 'Short lesson series, from beginner up' },
-      { label: 'Deep Dives', href: '/#deep-dives', desc: 'One topic in depth, with a quiz' },
+      { label: 'Deep Dives', href: '/build#deep-dives', desc: 'One topic in depth, with a quiz' },
       { label: 'Labs', href: '/labs', desc: 'Hands-on tutorials with checklists' },
     ],
   },
   {
     label: 'Explore',
     items: [
-      { label: 'System Map', href: '/#system-map', desc: 'All 24 concepts and how they connect' },
+      { label: 'Build with AI', href: '/build', desc: 'Pick a goal and see the concepts you need' },
+      { label: 'System Map', href: '/build#system-map', desc: 'Every concept and how they connect' },
       { label: 'Use-Case Library', href: '/use-cases', desc: 'How people are using AI at work' },
       { label: 'Model Tracker', href: '/models', desc: 'Compare AI models side by side' },
       { label: 'AI Risk & Governance', href: '/risk', desc: 'What can go wrong and how to control it' },
@@ -51,21 +52,16 @@ export default function NavBar() {
   }, [location.pathname, location.hash]);
 
   const handleHashClick = (e: React.MouseEvent, href: string) => {
-    if (href.startsWith('/#')) {
-      e.preventDefault();
-      setMobileMenuOpen(false);
-      setOpenGroup(null);
-      const hash = href.slice(1);
-      if (window.location.pathname === '/') {
-        scrollToHash(hash);
-      } else {
-        navigate('/');
-        setTimeout(() => scrollToHash(hash), 100);
-      }
-    } else {
-      setMobileMenuOpen(false);
-      setOpenGroup(null);
-    }
+    setMobileMenuOpen(false);
+    setOpenGroup(null);
+    // Section links like /#waitlist or /build#system-map.
+    const hashAt = href.indexOf('#');
+    if (hashAt === -1) return;
+    e.preventDefault();
+    const path = href.slice(0, hashAt) || '/';
+    const hash = href.slice(hashAt);
+    if (window.location.pathname !== path) navigate(path);
+    setTimeout(() => scrollToHash(hash), 100);
   };
 
   // Skip link target: the page's <main>, or its first heading on pages without one.

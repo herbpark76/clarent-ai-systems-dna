@@ -1,7 +1,7 @@
 import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
-import HomePage from './pages/HomePage';
+import HomePage, { BuildPage } from './pages/HomePage';
 import ErrorBoundary from './components/ErrorBoundary';
 import ScrollToTop from './components/ScrollToTop';
 import { Loader2 } from 'lucide-react';
@@ -70,6 +70,7 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/build" element={<BuildPage />} />
         <Route path="/articles/:slug" element={withSuspense(<ArticlePage />)} />
         <Route path="/concepts/:slug" element={withSuspense(<ConceptPage />)} />
         <Route path="/admin/signal-desk" element={withSuspense(<AdminSignalDesk />)} />

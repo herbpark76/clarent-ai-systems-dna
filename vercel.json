@@ -63,7 +63,7 @@
       }
     },
     {
-      "src": "/(labs|use-cases|models|risk|learn|contact|privacy|unsubscribe)/?",
+      "src": "/(build|labs|use-cases|models|risk|learn|contact|privacy|unsubscribe)/?",
       "dest": "/index.html",
       "headers": {
         "Cache-Control": "no-cache"
